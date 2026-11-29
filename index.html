@@ -176,7 +176,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
       <img src="logo.png" alt="Madrasah Logo" class="home-logo" onerror="this.style.display='none'">
     </div>
     <div class="home-title" id="homeMadrasaName"></div>
-    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD2911SU139</div>
+    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD2911SU140</div>
     <div id="tfWidgetHome" style="display:flex;justify-content:center;margin:8px 0 6px;"></div>
     <div class="home-btns">
       <button class="home-btn home-btn-exam" onclick="openExam()">🎓 امتحانی سافٹ ویئر</button>
@@ -2477,7 +2477,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
 (function(){
   'use strict';
   var REL = ['والد', 'والدہ', 'بھائی', 'چچا', 'ماموں', 'دادا', 'نانا', 'دیگر'];
-  var STATUS = ['حفظ جاری', 'حفظ مکمل', 'سابقہ حفظ', 'ناظرہ', 'نورانی قاعدہ', 'فارغ — حفظ مکمل کر کے', 'مدرسہ چھوڑ گیا', 'خارج'];
+  var STATUS = ['حفظ جاری', 'حفظ مکمل', 'سابقہ حفظ', 'گردان', 'ناظرہ', 'نورانی قاعدہ', 'فارغ — حفظ مکمل کر کے', 'مدرسہ چھوڑ گیا', 'خارج'];
   /* MD2511WE092: فارغ / چھوڑ گیا / خارج = جماعت سے باہر؛ اس کا رول نمبر خالی ہو کر نئے داخلے کو ملتا ہے، باقی سب کے رول پکے */
   window.jmaGone = function(s){ return !!s && /فارغ|خارج|چھوڑ/.test(s.status || ''); };
   /* MD2811SA130 (ہیلپ ڈیسک #454): طلبہ کی تین کیٹگریاں — گردان / حفظ / ناظرہ (طالب علم پر `cat`: g / h / n)۔
@@ -2617,7 +2617,8 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
         + '<label class="jm2-l">ذمہ دار استاد</label>' + '<div class="jm2-opts" data-o="tName">' + teachers().map(function(t){ return '<button type="button" data-v="' + E(t.name) + '" data-tid="' + E(t.id) + '" class="' + (F.tName === t.name ? 'on' : '') + '">' + E(t.name) + '</button>'; }).join('') + '</div>'
         + '<label class="jm2-l">رول نمبر <span style="font-size:13px;color:#64748b">(خودکار اگلا خالی نمبر' + (canAdmin() ? '؛ آپ بدل سکتے ہیں' : '') + ')</span></label><input class="jm2-in" data-f="roll" value="' + E(F.roll) + '" inputmode="numeric" dir="ltr" style="font:800 20px Arial;text-align:center"' + (canAdmin() ? '' : ' readonly') + '>'
         + (lockRoll ? '<div style="font-size:13px;color:#64748b;margin-top:4px">رول نمبر صرف منتظم / مہتمم بدل سکتا ہے</div>' : '')
-        + '<label class="jm2-l">موجودہ تعلیمی حیثیت</label>' + sel('status', STATUS, F.status) + '</div>';
+        + '<label class="jm2-l">موجودہ تعلیمی حیثیت</label>' + sel('status', STATUS, F.status)
+        + (F.status === 'گردان' ? '<label class="jm2-l">🔄 گردان میں کتنے پارے ہو گئے ہیں؟ <span style="font-size:13px;color:#64748b">(0 سے 30)</span></label><input class="jm2-in" data-f="garP" value="' + E(F.garP || '') + '" inputmode="numeric" dir="ltr" maxlength="2" style="font:800 20px Arial;text-align:center" placeholder="مثلاً 12">' : '') + '</div>';
     } else if(step === 4){
       /* MD2411TU068 (مالک کا حکم): محفوظ کرنے سے پہلے پورا ریکارڈ ایک نظر میں */
       var prmChip = function(n){ return '<button type="button" data-prm="' + n + '" style="display:inline-flex;align-items:center;gap:4px;margin:2px;padding:4px 10px;border:1px solid #fca5a5;border-radius:14px;background:#fff1f2;color:#7f1d1d;font:800 15px Arial,sans-serif">' + n + ' ✕</button>'; };
@@ -2635,7 +2636,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
         + cell('سرپرست', 'grd', tx('grd', 'خالی ہو تو والد')) + cell('تعلق', 'rel', dd('rel', REL, F.rel)) + cell('موبائل', 'mob', tx('mob', '03001234567', 1), 1)
         + cell('داخلہ', 'admDate', '<input class="jm68i n" type="date" data-f="admDate" value="' + E(F.admDate) + '">') + cell('پتہ', 'addr', tx('addr'))
         + cell('جماعت', 'classId', dd('classId', [['', '—']].concat(clsL), F.classId), 1) + cell('ذمہ دار استاد', 'tName', dd('tName', tL, F.tName)) + cell('رول نمبر', 'roll', tx('roll', '', 1), 1)
-        + cell('تعلیمی حیثیت', 'status', dd('status', STATUS, F.status))
+        + cell('تعلیمی حیثیت', 'status', dd('status', STATUS, F.status)) + (F.status === 'گردان' ? cell('گردان کے پارے', 'garP', tx('garP', '0 سے 30', 1)) : '')
         + '<div class="jm68r"><span>مکمل پارے' + (pf.length ? ' (' + pf.length + ')' : '') + '</span><div class="v">' + (pf.length ? pf.map(function(n){ return prmChip(n); }).join('') + '<div style="font-size:12px;color:#64748b">غلط پارہ ✕ سے ہٹائیں</div>' : '<b class="n">—</b>') + '</div></div>'
         + '<div class="jm68r"><span>جزوی پارے' + (pp.length ? ' (' + pp.length + ')' : '') + '</span><div class="v">' + (pp.length ? pp.map(function(n){ return prmChip(n); }).join('') + '<div style="font-size:12px;color:#64748b">غلط پارہ ✕ سے ہٹائیں</div>' : '<b class="n">—</b>') + '</div></div>'
         + cell('سورتیں', 'surahs', tx('surahs')) + cell('ناظرہ', 'nazra', dd('nazra', [['', '—']].concat(NAZRA), F.nazra)) + cell('نورانی قاعدہ', 'qaida', tx('qaida')) + cell('دیگر', 'notes', tx('notes'))
@@ -2693,6 +2694,8 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
     if(dupName && !confirm('اسی جماعت میں «' + F.n + ' ولد ' + F.w + '» پہلے سے موجود ہے۔ پھر بھی نیا داخلہ کریں؟')) return;
     var gone = jmaGone(F); if(gone){ F.oldRoll = F.roll || (s && s.oldRoll) || ''; F.roll = ''; }
     var o = { left: gone ? ((s && s.left) || today()) : '', oldRoll: gone ? F.oldRoll : ((s && s.oldRoll) || ''), n: F.n, w: F.w, grd: F.grd || F.w, rel: F.rel, mob: F.mob, gender: F.gender, admDate: F.admDate, photo: F.photo || '', addr: F.addr, classId: F.classId, roll: F.roll, tId: F.tId || '', tName: F.tName || '', status: F.status, bParas: F.bParas, bPao: F.bPao || {}, surahs: F.surahs, nazra: F.nazra, qaida: F.qaida, notes: F.notes, upd: t, dev: dv };
+    /* MD2911SU140 (مالک کا حکم): تعلیمی حیثیت «گردان» — گردان کے پارے (0–30) اور کیٹگری خود گردان */
+    if(F.status === 'گردان'){ var gp = parseInt(String(F.garP || '').replace(/[۰-۹]/g, function(c){ return c.charCodeAt(0) - 0x06F0; }), 10); o.garP = isFinite(gp) ? Math.max(0, Math.min(30, gp)) : ''; o.cat = 'g'; } else o.garP = (s && s.garP) || '';
     if(s){
       var moved = s.classId !== F.classId || String(s.roll || '') !== String(F.roll);
       Object.assign(s, o);
@@ -5075,7 +5078,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
   }, true);
 })();
 </script>
-<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD2911SU139" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
+<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD2911SU140" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
 <script>
 /* 🔐 PBT-DEVHUB (مالک کا حکم، 16 نومبر 2026): ہیلپ ڈیسک «🔐 سب ڈویلپر پینل» سے سیدھا یہاں کا ڈویلپر پینل (`?devpanel=1`)
    + ایک مشترکہ پاس ورڈ: ہیلپ ڈیسک اسی ویب سائٹ پر `pbt_devpass_v1` = SHA-256('PBTDEV|' + پاس ورڈ) رکھتا ہے — یہ پینل اسے بھی مانتا ہے (`pbtHubPwOk`)۔ */
@@ -6573,7 +6576,7 @@ body.jm7v #jm51nav{display:none!important}
       + '<button type="button" class="lk" data-a="forgot">پن بھول گئے؟ — تاریخ پیدائش سے نیا پن</button>'
       + '<button type="button" class="ask72" data-a="ask">💬 ہم سے سوال پوچھیں</button>'
       + '<button type="button" class="ask72 sh74" data-a="share">📲 ایپ شیئر کریں</button>'
-      + '<div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD2911SU139') + '</bdi>' + (window.mdPkgShort && mdPkgShort() ? ' · ' + esc(mdPkgShort()) : '') + '</div>'   /* MD2511WE098 (مالک کا حکم): تالے کے صفحے پر ورژن نمبر */
+      + '<div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD2911SU140') + '</bdi>' + (window.mdPkgShort && mdPkgShort() ? ' · ' + esc(mdPkgShort()) : '') + '</div>'   /* MD2511WE098 (مالک کا حکم): تالے کے صفحے پر ورژن نمبر */
       + '</div>' + artBot();
   }
   function bioArea(){
@@ -7191,10 +7194,11 @@ details.jm94x>.in{padding:0 8px 8px}
   }
   window.jmaMiniHTML = function(s){   /* MD2511WE098 (مالک کا حکم): لکیروں والا گراف نہیں — سبق / سبقی / منزل کی تین متوازی پٹیاں + فیصد + جماعت میں نمبر */
     var k = ''; try{ k = window.jmaKhatmTag ? jmaKhatmTag(s) : ''; }catch(e){}
-    var col = function(p){ return p >= 85 ? '#16a34a' : p >= 70 ? '#65a30d' : p >= 55 ? '#d97706' : '#dc2626'; };
+    var col10 = function(n){ return n >= 8 ? '#16a34a' : n >= 5 ? '#eab308' : '#dc2626'; };
     var rows = KN.slice(0, 3).map(function(x){
       var v = score(s, x[0]); if(!v) return '<div class="br"><b style="color:' + x[2] + '">' + x[1] + '</b><span class="bar"></span><span class="p">—</span></div>';
-      return '<div class="br"><b style="color:' + x[2] + '">' + x[1] + '</b><span class="bar"><i style="width:' + v.pct + '%;background:' + col(v.pct) + '"></i></span><span class="p">' + v.pct + '%</span></div>';
+      var n10 = Math.max(1, Math.min(10, Math.round(v.pct / 10)));   /* MD2911SU140 (مالک کا حکم): 100% نہیں — 10 میں سے نمبر؛ 8–10 سبز، 5–7 پیلا، 1–4 سرخ */
+      return '<div class="br"><b style="color:' + x[2] + '">' + x[1] + '</b><span class="bar"><i style="width:' + (n10 * 10) + '%;background:' + col10(n10) + '"></i></span><span class="p">' + n10 + '/10</span></div>';
     }).join('');
     return '<div class="jm94m">' + '<div class="kh">' + (k || '<span style="color:#64748b">🏁 ختم کی تاریخ — سبق درج ہونے پر</span>') + '</div>' + rows + '</div>';
   };
@@ -7366,7 +7370,7 @@ details.jm94x>.in{padding:0 8px 8px}
 })();
 </script>
 <script id="jma053">
-window.MD_NOTE = { v: 'MD2911SU139', n: '📊 کارکردگی کا نیا حساب: غلطی = پوری، اٹکن = آدھی غلطی (غلطی −4، اٹکن −2)؛ جماعت کی مکمل کارکردگی رپورٹ میں 🏅 بورڈ — کون آگے، کون پیچھے' };
+window.MD_NOTE = { v: 'MD2911SU140', n: '🔟 پروفائل کی تین پٹیاں اب 10 میں سے نمبر (8–10 سبز، 5–7 پیلی، 1–4 سرخ)؛ ⬅️🏠 پوسٹر اور پرنٹ کے صفحے پر بھی نیچے واپس / ہوم کی پٹی؛ 🔄 داخلے میں تعلیمی حیثیت «گردان» + گردان کے پارے' };
 /* MD2411TU081 (مالک کا حکم — «کروم کا ڈیٹا اڑنے سے ایپ کا ڈیٹا کیوں اڑتا ہے»): براؤزر سے پکی جگہ (persist) — فون کی جگہ کم ہونے پر خودکار صفائی سے محفوظ؛ صارف خود «Clear data» کرے تو صرف ڈرائیو بیک اپ */
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(function(ok){ if(!ok) navigator.storage.persist(); }); } catch (e) {}
 (function(){
@@ -8286,7 +8290,6 @@ try { if (navigator.storage && navigator.storage.persist) navigator.storage.pers
 #jm93 .top{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;padding:6px 12px;background:#065f46;color:#fff;font-family:'Jameel Noori Nastaleeq',var(--nastaliq),serif;direction:rtl}
 #jm93 .top b{font-size:17px;font-weight:400}#jm93 .top button{margin-right:auto;border:0;border-radius:10px;background:rgba(255,255,255,.18);color:#fff;font-size:15px;padding:2px 12px;font-family:inherit}
 #jm93 .mdp{padding-bottom:90px}
-body:has(#jm93) #jm66{display:none}
 </style>
 <script id="jma093">
 /* 🎴 MD2511WE092 (مالک کا حکم): طالب علم کے صفحے پر «🎴 پروفائل پوسٹر» → `#jm93` (poster.js کا `MDPoster.html`) — وہی ڈیٹا جو والدین کے لنک میں جاتا ہے (`jmaParData`)؛
@@ -8310,6 +8313,24 @@ body:has(#jm93) #jm66{display:none}
     });
   };
   window.addEventListener('click', function(e){ var b = e.target && e.target.closest && e.target.closest('[data-j93]'); if(!b) return; e.stopPropagation(); e.preventDefault(); jmaPosterOpen(b.getAttribute('data-j93')); }, true);
+})();
+</script>
+<style id="jma140css">
+/* MD2911SU140 (مالک کا حکم): «واپس / ہوم / آگے» کی پٹی ہر صفحے پر — پوسٹر (#jm93) اور پرنٹ کا پیش نظارہ بھی؛ کبھی غائب نہیں */
+body:has(#jm93) #jm66,body.jm7v #jm66{display:flex!important;z-index:2147483250}
+body.jm7v #jm7Print{padding-bottom:110px!important}
+</style>
+<script id="jma140">
+(function(){
+  'use strict';
+  function gone(id){ var o = document.getElementById(id); if(o){ o.remove(); return true; } return false; }
+  function wrap(){
+    var B = window.jmaNavBack, H = window.jmaNavHome; if(!B || !H){ setTimeout(wrap, 500); return; } if(B.__140) return;
+    window.jmaNavBack = function(){ if(gone('jm94')) return true; if(!document.body.classList.contains('jm7v') && gone('jm93')) return true; return B.apply(this, arguments); };
+    window.jmaNavHome = function(){ gone('jm94'); gone('jm93'); return H.apply(this, arguments); };
+    window.jmaNavBack.__140 = 1;
+  }
+  wrap();
 })();
 </script>
 <style id="jma101css">
@@ -8804,7 +8825,7 @@ body:has(#jm93) #jm66{display:none}
   wrap(); setTimeout(wrap, 0);
 })();
 </script>
-<script src="poster.js?v=MD2611TH122"></script>
+<script src="poster.js?v=MD2911SU140"></script>
 <style id="jma120css">
 /* MD2611TH122 (مالک کا حکم): طالب علم کی تصویر ہر جگہ چورس — گول کہیں نہیں؛ «کس نے سنا» فہرست = ہوم والے چورس خانے (تصویر، نیچے دائیں رول + نام) */
 .jm2-c .ph,.jm2-photo .pv,#jm35 .nm .av,#jm7Print .rec73 td.ph img,#jm7Print .p87 .ph,.jm41av,#jm35 .rw .ph .av,#jm96 .r .ph,#jm97 .r .ph,.j101hd .ph,#j109 .rw .ph{border-radius:10px!important}
