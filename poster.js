@@ -10,6 +10,9 @@ function rr9(c, x, y, w, h, r){ c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y +
   var BASE = (function(){ try{ var s = document.currentScript && document.currentScript.src; return s ? s.replace(/[^\/]*$/, '') : ''; }catch(e){ return ''; } })();
   var MN = ['جنوری', 'فروری', 'مارچ', 'اپریل', 'مئی', 'جون', 'جولائی', 'اگست', 'ستمبر', 'اکتوبر', 'نومبر', 'دسمبر'], DY = ['اتوار', 'پیر', 'منگل', 'بدھ', 'جمعرات', 'جمعہ', 'ہفتہ'];
   var SES = ['فجر سے پہلے', 'فجر کے بعد', 'ناشتے کے بعد', 'ظہر کے بعد', 'مغرب کے بعد', 'عشاء کے بعد'], KN = { sabaq: ['سبق', 'k1'], sabqi: ['سبقی', 'k2'], manzil: ['منزل', 'k3'] }, ORD = ['سبق', 'سبقی', 'منزل'];
+  /* MD2911SU140 (مالک کا حکم): پٹیاں 100% نہیں — 10 میں سے نمبر؛ 8–10 سبز، 5–7 پیلا، 1–4 سرخ */
+  function T10(p){ return Math.max(1, Math.min(10, Math.round((+p || 0) / 10))); }
+  function C10(n){ return n >= 8 ? 'g' : n >= 5 ? 'y' : 'r'; }
   function E(t){ return String(t == null ? '' : t).replace(/[&<>"']/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function N(x){ return '<span class="n">' + E(x) + '</span>'; }
   function dt(ds){ var d = new Date(ds + 'T12:00:00'); return DY[d.getDay()] + '، ' + N(d.getDate()) + ' ' + MN[d.getMonth()]; }
@@ -34,6 +37,7 @@ function rr9(c, x, y, w, h, r){ c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y +
       + ".mdp .ln u{flex:1;height:11px;background:#e7f3ea;border-radius:6px;text-decoration:none;position:relative;overflow:hidden}"
       + ".mdp .ln u i{position:absolute;right:0;top:0;bottom:0;width:var(--w);border-radius:6px;background:linear-gradient(90deg,#34d399,#059669,#34d399);background-size:200% 100%;animation:mdpG 1.4s ease-out both,mdpS 2.6s ease-in-out 1.4s infinite alternate,mdpL 2.2s linear infinite}"
       + ".mdp .ln.w u i{background-image:linear-gradient(90deg,#fdba74,#c2410c,#fdba74)}.mdp .ln.x{opacity:.55}"
+      + ".mdp .ln.cg u i{background-image:linear-gradient(90deg,#4ade80,#16a34a,#4ade80)}.mdp .ln.cy u i{background-image:linear-gradient(90deg,#fde047,#eab308,#fde047)}.mdp .ln.cr u i{background-image:linear-gradient(90deg,#f87171,#dc2626,#f87171)}"
       + ".mdp .ln b{font:800 14px Arial,sans-serif;width:50px;text-align:left;direction:ltr}"
       + "@keyframes mdpG{from{width:0}}@keyframes mdpS{from{width:var(--w)}to{width:calc(var(--w) - 6%)}}@keyframes mdpL{from{background-position:0 0}to{background-position:200% 0}}"
       + ".mdp .tip{margin-top:6px;padding:4px 10px;border-radius:10px;background:#fff7ed;color:#9a3412;font-size:14px;line-height:1.85;border:1px solid #fed7aa}.mdp .tip.ok{background:#ecfdf5;color:#065f46;border-color:#a7f3d0}"
@@ -71,7 +75,7 @@ function rr9(c, x, y, w, h, r){ c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y +
   function bars(S){
     return ORD.map(function(k){ var x = S.by[k];
       if(!x) return '<div class="ln x"><span class="k">' + k + '</span><u></u><b style="font:13px MDPN,serif;width:auto">کم ریکارڈ</b></div>';
-      var isW = S.w && S.w.k === k; return '<div class="ln' + (isW ? ' w' : '') + '"><span class="k">' + k + '</span><u><i style="--w:' + Math.max(4, x.p) + '%"></i></u><b>' + x.p + '%' + (isW ? ' ↓' : S.b && S.b.k === k ? ' ↑' : '') + '</b></div>'; }).join('');
+      var isW = S.w && S.w.k === k, n = T10(x.p); return '<div class="ln c' + C10(n) + '"><span class="k">' + k + '</span><u><i style="--w:' + (n * 10) + '%"></i></u><b>' + n + '/10' + (isW ? ' ↓' : S.b && S.b.k === k ? ' ↑' : '') + '</b></div>'; }).join('');
   }
   function html(D, o){
     css(); o = o || {};
@@ -156,9 +160,9 @@ function rr9(c, x, y, w, h, r){ c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y +
       tx(c, k, bx + bw - 30, by, 36, F, '#1e293b');
       rr(c, tl, by - 13, tr0 - tl, 26, 13); c.fillStyle = '#e7f3ea'; c.fill();
       if(r){ var L = (tr0 - tl) * Math.max(4, r.p) / 100, gg = c.createLinearGradient(tr0 - L, 0, tr0, 0);
-        if(isW){ gg.addColorStop(0, '#fdba74'); gg.addColorStop(1, '#c2410c'); } else { gg.addColorStop(0, '#34d399'); gg.addColorStop(1, '#059669'); }
+        var n10 = T10(r.p), cc = { g: ['#4ade80', '#16a34a'], y: ['#fde047', '#ca8a04'], r: ['#f87171', '#dc2626'] }[C10(n10)]; L = (tr0 - tl) * n10 / 10; gg = c.createLinearGradient(tr0 - L, 0, tr0, 0); gg.addColorStop(0, cc[0]); gg.addColorStop(1, cc[1]);
         rr(c, tr0 - L, by - 13, L, 26, 13); c.fillStyle = gg; c.fill();
-        c.font = '800 34px Arial'; c.fillStyle = isW ? '#c2410c' : '#065f46'; c.textAlign = 'left'; c.direction = 'ltr'; c.fillText(r.p + '%' + (isW ? ' ↓' : S.b && S.b.k === k ? ' ↑' : ''), bx + 26, by + 2); }
+        c.font = '800 34px Arial'; c.fillStyle = cc[1]; c.textAlign = 'left'; c.direction = 'ltr'; c.fillText(n10 + '/10' + (isW ? ' ↓' : S.b && S.b.k === k ? ' ↑' : ''), bx + 26, by + 2); }
       else tx(c, 'کم ریکارڈ', tl - 20, by, 28, F, '#94a3b8');
       by += 72; });
     if(tipL.length){ var ty = by - 10; rr(c, bx + 24, ty, bw - 48, tipL.length * 52 + 22, 20); c.fillStyle = S.weak ? '#fff7ed' : '#ecfdf5'; c.fill(); c.lineWidth = 2; c.strokeStyle = S.weak ? '#fed7aa' : '#a7f3d0'; c.stroke();
