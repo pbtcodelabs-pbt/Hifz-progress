@@ -178,7 +178,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
       <img src="logo.png" alt="Madrasah Logo" class="home-logo" onerror="this.style.display='none'">
     </div>
     <div class="home-title" id="homeMadrasaName"></div>
-    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD2911SU144</div>
+    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD2911SU145</div>
     <div id="tfWidgetHome" style="display:flex;justify-content:center;margin:8px 0 6px;"></div>
     <div class="home-btns">
       <button class="home-btn home-btn-exam" onclick="openExam()">🎓 امتحانی سافٹ ویئر</button>
@@ -2488,7 +2488,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
   /* 🔢 MD2911SU141 (مالک کا حکم): رول نمبر شعبہ وار — گردان G1، G2…، حفظ H1، H2…، ناظرہ N1، N2… (پورے مدرسے میں ہر شعبے کی الگ گنتی)؛
      اندر `roll` صرف ہندسہ، دکھانے میں حرف `jmaRL(s)` سے */
   window.JMA_CATL = { g: 'G', h: 'H', n: 'N' };
-  /* 🔟 MD2911SU144 (مالک کا حکم): ہر پیش رفت کی پٹی ایک ہی نظام — 100% نہیں، 10 میں سے نمبر؛ 8–10 سبز، 6–7 پیلی، 1–5 سرخ (5 سمیت) */
+  /* 🔟 MD2911SU145 (مالک کا حکم): ہر پیش رفت کی پٹی ایک ہی نظام — 100% نہیں، 10 میں سے نمبر؛ 8–10 سبز، 6–7 پیلی، 1–5 سرخ (5 سمیت) */
   window.jmaT10 = function(p){ return Math.max(1, Math.min(10, Math.round((+p || 0) / 10))); };
   window.jmaC10 = function(n){ return n >= 8 ? '#16a34a' : n >= 6 ? '#eab308' : '#dc2626'; };
   window.jmaBarCol = function(p){ return jmaC10(jmaT10(p)); };
@@ -5094,7 +5094,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
   }, true);
 })();
 </script>
-<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD2911SU144" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
+<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD2911SU145" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
 <script>
 /* 🔐 PBT-DEVHUB (مالک کا حکم، 16 نومبر 2026): ہیلپ ڈیسک «🔐 سب ڈویلپر پینل» سے سیدھا یہاں کا ڈویلپر پینل (`?devpanel=1`)
    + ایک مشترکہ پاس ورڈ: ہیلپ ڈیسک اسی ویب سائٹ پر `pbt_devpass_v1` = SHA-256('PBTDEV|' + پاس ورڈ) رکھتا ہے — یہ پینل اسے بھی مانتا ہے (`pbtHubPwOk`)۔ */
@@ -6592,7 +6592,7 @@ body.jm7v #jm51nav{display:none!important}
       + '<button type="button" class="lk" data-a="forgot">پن بھول گئے؟ — تاریخ پیدائش سے نیا پن</button>'
       + '<button type="button" class="ask72" data-a="ask">💬 ہم سے سوال پوچھیں</button>'
       + '<button type="button" class="ask72 sh74" data-a="share">📲 ایپ شیئر کریں</button>'
-      + '<div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD2911SU144') + '</bdi>' + (window.mdPkgShort && mdPkgShort() ? ' · ' + esc(mdPkgShort()) : '') + '</div>'   /* MD2511WE098 (مالک کا حکم): تالے کے صفحے پر ورژن نمبر */
+      + '<div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD2911SU145') + '</bdi>' + (window.mdPkgShort && mdPkgShort() ? ' · ' + esc(mdPkgShort()) : '') + '</div>'   /* MD2511WE098 (مالک کا حکم): تالے کے صفحے پر ورژن نمبر */
       + '</div>' + artBot();
   }
   function bioArea(){
@@ -7210,7 +7210,7 @@ details.jm94x>.in{padding:0 8px 8px}
   }
   window.jmaMiniHTML = function(s){   /* MD2511WE098 (مالک کا حکم): لکیروں والا گراف نہیں — سبق / سبقی / منزل کی تین متوازی پٹیاں + فیصد + جماعت میں نمبر */
     var k = ''; try{ k = window.jmaKhatmTag ? jmaKhatmTag(s) : ''; }catch(e){}
-    var col10 = function(n){ return jmaC10(n); };   /* MD2911SU144: 8–10 سبز، 6–7 پیلی، 1–5 سرخ */
+    var col10 = function(n){ return jmaC10(n); };   /* MD2911SU145: 8–10 سبز، 6–7 پیلی، 1–5 سرخ */
     var rows = KN.slice(0, 3).map(function(x){
       var v = score(s, x[0]); if(!v) return '<div class="br"><b style="color:' + x[2] + '">' + x[1] + '</b><span class="bar"></span><span class="p">—</span></div>';
       var n10 = Math.max(1, Math.min(10, Math.round(v.pct / 10)));   /* MD2911SU140 (مالک کا حکم): 100% نہیں — 10 میں سے نمبر؛ 8–10 سبز، 5–7 پیلا، 1–4 سرخ */
@@ -7295,7 +7295,7 @@ details.jm94x>.in{padding:0 8px 8px}
   function cpClsName(cid){ var c = ((window.jmaMgmt && jmaMgmt.classes()) || []).find(function(c){ return c.id === cid; }); return c ? (c.name || '') : ''; }
   function cpDate(){ var p = String(today()).split('-'); return p.length === 3 ? (+p[2]) + '/' + (+p[1]) + '/' + p[0] : today(); }
   function cpMad(){ try{ return (window.jmaMadName && jmaMadName()) || 'جامعہ'; }catch(e){ return 'جامعہ'; } }
-  function cpCol(p){ return jmaBarCol(p); }   /* MD2911SU144 */
+  function cpCol(p){ return jmaBarCol(p); }   /* MD2911SU145 */
   function cpCols(cid){
     var L = stuList(cid);
     return KN.slice(0, 3).map(function(x){
@@ -7386,7 +7386,7 @@ details.jm94x>.in{padding:0 8px 8px}
 })();
 </script>
 <script id="jma053">
-window.MD_NOTE = { v: 'MD2911SU144', n: '🌫️ حاضری میں «⛔ مکمل غیر حاضر» اور «🏠 مکمل رخصت» — ایک ٹچ میں آج کی سب نشستیں، بچہ دھواں بن کر آج کی قطار سے غائب، کل خود واپس؛ «↩ واپس» سے ہٹائیں' };
+window.MD_NOTE = { v: 'MD2911SU145', n: '🌫️ مکمل غیر حاضر / رخصت: لگانے سے پہلے تصدیق، بٹن کے ساتھ گنتی کا گول نشان — دبائیں تو انہی بچوں کی فہرست اور «↩ حاضر کریں»' };
 /* MD2411TU081 (مالک کا حکم — «کروم کا ڈیٹا اڑنے سے ایپ کا ڈیٹا کیوں اڑتا ہے»): براؤزر سے پکی جگہ (persist) — فون کی جگہ کم ہونے پر خودکار صفائی سے محفوظ؛ صارف خود «Clear data» کرے تو صرف ڈرائیو بیک اپ */
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(function(ok){ if(!ok) navigator.storage.persist(); }); } catch (e) {}
 (function(){
@@ -8468,7 +8468,7 @@ body.jm7v #jm7Print{padding-bottom:110px!important}
   /* MD2511WE106: پیش رفت — اس نشست کی حاضری + سبق + سبقی + منزل (4 حصے)؛ غیر حاضر / رخصت = پورا */
   function prog(sid){ var st = state(sid); if(st.done) return 4; var n = (st.has.sabaq || st.off.sabaq ? 1 : 0) + (st.has.sabqi || st.off.sabqi ? 1 : 0) + (st.has.manzil || st.off.manzil ? 1 : 0); return n === 3 ? 4 : Math.round(n * 4 / 3); }
   function nextPend(L, from){ var i = L.indexOf(from); for(var k = 1; k <= L.length; k++){ var sid = L[(i + k) % L.length]; if(sid !== from && !state(sid).done) return sid; } return null; }
-  function list(){ var g = document.querySelector('#jmaStu .jm2-grid'); if(!g) return []; return Array.prototype.map.call(g.querySelectorAll('[data-p]'), function(n){ return n.getAttribute('data-p'); }).filter(function(sid, i, a){ return a.indexOf(sid) === i && bySid(sid) && !(window.jmaOut && jmaOut(sid)); }); }   /* MD2911SU144: پورا دن باہر والے آج کی قطار میں نہیں */
+  function list(){ var g = document.querySelector('#jmaStu .jm2-grid'); if(!g) return []; return Array.prototype.map.call(g.querySelectorAll('[data-p]'), function(n){ return n.getAttribute('data-p'); }).filter(function(sid, i, a){ return a.indexOf(sid) === i && bySid(sid) && !(window.jmaOut && jmaOut(sid)); }); }   /* MD2911SU145: پورا دن باہر والے آج کی قطار میں نہیں */
   function pn(p){ try{ return window.jmaParaName ? jmaParaName(p) : 'پارہ ' + p; }catch(e){ return 'پارہ ' + p; } }
   function qty(e){ return (e.items || []).map(function(it){ if(window.jmaNzLbl && it.src){ var zz = jmaNzLbl(it); if(zz) return zz; } var q = []; if(it.lines) q.push(it.lines + ' لائن'); if(it.ruku) q.push(it.ruku + ' رکوع'); if(it.pao && it.pao.length) q.push(it.pao.length === 4 ? 'مکمل پارہ' : it.pao.length + ' پاؤ'); return pn(it.para) + (q.length ? ' · ' + q.join(' ') : ''); }).join('، '); }
   function focusHTML(L){
@@ -8633,7 +8633,7 @@ body.jm7v #jm7Print{padding-bottom:110px!important}
 .a117 .em{text-align:center;padding:30px 10px;font-size:17px;color:#475569}
 </style>
 <script id="jma144">
-/* 🌫️ MD2911SU144 (مالک کا حکم — «مکمل غیر حاضر / مکمل رخصت ایک بٹن سے»): پورے دن کی حاضری ایک ٹچ میں —
+/* 🌫️ MD2911SU145 (مالک کا حکم — «مکمل غیر حاضر / مکمل رخصت ایک بٹن سے»): پورے دن کی حاضری ایک ٹچ میں —
    آج کی سب چالو نشستیں (`jmaSesOn`) ❌ غیر حاضر (وجہ «غیر حاضر — پورا دن» یا «رخصت») + `day:'absent'` + `full:'absent'|'leave'` (وہی `jamia_mgmt_att_v1` — نئی کلید نہیں)؛
    ایسا بچہ آج حاضری کے صفحے (#jma117) اور روزانہ ریکارڈ (#jma101) کی قطار سے دھواں بن کر غائب، ہر کارڈ پر «غیر حاضر / رخصت» کا نشان؛ کل خود واپس (صرف آج کی تاریخ پر)۔
    جزوی حاضری (نشست وار) ویسی۔ «↩ واپس» سے پورا دن ہٹے — صرف یہی لگائی نشستیں صاف ہوتی ہیں۔ */
@@ -8669,6 +8669,16 @@ body.jm7v #jm7Print{padding-bottom:110px!important}
 </script>
 <style id="jma144css">
 .a117 .fd{display:flex;gap:6px;margin:6px 0;flex-wrap:wrap}
+.a117 .fd .fw{flex:1;min-width:140px;display:flex;gap:4px;align-items:stretch}
+.a117 .fd .fw>button:first-child{flex:1}
+.a117 .fd button.cnt{flex:0 0 46px;min-width:0;padding:0;font:900 20px Arial,sans-serif;border-radius:50%;width:46px;height:46px;align-self:center}
+.a117 .fd button.cnt.fa{background:#dc2626;color:#fff;border-color:#dc2626}.a117 .fd button.cnt.fl{background:#2563eb;color:#fff;border-color:#2563eb}
+.a117 .olist{margin:4px 0 8px;border:2px solid #fca5a5;border-radius:12px;background:#fff;padding:4px 8px}.a117 .olist.leave{border-color:#93c5fd}
+.a117 .olist .oh{display:flex;justify-content:space-between;align-items:center;font-size:16px;line-height:1.8}.a117 .olist .oh button{border:0;background:#eef2f6;border-radius:8px;width:30px;height:30px;cursor:pointer}
+.a117 .olist .r{display:flex;align-items:center;gap:6px;padding:4px 0;border-top:1px solid #e2e8f0;font-size:15px;line-height:1.8}
+.a117 .olist .r .ph{flex:0 0 34px;height:34px;border-radius:8px;background:#e2e8f0 center/cover no-repeat;display:flex;align-items:center;justify-content:center}
+.a117 .olist .r b{font:800 13px Arial,sans-serif;color:#0f766e}.a117 .olist .r .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.a117 .olist .r button{border:1px solid #86efac;background:#f0fdf4;color:#15803d;border-radius:9px;padding:3px 10px;font:inherit;font-size:14px;cursor:pointer}
 .a117 .fd button{flex:1;min-width:120px;border-radius:12px;padding:7px 6px;font:inherit;font-size:16px;line-height:1.7;cursor:pointer;border:2px solid #cbd5e1;background:#fff}
 .a117 .fd button.fa{border-color:#fca5a5;color:#b91c1c;background:#fff5f5}.a117 .fd button.fl{border-color:#93c5fd;color:#1d4ed8;background:#eff6ff}
 .a117 .fd button.on.fa{background:#dc2626;color:#fff;border-color:#dc2626}.a117 .fd button.on.fl{background:#2563eb;color:#fff;border-color:#2563eb}
@@ -8692,13 +8702,13 @@ body.jm7v #jm7Print{padding-bottom:110px!important}
 (function(){
   'use strict';
   var SES = ['فجر سے پہلے', 'فجر کے بعد', 'ناشتے کے بعد', 'ظہر کے بعد', 'مغرب کے بعد', 'عشاء کے بعد'];
-  var C = { cls: '', ses: null, mode: '' };   /* MD2911SU144: mode = '' | 'absent' | 'leave' (پورا دن) */
+  var C = { cls: '', ses: null, mode: '', list: '' };   /* MD2911SU145: mode = '' | 'absent' | 'leave' (پورا دن) */
   function $(i){ return document.getElementById(i); }
   function E(t){ return String(t == null ? '' : t).replace(/[&<>"]/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function bg(p){ return p ? 'background-image:url(' + JSON.stringify(String(p)).slice(1, -1).replace(/"/g, '%22') + ')' : ''; }
   function classes(){ return ((window.jmaMgmt && jmaMgmt.classes()) || []).filter(function(c){ return !c.del && (!window.jmaAllowedClass || jmaAllowedClass(c.id)); }); }
   function all(cid){ return ((window.jmaMgmt && jmaMgmt.students()) || []).filter(function(s){ return s && !s.del && s.n && s.classId === cid && !(window.jmaGone && jmaGone(s)) && (!window.jmaCatOk || jmaCatOk(s)); }); }
-  function list(cid){ return all(cid).filter(function(s){ return !(window.jmaOut && jmaOut(s.sid)); })   /* MD2911SU144: پورا دن غیر حاضر / رخصت آج کی قطار سے باہر */   /* MD2811SA130: کیٹگری کھلی ہو تو صرف اسی کے طلبہ */
+  function list(cid){ return all(cid).filter(function(s){ return !(window.jmaOut && jmaOut(s.sid)); })   /* MD2911SU145: پورا دن غیر حاضر / رخصت آج کی قطار سے باہر */   /* MD2811SA130: کیٹگری کھلی ہو تو صرف اسی کے طلبہ */
     .sort(function(a, b){ return (parseInt(a.roll, 10) || 1e9) - (parseInt(b.roll, 10) || 1e9) || String(a.n).localeCompare(String(b.n), 'ur'); }); }
   function on(i){ return !window.jmaSesOn || jmaSesOn()[i]; }
   function st(sid, i){ var x = window.jmaSesOf ? jmaSesOf(sid, i) : null; return x ? x.st : ''; }
@@ -8720,7 +8730,14 @@ body.jm7v #jm7Print{padding-bottom:110px!important}
     h += '<div class="ss">' + SES.map(function(n, i){ if(!on(i)) return ''; var l = L.length ? left(L, i) : 0;
       return '<button type="button" data-s117="' + i + '" class="' + (i === si ? 'on ' : '') + (L.length && !l ? 'dn' : '') + '">' + n + '<small>' + (!L.length ? '—' : l ? l + ' باقی' : '✓ مکمل') + '</small></button>'; }).join('') + '</div>';
     if(!L.length){ el.innerHTML = h + '<div class="em">اس جماعت میں ابھی کوئی طالب علم نہیں</div></div>'; return; }
-    h += '<div class="fd"><button type="button" data-fd117="absent" class="fa' + (C.mode === 'absent' ? ' on' : '') + '">⛔ مکمل غیر حاضر (پورا دن)</button><button type="button" data-fd117="leave" class="fl' + (C.mode === 'leave' ? ' on' : '') + '">🏠 مکمل رخصت (پورا دن)</button></div>';
+    /* MD2911SU145 (مالک کا حکم): ہر بٹن پر گنتی کا گول نشان — دبائیں تو انہی بچوں کی فہرست + «↩ حاضر کریں» */
+    var OUTS = all(C.cls).filter(function(s){ return window.jmaOut && jmaOut(s.sid); }), nA2 = OUTS.filter(function(s){ return jmaOut(s.sid) === 'absent'; }).length, nL2 = OUTS.length - nA2;
+    h += '<div class="fd"><div class="fw"><button type="button" data-fd117="absent" class="fa' + (C.mode === 'absent' ? ' on' : '') + '">⛔ مکمل غیر حاضر (پورا دن)</button>' + (nA2 ? '<button type="button" class="cnt fa" data-fl117="absent" title="فہرست">' + nA2 + '</button>' : '') + '</div>'
+      + '<div class="fw"><button type="button" data-fd117="leave" class="fl' + (C.mode === 'leave' ? ' on' : '') + '">🏠 مکمل رخصت (پورا دن)</button>' + (nL2 ? '<button type="button" class="cnt fl" data-fl117="leave" title="فہرست">' + nL2 + '</button>' : '') + '</div></div>';
+    if(C.list){ var LL = OUTS.filter(function(s){ return jmaOut(s.sid) === C.list; });
+      if(LL.length) h += '<div class="olist ' + C.list + '"><div class="oh"><b>' + (C.list === 'leave' ? '🏠 آج رخصت پر' : '⛔ آج پورا دن غیر حاضر') + ' — ' + LL.length + '</b><button type="button" data-fl117="' + C.list + '">✕</button></div>' + LL.map(function(s){
+        return '<div class="r"><span class="ph" style="' + bg(s.photo) + '">' + (s.photo ? '' : '👤') + '</span><b>' + E(jmaRL(s) || '—') + '</b><span class="n">' + E(s.n) + '</span><button type="button" data-un117="' + E(s.sid) + '">↩ حاضر کریں</button></div>'; }).join('') + '</div>';
+      else C.list = ''; }
     h += C.mode ? '<div class="hn fdm' + (C.mode === 'leave' ? ' lv' : '') + '">👆 اب جس بچے کو ٹچ کریں وہ <b>آج کی سب نشستوں</b> سے <b>' + (C.mode === 'leave' ? '🏠 رخصت' : '⛔ غیر حاضر') + '</b> ہو کر فہرست سے اڑ جائے گا (کل خود واپس)۔ ختم کرنے کو یہی بٹن دوبارہ دبائیں۔</div>'
       : '<div class="hn">👆 <b>«' + SES[si] + '»</b> — جو بچہ نہیں آیا اس پر ٹچ کریں (❌ غیر حاضر · دوبارہ ٹچ = 🌗 آدھی · پھر خالی)، پھر نیچے <b>«باقی سب حاضر»</b></div>';
     h += '<div class="ct"><span>✅ حاضر <b>' + nP + '</b></span><span>❌ غیر حاضر <b style="color:#dc2626">' + nA + '</b></span><span>🌗 آدھی <b style="color:#d97706">' + nH + '</b></span><span>⬜ باقی <b>' + nL + '</b></span></div>';
@@ -8730,9 +8747,6 @@ body.jm7v #jm7Print{padding-bottom:110px!important}
     h += '<div class="bb">' + (nL ? '<button type="button" data-all117="1">✅ باقی ' + nL + ' طلبہ حاضر — ' + SES[si] + '</button>'
       : nx > -1 ? '<button type="button" class="nx" data-s117="' + nx + '">🎉 «' + SES[si] + '» مکمل — اگلی نشست: ' + SES[nx] + ' ←</button>'
       : '<button type="button" data-x117="1">🎉 آج کی سب نشستوں کی حاضری مکمل — بند کریں</button>') + '</div>';
-    var OUT = all(C.cls).filter(function(s){ return window.jmaOut && jmaOut(s.sid); });
-    if(OUT.length) h += '<details class="out"' + (C.outOpen ? ' open' : '') + '><summary>🌫️ آج پورا دن باہر — <b>' + OUT.length + '</b> (غیر حاضر / رخصت)</summary>' + OUT.map(function(s){ var k = jmaOut(s.sid);
-      return '<div class="r"><b>' + E(jmaRL(s) || '—') + '</b><span class="n">' + E(s.n) + '</span><em class="' + k + '">' + (k === 'leave' ? '🏠 رخصت' : '⛔ غیر حاضر') + '</em><button type="button" data-un117="' + E(s.sid) + '">↩ واپس</button></div>'; }).join('') + '</details>';
     var y = el.scrollTop; el.innerHTML = h; el.scrollTop = y;
   }
   window.jmaAttOpen = function(classId){ if(classId) C.cls = classId; C.ses = null; var el = $('jmaAtt'); el.style.display = 'block'; draw(); el.scrollTop = 0; };
@@ -8743,8 +8757,11 @@ body.jm7v #jm7Print{padding-bottom:110px!important}
     if(b.hasAttribute('data-c117')){ C.cls = b.getAttribute('data-c117'); C.ses = null; draw(); return; }
     if(b.hasAttribute('data-s117')){ C.ses = +b.getAttribute('data-s117'); draw(); el.scrollTop = 0; return; }
     if(b.hasAttribute('data-fd117')){ var m = b.getAttribute('data-fd117'); C.mode = C.mode === m ? '' : m; draw(); return; }
-    if(b.hasAttribute('data-un117')){ var us = b.getAttribute('data-un117'); if(!confirm('آج کی پوری دن والی غیر حاضری / رخصت ہٹا دیں؟ بچہ دوبارہ قطار میں آ جائے گا۔')) return; C.outOpen = true; jmaFullUndo(us); draw(); return; }
+    if(b.hasAttribute('data-fl117')){ var lk = b.getAttribute('data-fl117'); C.list = C.list === lk ? '' : lk; draw(); return; }
+    if(b.hasAttribute('data-un117')){ var us = b.getAttribute('data-un117'), un = ((window.jmaMgmt && jmaMgmt.students()) || []).find(function(x){ return x.sid === us; }); if(!confirm('«' + (un ? un.n : '') + '» کی آج کی پورے دن والی ' + (jmaOut(us) === 'leave' ? 'رخصت' : 'غیر حاضری') + ' ہٹا کر واپس حاضری کی قطار میں لائیں؟')) return; jmaFullUndo(us); draw(); return; }
     if(b.hasAttribute('data-t117') && C.mode){ var fs = b.getAttribute('data-t117'), md = C.mode;
+      var fn = (b.querySelector('.bd span') || {}).textContent || '';
+      if(!confirm(md === 'leave' ? '🏠 کیا «' + fn + '» واقعی آج پورے دن کے لیے رخصت پر ہے؟\n\n(آج کی سب نشستوں میں رخصت لگ جائے گی اور یہ آج کی قطار سے ہٹ جائے گا — غلطی ہو تو «🏠 مکمل رخصت» کے ساتھ والی گنتی دبا کر واپس)' : '⛔ کیا «' + fn + '» واقعی آج پورا دن غیر حاضر ہے؟\n\n(آج کی سب نشستوں میں غیر حاضری لگ جائے گی اور یہ آج کی قطار سے ہٹ جائے گا — غلطی ہو تو «⛔ مکمل غیر حاضر» کے ساتھ والی گنتی دبا کر واپس)')) return;
       var ent = window.jmaDayInfo ? jmaDayInfo(fs) : null; if(ent && (ent.sabaq || ent.sabqi || ent.manzil) && !confirm('اس بچے کا آج سبق / سبقی / منزل درج ہو چکا ہے — پھر بھی پورا دن ' + (md === 'leave' ? 'رخصت' : 'غیر حاضر') + ' لگائیں؟')) return;
       if(!jmaFullDay(fs, md)) return; b.classList.add('fly'); try{ if(window.jmaToast) jmaToast('🌫️ ' + (b.querySelector('.bd span') || {}).textContent + ' — آج پورا دن ' + (md === 'leave' ? 'رخصت' : 'غیر حاضر')); }catch(x){}
       setTimeout(draw, 760); return; }
@@ -8937,7 +8954,7 @@ body.jm7v #jm7Print{padding-bottom:110px!important}
   wrap(); setTimeout(wrap, 0);
 })();
 </script>
-<script src="poster.js?v=MD2911SU144"></script>
+<script src="poster.js?v=MD2911SU145"></script>
 <style id="jma120css">
 /* MD2611TH122 (مالک کا حکم): طالب علم کی تصویر ہر جگہ چورس — گول کہیں نہیں؛ «کس نے سنا» فہرست = ہوم والے چورس خانے (تصویر، نیچے دائیں رول + نام) */
 .jm2-c .ph,.jm2-photo .pv,#jm35 .nm .av,#jm7Print .rec73 td.ph img,#jm7Print .p87 .ph,.jm41av,#jm35 .rw .ph .av,#jm96 .r .ph,#jm97 .r .ph,.j101hd .ph,#j109 .rw .ph{border-radius:10px!important}
