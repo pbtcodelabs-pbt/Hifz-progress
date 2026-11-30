@@ -170,6 +170,43 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
 <!-- PHOTO EDIT MODAL — تصویر لینے کے بعد برائٹنس / زوم / شکل ایڈجسٹ کریں -->
 <!-- MD2511WE102: پرانا #photoEditModal ہٹا -->
 
+<script>
+/* 🔟 MD3011MO148: نمبر 10 میں سے + رنگ (8–10 سبز، 6–7 پیلا، 1–5 سرخ) کے مددگار، اور «آخری اپڈیٹ» ڈبہ */
+(function(){
+  var C10 = function(n){ return n >= 8 ? '#16a34a' : n >= 6 ? '#eab308' : '#dc2626'; };
+  var T10 = function(p){ return Math.max(1, Math.min(10, Math.round((+p || 0) / 10))); };
+  var KN3 = [['sabaq', 'سبق'], ['sabqi', 'سبقی'], ['manzil', 'منزل']];
+  window.jmaChip10 = function(v, short){ if(v == null) return ''; var n = T10(v); return '<b style="color:' + C10(n) + ';font-family:Arial,sans-serif">' + n + (short ? '' : '<span style="font-size:.7em">/10</span>') + '</b>'; };
+  window.jmaBarCell = function(v){ if(v == null) return '—'; var n = T10(v), c = C10(n); return '<span style="display:inline-flex;align-items:center;gap:6px;direction:ltr"><span style="display:inline-block;width:70px;height:9px;background:#e5e7eb;border-radius:6px;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact"><i style="display:block;height:100%;width:' + (n * 10) + '%;background:' + c + ';-webkit-print-color-adjust:exact;print-color-adjust:exact"></i></span><b style="color:' + c + ';font-family:Arial,sans-serif">' + n + '/10</b></span>'; };
+  window.jmaChips3 = function(sk){ sk = sk || {}; return KN3.map(function(k){ return k[1] + ' ' + (sk[k[0]] != null ? jmaChip10(sk[k[0]], true) : '—'); }).join(' · '); };
+  window.jmaBars3 = function(sk){ sk = sk || {}; if(KN3.every(function(k){ return sk[k[0]] == null; })) return '';
+    return '<div style="margin:8px 12px;padding:8px 10px;border:1.5px solid #cbd5e1;border-radius:12px;background:#fff"><div style="font-weight:800;font-size:14px;margin-bottom:4px">📊 کارکردگی — 10 میں سے</div>'
+      + KN3.map(function(k){ var v = sk[k[0]], n = v == null ? 0 : T10(v), c = C10(n);
+        return '<div style="display:flex;align-items:center;gap:8px;margin:3px 0;direction:rtl"><b style="width:44px;font-size:14px">' + k[1] + '</b><span style="flex:1;height:12px;background:#e5e7eb;border-radius:7px;overflow:hidden;direction:ltr;-webkit-print-color-adjust:exact;print-color-adjust:exact"><i style="display:block;height:100%;width:' + (n * 10) + '%;background:' + c + ';-webkit-print-color-adjust:exact;print-color-adjust:exact"></i></span><b style="width:44px;text-align:left;direction:ltr;font-family:Arial,sans-serif;color:' + (v == null ? '#64748b' : c) + '">' + (v == null ? '—' : n + '/10') + '</b></div>'; }).join('') + '</div>'; };
+
+  /* ---- آخری اپڈیٹ ---- */
+  var VER = 'MD3011MO148', K = 'md_upd_info', info = null;
+  try{ info = JSON.parse(localStorage.getItem(K) || 'null'); }catch(e){}
+  if(!info || info.v !== VER){ info = { v: VER, t: Date.now(), p: (info && info.v) || '' }; try{ localStorage.setItem(K, JSON.stringify(info)); }catch(e){} }
+  window.MD_VER = VER;
+  function two(n){ return (n < 10 ? '0' : '') + n; }
+  function fmt(t){ var d = new Date(t), h = d.getHours(), m = d.getMinutes(), part = h < 4 ? 'رات' : h < 12 ? 'صبح' : h < 16 ? 'دوپہر' : h < 19 ? 'شام' : 'رات', h12 = h % 12 || 12;
+    return two(d.getDate()) + '/' + two(d.getMonth() + 1) + '/' + d.getFullYear() + ' — ' + h12 + ':' + two(m) + ' ' + part; }
+  function rel(t){ var m = Math.floor((Date.now() - t) / 60000); if(m < 1) return 'ابھی ابھی'; if(m < 60) return m === 30 ? 'آدھا گھنٹہ پہلے' : m + ' منٹ پہلے';
+    var h = Math.floor(m / 60); if(h < 24){ var r = m % 60; return h + ' گھنٹے' + (r ? ' ' + r + ' منٹ' : '') + ' پہلے'; }
+    var d = Math.floor(h / 24); return d === 1 ? 'ایک دن پہلے' : d + ' دن پہلے'; }
+  window.mdUpdBox = function(dark){
+    return '<div class="mdupd" style="margin:10px auto;max-width:340px;text-align:center;direction:rtl;font-family:inherit">'
+      + '<div style="font-size:14px;font-weight:800;color:' + (dark ? '#fef3c7' : '#065f46') + ';margin-bottom:4px;text-shadow:' + (dark ? '0 1px 2px rgba(0,0,0,.5)' : 'none') + '">🔄 آخری بار ایپ کب اپڈیٹ ہوئی</div>'
+      + '<div style="background:#fff;color:#111;border:2px solid #16a34a;border-radius:12px;padding:7px 10px;line-height:1.7;box-shadow:0 2px 6px rgba(0,0,0,.18)">'
+      + '<div style="font-size:15px;font-weight:700">' + fmt(info.t) + '</div>'
+      + '<div style="font-size:14px">تازہ ترین ورژن: <b dir="ltr" style="font-family:Arial,sans-serif;color:#065f46">' + info.v + '</b></div>'
+      + '<div class="mdupd-rel" data-t="' + info.t + '" style="font-size:14px;font-weight:800;color:#b45309">⏱️ ' + rel(info.t) + '</div></div></div>'; };
+  function tick(){ var a = document.querySelectorAll('.mdupd-rel'); for(var i = 0; i < a.length; i++){ var t = +a[i].getAttribute('data-t'); if(t) a[i].textContent = '⏱️ ' + rel(t); } }
+  setInterval(tick, 20000);
+  document.addEventListener('DOMContentLoaded', function(){ var h = document.getElementById('mdUpdHome'); if(h) h.innerHTML = mdUpdBox(false); });
+})();
+</script>
 <!-- ========== MAIN APP ========== -->
 <div id="homeScreen" style="display: none;">
   <button class="no-print" onclick="logout()" title="لاگ آؤٹ — لاگ ان صفحہ دیکھیں" style="position:fixed;top:10px;left:10px;z-index:5000;width:36px;height:36px;border-radius:50%;border:2px solid rgba(255,255,255,.5);background:rgba(0,0,0,.3);color:#fff;font-size:16px;display:flex;align-items:center;justify-content:center;cursor:pointer;">🚪</button>
@@ -178,7 +215,8 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
       <img src="logo.png" alt="Madrasah Logo" class="home-logo" onerror="this.style.display='none'">
     </div>
     <div class="home-title" id="homeMadrasaName"></div>
-    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD2911SU147</div>
+    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD3011MO148</div>
+    <div id="mdUpdHome"></div>
     <div id="tfWidgetHome" style="display:flex;justify-content:center;margin:8px 0 6px;"></div>
     <div class="home-btns">
       <button class="home-btn home-btn-exam" onclick="openExam()">🎓 امتحانی سافٹ ویئر</button>
@@ -2182,14 +2220,14 @@ async function mdDevSavePass(){
     if(!pick){
       el.innerHTML = '<div class="bx"><div class="jma-ttl">' + E((document.getElementById('homeMadrasaName') || {}).textContent || 'جامعہ') + '</div><div class="jma-sub">اپنا نام دبائیں</div>'
         + '<div class="jma-users">' + us.map(function(u){ return '<button class="jma-u" data-u="' + E(u.id) + '">' + E(u.name) + '<small>' + ROLES[u.role] + '</small></button>'; }).join('') + '</div>'
-        + '<button class="jma-link" data-a="forgot">منتظم کا پن بھول گئے؟</button></div>';
+        + '<button class="jma-link" data-a="forgot">منتظم کا پن بھول گئے؟</button>' + (window.mdUpdBox ? mdUpdBox(true) : '') + '</div>';
       return;
     }
     var u = us.find(function(x){ return x.id === pick; }); if(!u){ pick = null; return loginShow(); }
     el.innerHTML = '<div class="bx"><div class="jma-ttl">' + E(u.name) + '</div><div class="jma-sub">' + ROLES[u.role] + ' — اپنا 4 ہندسی پن لگائیں</div>'
       + '<div class="jma-pinbox"><div class="jma-dots">' + [0, 1, 2, 3].map(function(i){ return '<i data-d="' + i + '"></i>'; }).join('') + '</div><div class="jma-err" id="jmaErr"></div>'
       + '<div class="jma-pad">' + [1, 2, 3, 4, 5, 6, 7, 8, 9].map(function(n){ return '<button data-k="' + n + '">' + n + '</button>'; }).join('') + '<button class="k" data-k="b">⌫</button><button data-k="0">0</button><button class="k" data-k="x">↩</button></div>'
-      + '<button class="jma-link" data-a="back">دوسرا نام چنیں</button></div></div>';
+      + '<button class="jma-link" data-a="back">دوسرا نام چنیں</button></div>' + (window.mdUpdBox ? mdUpdBox(true) : '') + '</div>';
     paintDots();
   }
   function paintDots(){ var d = document.querySelectorAll('#jmaLogin .jma-dots i'); for(var i = 0; i < d.length; i++) d[i].className = i < pin.length ? 'on' : ''; }
@@ -3982,7 +4020,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
       h += '<table><tr><th>تاریخ</th><th>سبق</th><th>سبقی</th><th>منزل</th></tr>' + Object.keys(byDay).sort().map(function(d){ return '<tr><td class="n">' + fmtD(d) + '</td>' + ['sabaq', 'sabqi', 'manzil'].map(function(k){ var L = byDay[d].filter(function(e){ return e.kind === k; });
         return '<td style="text-align:right">' + (L.length ? L.map(function(e){ return E(qty(e)) + (e.kind !== 'sabaq' && e.atkan ? ' · اٹکن ' + e.atkan : '') + (e.mist ? ' · غلطی ' + e.mist : '') + (e.perf ? ' · ' + E(e.perf) : ''); }).join('<br>') : '—') + '</td>'; }).join('') + '</tr>'; }).join('') + '</table>';
     } else h += '<div>اس مہینے کا کوئی اندراج نہیں</div>';
-    h += '<h3>📊 کارکردگی کا تجزیہ (100 میں سے)</h3><table><tr><th>شعبہ</th><th>اندراج</th><th>جانچ والے</th><th>فیصد</th></tr>' + ['sabaq', 'sabqi', 'manzil'].map(function(k){ var x = D.sc[k]; return '<tr><td>' + KN[k] + '</td><td class="n">' + x.n + '</td><td class="n">' + x.rated + '</td><td class="n">' + (x.pct != null ? x.pct : 'معلومات ناکافی') + '</td></tr>'; }).join('') + '</table>'
+    h += '<h3>📊 کارکردگی کا تجزیہ (10 میں سے)</h3><table><tr><th>شعبہ</th><th>اندراج</th><th>جانچ والے</th><th>نمبر</th></tr>' + ['sabaq', 'sabqi', 'manzil'].map(function(k){ var x = D.sc[k]; return '<tr><td>' + KN[k] + '</td><td class="n">' + x.n + '</td><td class="n">' + x.rated + '</td><td class="n">' + (x.pct != null ? jmaBarCell(x.pct) : 'معلومات ناکافی') + '</td></tr>'; }).join('') + '</table>'
       + (D.hard.length ? '<div>زیادہ اٹکن / غلطیاں: ' + D.hard.map(function(x){ return 'پارہ <b class="n">' + x.p + '</b>'; }).join('، ') + '</div>' : '')
       + '<div style="font-size:12px">پیمانہ: ممتاز 100، بہت اچھا 85، اچھا 70، مناسب 55، کمزور 35 — ہر غلطی −4، ہر اٹکن −2 (اٹکن = آدھی غلطی)؛ کم از کم 5 جانچ والے اندراج</div>';
     h += '<h3>🎓 امتحانات</h3>' + (D.ex.length ? '<table><tr><th>امتحان</th><th>تاریخ</th><th>حاصل</th><th>فیصد</th><th>نتیجہ</th><th>پوزیشن</th></tr>' + D.ex.map(function(q){ var r = q.r; return '<tr><td>' + E(q.x.name) + '</td><td class="n">' + fmtD(q.x.date) + '</td><td class="n">' + (r.done ? r.got + '/' + r.tot : '—') + '</td><td class="n">' + (r.done ? r.pct + '%' : '—') + '</td><td>' + (r.done ? (r.pass ? 'کامیاب' : 'ناکام') : 'نامکمل') + '</td><td class="n">' + (r.pos || '—') + '</td></tr>'; }).join('') + '</table>' : '<div>اس مہینے کوئی امتحان نہیں</div>');
@@ -4017,7 +4055,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
     else { var D = monthData(sid, ym);
       L.push('السلام علیکم! ' + M); L.push('*' + s.n + '* — ' + mName(ym) + ' کا خلاصہ:');
       L.push('• حاضری: ' + (D.att && D.att.n ? D.att.pct + '%' : 'درج نہیں'));
-      ['sabaq', 'sabqi', 'manzil'].forEach(function(k){ var x = D.sc[k]; L.push('• ' + KN[k] + ': ' + x.n + ' اندراج' + (x.pct != null ? ' — کارکردگی ' + x.pct + '/100' : '')); });
+      ['sabaq', 'sabqi', 'manzil'].forEach(function(k){ var x = D.sc[k]; L.push('• ' + KN[k] + ': ' + x.n + ' اندراج' + (x.pct != null ? ' — کارکردگی ' + jmaT10(x.pct) + '/10' : '')); });
       if(D.ex.length) L.push('• امتحان: ' + D.ex.map(function(q){ return q.x.name + ' ' + (q.r.done ? q.r.pct + '%' : 'نامکمل'); }).join('، '));
       var t = D.note || D.adv; if(t) L.push('✍️ ' + t); }
     return L.join('\n');
@@ -4045,11 +4083,11 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
     var c = cls(classId), L = S().filter(function(s){ return !s.del && s.classId === classId && !(window.jmaGone && jmaGone(s)); }).sort(function(a, b){ return (parseInt(a.roll, 10) || 1e9) - (parseInt(b.roll, 10) || 1e9); });
     var EN = ((window.jma019 && jma019.EN()) || []).filter(function(e){ return !e.del && e.date.slice(0, 7) === ym; }), by = {};
     EN.forEach(function(e){ if(L.some(function(s){ return s.sid === e.sid; })){ by[e.by || '—'] = (by[e.by || '—'] || 0) + 1; } });
-    var rows = L.map(function(s){ var D = monthData(s.sid, ym); return '<tr><td class="n">' + E(jmaRL(s) || '') + '</td><td class="nm">' + E(s.n) + '</td><td class="n">' + (D.att && D.att.n ? D.att.pct + '%' : '—') + '</td>' + ['sabaq', 'sabqi', 'manzil'].map(function(k){ var x = D.sc[k]; return '<td class="n">' + x.n + (x.pct != null ? ' (' + x.pct + ')' : '') + '</td>'; }).join('') + '<td class="n">' + (D.ex.length && D.ex[D.ex.length - 1].r.done ? D.ex[D.ex.length - 1].r.pct + '%' : '—') + '</td></tr>'; }).join('');
+    var rows = L.map(function(s){ var D = monthData(s.sid, ym); return '<tr><td class="n">' + E(jmaRL(s) || '') + '</td><td class="nm">' + E(s.n) + '</td><td class="n">' + (D.att && D.att.n ? D.att.pct + '%' : '—') + '</td>' + ['sabaq', 'sabqi', 'manzil'].map(function(k){ var x = D.sc[k]; return '<td class="n">' + x.n + (x.pct != null ? ' (' + jmaChip10(x.pct, true) + ')' : '') + '</td>'; }).join('') + '<td class="n">' + (D.ex.length && D.ex[D.ex.length - 1].r.done ? D.ex[D.ex.length - 1].r.pct + '%' : '—') + '</td></tr>'; }).join('');
     return '<div class="pg rp"><div class="hd"><img src="logo.png" onerror="this.remove()"> <span class="t">' + E(madName()) + '</span><div class="s">جماعت کی ماہانہ رپورٹ — ' + E(c.name || '') + (c.incharge ? ' (' + E(c.incharge) + ')' : '') + ' — ' + mName(ym) + '</div></div>'
       + '<table><tr><th>رول</th><th>نام</th><th>حاضری</th><th>سبق (کارکردگی)</th><th>سبقی</th><th>منزل</th><th>آخری امتحان</th></tr>' + (rows || '<tr><td colspan="7">کوئی طالب علم نہیں</td></tr>') + '</table>'
       + '<h3>👳 اساتذہ کے اندراجات</h3>' + (Object.keys(by).length ? '<table><tr><th>استاد</th><th>اندراج</th></tr>' + Object.keys(by).map(function(k){ return '<tr><td>' + E(k) + '</td><td class="n">' + by[k] + '</td></tr>'; }).join('') + '</table>' : '<div>اس مہینے کوئی اندراج نہیں</div>')
-      + '<div style="font-size:12px;margin-top:6px">قوسین میں کارکردگی 100 میں سے (کم از کم 5 جانچ والے اندراج ہوں تو)</div></div>';
+      + '<div style="font-size:12px;margin-top:6px">قوسین میں کارکردگی 10 میں سے — 8 تا 10 سبز، 6 تا 7 پیلا، 1 تا 5 سرخ (کم از کم 5 جانچ والے اندراج ہوں تو)</div></div>';
   }
   window.jmaClassReport = classReport;
 
@@ -4312,7 +4350,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
       ['👥', 'طلبہ و داخلہ', 'stu', '#0f766e', true], ['🕌', 'حاضری', 'att', '#065f46', true], ['📖', 'روزانہ سبق', 'stu', '#16a34a', true], ['🎓', 'امتحانات', 'exm', '#b45309', true],
       ['📄', 'رپورٹیں', 'rep', '#475569', true], ['💰', 'فیس و حساب', 'fee', '#15803d', can('fees')], ['📢', 'اعلانات', 'ann', '#d97706', true], ['🛡️', 'صارفین و حفاظت', 'mgr', '#334155', true], ['⚙️', 'ترتیبات', 'cfg', '#64748b', can('classes')]
     ].filter(function(t){ return t[4]; });
-    $('jmaDash').innerHTML = '<div class="jm2-top"><b>🕌 جامعہ مینجمنٹ</b><button data-dx="1">✕</button></div><div class="jm2-wrap">'
+    $('jmaDash').innerHTML = '<div class="jm2-top"><b>🕌 جامعہ مینجمنٹ</b><button data-dx="1">✕</button></div><div class="jm2-wrap">' + (window.mdUpdBox ? mdUpdBox(false) : '')
       + '<div class="jm13-hero"><div class="t">' + E(madName()) + '</div><div class="s">' + fmtD(pk()) + (u ? ' · 👤 ' + E(u.name) : '') + '</div></div>'
       + (A.length ? '<div class="jm13-ann" data-d="ann">📢 <b>' + E(A[0].title) + '</b> — <span class="jm2-n">' + fmtD(A[0].date) + '</span><br>' + E(String(A[0].text || '').slice(0, 90)) + '</div>' : '')
       + (lbDays == null || lbDays > 7 ? '<div class="jm13-ann" data-d="bk" style="background:#fef2f2;border-color:#f87171">💾 ' + (lbDays == null ? 'ابھی تک بیک اپ فائل نہیں بنی' : 'آخری بیک اپ فائل ' + lbDays + ' دن پہلے') + ' — فون بدلنے / خراب ہونے سے پہلے بیک اپ فائل بنا لیں (یہاں دبائیں)</div>' : '')
@@ -5094,7 +5132,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
   }, true);
 })();
 </script>
-<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD2911SU147" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
+<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD3011MO148" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
 <script>
 /* 🔐 PBT-DEVHUB (مالک کا حکم، 16 نومبر 2026): ہیلپ ڈیسک «🔐 سب ڈویلپر پینل» سے سیدھا یہاں کا ڈویلپر پینل (`?devpanel=1`)
    + ایک مشترکہ پاس ورڈ: ہیلپ ڈیسک اسی ویب سائٹ پر `pbt_devpass_v1` = SHA-256('PBTDEV|' + پاس ورڈ) رکھتا ہے — یہ پینل اسے بھی مانتا ہے (`pbtHubPwOk`)۔ */
@@ -5577,10 +5615,11 @@ body.jm7v #jm7Print.ls .pg{width:285mm;min-height:198mm}
       k[x[0]] = { n: L.length, days: Object.keys(dd).length, lines: lines, ruku: ruku, pao: pao }; });
     var at = EN.reduce(function(a, e){ return a + (e.kind !== 'sabaq' ? (e.atkan || 0) : 0); }, 0), mi = EN.reduce(function(a, e){ return a + (e.mist || 0); }, 0);
     var sc = EN.map(score).filter(function(v){ return v != null; }), n = c.p + c.h + c.a;
-    return { c: c, n: n, pct: n ? Math.round((c.p + c.h * 0.5) * 100 / n) : null, abDays: abDays, k: k, atkan: at, mist: mi, sc: sc.length ? Math.round(sc.reduce(function(a, b){ return a + b; }, 0) / sc.length) : null, scN: sc.length, days: Object.keys(days).length };
+    var scK = {}; ['sabaq', 'sabqi', 'manzil'].forEach(function(kk){ var v = EN.filter(function(e){ return e.kind === kk; }).map(score).filter(function(z){ return z != null; }); scK[kk] = v.length ? Math.round(v.reduce(function(a, b){ return a + b; }, 0) / v.length) : null; });   /* MD3011MO148 */
+    return { c: c, n: n, pct: n ? Math.round((c.p + c.h * 0.5) * 100 / n) : null, abDays: abDays, k: k, scK: scK, atkan: at, mist: mi, sc: sc.length ? Math.round(sc.reduce(function(a, b){ return a + b; }, 0) / sc.length) : null, scN: sc.length, days: Object.keys(days).length };
   }
   function qty(o){ var p = []; if(o.lines) p.push(o.lines + ' لائن'); if(o.ruku) p.push(o.ruku + ' رکوع'); if(o.pao) p.push(o.pao + ' پاؤ'); return '<span class="n">' + o.days + '</span> دن' + (p.length ? '<span class="k sm">' + p.join('، ') + '</span>' : ''); }
-  var KEY = '<div class="key">حاضری: ح = حاضر · ½ = آدھی · غ = غیر حاضر · · = درج نہیں (6 نشستیں: فجر سے پہلے، فجر کے بعد، ناشتے کے بعد، ظہر کے بعد، مغرب کے بعد، عشاء کے بعد) · پ = پارہ · کارکردگی 100 میں سے: ممتاز 100، بہت اچھا 85، اچھا 70، مناسب 55، کمزور 35 (ہر غلطی −4، ہر اٹکن −2 (اٹکن = آدھی غلطی))؛ قوسین میں جانچ والے اندراج</div>';
+  var KEY = '<div class="key">حاضری: ح = حاضر · ½ = آدھی · غ = غیر حاضر · · = درج نہیں (6 نشستیں: فجر سے پہلے، فجر کے بعد، ناشتے کے بعد، ظہر کے بعد، مغرب کے بعد، عشاء کے بعد) · پ = پارہ · کارکردگی 10 میں سے: 8 تا 10 سبز، 6 تا 7 پیلا، 1 تا 5 سرخ (ہر غلطی گھٹاتی ہے، اٹکن = آدھی غلطی)؛ قوسین میں جانچ والے اندراج</div>';
   function report(cid, sid, P){
     var c = cls(cid), info = E(c.name || '') + (c.incharge ? ' (' + E(c.incharge) + ')' : '') + ' — ' + E(P.nm) + ': ' + (P.one ? dLbl(P.a) : '<span class="n">' + fmtD(P.a) + '</span> تا <span class="n">' + fmtD(P.b) + '</span>');
     if(sid) return card(cid, sid, P, c);   /* MD2411TU087: ایک طالب علم = پروفائل کارڈ */
@@ -5610,9 +5649,9 @@ body.jm7v #jm7Print.ls .pg{width:285mm;min-height:198mm}
       return;
     }
     var RR = L.map(function(st){ return { st: st, R: sumOf(st.sid, P) }; }).sort(function(x, y){ return (y.R.sc == null ? -1 : y.R.sc) - (x.R.sc == null ? -1 : x.R.sc) || (x.R.mist + x.R.atkan / 2) - (y.R.mist + y.R.atkan / 2); }), rk = 0;   /* MD2911SU139: 🏅 بورڈ — کارکردگی کی ترتیب */
-    var SC = RR.filter(function(o){ return o.R.sc != null; }), board = SC.length >= 2 ? '<div class="sum" style="background:#fef9c3"><div>🏃 سب سے آگے: <b>' + SC.slice(0, Math.max(1, Math.min(3, Math.floor(SC.length / 2)))).map(function(o){ return E(o.st.n) + ' (<span class="n">' + o.R.sc + '</span>)'; }).join('، ') + '</b></div><div>🐢 توجہ چاہیے: <b>' + SC.slice(-Math.max(1, Math.min(3, Math.floor(SC.length / 2)))).reverse().map(function(o){ return E(o.st.n) + ' (<span class="n">' + o.R.sc + '</span>)'; }).join('، ') + '</b></div></div>' : '';
+    var SC = RR.filter(function(o){ return o.R.sc != null; }), board = SC.length >= 2 ? '<div class="sum" style="background:#fef9c3"><div>🏃 سب سے آگے: <b>' + SC.slice(0, Math.max(1, Math.min(3, Math.floor(SC.length / 2)))).map(function(o){ return E(o.st.n) + ' (' + jmaChip10(o.R.sc) + ')'; }).join('، ') + '</b></div><div>🐢 توجہ چاہیے: <b>' + SC.slice(-Math.max(1, Math.min(3, Math.floor(SC.length / 2)))).reverse().map(function(o){ return E(o.st.n) + ' (' + jmaChip10(o.R.sc) + ')'; }).join('، ') + '</b></div></div>' : '';
     rows = RR.map(function(o){ var st = o.st, R = o.R; T.c.p += R.c.p; T.c.h += R.c.h; T.c.a += R.c.a; T.ab += R.abDays; T.at += R.atkan; T.mi += R.mist; KIND.forEach(function(x){ T.k[x[0]] += R.k[x[0]].days; });
-      return '<tr><td class="n">' + (R.sc != null ? '🏅' + (++rk) : '—') + '</td><td class="n">' + E(jmaRL(st) || '') + '</td><td class="nm">' + E(st.n) + '</td><td class="n">' + R.days + '</td><td class="n">' + R.c.p + ' / ' + R.c.h + ' / ' + R.c.a + '</td><td class="n">' + (R.pct != null ? R.pct + '%' : '—') + '</td><td class="n">' + R.abDays + '</td><td>' + qty(R.k.sabaq) + '</td><td>' + qty(R.k.sabqi) + '</td><td>' + qty(R.k.manzil) + '</td><td class="n">' + R.atkan + ' / ' + R.mist + '</td><td class="n">' + (R.sc != null ? R.sc + ' <span class="sm">(' + R.scN + ')</span>' : '—') + '</td></tr>'; }).join('');
+      return '<tr><td class="n">' + (R.sc != null ? '🏅' + (++rk) : '—') + '</td><td class="n">' + E(jmaRL(st) || '') + '</td><td class="nm">' + E(st.n) + '</td><td class="n">' + R.days + '</td><td class="n">' + R.c.p + ' / ' + R.c.h + ' / ' + R.c.a + '</td><td class="n">' + (R.pct != null ? R.pct + '%' : '—') + '</td><td class="n">' + R.abDays + '</td><td>' + qty(R.k.sabaq) + '</td><td>' + qty(R.k.sabqi) + '</td><td>' + qty(R.k.manzil) + '</td><td class="n">' + R.atkan + ' / ' + R.mist + '</td><td class="n">' + (R.sc != null ? jmaChip10(R.sc) + ' <span class="sm">(' + R.scN + ')</span><div class="sm" style="white-space:nowrap">' + jmaChips3(R.scK) + '</div>' : '—') + '</td></tr>'; }).join('');
     var tn = T.c.p + T.c.h + T.c.a;
     jmaPrintNow('<div class="pg p86 p86c">' + head(info + '<br>پوری جماعت کی مکمل کارکردگی — <span class="n">' + L.length + '</span> طلبہ') + classTiles(L, P)
       + board + '<table class="lst"><colgroup><col style="width:4%"><col style="width:4%"><col style="width:12%"><col style="width:5%"><col style="width:9%"><col style="width:6%"><col style="width:6%"><col style="width:13%"><col style="width:12%"><col style="width:12%"><col style="width:7%"><col style="width:9%"></colgroup><thead><tr><th>🏅</th><th>رول</th><th>نام</th><th>درج دن</th><th>نشستیں ح / ½ / غ</th><th>حاضری</th><th>پورے دن غ</th><th>سبق</th><th>سبقی</th><th>منزل</th><th>اٹکن / غلطی</th><th>کارکردگی</th></tr></thead><tbody>'
@@ -5631,7 +5670,7 @@ body.jm7v #jm7Print.ls .pg{width:285mm;min-height:198mm}
     var tile = function(cls, ic, t, v, sub){ return '<div class="t c' + cls + '"><i>' + ic + '</i><span>' + t + '</span><b>' + v + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</div>'; };
     var q = function(o){ var a = []; if(o.lines) a.push(o.lines + ' لائن'); if(o.ruku) a.push(o.ruku + ' رکوع'); if(o.pao) a.push(o.pao + ' پاؤ'); return a.join(' · '); };
     var dayBox = function(x){ var sym = x.at ? x.at.row.filter(function(v){ return v !== 'c'; }).map(function(v){ return '<u class="' + (v || 'x') + '">' + (v === 'p' ? 'ح' : v === 'h' ? '½' : v === 'a' ? 'غ' : '·') + '</u>'; }).join('') : '<u class="x">—</u>';
-      var k = function(kind, nm, cl){ var L = x.L.filter(function(e){ return e.kind === kind; }); return '<div class="kb ' + cl + (L.length ? ' ok' : '') + '"><b>' + (L.length ? '✓ ' : '✗ ') + nm + '</b>' + (L.length ? entTxt(L) : '<span class="k no">نہیں سنایا</span>') + '</div>'; };
+      var k = function(kind, nm, cl){ var L = x.L.filter(function(e){ return e.kind === kind; }); var v = L.map(score).filter(function(z){ return z != null; }), av = v.length ? Math.round(v.reduce(function(a, b){ return a + b; }, 0) / v.length) : null; return '<div class="kb ' + cl + (L.length ? ' ok' : '') + '"><b>' + (L.length ? '✓ ' : '✗ ') + nm + (av != null ? ' ' + jmaChip10(av) : '') + '</b>' + (L.length ? entTxt(L) : '<span class="k no">نہیں سنایا</span>') + '</div>'; };
       var empty = !x.at && !x.L.length;
       if(empty) return '<div class="dy em"><div class="dh"><span class="dt">' + dLbl(x.ds) + '</span><span class="why" style="color:#64748b">' + (x.fut ? 'آنے والا دن' : 'کچھ درج نہیں') + '</span></div></div>';
       return '<div class="dy' + (x.at && x.at.ab ? ' ab' : '') + '"><div class="dh"><span class="dt">' + dLbl(x.ds) + '</span><span class="as">' + sym + '</span>' + (x.at && x.at.why ? '<span class="why">' + E(x.at.why) + '</span>' : '') + '</div>'
@@ -5647,12 +5686,12 @@ body.jm7v #jm7Print.ls .pg{width:285mm;min-height:198mm}
       + tile('b', '🔁', 'سبقی', '<span class="n">' + R.k.sabqi.days + '</span> دن', q(R.k.sabqi))
       + tile('v', '📚', 'منزل', '<span class="n">' + R.k.manzil.days + '</span> دن', q(R.k.manzil))
       + tile('o', '⚠️', 'اٹکن / غلطی', '<span class="n">' + R.atkan + ' / ' + R.mist + '</span>', '')
-      + tile('y', '⭐', 'کارکردگی', R.sc != null ? '<span class="n">' + R.sc + '<small style="display:inline;font-size:12px">/100</small></span>' : '—', R.scN ? R.scN + ' جانچ والے اندراج' : 'جانچ درج نہیں')
+      + tile('y', '⭐', 'کارکردگی', R.sc != null ? '<span class="n">' + jmaChip10(R.sc) + '</span>' : '—', R.scN ? R.scN + ' جانچ والے اندراج' : 'جانچ درج نہیں')
       + tile('t', '📅', 'مدت', '<span class="n">' + days.filter(function(x){ return !x.fut; }).length + '</span> دن', P.one ? 'ایک دن' : '')
       + '</div>'
-      + (window.jmaRankHTML ? jmaRankHTML(sid) : '')   /* MD2511WE090: سبق / سبقی / منزل کی درجہ بندی */
+      + jmaBars3(R.scK) + (window.jmaRankHTML ? jmaRankHTML(sid) : '')   /* MD2511WE090: سبق / سبقی / منزل کی درجہ بندی */
       + '<div class="sh">📋 دن بہ دن ریکارڈ</div>' + (days.map(dayBox).join('') || '<div class="dy"><div class="abm">اس مدت میں کوئی ریکارڈ درج نہیں</div></div>')
-      + '<div class="ky">ح = حاضر · ½ = آدھی · غ = غیر حاضر · · = درج نہیں (6 نشستیں: فجر سے پہلے سے عشاء کے بعد تک) · پ = پارہ · کارکردگی 100 میں سے (ممتاز 100، بہت اچھا 85، اچھا 70، مناسب 55، کمزور 35؛ غلطی −4، اٹکن −2 — اٹکن آدھی غلطی)</div>'
+      + '<div class="ky">ح = حاضر · ½ = آدھی · غ = غیر حاضر · · = درج نہیں (6 نشستیں: فجر سے پہلے سے عشاء کے بعد تک) · پ = پارہ · کارکردگی 10 میں سے (8 تا 10 سبز، 6 تا 7 پیلا، 1 تا 5 سرخ؛ اٹکن = آدھی غلطی)</div>'
       + '</div></div>';
     jmaPrintNow(html, 'portrait', 'کارکردگی — ' + (s.n || ''));
   }
@@ -5665,7 +5704,7 @@ body.jm7v #jm7Print.ls .pg{width:285mm;min-height:198mm}
     var t = function(cl, ic, a, b, c2){ return '<div class="t c' + cl + '"><i>' + ic + '</i><span>' + a + '</span><b>' + b + '</b>' + (c2 ? '<small>' + c2 + '</small>' : '') + '</div>'; };
     return '<div class="tl86">' + t('a', '🕌', 'جماعت کی حاضری', n ? '<span class="n">' + Math.round((T.p + T.h * 0.5) * 100 / n) + '%</span>' : '—', 'ح ' + T.p + ' · ½ ' + T.h + ' · غ ' + T.a)
       + t('g', '📖', 'سبق', '<span class="n">' + T.sb + '</span>', 'طالب علم-دن') + t('b', '🔁', 'سبقی', '<span class="n">' + T.sq + '</span>', 'طالب علم-دن') + t('v', '📚', 'منزل', '<span class="n">' + T.mz + '</span>', 'طالب علم-دن')
-      + t('r', '❌', 'پورے دن غیر حاضر', '<span class="n">' + T.ab + '</span>', '') + t('y', '⭐', 'اوسط کارکردگی', avg != null ? '<span class="n">' + avg + '<small style="display:inline;font-size:12px">/100</small></span>' : '—', T.best ? '🏅 ' + E(T.best.n) + ' (' + T.best.v + ')' : '') + '</div>';
+      + t('r', '❌', 'پورے دن غیر حاضر', '<span class="n">' + T.ab + '</span>', '') + t('y', '⭐', 'اوسط کارکردگی', avg != null ? '<span class="n">' + jmaChip10(avg) + '</span>' : '—', T.best ? '🏅 ' + E(T.best.n) + ' (' + jmaT10(T.best.v) + '/10)' : '') + '</div>';
   }
   window.jmaPerfReport = report;
   /* چننے کا خانہ */
@@ -6592,7 +6631,7 @@ body.jm7v #jm51nav{display:none!important}
       + '<button type="button" class="lk" data-a="forgot">پن بھول گئے؟ — تاریخ پیدائش سے نیا پن</button>'
       + '<button type="button" class="ask72" data-a="ask">💬 ہم سے سوال پوچھیں</button>'
       + '<button type="button" class="ask72 sh74" data-a="share">📲 ایپ شیئر کریں</button>'
-      + '<div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD2911SU147') + '</bdi>' + (window.mdPkgShort && mdPkgShort() ? ' · ' + esc(mdPkgShort()) : '') + '</div>'   /* MD2511WE098 (مالک کا حکم): تالے کے صفحے پر ورژن نمبر */
+      + '<div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD3011MO148') + '</bdi>' + (window.mdPkgShort && mdPkgShort() ? ' · ' + esc(mdPkgShort()) : '') + '</div>' + (window.mdUpdBox ? mdUpdBox(true) : '')   /* MD2511WE098 (مالک کا حکم): تالے کے صفحے پر ورژن نمبر */
       + '</div>' + artBot();
   }
   function bioArea(){
@@ -7386,7 +7425,7 @@ details.jm94x>.in{padding:0 8px 8px}
 })();
 </script>
 <script id="jma053">
-window.MD_NOTE = { v: 'MD2911SU147', n: '✅ پورا دن غیر حاضر / رخصت: دو بار تصدیق، بٹن پر تعداد، تعداد دبانے سے فہرست + «↩ واپس حاضر»۔ · 🌫️ حاضری میں «⛔ مکمل غیر حاضر» اور «🏠 مکمل رخصت» — ایک ٹچ میں آج کی سب نشستیں، بچہ دھواں بن کر آج کی قطار سے غائب، کل خود واپس؛ «↩ واپس» سے ہٹائیں' };
+window.MD_NOTE = { v: 'MD3011MO148', n: '📊 سبق / سبقی / منزل کی ہر رپورٹ میں نمبر 10 میں سے اور رنگ (8–10 سبز، 6–7 پیلا، 1–5 سرخ)۔ · 🔄 لاگ اِن، ہوم اور کوڈ والے صفحے پر «آخری بار ایپ کب اپڈیٹ ہوئی» — تاریخ، وقت، ورژن اور کتنی دیر پہلے۔ · ✅ پورا دن غیر حاضر / رخصت: دو بار تصدیق، بٹن پر تعداد، تعداد دبانے سے فہرست + «↩ واپس حاضر»۔ · 🌫️ حاضری میں «⛔ مکمل غیر حاضر» اور «🏠 مکمل رخصت» — ایک ٹچ میں آج کی سب نشستیں، بچہ دھواں بن کر آج کی قطار سے غائب، کل خود واپس؛ «↩ واپس» سے ہٹائیں' };
 /* MD2411TU081 (مالک کا حکم — «کروم کا ڈیٹا اڑنے سے ایپ کا ڈیٹا کیوں اڑتا ہے»): براؤزر سے پکی جگہ (persist) — فون کی جگہ کم ہونے پر خودکار صفائی سے محفوظ؛ صارف خود «Clear data» کرے تو صرف ڈرائیو بیک اپ */
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(function(ok){ if(!ok) navigator.storage.persist(); }); } catch (e) {}
 (function(){
