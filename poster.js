@@ -11,7 +11,7 @@ function rr9(c, x, y, w, h, r){ c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y +
   var MN = ['جنوری', 'فروری', 'مارچ', 'اپریل', 'مئی', 'جون', 'جولائی', 'اگست', 'ستمبر', 'اکتوبر', 'نومبر', 'دسمبر'], DY = ['اتوار', 'پیر', 'منگل', 'بدھ', 'جمعرات', 'جمعہ', 'ہفتہ'];
   var SES = ['فجر سے پہلے', 'فجر کے بعد', 'ناشتے کے بعد', 'ظہر کے بعد', 'مغرب کے بعد', 'عشاء کے بعد'], KN = { sabaq: ['سبق', 'k1'], sabqi: ['سبقی', 'k2'], manzil: ['منزل', 'k3'] }, ORD = ['سبق', 'سبقی', 'منزل'];
   /* MD2911SU140 (مالک کا حکم): پٹیاں 100% نہیں — 10 میں سے نمبر؛ 8–10 سبز، 5–7 پیلا، 1–4 سرخ */
-  function T10(p){ return Math.max(1, Math.min(10, Math.round((+p || 0) / 10))); }
+  function T10(p){ return Math.max(0, Math.min(10, Math.round((+p || 0) / 5) / 2)); }
   function C10(n){ return n >= 8 ? 'g' : n >= 6 ? 'y' : 'r'; }   /* MD2911SU143: 1–5 سرخ (5 سمیت) */
   function E(t){ return String(t == null ? '' : t).replace(/[&<>"']/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function N(x){ return '<span class="n">' + E(x) + '</span>'; }

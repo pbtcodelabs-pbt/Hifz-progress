@@ -175,7 +175,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
 /* 🔟 MD3011MO150: نمبر 10 میں سے + رنگ (8–10 سبز، 6–7 پیلا، 1–5 سرخ) کے مددگار، اور «آخری اپڈیٹ» ڈبہ */
 (function(){
   var C10 = function(n){ return n >= 8 ? '#16a34a' : n >= 6 ? '#eab308' : '#dc2626'; };
-  var T10 = function(p){ return Math.max(1, Math.min(10, Math.round((+p || 0) / 10))); };
+  var T10 = function(p){ return Math.max(0, Math.min(10, Math.round((+p || 0) / 5) / 2)); };
   var KN3 = [['sabaq', 'سبق'], ['sabqi', 'سبقی'], ['manzil', 'منزل']];
   window.jmaChip10 = function(v, short){ if(v == null) return ''; var n = T10(v); return '<b style="color:' + C10(n) + ';font-family:Arial,sans-serif">' + n + (short ? '' : '<span style="font-size:.7em">/10</span>') + '</b>'; };
   window.jmaBarCell = function(v){ if(v == null) return '—'; var n = T10(v), c = C10(n); return '<span style="display:inline-flex;align-items:center;gap:6px;direction:ltr"><span style="display:inline-block;width:70px;height:9px;background:#e5e7eb;border-radius:6px;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact"><i style="display:block;height:100%;width:' + (n * 10) + '%;background:' + c + ';-webkit-print-color-adjust:exact;print-color-adjust:exact"></i></span><b style="color:' + c + ';font-family:Arial,sans-serif">' + n + '/10</b></span>'; };
@@ -186,7 +186,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
         return '<div style="display:flex;align-items:center;gap:8px;margin:3px 0;direction:rtl"><b style="width:44px;font-size:14px">' + k[1] + '</b><span style="flex:1;height:12px;background:#e5e7eb;border-radius:7px;overflow:hidden;direction:ltr;-webkit-print-color-adjust:exact;print-color-adjust:exact"><i style="display:block;height:100%;width:' + (n * 10) + '%;background:' + c + ';-webkit-print-color-adjust:exact;print-color-adjust:exact"></i></span><b style="width:44px;text-align:left;direction:ltr;font-family:Arial,sans-serif;color:' + (v == null ? '#64748b' : c) + '">' + (v == null ? '—' : n + '/10') + '</b></div>'; }).join('') + '</div>'; };
 
   /* ---- آخری اپڈیٹ ---- */
-  var VER = 'MD3011MO150', K = 'md_upd_info', info = null;
+  var VER = 'MD3011MO151', K = 'md_upd_info', info = null;
   try{ info = JSON.parse(localStorage.getItem(K) || 'null'); }catch(e){}
   if(!info || info.v !== VER){ info = { v: VER, t: Date.now(), p: (info && info.v) || '' }; try{ localStorage.setItem(K, JSON.stringify(info)); }catch(e){} }
   window.MD_VER = VER;
@@ -349,7 +349,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
       <img src="logo.png" alt="Madrasah Logo" class="home-logo" onerror="this.style.display='none'">
     </div>
     <div class="home-title" id="homeMadrasaName"></div>
-    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD3011MO150</div>
+    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD3011MO151</div>
     <div id="mdUpdHome"></div>
     <button type="button" class="mdtour-btn" onclick="mdTourOpen()">🎬 ٹیک اے ٹور — ویڈیو دیکھیں</button>
     <div id="tfWidgetHome" style="display:flex;justify-content:center;margin:8px 0 6px;"></div>
@@ -2662,7 +2662,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
      اندر `roll` صرف ہندسہ، دکھانے میں حرف `jmaRL(s)` سے */
   window.JMA_CATL = { g: 'G', h: 'H', n: 'N' };
   /* 🔟 MD2911SU147 (مالک کا حکم): ہر پیش رفت کی پٹی ایک ہی نظام — 100% نہیں، 10 میں سے نمبر؛ 8–10 سبز، 6–7 پیلی، 1–5 سرخ (5 سمیت) */
-  window.jmaT10 = function(p){ return Math.max(1, Math.min(10, Math.round((+p || 0) / 10))); };
+  window.jmaT10 = function(p){ return Math.max(0, Math.min(10, Math.round((+p || 0) / 5) / 2)); };
   window.jmaC10 = function(n){ return n >= 8 ? '#16a34a' : n >= 6 ? '#eab308' : '#dc2626'; };
   window.jmaBarCol = function(p){ return jmaC10(jmaT10(p)); };
   window.jmaRL = function(s){ if(!s || s.roll == null || s.roll === '') return ''; return (JMA_CATL[jmaStuCat(s)] || '') + s.roll; };
@@ -4001,7 +4001,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
 <!-- ============================================================
      MD2311MO023 — جامعہ مینجمنٹ، مرحلہ 9 (مالک کا حکم): خودکار تعلیمی و تربیتی تجزیہ — صرف اصل ریکارڈ سے، کوئی فرضی فیصد نہیں
      پیمانہ (واضح، مستقل): ہر اندراج کی کارکردگی ممتاز 100 / بہت اچھا 85 / اچھا 70 / مناسب 55 / کمزور 35 — اس میں سے
-     ہر غلطی 4 اور ہر اٹکن 2 نمبر کم (غلطی = 1، اٹکن = ½؛ زیادہ سے زیادہ 40 کمی)؛ شعبے کا فیصد = مدت کے ایسے اندراجوں کی اوسط۔
+     10 میں سے؛ ہر غلطی پر 1 نمبر کم، ہر 2 اٹکن پر 1 نمبر کم (1 اٹکن = آدھا نمبر)؛ شعبے کا فیصد = مدت کے ایسے اندراجوں کی اوسط۔
      صرف وہ اندراج گنے جاتے ہیں جن میں استاد نے کارکردگی چنی ہو (صرف اٹکن سے کبھی فیصد نہیں)؛ کم از کم 5 ہوں ورنہ «معلومات ناکافی»۔
      ============================================================ -->
 <style id="jma023css">
@@ -4023,7 +4023,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
   function dAgo(n){ var d = new Date(Date.now() - n * 864e5); try{ return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Karachi' }).format(d); }catch(e){ return d.toISOString().slice(0, 10); } }
   function fmtD(s){ var p = String(s || '').split('-'); return p.length === 3 ? (+p[2]) + '/' + (+p[1]) + '/' + p[0] : s; }
   function ents(sid, from, to){ var L = (window.jma019 && jma019.EN()) || []; return L.filter(function(e){ return !e.del && e.sid === sid && e.date >= from && (!to || e.date <= to); }); }
-  function score(e){ var b = PS[e.perf]; if(b == null) return null; var pen = Math.min(40, ((e.mist || 0) + (e.kind === 'sabaq' ? 0 : (e.atkan || 0)) * 0.5) * 4);   /* MD2911SU139 (مالک کا حکم): غلطی = 1، اٹکن = ½ */ return Math.max(0, b - pen); }
+  function score(e){ return Math.max(0, 100 - ((+e.mist || 0) + (+e.atkan || 0) * 0.5) * 10);   /* MD3011MO151 (مالک کا حکم): 10 − غلطیاں − اٹکن/2 */ }
   /* ہر شعبے کا فیصد — صرف کارکردگی والے اندراجوں سے */
   function areaScores(sid, from, to){
     var o = {}; K.forEach(function(k){ var L = ents(sid, from, to).filter(function(e){ return e.kind === k[0]; }), sc = L.map(score).filter(function(v){ return v != null; });
@@ -4074,7 +4074,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
     h += L.map(function(x){ return '<div class="jm9-li">' + x + '</div>'; }).join('');
     var adv = advice(z, st.n);
     h += adv ? '<div class="jm9-rec">👪 والدین کے لیے: ' + E(adv) + '</div>' : '<div class="jm9-rec" style="background:#f8fafc;border-color:#cbd5e1;color:#475569">👪 والدین کے لیے سفارش ابھی نہیں — کافی ریکارڈ جمع ہونے پر خود بنے گی</div>';
-    h += '<div class="jm9-rule">پیمانہ: کارکردگی ممتاز 100، بہت اچھا 85، اچھا 70، مناسب 55، کمزور 35 — ہر غلطی پر 4 اور ہر اٹکن پر 2 کم (غلطی = 1، اٹکن = ½) (زیادہ سے زیادہ 40)۔ صرف وہ اندراج گنے جاتے ہیں جن میں کارکردگی چنی گئی ہو، کم از کم ' + MIN + '۔</div>';
+    h += '<div class="jm9-rule">پیمانہ: 10 میں سے؛ ہر غلطی پر 1 نمبر کم، ہر 2 اٹکن پر 1 نمبر کم (1 اٹکن = آدھا نمبر)۔ کم از کم ' + MIN + '۔</div>';
     return h + '</div>';
   };
   window.jma023 = { analyse: analyse, score: score, advice: advice };
@@ -4157,7 +4157,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
     } else h += '<div>اس مہینے کا کوئی اندراج نہیں</div>';
     h += '<h3>📊 کارکردگی کا تجزیہ (10 میں سے)</h3><table><tr><th>شعبہ</th><th>اندراج</th><th>جانچ والے</th><th>نمبر</th></tr>' + ['sabaq', 'sabqi', 'manzil'].map(function(k){ var x = D.sc[k]; return '<tr><td>' + KN[k] + '</td><td class="n">' + x.n + '</td><td class="n">' + x.rated + '</td><td class="n">' + (x.pct != null ? jmaBarCell(x.pct) : 'معلومات ناکافی') + '</td></tr>'; }).join('') + '</table>'
       + (D.hard.length ? '<div>زیادہ اٹکن / غلطیاں: ' + D.hard.map(function(x){ return 'پارہ <b class="n">' + x.p + '</b>'; }).join('، ') + '</div>' : '')
-      + '<div style="font-size:12px">پیمانہ: ممتاز 100، بہت اچھا 85، اچھا 70، مناسب 55، کمزور 35 — ہر غلطی −4، ہر اٹکن −2 (اٹکن = آدھی غلطی)؛ کم از کم 5 جانچ والے اندراج</div>';
+      + '<div style="font-size:12px">پیمانہ: 10 میں سے؛ ہر غلطی پر 1 نمبر کم، ہر 2 اٹکن پر 1 نمبر کم (1 اٹکن = آدھا نمبر)؛ کم از کم 5 اندراج</div>';
     h += '<h3>🎓 امتحانات</h3>' + (D.ex.length ? '<table><tr><th>امتحان</th><th>تاریخ</th><th>حاصل</th><th>فیصد</th><th>نتیجہ</th><th>پوزیشن</th></tr>' + D.ex.map(function(q){ var r = q.r; return '<tr><td>' + E(q.x.name) + '</td><td class="n">' + fmtD(q.x.date) + '</td><td class="n">' + (r.done ? r.got + '/' + r.tot : '—') + '</td><td class="n">' + (r.done ? r.pct + '%' : '—') + '</td><td>' + (r.done ? (r.pass ? 'کامیاب' : 'ناکام') : 'نامکمل') + '</td><td class="n">' + (r.pos || '—') + '</td></tr>'; }).join('') + '</table>' : '<div>اس مہینے کوئی امتحان نہیں</div>');
     h += '<h3>🌱 تربیتی مشاہدات</h3>' + (D.akh.length ? D.akh.map(function(a){ return '<div>• <span class="n">' + fmtD(a.date) + '</span> — ' + (a.type === 'obs' ? 'روزانہ مشاہدہ' + (a.text ? ': ' + E(a.text) : '') : E(a.text || '')) + '</div>'; }).join('') : '<div>اس مہینے والدین کے لیے کوئی تربیتی نوٹ نہیں</div>');
     h += '<h3>✍️ استاد کی سفارش</h3><div class="note">' + (D.note ? E(D.note) : D.adv ? E(D.adv) : 'اس مہینے سفارش کے لیے کافی ریکارڈ نہیں') + '</div>';
@@ -5267,7 +5267,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
   }, true);
 })();
 </script>
-<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD3011MO150" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
+<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD3011MO151" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
 <script>
 /* 🔐 PBT-DEVHUB (مالک کا حکم، 16 نومبر 2026): ہیلپ ڈیسک «🔐 سب ڈویلپر پینل» سے سیدھا یہاں کا ڈویلپر پینل (`?devpanel=1`)
    + ایک مشترکہ پاس ورڈ: ہیلپ ڈیسک اسی ویب سائٹ پر `pbt_devpass_v1` = SHA-256('PBTDEV|' + پاس ورڈ) رکھتا ہے — یہ پینل اسے بھی مانتا ہے (`pbtHubPwOk`)۔ */
@@ -5734,7 +5734,7 @@ body.jm7v #jm7Print.ls .pg{width:285mm;min-height:198mm}
     return { row: row, why: why.filter(function(v, i, s2){ return s2.indexOf(v) === i; }).join('، '), ab: rr.every(function(v){ return v === 'a'; }) }; }
   function atStr(row){ return row.filter(function(v){ return v !== 'c'; }).map(function(v){ return v === 'p' ? 'ح' : v === 'h' ? '½' : v === 'a' ? 'غ' : '·'; }).join(' '); }
   function ENs(sid, P){ return ((window.jma019 && jma019.EN()) || []).filter(function(e){ return !e.del && e.sid === sid && e.date >= P.a && e.date <= P.b; }); }
-  function score(e){ var b = PS[e.perf]; if(b == null) b = 100; var pen = Math.min(40, ((e.mist || 0) + (e.kind === 'sabaq' ? 0 : (e.atkan || 0)) * 0.5) * 4);   /* MD2911SU139 (مالک کا حکم): غلطی = 1، اٹکن = ½ */ return Math.max(0, b - pen); }
+  function score(e){ return Math.max(0, 100 - ((+e.mist || 0) + (+e.atkan || 0) * 0.5) * 10);   /* MD3011MO151 (مالک کا حکم): 10 − غلطیاں − اٹکن/2 */ }
   function itemTxt(it){ if(window.jmaNzLbl && it.src){ var zz = jmaNzLbl(it); if(zz) return zz; } var p = []; if(it.lines) p.push(it.lines + ' لائن'); if(it.ruku) p.push(it.ruku + ' رکوع'); if(it.pao && it.pao.length) p.push(it.pao.length === 4 ? 'مکمل پارہ' : 'پاؤ ' + it.pao.join('،'));
     return 'پ<span class="n">' + E(it.para) + '</span>' + (p.length ? ': ' + p.join('، ') : ''); }
   function entTxt(L){ if(!L.length) return '—'; return L.map(function(e){ var q = (e.items || []).map(itemTxt).join(' + ') || '✓', x = [];
@@ -6765,7 +6765,7 @@ body.jm7v #jm51nav{display:none!important}
       + '<div id="jm52bio"></div>'
       + '<button type="button" class="lk" data-a="forgot">پن بھول گئے؟ — تاریخ پیدائش سے نیا پن</button>'
       + '<div class="row3"><button type="button" class="ask72" data-a="ask">💬 سوال</button><button type="button" class="ask72 sh74" data-a="share">📲 شیئر</button><button type="button" class="ask72 mdtour-btn">🎬 ٹور</button></div>'
-      + '<div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD3011MO150') + '</bdi>' + (window.mdPkgShort && mdPkgShort() ? ' · ' + esc(mdPkgShort()) : '') + '</div>' + (window.mdUpdBox ? mdUpdBox('line') : '')   /* MD2511WE098 (مالک کا حکم): تالے کے صفحے پر ورژن نمبر */
+      + '<div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD3011MO151') + '</bdi>' + (window.mdPkgShort && mdPkgShort() ? ' · ' + esc(mdPkgShort()) : '') + '</div>' + (window.mdUpdBox ? mdUpdBox('line') : '')   /* MD2511WE098 (مالک کا حکم): تالے کے صفحے پر ورژن نمبر */
       + '</div>' + artBot();
   }
   function bioArea(){
@@ -6987,7 +6987,7 @@ body.jm7v #jm51nav{display:none!important}
   'use strict';
   var PS = { 'ممتاز': 100, 'بہت اچھا': 85, 'اچھا': 70, 'مناسب': 55, 'کمزور': 35 }, KN = [['sabaq', 'سبق', '#16a34a'], ['sabqi', 'سبقی', '#2563eb'], ['manzil', 'منزل', '#9333ea']];
   function dAdd(ds, n){ var d = new Date(ds + 'T12:00:00'); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); }
-  function sc(e){ var b = PS[e.perf]; if(b == null) b = 100; return Math.max(0, b - Math.min(40, ((e.mist || 0) + (e.kind === 'sabaq' ? 0 : (e.atkan || 0)) * 0.5) * 4)); }
+  function sc(e){ return Math.max(0, 100 - ((+e.mist || 0) + (+e.atkan || 0) * 0.5) * 10);   /* MD3011MO151 (مالک کا حکم): 10 − غلطیاں − اٹکن/2 */ }
   window.jmaRank = function(sid, days){
     var t = window.jmaPkDate ? jmaPkDate() : new Date().toISOString().slice(0, 10), EN = (window.jma019 && jma019.EN()) || [];
     var pick = function(n){ var a = dAdd(t, -(n - 1)); return EN.filter(function(e){ return !e.del && e.sid === sid && e.date >= a && e.date <= t; }); };
@@ -7343,7 +7343,7 @@ details.jm94x>.in{padding:0 8px 8px}
   var E = function(t){ return String(t == null ? '' : t).replace(/[&<>"']/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var PS = { 'ممتاز': 100, 'بہت اچھا': 85, 'اچھا': 70, 'مناسب': 55, 'کمزور': 35 };
   var KN = [['sabaq', 'سبق', '#16a34a'], ['sabqi', 'سبقی', '#2563eb'], ['manzil', 'منزل', '#9333ea'], ['att', 'حاضری', '#0f766e']];
-  function sc(e){ var b = PS[e.perf]; if(b == null) b = 100; return Math.max(0, b - Math.min(40, ((e.mist || 0) + (e.kind === 'sabaq' ? 0 : (e.atkan || 0)) * 0.5) * 4)); }
+  function sc(e){ return Math.max(0, 100 - ((+e.mist || 0) + (+e.atkan || 0) * 0.5) * 10);   /* MD3011MO151 (مالک کا حکم): 10 − غلطیاں − اٹکن/2 */ }
   function today(){ return window.jmaPkDate ? jmaPkDate() : new Date().toISOString().slice(0, 10); }
   function dAdd(ds, n){ var d = new Date(ds + 'T12:00:00'); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); }
   function EN(){ try{ return (window.jma019 && jma019.EN()) || []; }catch(e){ return []; } }
@@ -7386,7 +7386,7 @@ details.jm94x>.in{padding:0 8px 8px}
     var col10 = function(n){ return jmaC10(n); };   /* MD2911SU147: 8–10 سبز، 6–7 پیلی، 1–5 سرخ */
     var rows = KN.slice(0, 3).map(function(x){
       var v = score(s, x[0]); if(!v) return '<div class="br"><b style="color:' + x[2] + '">' + x[1] + '</b><span class="bar"></span><span class="p">—</span></div>';
-      var n10 = Math.max(1, Math.min(10, Math.round(v.pct / 10)));   /* MD2911SU140 (مالک کا حکم): 100% نہیں — 10 میں سے نمبر؛ 8–10 سبز، 5–7 پیلا، 1–4 سرخ */
+      var n10 = jmaT10(v.pct);   /* MD2911SU140 (مالک کا حکم): 100% نہیں — 10 میں سے نمبر؛ 8–10 سبز، 5–7 پیلا، 1–4 سرخ */
       return '<div class="br"><b style="color:' + x[2] + '">' + x[1] + '</b><span class="bar"><i style="width:' + (n10 * 10) + '%;background:' + col10(n10) + '"></i></span><span class="p">' + n10 + '/10</span></div>';
     }).join('');
     return '<div class="jm94m">' + '<div class="kh">' + (k || '<span style="color:#64748b">🏁 ختم کی تاریخ — سبق درج ہونے پر</span>') + '</div>' + rows + '</div>';
@@ -7446,7 +7446,7 @@ details.jm94x>.in{padding:0 8px 8px}
     else if(!has.length) h += '<div class="em">' + K[1] + ' کا ابھی کافی ریکارڈ نہیں — اندراج ہوتے ہی درجہ بندی خود بنے گی</div>';
     h += has.map(function(r, i){ return '<div class="r" data-j96p="' + E(r.s.sid) + '"><span class="i" style="background:' + jmaBarCol(r.v.pct) + '">' + (i + 1) + '</span><span class="ph" style="' + photoBg(r.s.photo) + '">' + (r.s.photo ? '' : '👤') + '</span><div class="tx"><b>' + (r.s.roll ? '<span class="rl">' + E(jmaRL(r.s)) + '</span> ' : '') + E(r.s.n) + '</b><small>' + E(r.v.sub) + '</small></div><div class="bar"><i style="width:' + (jmaT10(r.v.pct) * 10) + '%;background:' + jmaBarCol(r.v.pct) + '"></i></div><span class="p">' + jmaT10(r.v.pct) + '/10</span></div>'; }).join('');
     if(none.length && has.length) h += '<div class="nt">ابھی ریکارڈ کم: ' + none.map(function(r){ return E(r.s.n); }).join('، ') + '</div>';
-    h += '<div class="nt">' + (R.k === 'att' ? 'اس مہینے کی حاضری کا فیصد (آدھی = نصف)۔' : 'پچھلے 14 دن (کم ہوں تو 30 دن) کا اوسط — غلطی ×4 اور اٹکن ×2 (آدھی غلطی، سبق کے سوا) کم؛ غ = غلطیاں، ا = اٹکن۔') + ' طالب علم دبائیں تو پروفائل کھلتا ہے۔</div></div>';
+    h += '<div class="nt">' + (R.k === 'att' ? 'اس مہینے کی حاضری کا فیصد (آدھی = نصف)۔' : 'پچھلے 14 دن (کم ہوں تو 30 دن) کا اوسط — ہر غلطی −1 اور ہر 2 اٹکن −1 (10 میں سے)؛ غ = غلطیاں، ا = اٹکن۔') + ' طالب علم دبائیں تو پروفائل کھلتا ہے۔</div></div>';
     el.innerHTML = h;
   }
   window.jmaRankOpen = function(){ var el = $('jm96'); if(!el){ el = document.createElement('div'); el.id = 'jm96'; el.className = 'no-print'; document.body.appendChild(el); } el.style.display = 'block'; draw(); };
@@ -7559,7 +7559,7 @@ details.jm94x>.in{padding:0 8px 8px}
 })();
 </script>
 <script id="jma053">
-window.MD_NOTE = { v: 'MD3011MO150', n: '🎬 «ٹیک اے ٹور» — 2 منٹ کا رہنما ٹور: نیا داخلہ، روزانہ حاضری، سبق/سبقی/منزل، رپورٹیں؛ لاگ اِن، سائن اپ اور ہوم پر بٹن۔ · 📊 سبق / سبقی / منزل کی ہر رپورٹ میں نمبر 10 میں سے اور رنگ (8–10 سبز، 6–7 پیلا، 1–5 سرخ)۔ · 🔄 لاگ اِن، ہوم اور کوڈ والے صفحے پر «آخری بار ایپ کب اپڈیٹ ہوئی» — تاریخ، وقت، ورژن اور کتنی دیر پہلے۔ · ✅ پورا دن غیر حاضر / رخصت: دو بار تصدیق، بٹن پر تعداد، تعداد دبانے سے فہرست + «↩ واپس حاضر»۔ · 🌫️ حاضری میں «⛔ مکمل غیر حاضر» اور «🏠 مکمل رخصت» — ایک ٹچ میں آج کی سب نشستیں، بچہ دھواں بن کر آج کی قطار سے غائب، کل خود واپس؛ «↩ واپس» سے ہٹائیں' };
+window.MD_NOTE = { v: 'MD3011MO151', n: '🔟 نمبر اب سیدھے: 10 میں سے ہر غلطی پر 1 اور ہر 2 اٹکن پر 1 نمبر کم۔' };
 /* MD2411TU081 (مالک کا حکم — «کروم کا ڈیٹا اڑنے سے ایپ کا ڈیٹا کیوں اڑتا ہے»): براؤزر سے پکی جگہ (persist) — فون کی جگہ کم ہونے پر خودکار صفائی سے محفوظ؛ صارف خود «Clear data» کرے تو صرف ڈرائیو بیک اپ */
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(function(ok){ if(!ok) navigator.storage.persist(); }); } catch (e) {}
 (function(){
@@ -9134,7 +9134,7 @@ body.jm7v #jm7Print{padding-bottom:110px!important}
   wrap(); setTimeout(wrap, 0);
 })();
 </script>
-<script src="poster.js?v=MD2911SU147"></script>
+<script src="poster.js?v=MD3011MO151"></script>
 <style id="jma120css">
 /* MD2611TH122 (مالک کا حکم): طالب علم کی تصویر ہر جگہ چورس — گول کہیں نہیں؛ «کس نے سنا» فہرست = ہوم والے چورس خانے (تصویر، نیچے دائیں رول + نام) */
 .jm2-c .ph,.jm2-photo .pv,#jm35 .nm .av,#jm7Print .rec73 td.ph img,#jm7Print .p87 .ph,.jm41av,#jm35 .rw .ph .av,#jm96 .r .ph,#jm97 .r .ph,.j101hd .ph,#j109 .rw .ph{border-radius:10px!important}
