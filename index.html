@@ -172,7 +172,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
 <!-- MD2511WE102: پرانا #photoEditModal ہٹا -->
 
 <script>
-/* 🔟 MD3011MO149: نمبر 10 میں سے + رنگ (8–10 سبز، 6–7 پیلا، 1–5 سرخ) کے مددگار، اور «آخری اپڈیٹ» ڈبہ */
+/* 🔟 MD3011MO150: نمبر 10 میں سے + رنگ (8–10 سبز، 6–7 پیلا، 1–5 سرخ) کے مددگار، اور «آخری اپڈیٹ» ڈبہ */
 (function(){
   var C10 = function(n){ return n >= 8 ? '#16a34a' : n >= 6 ? '#eab308' : '#dc2626'; };
   var T10 = function(p){ return Math.max(1, Math.min(10, Math.round((+p || 0) / 10))); };
@@ -186,10 +186,15 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
         return '<div style="display:flex;align-items:center;gap:8px;margin:3px 0;direction:rtl"><b style="width:44px;font-size:14px">' + k[1] + '</b><span style="flex:1;height:12px;background:#e5e7eb;border-radius:7px;overflow:hidden;direction:ltr;-webkit-print-color-adjust:exact;print-color-adjust:exact"><i style="display:block;height:100%;width:' + (n * 10) + '%;background:' + c + ';-webkit-print-color-adjust:exact;print-color-adjust:exact"></i></span><b style="width:44px;text-align:left;direction:ltr;font-family:Arial,sans-serif;color:' + (v == null ? '#64748b' : c) + '">' + (v == null ? '—' : n + '/10') + '</b></div>'; }).join('') + '</div>'; };
 
   /* ---- آخری اپڈیٹ ---- */
-  var VER = 'MD3011MO149', K = 'md_upd_info', info = null;
+  var VER = 'MD3011MO150', K = 'md_upd_info', info = null;
   try{ info = JSON.parse(localStorage.getItem(K) || 'null'); }catch(e){}
   if(!info || info.v !== VER){ info = { v: VER, t: Date.now(), p: (info && info.v) || '' }; try{ localStorage.setItem(K, JSON.stringify(info)); }catch(e){} }
   window.MD_VER = VER;
+  window.mdFitLock = function(){ var o = document.getElementById('jm52'); if(!o || o.style.display === 'none') return;
+    var run = function(){ var k = [].slice.call(o.children); k.forEach(function(c){ c.style.zoom = ''; }); var h = 0; k.forEach(function(c){ h += c.getBoundingClientRect().height; }); var H = o.clientHeight;
+      if(h > H + 1){ var z = Math.max(.5, H / h * .985); k.forEach(function(c){ c.style.zoom = z; }); } };
+    run(); setTimeout(run, 250); setTimeout(run, 900); [].forEach.call(o.querySelectorAll('img'), function(i){ if(!i.complete) i.addEventListener('load', run); }); };
+  window.addEventListener('resize', function(){ try{ mdFitLock(); }catch(e){} });
   function two(n){ return (n < 10 ? '0' : '') + n; }
   function fmt(t){ var d = new Date(t), h = d.getHours(), m = d.getMinutes(), part = h < 4 ? 'رات' : h < 12 ? 'صبح' : h < 16 ? 'دوپہر' : h < 19 ? 'شام' : 'رات', h12 = h % 12 || 12;
     return two(d.getDate()) + '/' + two(d.getMonth() + 1) + '/' + d.getFullYear() + ' — ' + h12 + ':' + two(m) + ' ' + part; }
@@ -197,19 +202,20 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
     var h = Math.floor(m / 60); if(h < 24){ var r = m % 60; return h + ' گھنٹے' + (r ? ' ' + r + ' منٹ' : '') + ' پہلے'; }
     var d = Math.floor(h / 24); return d === 1 ? 'ایک دن پہلے' : d + ' دن پہلے'; }
   window.mdUpdBox = function(dark){
+    if(dark === 'line') return '<div class="mdupd" style="text-align:center;direction:rtl;font-size:13px;line-height:1.6;color:#fef3c7;margin:2px 6px;text-shadow:0 1px 2px rgba(0,0,0,.5)">🔄 آخری اپڈیٹ: <bdi style="font-family:Arial,sans-serif">' + fmt(info.t) + '</bdi> · <b dir="ltr" style="font-family:Arial,sans-serif">' + info.v + '</b> · <span class="mdupd-rel" data-t="' + info.t + '" style="font-weight:800;color:#fde68a">' + rel(info.t) + '</span></div>';
     return '<div class="mdupd" style="margin:10px auto;max-width:340px;text-align:center;direction:rtl;font-family:inherit">'
       + '<div style="font-size:14px;font-weight:800;color:' + (dark ? '#fef3c7' : '#065f46') + ';margin-bottom:4px;text-shadow:' + (dark ? '0 1px 2px rgba(0,0,0,.5)' : 'none') + '">🔄 آخری بار ایپ کب اپڈیٹ ہوئی</div>'
       + '<div style="background:#fff;color:#111;border:2px solid #16a34a;border-radius:12px;padding:7px 10px;line-height:1.7;box-shadow:0 2px 6px rgba(0,0,0,.18)">'
       + '<div style="font-size:15px;font-weight:700">' + fmt(info.t) + '</div>'
       + '<div style="font-size:14px">تازہ ترین ورژن: <b dir="ltr" style="font-family:Arial,sans-serif;color:#065f46">' + info.v + '</b></div>'
       + '<div class="mdupd-rel" data-t="' + info.t + '" style="font-size:14px;font-weight:800;color:#b45309">⏱️ ' + rel(info.t) + '</div></div></div>'; };
-  function tick(){ var a = document.querySelectorAll('.mdupd-rel'); for(var i = 0; i < a.length; i++){ var t = +a[i].getAttribute('data-t'); if(t) a[i].textContent = '⏱️ ' + rel(t); } }
+  function tick(){ var a = document.querySelectorAll('.mdupd-rel'); for(var i = 0; i < a.length; i++){ var t = +a[i].getAttribute('data-t'); if(t) a[i].textContent = (a[i].tagName === 'SPAN' ? '' : '⏱️ ') + rel(t); } }
   setInterval(tick, 20000);
   document.addEventListener('DOMContentLoaded', function(){ var h = document.getElementById('mdUpdHome'); if(h) h.innerHTML = mdUpdBox(false); });
 })();
 </script>
 <style id="mdTourCss">
-#mdTour{position:fixed;inset:0;z-index:2147483000;background:linear-gradient(180deg,#064e3b,#022c22);display:none;flex-direction:column;align-items:center;color:#fff;direction:rtl;font-family:'Jameel Noori Nastaleeq',inherit;-webkit-user-select:none;user-select:none;overflow:hidden}
+#mdTour{position:fixed;inset:0;z-index:2147483647;background:linear-gradient(180deg,#064e3b,#022c22);display:none;flex-direction:column;align-items:center;color:#fff;direction:rtl;font-family:'Jameel Noori Nastaleeq',inherit;-webkit-user-select:none;user-select:none;overflow:hidden}
 #mdTour .tt{width:100%;display:flex;align-items:center;justify-content:space-between;padding:calc(8px + env(safe-area-inset-top,0px)) 12px 6px;box-sizing:border-box}
 #mdTour .tt b{font-size:19px;color:#fde68a}
 #mdTour .tt button{background:rgba(255,255,255,.15);border:0;color:#fff;border-radius:20px;padding:6px 12px;font:inherit;font-size:15px}
@@ -246,6 +252,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
 #mdTour .pb i{display:block;height:100%;width:0;animation:mdtFill 1.6s ease forwards}
 #mdTour .big1{font-size:54px;text-align:center;margin-top:12px}
 #mdTour .fing{position:absolute;font-size:30px;opacity:0;animation:mdtIn .4s ease forwards}
+#jm52 .row3{display:flex;gap:6px;justify-content:center;margin:4px 8px}#jm52 .row3 .ask72{flex:1;margin:0!important;width:auto!important;padding:6px 4px!important;font-size:15px!important;white-space:nowrap}#jm52 .row3 .mdtour-btn{background:linear-gradient(180deg,#f59e0b,#d97706)!important;color:#fff!important;border:0!important;box-shadow:0 3px 0 #92400e!important;border-radius:24px!important;display:block}
 #mdTourBtn,.mdtour-btn{display:block;margin:8px auto;border:0;border-radius:24px;padding:9px 20px;background:linear-gradient(180deg,#f59e0b,#d97706);color:#fff;font:800 16px 'Jameel Noori Nastaleeq',Arial,sans-serif;box-shadow:0 3px 0 #92400e;cursor:pointer}
 </style>
 <div id="mdTour" class="no-print">
@@ -257,7 +264,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
     <div class="dts" id="mdtDots"></div></div>
 </div>
 <script>
-/* 🎬 MD3011MO149 (مالک کا حکم): «ٹیک اے ٹور» — لاگ اِن، سائن اپ/کوڈ اور ہوم سے؛ کل دورانیہ 2 منٹ */
+/* 🎬 MD3011MO150 (مالک کا حکم): «ٹیک اے ٹور» — لاگ اِن، سائن اپ/کوڈ اور ہوم سے؛ کل دورانیہ 2 منٹ */
 (function(){
   var cell = function(t, c, d){ return '<span class="cell" style="background:' + c + ';animation-delay:' + d + 's">' + t + '</span>'; };
   var G = '#16a34a', Y = '#eab308', R = '#dc2626', B = '#2563eb', V = '#7c3aed';
@@ -325,7 +332,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
   function idx(){ for(var i = SC.length - 1; i >= 0; i--) if(el >= ST[i]) return i; return 0; }
   function paint(){ if(el >= TOTAL){ el = TOTAL; play = false; $('mdtPlay').textContent = '🔁'; } scene(idx()); $('mdtFill').style.width = (el / TOTAL * 100) + '%'; $('mdtTm').textContent = fmt(el) + ' / ' + fmt(TOTAL); }
   function loop(){ var n = Date.now(); if(play){ el += (n - last) / 1000; paint(); } last = n; }
-  window.mdTourOpen = function(){ $('mdTour').style.display = 'flex'; el = 0; cur = -1; play = true; $('mdtPlay').textContent = '⏸'; last = Date.now(); paint(); clearInterval(tm); tm = setInterval(loop, 100); };
+  window.mdTourOpen = function(){ try{ document.body.appendChild($('mdTour')); }catch(e){} $('mdTour').style.display = 'flex'; el = 0; cur = -1; play = true; $('mdtPlay').textContent = '⏸'; last = Date.now(); paint(); clearInterval(tm); tm = setInterval(loop, 100); };
   window.mdTourClose = function(){ clearInterval(tm); $('mdTour').style.display = 'none'; try{ speechSynthesis.cancel(); }catch(e){} };
   window.mdTourToggle = function(){ if(el >= TOTAL){ el = 0; cur = -1; } play = !play; last = Date.now(); $('mdtPlay').textContent = play ? '⏸' : '▶️'; if(!play){ try{ speechSynthesis.cancel(); }catch(e){} } else paint(); };
   window.mdTourStep = function(d){ var i = Math.max(0, Math.min(SC.length - 1, idx() + d)); el = ST[i]; cur = -1; if(!play && el < TOTAL){ play = true; $('mdtPlay').textContent = '⏸'; } last = Date.now(); paint(); };
@@ -342,7 +349,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
       <img src="logo.png" alt="Madrasah Logo" class="home-logo" onerror="this.style.display='none'">
     </div>
     <div class="home-title" id="homeMadrasaName"></div>
-    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD3011MO149</div>
+    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD3011MO150</div>
     <div id="mdUpdHome"></div>
     <button type="button" class="mdtour-btn" onclick="mdTourOpen()">🎬 ٹیک اے ٹور — ویڈیو دیکھیں</button>
     <div id="tfWidgetHome" style="display:flex;justify-content:center;margin:8px 0 6px;"></div>
@@ -5260,7 +5267,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
   }, true);
 })();
 </script>
-<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD3011MO149" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
+<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD3011MO150" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
 <script>
 /* 🔐 PBT-DEVHUB (مالک کا حکم، 16 نومبر 2026): ہیلپ ڈیسک «🔐 سب ڈویلپر پینل» سے سیدھا یہاں کا ڈویلپر پینل (`?devpanel=1`)
    + ایک مشترکہ پاس ورڈ: ہیلپ ڈیسک اسی ویب سائٹ پر `pbt_devpass_v1` = SHA-256('PBTDEV|' + پاس ورڈ) رکھتا ہے — یہ پینل اسے بھی مانتا ہے (`pbtHubPwOk`)۔ */
@@ -5743,7 +5750,7 @@ body.jm7v #jm7Print.ls .pg{width:285mm;min-height:198mm}
       k[x[0]] = { n: L.length, days: Object.keys(dd).length, lines: lines, ruku: ruku, pao: pao }; });
     var at = EN.reduce(function(a, e){ return a + (e.kind !== 'sabaq' ? (e.atkan || 0) : 0); }, 0), mi = EN.reduce(function(a, e){ return a + (e.mist || 0); }, 0);
     var sc = EN.map(score).filter(function(v){ return v != null; }), n = c.p + c.h + c.a;
-    var scK = {}; ['sabaq', 'sabqi', 'manzil'].forEach(function(kk){ var v = EN.filter(function(e){ return e.kind === kk; }).map(score).filter(function(z){ return z != null; }); scK[kk] = v.length ? Math.round(v.reduce(function(a, b){ return a + b; }, 0) / v.length) : null; });   /* MD3011MO149 */
+    var scK = {}; ['sabaq', 'sabqi', 'manzil'].forEach(function(kk){ var v = EN.filter(function(e){ return e.kind === kk; }).map(score).filter(function(z){ return z != null; }); scK[kk] = v.length ? Math.round(v.reduce(function(a, b){ return a + b; }, 0) / v.length) : null; });   /* MD3011MO150 */
     return { c: c, n: n, pct: n ? Math.round((c.p + c.h * 0.5) * 100 / n) : null, abDays: abDays, k: k, scK: scK, atkan: at, mist: mi, sc: sc.length ? Math.round(sc.reduce(function(a, b){ return a + b; }, 0) / sc.length) : null, scN: sc.length, days: Object.keys(days).length };
   }
   function qty(o){ var p = []; if(o.lines) p.push(o.lines + ' لائن'); if(o.ruku) p.push(o.ruku + ' رکوع'); if(o.pao) p.push(o.pao + ' پاؤ'); return '<span class="n">' + o.days + '</span> دن' + (p.length ? '<span class="k sm">' + p.join('، ') + '</span>' : ''); }
@@ -6721,7 +6728,7 @@ body.jm7v #jm51nav{display:none!important}
   function draw(){
     var o = $('jm52'), h = '<div class="bx">', keep = ['jm52d', 'jm52m', 'jm52y'].map(function(i){ var e = $(i); return e ? e.value : ''; });
     if(M.st === 'lock'){
-      o.innerHTML = lockArt(); o.style.display = 'flex'; bioArea(); var pi = $('jm54pin'); if(pi && !M.noFocus) setTimeout(function(){ try{ pi.focus(); }catch(e){} }, 120); return;
+      o.innerHTML = lockArt(); o.style.display = 'flex'; bioArea(); try{ mdFitLock(); }catch(e){} var pi = $('jm54pin'); if(pi && !M.noFocus) setTimeout(function(){ try{ pi.focus(); }catch(e){} }, 120); return;
     } else if(M.st === 'new1' || M.st === 'new2' || M.st === 'reset1' || M.st === 'reset2'){
       var two = /2$/.test(M.st);
       h += '<h3>🔐 ' + (/^new/.test(M.st) ? 'ایپ کا تالا بنائیں' : 'نیا پن بنائیں') + '</h3><div class="sub">' + (two ? 'وہی 4 ہندسے <b>دوبارہ</b> لکھیں' : 'استاد / قاری صاحب اپنا <b>4 ہندسوں کا پن</b> چنیں — طلبہ ریکارڈ نہ بدل سکیں') + '</div>' + dots() + '<div class="er">' + M.err + '</div>' + pad();
@@ -6757,9 +6764,8 @@ body.jm7v #jm51nav{display:none!important}
       + '<button type="button" class="go5" data-a="enter"><span>➜</span> داخل ہوں</button>'
       + '<div id="jm52bio"></div>'
       + '<button type="button" class="lk" data-a="forgot">پن بھول گئے؟ — تاریخ پیدائش سے نیا پن</button>'
-      + '<button type="button" class="ask72" data-a="ask">💬 ہم سے سوال پوچھیں</button>'
-      + '<button type="button" class="ask72 sh74" data-a="share">📲 ایپ شیئر کریں</button>'
-      + '<div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD3011MO149') + '</bdi>' + (window.mdPkgShort && mdPkgShort() ? ' · ' + esc(mdPkgShort()) : '') + '</div>' + (window.mdTourBtn ? mdTourBtn() : '') + (window.mdUpdBox ? mdUpdBox(true) : '')   /* MD2511WE098 (مالک کا حکم): تالے کے صفحے پر ورژن نمبر */
+      + '<div class="row3"><button type="button" class="ask72" data-a="ask">💬 سوال</button><button type="button" class="ask72 sh74" data-a="share">📲 شیئر</button><button type="button" class="ask72 mdtour-btn">🎬 ٹور</button></div>'
+      + '<div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD3011MO150') + '</bdi>' + (window.mdPkgShort && mdPkgShort() ? ' · ' + esc(mdPkgShort()) : '') + '</div>' + (window.mdUpdBox ? mdUpdBox('line') : '')   /* MD2511WE098 (مالک کا حکم): تالے کے صفحے پر ورژن نمبر */
       + '</div>' + artBot();
   }
   function bioArea(){
@@ -6814,7 +6820,7 @@ body.jm7v #jm51nav{display:none!important}
   }
   $('jm52').addEventListener('input', function(e){ var t = e.target; if(t.id !== 'jm54pin') return; t.value = t.value.replace(/\D/g, '').slice(0, 4); if(t.value.length === 4){ M.pin = t.value; setTimeout(enter, 80); } });
   $('jm52').addEventListener('keydown', function(e){ if(e.target.id === 'jm54pin' && e.key === 'Enter') act('enter'); });
-  $('jm52').addEventListener('click', function(e){ var b = e.target.closest('button'); if(!b) return; e.stopPropagation(); if(b.dataset.k != null) key(b.dataset.k); else if(b.dataset.a) act(b.dataset.a); }, true);
+  $('jm52').addEventListener('click', function(e){ var b = e.target.closest('button'); if(!b) return; if(b.classList.contains('mdtour-btn')){ e.stopPropagation(); window.mdTourOpen(); return; } e.stopPropagation(); if(b.dataset.k != null) key(b.dataset.k); else if(b.dataset.a) act(b.dataset.a); }, true);
   document.addEventListener('keydown', function(e){ if(e.target && e.target.tagName === 'INPUT') return; if(!vis($('jm52')) || !/^(lock|new1|new2|reset1|reset2)$/.test(M.st)) return; if(/^\d$/.test(e.key)) key(e.key); else if(e.key === 'Backspace') key('b'); });
   /* ——— کب تالا ——— */
   function blocked(){ return vis($('md28su')) || vis($('jmaLogin')); }
@@ -7553,7 +7559,7 @@ details.jm94x>.in{padding:0 8px 8px}
 })();
 </script>
 <script id="jma053">
-window.MD_NOTE = { v: 'MD3011MO149', n: '🎬 «ٹیک اے ٹور» — 2 منٹ کا رہنما ٹور: نیا داخلہ، روزانہ حاضری، سبق/سبقی/منزل، رپورٹیں؛ لاگ اِن، سائن اپ اور ہوم پر بٹن۔ · 📊 سبق / سبقی / منزل کی ہر رپورٹ میں نمبر 10 میں سے اور رنگ (8–10 سبز، 6–7 پیلا، 1–5 سرخ)۔ · 🔄 لاگ اِن، ہوم اور کوڈ والے صفحے پر «آخری بار ایپ کب اپڈیٹ ہوئی» — تاریخ، وقت، ورژن اور کتنی دیر پہلے۔ · ✅ پورا دن غیر حاضر / رخصت: دو بار تصدیق، بٹن پر تعداد، تعداد دبانے سے فہرست + «↩ واپس حاضر»۔ · 🌫️ حاضری میں «⛔ مکمل غیر حاضر» اور «🏠 مکمل رخصت» — ایک ٹچ میں آج کی سب نشستیں، بچہ دھواں بن کر آج کی قطار سے غائب، کل خود واپس؛ «↩ واپس» سے ہٹائیں' };
+window.MD_NOTE = { v: 'MD3011MO150', n: '🎬 «ٹیک اے ٹور» — 2 منٹ کا رہنما ٹور: نیا داخلہ، روزانہ حاضری، سبق/سبقی/منزل، رپورٹیں؛ لاگ اِن، سائن اپ اور ہوم پر بٹن۔ · 📊 سبق / سبقی / منزل کی ہر رپورٹ میں نمبر 10 میں سے اور رنگ (8–10 سبز، 6–7 پیلا، 1–5 سرخ)۔ · 🔄 لاگ اِن، ہوم اور کوڈ والے صفحے پر «آخری بار ایپ کب اپڈیٹ ہوئی» — تاریخ، وقت، ورژن اور کتنی دیر پہلے۔ · ✅ پورا دن غیر حاضر / رخصت: دو بار تصدیق، بٹن پر تعداد، تعداد دبانے سے فہرست + «↩ واپس حاضر»۔ · 🌫️ حاضری میں «⛔ مکمل غیر حاضر» اور «🏠 مکمل رخصت» — ایک ٹچ میں آج کی سب نشستیں، بچہ دھواں بن کر آج کی قطار سے غائب، کل خود واپس؛ «↩ واپس» سے ہٹائیں' };
 /* MD2411TU081 (مالک کا حکم — «کروم کا ڈیٹا اڑنے سے ایپ کا ڈیٹا کیوں اڑتا ہے»): براؤزر سے پکی جگہ (persist) — فون کی جگہ کم ہونے پر خودکار صفائی سے محفوظ؛ صارف خود «Clear data» کرے تو صرف ڈرائیو بیک اپ */
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(function(ok){ if(!ok) navigator.storage.persist(); }); } catch (e) {}
 (function(){
