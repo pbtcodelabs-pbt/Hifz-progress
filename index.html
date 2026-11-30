@@ -186,7 +186,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
         return '<div style="display:flex;align-items:center;gap:8px;margin:3px 0;direction:rtl"><b style="width:44px;font-size:14px">' + k[1] + '</b><span style="flex:1;height:12px;background:#e5e7eb;border-radius:7px;overflow:hidden;direction:ltr;-webkit-print-color-adjust:exact;print-color-adjust:exact"><i style="display:block;height:100%;width:' + (n * 10) + '%;background:' + c + ';-webkit-print-color-adjust:exact;print-color-adjust:exact"></i></span><b style="width:44px;text-align:left;direction:ltr;font-family:Arial,sans-serif;color:' + (v == null ? '#64748b' : c) + '">' + (v == null ? '—' : n + '/10') + '</b></div>'; }).join('') + '</div>'; };
 
   /* ---- آخری اپڈیٹ ---- */
-  var VER = 'MD3011MO151', K = 'md_upd_info', info = null;
+  var VER = 'MD3011MO152', K = 'md_upd_info', info = null;
   try{ info = JSON.parse(localStorage.getItem(K) || 'null'); }catch(e){}
   if(!info || info.v !== VER){ info = { v: VER, t: Date.now(), p: (info && info.v) || '' }; try{ localStorage.setItem(K, JSON.stringify(info)); }catch(e){} }
   window.MD_VER = VER;
@@ -349,7 +349,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
       <img src="logo.png" alt="Madrasah Logo" class="home-logo" onerror="this.style.display='none'">
     </div>
     <div class="home-title" id="homeMadrasaName"></div>
-    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD3011MO151</div>
+    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD3011MO152</div>
     <div id="mdUpdHome"></div>
     <button type="button" class="mdtour-btn" onclick="mdTourOpen()">🎬 ٹیک اے ٹور — ویڈیو دیکھیں</button>
     <div id="tfWidgetHome" style="display:flex;justify-content:center;margin:8px 0 6px;"></div>
@@ -5267,7 +5267,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
   }, true);
 })();
 </script>
-<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD3011MO151" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
+<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD3011MO152" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
 <script>
 /* 🔐 PBT-DEVHUB (مالک کا حکم، 16 نومبر 2026): ہیلپ ڈیسک «🔐 سب ڈویلپر پینل» سے سیدھا یہاں کا ڈویلپر پینل (`?devpanel=1`)
    + ایک مشترکہ پاس ورڈ: ہیلپ ڈیسک اسی ویب سائٹ پر `pbt_devpass_v1` = SHA-256('PBTDEV|' + پاس ورڈ) رکھتا ہے — یہ پینل اسے بھی مانتا ہے (`pbtHubPwOk`)۔ */
@@ -6765,7 +6765,7 @@ body.jm7v #jm51nav{display:none!important}
       + '<div id="jm52bio"></div>'
       + '<button type="button" class="lk" data-a="forgot">پن بھول گئے؟ — تاریخ پیدائش سے نیا پن</button>'
       + '<div class="row3"><button type="button" class="ask72" data-a="ask">💬 سوال</button><button type="button" class="ask72 sh74" data-a="share">📲 شیئر</button><button type="button" class="ask72 mdtour-btn">🎬 ٹور</button></div>'
-      + '<div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD3011MO151') + '</bdi>' + (window.mdPkgShort && mdPkgShort() ? ' · ' + esc(mdPkgShort()) : '') + '</div>' + (window.mdUpdBox ? mdUpdBox('line') : '')   /* MD2511WE098 (مالک کا حکم): تالے کے صفحے پر ورژن نمبر */
+      + '<div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD3011MO152') + '</bdi>' + (window.mdPkgShort && mdPkgShort() ? ' · ' + esc(mdPkgShort()) : '') + '</div>' + (window.mdUpdBox ? mdUpdBox('line') : '')   /* MD2511WE098 (مالک کا حکم): تالے کے صفحے پر ورژن نمبر */
       + '</div>' + artBot();
   }
   function bioArea(){
@@ -7478,7 +7478,17 @@ details.jm94x>.in{padding:0 8px 8px}
       return { k: x, rows: has.concat(none), nHas: has.length };
     });
   }
-  function cpDraw(){
+  /* MD3011MO152 (مالک کا حکم): گردان / حفظ / ناظرہ الگ حصے، الگ پس منظر؛ ہر حصے میں سب سے کمزور اوپر */
+var CPS = [['g', 'گردان والے طلبہ', '#fde9b0', '#92400e'], ['h', 'حفظ والے طلبہ', '#d6ecff', '#1e40af'], ['n', 'ناظرہ والے طلبہ', '#fbdcee', '#9d174d']];
+function cpSecs(cid){
+var cols = cpCols(cid);
+return CPS.map(function(c){
+var cc = cols.map(function(o){ return { k: o.k, rows: o.rows.filter(function(r){ var t = jmaStuCat(r.s); return (t === 'g' || t === 'n' ? t : 'h') === c[0]; }) }; });
+return { c: c, cols: cc, n: cc[0].rows.length };
+}).filter(function(x){ return x.n; });
+}
+(function(){ var st = document.createElement('style'); st.textContent = '#jm97 .cps .c,#jm97 .cps .r{background:transparent!important;box-shadow:none!important}#jm97 .cps .r{border-bottom:1px solid rgba(15,23,42,.14)!important}'; document.head.appendChild(st); })();
+function cpDraw(){
     var el = $('jm97'); if(!el) return;
     var cls = cpClasses();
     if(!CP.cid || !cls.some(function(c){ return c.id === CP.cid; })) CP.cid = cls[0] ? cls[0].id : null;
@@ -7487,15 +7497,17 @@ details.jm94x>.in{padding:0 8px 8px}
     if(cls.length > 1) h += '<div class="chp">' + cls.map(function(c){ return '<button type="button" data-j97c="' + E(c.id) + '" class="' + (c.id === CP.cid ? 'on' : '') + '">' + E(c.name) + '</button>'; }).join('') + '</div>';
     h += '<div class="sb">' + E(cpClsName(CP.cid)) + ' · <bdi>' + total + '</bdi> طلبہ — ہر کالم میں سب سے کمزور اوپر، سب سے بہتر نیچے۔ طالب علم دبائیں تو اس کا صفحہ کھلے گا۔</div>';
     if(!total) h += '<div class="em">اس جماعت میں ابھی کوئی طالب علم نہیں</div>';
-    else h += '<div class="cg">' + cols.map(function(c){
-      return '<div class="c"><div class="chd" style="background:' + c.k[2] + '">' + c.k[1] + '</div>' + c.rows.map(function(r){
+    else h += '<div class="cg">' + cols.map(function(c){ return '<div class="c"><div class="chd" style="background:' + c.k[2] + '">' + c.k[1] + '</div></div>'; }).join('') + '</div>' + cpSecs(CP.cid).map(function(S){
+return '<div class="cps" style="background:' + S.c[2] + ';border:2px solid ' + S.c[3] + ';border-radius:16px;margin-top:10px;overflow:hidden"><div style="background:' + S.c[3] + ';color:#fff;text-align:center;font-size:17px;padding:4px 8px">' + S.c[1] + ' — <bdi>' + S.n + '</bdi></div><div class="cg">' + S.cols.map(function(c){
+return '<div class="c">' + c.rows.map(function(r){
         var ph = '<span class="ph" style="' + photoBg(r.s.photo) + '">' + (r.s.photo ? '' : '👤') + '</span>';
         var nm = '<b>' + (r.s.roll ? '<span class="rl">' + E(jmaRL(r.s)) + '</span> ' : '') + E(r.s.n) + '</b>';
         if(!r.v) return '<div class="r z" data-j97p="' + E(r.s.sid) + '">' + ph + '<div class="tx">' + nm + '<small>ریکارڈ کم</small></div></div>';
         return '<div class="r" data-j97p="' + E(r.s.sid) + '">' + ph + '<div class="tx">' + nm + '<div class="bb"><span class="bar"><i style="width:' + (jmaT10(r.v.pct) * 10) + '%;background:' + cpCol(r.v.pct) + '"></i></span><span class="p">' + jmaT10(r.v.pct) + '/10</span></div></div></div>';
       }).join('') + '</div>';
-    }).join('') + '</div>';
-    h += '<div class="nt">پچھلے 14 دن (کم ہوں تو 30 دن) کا اوسط — اٹکن اور غلطیاں نمبر کم کرتی ہیں۔ «ریکارڈ کم» والے طلبہ ہر کالم کے آخر میں ہیں۔ یہ صفحہ صرف استاد / منتظم کے لیے ہے، والدین کے لنک میں نہیں جاتا۔</div></div>';
+    }).join('') + '</div></div>';
+    }).join('');
+    h += '<div class="nt">پچھلے 14 دن (کم ہوں تو 30 دن) کا اوسط — اٹکن اور غلطیاں نمبر کم کرتی ہیں۔ «ریکارڈ کم» والے طلبہ ہر حصے کے آخر میں ہیں۔ یہ صفحہ صرف استاد / منتظم کے لیے ہے، والدین کے لنک میں نہیں جاتا۔</div></div>';
     el.innerHTML = h;
   }
   window.jmaClassPerfOpen = function(cid){
@@ -7504,20 +7516,21 @@ details.jm94x>.in{padding:0 8px 8px}
   };
   window.jmaRankOpen = function(){ jmaClassPerfOpen(); };   /* ہوم کا «کارکردگی» بٹن */
   function cpPrintHTML(){
-    var cols = cpCols(CP.cid);
-    return '<div class="pg p97"><div class="hd"><span class="t">' + E(cpMad()) + '</span><div class="s">پوری جماعت کی کارکردگی — ' + E(cpClsName(CP.cid)) + ' — <bdi>' + cpDate() + '</bdi></div></div><div class="g97">'
-      + cols.map(function(c){
-        return '<div class="c97"><h4>' + c.k[1] + '</h4>' + c.rows.map(function(r, i){
+    
+return '<div class="pg p97"><div class="hd"><span class="t">' + E(cpMad()) + '</span><div class="s">پوری جماعت کی کارکردگی — ' + E(cpClsName(CP.cid)) + ' — <bdi>' + cpDate() + '</bdi></div></div>'
++ cpSecs(CP.cid).map(function(S){ return '<div style="background:' + S.c[2] + ';-webkit-print-color-adjust:exact;print-color-adjust:exact;border:1.5px solid ' + S.c[3] + ';padding:4px;margin-bottom:6px"><div style="text-align:center;font-weight:700;color:' + S.c[3] + '">' + S.c[1] + ' — <bdi>' + S.n + '</bdi></div><div class="g97">'
++ S.cols.map(function(c){
+return '<div class="c97"><h4>' + c.k[1] + '</h4>' + c.rows.map(function(r, i){
           return '<div class="r97"><span class="i">' + (i + 1) + '</span><span class="nn">' + (r.s.roll ? '<span class="n">' + E(jmaRL(r.s)) + '</span> ' : '') + E(r.s.n) + '</span>'
             + (r.v ? '<span class="bx"><i style="width:' + (jmaT10(r.v.pct) * 10) + '%;background:' + cpCol(r.v.pct) + '"></i></span><span class="pp">' + jmaT10(r.v.pct) + '/10</span>' : '<span class="bx"></span><span class="pp">—</span>') + '</div>';
         }).join('') + '</div>';
-      }).join('') + '</div><div class="k97">ہر کالم میں سب سے کمزور اوپر۔ پچھلے 14 دن (کم ہوں تو 30 دن) کا اوسط۔ — صرف استاد / منتظم کے لیے</div></div>';
+      }).join('') + '</div></div>'; }).join('') + '<div class="k97">ہر کالم میں سب سے کمزور اوپر۔ پچھلے 14 دن (کم ہوں تو 30 دن) کا اوسط۔ — صرف استاد / منتظم کے لیے</div></div>';
   }
   async function cpShare(){
     try{
       if(typeof waitForFonts === 'function') await waitForFonts();
       var cols = cpCols(CP.cid), W = 1260, M = 30, gap = 18, cw = Math.floor((W - 2 * M - 2 * gap) / 3), rh = 72;
-      var n = Math.max.apply(null, cols.map(function(c){ return c.rows.length; }).concat([1])), top = 175, H = top + 74 + n * rh + 80;
+      var secs = cpSecs(CP.cid), top = 175, H = top + 74 + secs.reduce(function(t, S){ return t + 62 + S.n * rh; }, 0) + 80;
       var cv = document.createElement('canvas'); cv.width = W; cv.height = H; var g = cv.getContext('2d');
       var FN = "'Jameel Noori Nastaleeq','Noto Nastaliq Urdu',serif";
       g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); g.textBaseline = 'middle'; g.direction = 'rtl';
@@ -7527,9 +7540,16 @@ details.jm94x>.in{padding:0 8px 8px}
       cols.forEach(function(c, i){
         var x0 = W - M - (i + 1) * cw - i * gap, y0 = top + 4;
         g.fillStyle = c.k[2]; g.fillRect(x0, y0, cw, 58); g.fillStyle = '#fff'; g.textAlign = 'center'; g.font = '700 38px ' + FN; g.fillText(c.k[1], x0 + cw / 2, y0 + 30);
-        c.rows.forEach(function(r, j){
-          var y = y0 + 66 + j * rh;
-          if(j % 2) { g.fillStyle = '#f1f5f9'; g.fillRect(x0, y, cw, rh); }
+        });
+var sy = top + 70;
+secs.forEach(function(S){
+g.fillStyle = S.c[2]; g.fillRect(M, sy, W - 2 * M, 56 + S.n * rh);
+g.fillStyle = S.c[3]; g.fillRect(M, sy, W - 2 * M, 50); g.direction = 'rtl'; g.textAlign = 'center'; g.fillStyle = '#fff'; g.font = '700 32px ' + FN; g.fillText(S.c[1] + ' — ' + S.n, W / 2, sy + 26);
+S.cols.forEach(function(c, i){
+var x0 = W - M - (i + 1) * cw - i * gap;
+c.rows.forEach(function(r, j){
+var y = sy + 54 + j * rh;
+g.fillStyle = 'rgba(15,23,42,.15)'; g.fillRect(x0, y + rh - 2, cw, 1);
           var txt = (r.s.roll ? jmaRL(r.s) + '  ' : '') + r.s.n, sz = 30; g.font = '400 ' + sz + 'px ' + FN;
           while(g.measureText(txt).width > cw - 20 && sz > 16){ sz -= 2; g.font = '400 ' + sz + 'px ' + FN; }
           g.direction = 'rtl'; g.textAlign = 'right'; g.fillStyle = '#0f172a'; g.fillText(txt, x0 + cw - 10, y + 22);
@@ -7537,9 +7557,11 @@ details.jm94x>.in{padding:0 8px 8px}
             var bx = x0 + 84, bw = cw - 100; g.fillStyle = '#e2e8f0'; g.fillRect(bx, y + 44, bw, 14);
             g.fillStyle = cpCol(r.v.pct); g.fillRect(bx, y + 44, bw * jmaT10(r.v.pct) / 10, 14);
             g.direction = 'ltr'; g.textAlign = 'left'; g.fillStyle = '#111'; g.font = '700 26px Arial,sans-serif'; g.fillText(jmaT10(r.v.pct) + '/10', x0 + 10, y + 51);
-          } else { g.direction = 'rtl'; g.textAlign = 'right'; g.fillStyle = '#94a3b8'; g.font = '400 24px ' + FN; g.fillText('ریکارڈ کم', x0 + cw - 10, y + 52); }
-        });
-      });
+          } else { g.direction = 'rtl'; g.textAlign = 'right'; g.fillStyle = '#64748b'; g.font = '400 24px ' + FN; g.fillText('ریکارڈ کم', x0 + cw - 10, y + 52); }
+});
+});
+sy += 62 + S.n * rh;
+});
       g.direction = 'rtl'; g.textAlign = 'center'; g.fillStyle = '#475569'; g.font = '400 26px ' + FN; g.fillText('ہر کالم میں سب سے کمزور اوپر — صرف استاد / منتظم کے لیے', W / 2, H - 38);
       var blob = await new Promise(function(res){ cv.toBlob(res, 'image/png'); });
       var fn = 'Class-Performance-' + cpDate().replace(/\//g, '-') + '.png', file = new File([blob], fn, { type: 'image/png' });
@@ -7559,7 +7581,7 @@ details.jm94x>.in{padding:0 8px 8px}
 })();
 </script>
 <script id="jma053">
-window.MD_NOTE = { v: 'MD3011MO151', n: '🔟 نمبر اب سیدھے: 10 میں سے ہر غلطی پر 1 اور ہر 2 اٹکن پر 1 نمبر کم۔' };
+window.MD_NOTE = { v: 'MD3011MO152', n: '📊 جماعت کی کارکردگی: گردان، حفظ اور ناظرہ کے الگ رنگین حصے۔' };
 /* MD2411TU081 (مالک کا حکم — «کروم کا ڈیٹا اڑنے سے ایپ کا ڈیٹا کیوں اڑتا ہے»): براؤزر سے پکی جگہ (persist) — فون کی جگہ کم ہونے پر خودکار صفائی سے محفوظ؛ صارف خود «Clear data» کرے تو صرف ڈرائیو بیک اپ */
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(function(ok){ if(!ok) navigator.storage.persist(); }); } catch (e) {}
 (function(){
@@ -9134,7 +9156,7 @@ body.jm7v #jm7Print{padding-bottom:110px!important}
   wrap(); setTimeout(wrap, 0);
 })();
 </script>
-<script src="poster.js?v=MD3011MO151"></script>
+<script src="poster.js?v=MD3011MO152"></script>
 <style id="jma120css">
 /* MD2611TH122 (مالک کا حکم): طالب علم کی تصویر ہر جگہ چورس — گول کہیں نہیں؛ «کس نے سنا» فہرست = ہوم والے چورس خانے (تصویر، نیچے دائیں رول + نام) */
 .jm2-c .ph,.jm2-photo .pv,#jm35 .nm .av,#jm7Print .rec73 td.ph img,#jm7Print .p87 .ph,.jm41av,#jm35 .rw .ph .av,#jm96 .r .ph,#jm97 .r .ph,.j101hd .ph,#j109 .rw .ph{border-radius:10px!important}
