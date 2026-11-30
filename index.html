@@ -123,6 +123,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
       <button class="lock-btn lock-btn-primary" onclick="checkActivation()">✅ کھولیں</button>
       <button class="lock-btn lock-btn-trial" id="trialBtn" onclick="startTrial()">🆓 ٹرائل</button>
     </div>
+    <button type="button" class="mdtour-btn" onclick="mdTourOpen()">🎬 ٹیک اے ٹور — ویڈیو دیکھیں</button>
     <button class="lock-btn lock-btn-share" onclick="showSharePanel()">📤 یہ سافٹ ویئر شیئر کریں</button>
     <button class="lock-btn lock-btn-admin" onclick="openAdminGate()">⚙️ کنٹرول پینل</button>
     <div id="lockMsg"></div>
@@ -171,7 +172,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
 <!-- MD2511WE102: پرانا #photoEditModal ہٹا -->
 
 <script>
-/* 🔟 MD3011MO148: نمبر 10 میں سے + رنگ (8–10 سبز، 6–7 پیلا، 1–5 سرخ) کے مددگار، اور «آخری اپڈیٹ» ڈبہ */
+/* 🔟 MD3011MO149: نمبر 10 میں سے + رنگ (8–10 سبز، 6–7 پیلا، 1–5 سرخ) کے مددگار، اور «آخری اپڈیٹ» ڈبہ */
 (function(){
   var C10 = function(n){ return n >= 8 ? '#16a34a' : n >= 6 ? '#eab308' : '#dc2626'; };
   var T10 = function(p){ return Math.max(1, Math.min(10, Math.round((+p || 0) / 10))); };
@@ -185,7 +186,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
         return '<div style="display:flex;align-items:center;gap:8px;margin:3px 0;direction:rtl"><b style="width:44px;font-size:14px">' + k[1] + '</b><span style="flex:1;height:12px;background:#e5e7eb;border-radius:7px;overflow:hidden;direction:ltr;-webkit-print-color-adjust:exact;print-color-adjust:exact"><i style="display:block;height:100%;width:' + (n * 10) + '%;background:' + c + ';-webkit-print-color-adjust:exact;print-color-adjust:exact"></i></span><b style="width:44px;text-align:left;direction:ltr;font-family:Arial,sans-serif;color:' + (v == null ? '#64748b' : c) + '">' + (v == null ? '—' : n + '/10') + '</b></div>'; }).join('') + '</div>'; };
 
   /* ---- آخری اپڈیٹ ---- */
-  var VER = 'MD3011MO148', K = 'md_upd_info', info = null;
+  var VER = 'MD3011MO149', K = 'md_upd_info', info = null;
   try{ info = JSON.parse(localStorage.getItem(K) || 'null'); }catch(e){}
   if(!info || info.v !== VER){ info = { v: VER, t: Date.now(), p: (info && info.v) || '' }; try{ localStorage.setItem(K, JSON.stringify(info)); }catch(e){} }
   window.MD_VER = VER;
@@ -207,6 +208,132 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
   document.addEventListener('DOMContentLoaded', function(){ var h = document.getElementById('mdUpdHome'); if(h) h.innerHTML = mdUpdBox(false); });
 })();
 </script>
+<style id="mdTourCss">
+#mdTour{position:fixed;inset:0;z-index:2147483000;background:linear-gradient(180deg,#064e3b,#022c22);display:none;flex-direction:column;align-items:center;color:#fff;direction:rtl;font-family:'Jameel Noori Nastaleeq',inherit;-webkit-user-select:none;user-select:none;overflow:hidden}
+#mdTour .tt{width:100%;display:flex;align-items:center;justify-content:space-between;padding:calc(8px + env(safe-area-inset-top,0px)) 12px 6px;box-sizing:border-box}
+#mdTour .tt b{font-size:19px;color:#fde68a}
+#mdTour .tt button{background:rgba(255,255,255,.15);border:0;color:#fff;border-radius:20px;padding:6px 12px;font:inherit;font-size:15px}
+#mdTour .st{flex:1;width:100%;display:flex;align-items:center;justify-content:center;min-height:0;padding:0 10px;box-sizing:border-box}
+#mdTour .ph{width:min(300px,78vw);height:min(330px,40vh);background:#f8fafc;color:#111;border-radius:22px;border:5px solid #0f172a;box-shadow:0 8px 28px rgba(0,0,0,.5);overflow:hidden;position:relative;font-size:14px}
+#mdTour .ph .hd{background:#16a34a;color:#fff;padding:7px 10px;font-weight:800;font-size:15px;text-align:center}
+#mdTour .ph .bd{padding:10px;position:relative;height:calc(100% - 34px);box-sizing:border-box;overflow:hidden}
+#mdTour .cap{width:100%;max-width:520px;padding:6px 16px 4px;box-sizing:border-box;text-align:center}
+#mdTour .cap h3{margin:0 0 4px;font-size:22px;color:#fde68a}
+#mdTour .cap p{margin:0;font-size:17px;line-height:2;color:#ecfdf5;min-height:104px}
+#mdTour .ct{width:100%;max-width:520px;padding:4px 14px calc(10px + env(safe-area-inset-bottom,0px));box-sizing:border-box}
+#mdTour .bar{height:10px;background:rgba(255,255,255,.2);border-radius:6px;overflow:hidden;direction:ltr;cursor:pointer}
+#mdTour .bar i{display:block;height:100%;width:0;background:#fbbf24}
+#mdTour .row{display:flex;align-items:center;justify-content:space-between;margin-top:8px;gap:6px}
+#mdTour .row button{background:rgba(255,255,255,.18);border:0;color:#fff;border-radius:50%;width:44px;height:44px;font-size:20px}
+#mdTour .row button.big{background:#f59e0b;width:54px;height:54px;font-size:24px}
+#mdTour .tm{font:700 14px Arial,sans-serif;direction:ltr;color:#d1fae5}
+#mdTour .dts{display:flex;justify-content:center;gap:5px;margin-top:6px;flex-wrap:wrap}
+#mdTour .dts s{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.3);text-decoration:none}
+#mdTour .dts s.on{background:#fbbf24;transform:scale(1.4)}
+@keyframes mdtPop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.12);opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes mdtIn{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+@keyframes mdtTap{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(245,158,11,.7)}50%{transform:scale(1.07);box-shadow:0 0 0 10px rgba(245,158,11,0)}}
+@keyframes mdtFill{from{width:0}to{width:var(--w)}}
+@keyframes mdtFade{0%{opacity:0}12%,30%{opacity:1}42%,100%{opacity:0}}
+#mdTour .a{opacity:0;animation:mdtIn .5s ease forwards}
+#mdTour .pp{opacity:0;animation:mdtPop .5s ease forwards}
+#mdTour .tp{animation:mdtTap 1.1s ease infinite}
+#mdTour .chip{display:inline-block;padding:4px 10px;border-radius:14px;color:#fff;font-weight:800;margin:3px}
+#mdTour .fld{border:1.5px solid #cbd5e1;border-radius:8px;padding:5px 8px;margin:5px 0;background:#fff;font-size:14px}
+#mdTour .fld small{display:block;color:#64748b;font-size:11px}
+#mdTour .cell{display:inline-flex;width:30px;height:28px;border-radius:6px;align-items:center;justify-content:center;font-weight:800;color:#fff;margin:2px;opacity:0;animation:mdtPop .4s ease forwards}
+#mdTour .pb{height:16px;background:#e5e7eb;border-radius:9px;overflow:hidden;direction:ltr;margin:3px 0}
+#mdTour .pb i{display:block;height:100%;width:0;animation:mdtFill 1.6s ease forwards}
+#mdTour .big1{font-size:54px;text-align:center;margin-top:12px}
+#mdTour .fing{position:absolute;font-size:30px;opacity:0;animation:mdtIn .4s ease forwards}
+#mdTourBtn,.mdtour-btn{display:block;margin:8px auto;border:0;border-radius:24px;padding:9px 20px;background:linear-gradient(180deg,#f59e0b,#d97706);color:#fff;font:800 16px 'Jameel Noori Nastaleeq',Arial,sans-serif;box-shadow:0 3px 0 #92400e;cursor:pointer}
+</style>
+<div id="mdTour" class="no-print">
+  <div class="tt"><button onclick="mdTourClose()">✕ بند کریں</button><b>🎬 ٹیک اے ٹور</b><button id="mdtV" onclick="mdTourVoice()">🔇 آواز</button></div>
+  <div class="st"><div class="ph"><div class="hd" id="mdtHd"></div><div class="bd" id="mdtBd"></div></div></div>
+  <div class="cap"><h3 id="mdtH"></h3><p id="mdtP"></p></div>
+  <div class="ct"><div class="bar" id="mdtBar"><i id="mdtFill"></i></div>
+    <div class="row"><button onclick="mdTourStep(-1)">⏮</button><span class="tm" id="mdtTm">0:00 / 2:00</span><button class="big" id="mdtPlay" onclick="mdTourToggle()">⏸</button><span class="tm" id="mdtSc"></span><button onclick="mdTourStep(1)">⏭</button></div>
+    <div class="dts" id="mdtDots"></div></div>
+</div>
+<script>
+/* 🎬 MD3011MO149 (مالک کا حکم): «ٹیک اے ٹور» — لاگ اِن، سائن اپ/کوڈ اور ہوم سے؛ کل دورانیہ 2 منٹ */
+(function(){
+  var cell = function(t, c, d){ return '<span class="cell" style="background:' + c + ';animation-delay:' + d + 's">' + t + '</span>'; };
+  var G = '#16a34a', Y = '#eab308', R = '#dc2626', B = '#2563eb', V = '#7c3aed';
+  var fld = function(l, v, d){ return '<div class="fld a" style="animation-delay:' + d + 's"><small>' + l + '</small>' + v + '</div>'; };
+  var SC = [
+    { d: 8, hd: '🕌 مدرسہ مینجمنٹ سافٹ ویئر', h: 'خوش آمدید!',
+      p: 'یہ ٹور تقریباً دو منٹ کا ہے۔ اس میں سیکھیں گے: نیا داخلہ کیسے کریں، روزانہ حاضری کیسے لگائیں، سبق، سبقی اور منزل کیسے لکھیں، اور رپورٹیں کیسے نکالیں۔',
+      a: function(){ return '<div class="big1 pp">🕌</div><div style="text-align:center;margin-top:10px">' + [['👥 داخلہ', G, .5], ['✅ حاضری', B, 1.1], ['📖 سبق', V, 1.7], ['📊 رپورٹ', '#ea580c', 2.3]].map(function(x){ return '<span class="chip pp" style="background:' + x[1] + ';animation-delay:' + x[2] + 's">' + x[0] + '</span>'; }).join('') + '</div>'; } },
+    { d: 8, hd: '🔐 لاگ اِن', h: 'اپنے نام اور پن سے داخل ہوں',
+      p: 'ایپ کھولیں تو پہلے اپنا نام چنیں، پھر اپنا چار ہندسوں کا پن لگائیں۔ پن کی وجہ سے طلبہ یا کوئی اور آپ کا ریکارڈ نہیں بدل سکتا۔ ہر استاد کو اس کے حصے کا ہی اختیار ملتا ہے۔',
+      a: function(){ var dots = [0, 1, 2, 3].map(function(i){ return '<i class="pp" style="display:inline-block;width:18px;height:18px;border-radius:50%;background:' + G + ';margin:4px;animation-delay:' + (1 + i * .8) + 's"></i>'; }).join('');
+        return '<div style="text-align:center"><div class="fld a" style="font-weight:800">👤 قاری صاحب (استاد)</div><div style="margin:8px 0">' + dots + '</div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px">' + [1, 2, 3, 4, 5, 6, 7, 8, 9].map(function(n){ return '<div style="background:#e2e8f0;border-radius:8px;padding:4px;font:700 15px Arial">' + n + '</div>'; }).join('') + '</div></div><div class="fing" style="left:40%;top:60%;animation-delay:1s">👆</div>'; } },
+    { d: 10, hd: '🏠 ہوم', h: 'نیا داخلہ — پہلا قدم',
+      p: 'ہوم سے «طلبہ — داخلہ و پروفائل» کھولیں۔ وہاں اوپر «➕ نیا داخلہ» کا بٹن ہے۔ اسے دبائیں اور نیا فارم کھل جائے گا۔ پہلے سے داخل طلبہ کو نام یا رول نمبر سے تلاش بھی کر سکتے ہیں۔',
+      a: function(){ return '<div class="fld a" style="background:#f1f5f9">🔍 نام یا رول نمبر سے تلاش</div><div class="fld a tp" style="background:#dcfce7;border-color:' + G + ';font-weight:800;animation-delay:.3s">➕ نیا داخلہ</div>'
+        + ['H1 — محمد احمد', 'H2 — عبداللہ', 'G1 — حسن علی'].map(function(x, i){ return '<div class="fld a" style="animation-delay:' + (1 + i * .5) + 's">👤 ' + x + '</div>'; }).join('') + '<div class="fing" style="left:30%;top:22%;animation-delay:1.6s">👆</div>'; } },
+    { d: 14, hd: '➕ نیا داخلہ', h: 'داخلے کا فارم بھریں',
+      p: 'طالب علم کا مکمل نام، والد کا نام اور والد کا موبائل نمبر لکھیں۔ پھر جماعت اور ذمہ دار استاد چنیں۔ رول نمبر شعبے کے حرف کے ساتھ خود آ جاتا ہے: گردان کا G، حفظ کا H اور ناظرہ کا N۔ آخر میں تعلیمی حیثیت لکھیں، مثلاً حفظ میں کتنے پارے ہو چکے، پھر «محفوظ» دبائیں۔',
+      a: function(){ return fld('طالب علم کا مکمل نام *', 'محمد احمد', .3) + fld('والد کا نام *', 'عبدالرحمٰن', 1.3) + fld('والد کا موبائل *', '<span style="font-family:Arial;direction:ltr;display:inline-block">0300 1234567</span>', 2.3) + fld('جماعت *', 'حفظ کلاس 1', 3.3)
+        + '<div style="margin-top:6px"><span class="chip pp" style="background:' + V + ';animation-delay:4.3s">گردان G</span><span class="chip pp" style="background:' + G + ';animation-delay:4.7s;outline:3px solid #fbbf24">حفظ H</span><span class="chip pp" style="background:' + B + ';animation-delay:5.1s">ناظرہ N</span><span class="chip pp" style="background:#0f172a;animation-delay:6.5s">رول H1</span></div>'
+        + '<div class="chip pp" style="background:' + G + ';animation-delay:8s;display:block;text-align:center">✅ محفوظ کریں</div>'; } },
+    { d: 12, hd: '✅ روزانہ حاضری', h: 'روزانہ حاضری — چھ نشستیں',
+      p: 'مدرسے میں دن کی چھ نشستیں ہیں: فجر سے پہلے، فجر کے بعد، ناشتے کے بعد، ظہر کے بعد، مغرب کے بعد اور عشاء کے بعد۔ حاضری کا صفحہ کھولیں، جماعت چنیں، اور ہر بچے کے آگے ہر نشست کی حاضری لگائیں۔',
+      a: function(){ var names = ['ف', 'ف+', 'ن', 'ظ', 'م', 'ع'], h = '<div style="display:flex;justify-content:flex-start;direction:rtl;font:700 11px inherit;color:#475569;margin-bottom:2px">' + ['فجر سے پہلے', 'فجر کے بعد', 'ناشتا', 'ظہر', 'مغرب', 'عشاء'].map(function(x){ return '<span style="width:34px;text-align:center">' + x + '</span>'; }).join('') + '</div>', k = 0;
+        [['محمد احمد', 'ppppph'], ['عبداللہ', 'pppppp'], ['حسن علی', 'ppaaaa']].forEach(function(r, ri){ h += '<div class="a" style="animation-delay:' + (ri * .3) + 's;font-weight:800;font-size:13px;margin-top:4px">' + r[0] + '</div><div style="direction:rtl">';
+          r[1].split('').forEach(function(c){ h += cell(c === 'p' ? 'ح' : c === 'h' ? '½' : 'غ', c === 'p' ? G : c === 'h' ? Y : R, 1 + (k++) * .35); }); h += '</div>'; }); return h; } },
+    { d: 10, hd: '👆 ایک ٹچ', h: 'ایک ٹچ — حاضر، آدھی، غیر حاضر',
+      p: 'خانے پر ایک بار دبائیں تو «ح» یعنی حاضر لگتا ہے۔ دوبارہ دبائیں تو «½» یعنی آدھی، اور پھر «غ» یعنی غیر حاضر۔ اگر بچہ پورے دن نہیں آیا تو «⛔ مکمل غیر حاضر» یا «🏠 مکمل رخصت» دبائیں۔ آج کی ساری نشستیں ایک ہی ٹچ میں لگ جاتی ہیں۔',
+      a: function(){ var big = function(t, c, a){ return '<span class="cell" style="position:absolute;left:calc(50% - 32px);top:30px;width:64px;height:60px;font-size:30px;background:' + c + ';opacity:0;animation:mdtFade 6s linear infinite;animation-delay:' + a + 's;border-radius:14px">' + t + '</span>'; };
+        return '<div style="position:relative;height:100px">' + big('ح', G, 0) + big('½', Y, 2) + big('غ', R, 4) + '</div><div class="chip pp tp" style="background:' + R + ';display:block;text-align:center;animation-delay:.5s">⛔ مکمل غیر حاضر</div><div class="chip pp tp" style="background:' + B + ';display:block;text-align:center;animation-delay:1s">🏠 مکمل رخصت</div>'; } },
+    { d: 12, hd: '📖 روزانہ اندراج', h: 'سبق لکھنا',
+      p: 'روزانہ اندراج میں بچے کو چنیں اور «سبق» کھولیں۔ پارہ اور لائنوں کی تعداد لکھیں، اور سنانے کی کیفیت چنیں۔ اگر بچے نے غلطی کی ہو تو غلطی گنیں، اور رک کر دہرائے تو اٹکن گنیں۔ اٹکن آدھی غلطی کے برابر ہے۔ پھر محفوظ کر دیں۔',
+      a: function(){ return fld('📖 سبق — پارہ', 'پارہ 29 — سورۃ الملک', .3) + fld('لائنیں', '<b style="font:800 18px Arial">7</b>', 1.2)
+        + '<div class="a" style="animation-delay:2.2s;display:flex;gap:8px;justify-content:center;margin:6px 0"><span class="chip" style="background:' + R + '">غلطی 1</span><span class="chip" style="background:' + Y + '">اٹکن 2</span></div>'
+        + '<div class="chip pp" style="background:' + G + ';display:block;text-align:center;animation-delay:4s">✅ محفوظ</div>'; } },
+    { d: 8, hd: '🔁 سبقی اور 📚 منزل', h: 'سبقی اور منزل',
+      p: 'سبقی میں پچھلے دنوں کا یاد کیا ہوا دہرایا جاتا ہے، اور منزل میں پورا پرانا حفظ۔ ان کا اندراج بھی اسی طرح ہوتا ہے، اور ہر ایک الگ محفوظ ہوتا ہے۔ جو نہ سنائے اس کے آگے «نہیں سنایا» رہتا ہے۔',
+      a: function(){ var c = function(t, col, d, ok){ return '<div class="fld pp" style="animation-delay:' + d + 's;border:2px solid ' + col + ';font-weight:800;color:' + col + '">' + (ok ? '✓ ' : '✗ ') + t + '</div>'; };
+        return c('سبق', G, .3, 1) + c('سبقی', B, 1.3, 1) + c('منزل', V, 2.3, 1) + '<div class="fld pp" style="animation-delay:3.3s;color:#64748b">✗ منزل — نہیں سنایا</div>'; } },
+    { d: 10, hd: '🎨 کارکردگی', h: 'نمبر اور رنگ — دس میں سے',
+      p: 'ہر بچے کے سبق، سبقی اور منزل کو دس میں سے نمبر ملتا ہے۔ اگر نمبر ایک سے پانچ تک ہو تو پٹی سرخ ہوتی ہے، چھ اور سات پر پیلی، اور آٹھ سے دس تک سبز۔ ایک نظر میں معلوم ہو جاتا ہے کون سا بچہ کس چیز میں کمزور ہے۔',
+      a: function(){ var b = function(l, n, c, d){ var v = '<div class="a" style="animation-delay:' + d + 's;display:flex;align-items:center;gap:6px;margin:10px 0"><b style="width:40px">' + l + '</b><div class="pb" style="flex:1"><i style="--w:' + n * 10 + '%;background:' + c + ';animation-delay:' + (d + .3) + 's"></i></div><b style="width:36px;direction:ltr;color:' + c + ';font-family:Arial">' + n + '/10</b></div>'; return v; };
+        return b('سبق', 4, R, .2) + b('سبقی', 7, Y, 1.2) + b('منزل', 9, G, 2.2) + '<div class="a" style="animation-delay:3.4s;text-align:center;font-size:12px"><span class="chip" style="background:' + R + '">1–5</span><span class="chip" style="background:' + Y + '">6–7</span><span class="chip" style="background:' + G + '">8–10</span></div>'; } },
+    { d: 10, hd: '📄 رپورٹیں', h: 'رپورٹیں اور پرنٹ',
+      p: 'کارکردگی رپورٹ ایک دن، ہفتے یا مہینے کی بنتی ہے۔ ایک بچے کا کارڈ بھی نکلتا ہے اور پوری جماعت کی فہرست بھی۔ اس میں حاضری، سبق، سبقی، منزل، غلطیاں اور اٹکن سب ہوتے ہیں۔ رپورٹ پرنٹ کریں یا والدین کو بھیجیں۔',
+      a: function(){ return '<div class="fld a" style="background:#fff;border:2px solid #cbd5e1;padding:8px"><b>📊 کارکردگی رپورٹ — محمد احمد</b><div style="margin-top:6px">🕌 حاضری <b style="color:' + G + '">92%</b></div><div>📖 سبق <b style="color:' + G + '">9/10</b> · 🔁 سبقی <b style="color:' + Y + '">7/10</b> · 📚 منزل <b style="color:' + R + '">4/10</b></div></div><div style="text-align:center;margin-top:10px"><span class="chip pp tp" style="background:#0f172a;animation-delay:1.2s">🖨️ پرنٹ</span><span class="chip pp tp" style="background:#25d366;animation-delay:1.7s">📤 بھیجیں</span></div>'; } },
+    { d: 8, hd: '🧰 مزید سہولتیں', h: 'امتحان، فیس اور اعلانات',
+      p: 'اسی ایپ میں امتحانات کے نمبر اور نتیجہ، فیس اور حساب، اور اعلانات بھی ہیں۔ ختم قرآن کا تخمینہ بھی دیکھا جا سکتا ہے کہ بچہ کتنے عرصے میں مکمل کرے گا۔ سب کچھ ایک ہی جگہ ہے۔',
+      a: function(){ return [['🎓 امتحانات', B], ['💰 فیس اور حساب', G], ['📢 اعلانات', '#ea580c'], ['🕋 ختم قرآن کا تخمینہ', V]].map(function(x, i){ return '<div class="fld pp" style="animation-delay:' + (.3 + i * .8) + 's;border:2px solid ' + x[1] + ';font-weight:800;color:' + x[1] + '">' + x[0] + '</div>'; }).join(''); } },
+    { d: 8, hd: '☁️ حفاظت اور مدد', h: 'بیک اپ، ہیلپ ڈیسک اور اپڈیٹ',
+      p: 'ریکارڈ کا بیک اپ لے کر محفوظ رکھیں، یا کسی دوسرے موبائل پر بھیج دیں۔ کوئی مسئلہ ہو تو ہیلپ ڈیسک کے بٹن سے ہمیں بتائیں۔ لاگ اِن اور ہوم پر «آخری بار ایپ کب اپڈیٹ ہوئی» کا ڈبہ بتاتا ہے کہ نیا ورژن لگ چکا ہے یا نہیں۔',
+      a: function(){ return '<div class="fld pp" style="animation-delay:.3s;font-weight:800">☁️ بیک اپ — ریکارڈ بھیجیں / وصول کریں</div><div class="fld pp" style="animation-delay:1.3s;font-weight:800">🆘 ہیلپ ڈیسک — ہم سے سوال پوچھیں</div><div class="fld pp" style="animation-delay:2.3s;border:2px solid ' + G + ';text-align:center">🔄 آخری اپڈیٹ<br><b style="font-family:Arial;color:#065f46">' + (window.MD_VER || '') + '</b></div>'; } },
+    { d: 4, hd: '🎉 مبارک ہو', h: 'اب آپ تیار ہیں',
+      p: 'اب آپ نیا داخلہ، روزانہ حاضری، سبق اور رپورٹ سب کچھ کر سکتے ہیں۔ یہ ٹور کسی بھی وقت لاگ اِن یا ہوم کے بٹن سے دوبارہ دیکھ سکتے ہیں۔',
+      a: function(){ return '<div class="big1 pp">🎉</div><div class="chip pp" style="background:' + G + ';display:block;text-align:center;margin-top:14px;animation-delay:.8s">✅ شروع کریں</div>'; } }
+  ];
+  var TOTAL = SC.reduce(function(a, s){ return a + s.d; }, 0), ST = [], acc = 0;
+  SC.forEach(function(s){ ST.push(acc); acc += s.d; });
+  var el = 0, cur = -1, play = true, tm = 0, voice = false, last = 0;
+  var $ = function(i){ return document.getElementById(i); };
+  var fmt = function(s){ s = Math.floor(s); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); };
+  function say(t){ try{ speechSynthesis.cancel(); if(!voice) return; var u = new SpeechSynthesisUtterance(t); u.lang = 'ur-PK'; u.rate = .92; speechSynthesis.speak(u); }catch(e){} }
+  function scene(i){ if(i === cur) return; cur = i; var s = SC[i]; $('mdtHd').textContent = s.hd; $('mdtBd').innerHTML = s.a(); $('mdtH').textContent = s.h; $('mdtP').textContent = s.p; $('mdtSc').textContent = (i + 1) + ' / ' + SC.length;
+    $('mdtDots').innerHTML = SC.map(function(_, k){ return '<s class="' + (k === i ? 'on' : '') + '"></s>'; }).join(''); say(s.h + '۔ ' + s.p); }
+  function idx(){ for(var i = SC.length - 1; i >= 0; i--) if(el >= ST[i]) return i; return 0; }
+  function paint(){ if(el >= TOTAL){ el = TOTAL; play = false; $('mdtPlay').textContent = '🔁'; } scene(idx()); $('mdtFill').style.width = (el / TOTAL * 100) + '%'; $('mdtTm').textContent = fmt(el) + ' / ' + fmt(TOTAL); }
+  function loop(){ var n = Date.now(); if(play){ el += (n - last) / 1000; paint(); } last = n; }
+  window.mdTourOpen = function(){ $('mdTour').style.display = 'flex'; el = 0; cur = -1; play = true; $('mdtPlay').textContent = '⏸'; last = Date.now(); paint(); clearInterval(tm); tm = setInterval(loop, 100); };
+  window.mdTourClose = function(){ clearInterval(tm); $('mdTour').style.display = 'none'; try{ speechSynthesis.cancel(); }catch(e){} };
+  window.mdTourToggle = function(){ if(el >= TOTAL){ el = 0; cur = -1; } play = !play; last = Date.now(); $('mdtPlay').textContent = play ? '⏸' : '▶️'; if(!play){ try{ speechSynthesis.cancel(); }catch(e){} } else paint(); };
+  window.mdTourStep = function(d){ var i = Math.max(0, Math.min(SC.length - 1, idx() + d)); el = ST[i]; cur = -1; if(!play && el < TOTAL){ play = true; $('mdtPlay').textContent = '⏸'; } last = Date.now(); paint(); };
+  window.mdTourVoice = function(){ voice = !voice; $('mdtV').textContent = voice ? '🔊 آواز' : '🔇 آواز'; if(voice){ var ok = false; try{ ok = speechSynthesis.getVoices().some(function(v){ return /^ur/i.test(v.lang); }); }catch(e){} if(!ok) alert('اس موبائل میں اردو آواز نہیں ملی۔ تحریر کے ساتھ ٹور دیکھیں۔'); cur = -1; paint(); } else { try{ speechSynthesis.cancel(); }catch(e){} } };
+  document.addEventListener('click', function(e){ var b = e.target.closest && e.target.closest('#mdtBar'); if(!b) return; var r = b.getBoundingClientRect(); el = Math.max(0, Math.min(TOTAL - .1, (e.clientX - r.left) / r.width * TOTAL)); cur = -1; last = Date.now(); paint(); });
+  window.mdTourBtn = function(){ return '<button type="button" class="mdtour-btn" onclick="mdTourOpen()">🎬 ٹیک اے ٹور — ویڈیو دیکھیں</button>'; };
+})();
+</script>
 <!-- ========== MAIN APP ========== -->
 <div id="homeScreen" style="display: none;">
   <button class="no-print" onclick="logout()" title="لاگ آؤٹ — لاگ ان صفحہ دیکھیں" style="position:fixed;top:10px;left:10px;z-index:5000;width:36px;height:36px;border-radius:50%;border:2px solid rgba(255,255,255,.5);background:rgba(0,0,0,.3);color:#fff;font-size:16px;display:flex;align-items:center;justify-content:center;cursor:pointer;">🚪</button>
@@ -215,8 +342,9 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
       <img src="logo.png" alt="Madrasah Logo" class="home-logo" onerror="this.style.display='none'">
     </div>
     <div class="home-title" id="homeMadrasaName"></div>
-    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD3011MO148</div>
+    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD3011MO149</div>
     <div id="mdUpdHome"></div>
+    <button type="button" class="mdtour-btn" onclick="mdTourOpen()">🎬 ٹیک اے ٹور — ویڈیو دیکھیں</button>
     <div id="tfWidgetHome" style="display:flex;justify-content:center;margin:8px 0 6px;"></div>
     <div class="home-btns">
       <button class="home-btn home-btn-exam" onclick="openExam()">🎓 امتحانی سافٹ ویئر</button>
@@ -2220,14 +2348,14 @@ async function mdDevSavePass(){
     if(!pick){
       el.innerHTML = '<div class="bx"><div class="jma-ttl">' + E((document.getElementById('homeMadrasaName') || {}).textContent || 'جامعہ') + '</div><div class="jma-sub">اپنا نام دبائیں</div>'
         + '<div class="jma-users">' + us.map(function(u){ return '<button class="jma-u" data-u="' + E(u.id) + '">' + E(u.name) + '<small>' + ROLES[u.role] + '</small></button>'; }).join('') + '</div>'
-        + '<button class="jma-link" data-a="forgot">منتظم کا پن بھول گئے؟</button>' + (window.mdUpdBox ? mdUpdBox(true) : '') + '</div>';
+        + '<button class="jma-link" data-a="forgot">منتظم کا پن بھول گئے؟</button>' + (window.mdTourBtn ? mdTourBtn() : '') + (window.mdUpdBox ? mdUpdBox(true) : '') + '</div>';
       return;
     }
     var u = us.find(function(x){ return x.id === pick; }); if(!u){ pick = null; return loginShow(); }
     el.innerHTML = '<div class="bx"><div class="jma-ttl">' + E(u.name) + '</div><div class="jma-sub">' + ROLES[u.role] + ' — اپنا 4 ہندسی پن لگائیں</div>'
       + '<div class="jma-pinbox"><div class="jma-dots">' + [0, 1, 2, 3].map(function(i){ return '<i data-d="' + i + '"></i>'; }).join('') + '</div><div class="jma-err" id="jmaErr"></div>'
       + '<div class="jma-pad">' + [1, 2, 3, 4, 5, 6, 7, 8, 9].map(function(n){ return '<button data-k="' + n + '">' + n + '</button>'; }).join('') + '<button class="k" data-k="b">⌫</button><button data-k="0">0</button><button class="k" data-k="x">↩</button></div>'
-      + '<button class="jma-link" data-a="back">دوسرا نام چنیں</button></div>' + (window.mdUpdBox ? mdUpdBox(true) : '') + '</div>';
+      + '<button class="jma-link" data-a="back">دوسرا نام چنیں</button></div>' + (window.mdTourBtn ? mdTourBtn() : '') + (window.mdUpdBox ? mdUpdBox(true) : '') + '</div>';
     paintDots();
   }
   function paintDots(){ var d = document.querySelectorAll('#jmaLogin .jma-dots i'); for(var i = 0; i < d.length; i++) d[i].className = i < pin.length ? 'on' : ''; }
@@ -5132,7 +5260,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
   }, true);
 })();
 </script>
-<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD3011MO148" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
+<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD3011MO149" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
 <script>
 /* 🔐 PBT-DEVHUB (مالک کا حکم، 16 نومبر 2026): ہیلپ ڈیسک «🔐 سب ڈویلپر پینل» سے سیدھا یہاں کا ڈویلپر پینل (`?devpanel=1`)
    + ایک مشترکہ پاس ورڈ: ہیلپ ڈیسک اسی ویب سائٹ پر `pbt_devpass_v1` = SHA-256('PBTDEV|' + پاس ورڈ) رکھتا ہے — یہ پینل اسے بھی مانتا ہے (`pbtHubPwOk`)۔ */
@@ -5615,7 +5743,7 @@ body.jm7v #jm7Print.ls .pg{width:285mm;min-height:198mm}
       k[x[0]] = { n: L.length, days: Object.keys(dd).length, lines: lines, ruku: ruku, pao: pao }; });
     var at = EN.reduce(function(a, e){ return a + (e.kind !== 'sabaq' ? (e.atkan || 0) : 0); }, 0), mi = EN.reduce(function(a, e){ return a + (e.mist || 0); }, 0);
     var sc = EN.map(score).filter(function(v){ return v != null; }), n = c.p + c.h + c.a;
-    var scK = {}; ['sabaq', 'sabqi', 'manzil'].forEach(function(kk){ var v = EN.filter(function(e){ return e.kind === kk; }).map(score).filter(function(z){ return z != null; }); scK[kk] = v.length ? Math.round(v.reduce(function(a, b){ return a + b; }, 0) / v.length) : null; });   /* MD3011MO148 */
+    var scK = {}; ['sabaq', 'sabqi', 'manzil'].forEach(function(kk){ var v = EN.filter(function(e){ return e.kind === kk; }).map(score).filter(function(z){ return z != null; }); scK[kk] = v.length ? Math.round(v.reduce(function(a, b){ return a + b; }, 0) / v.length) : null; });   /* MD3011MO149 */
     return { c: c, n: n, pct: n ? Math.round((c.p + c.h * 0.5) * 100 / n) : null, abDays: abDays, k: k, scK: scK, atkan: at, mist: mi, sc: sc.length ? Math.round(sc.reduce(function(a, b){ return a + b; }, 0) / sc.length) : null, scN: sc.length, days: Object.keys(days).length };
   }
   function qty(o){ var p = []; if(o.lines) p.push(o.lines + ' لائن'); if(o.ruku) p.push(o.ruku + ' رکوع'); if(o.pao) p.push(o.pao + ' پاؤ'); return '<span class="n">' + o.days + '</span> دن' + (p.length ? '<span class="k sm">' + p.join('، ') + '</span>' : ''); }
@@ -6631,7 +6759,7 @@ body.jm7v #jm51nav{display:none!important}
       + '<button type="button" class="lk" data-a="forgot">پن بھول گئے؟ — تاریخ پیدائش سے نیا پن</button>'
       + '<button type="button" class="ask72" data-a="ask">💬 ہم سے سوال پوچھیں</button>'
       + '<button type="button" class="ask72 sh74" data-a="share">📲 ایپ شیئر کریں</button>'
-      + '<div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD3011MO148') + '</bdi>' + (window.mdPkgShort && mdPkgShort() ? ' · ' + esc(mdPkgShort()) : '') + '</div>' + (window.mdUpdBox ? mdUpdBox(true) : '')   /* MD2511WE098 (مالک کا حکم): تالے کے صفحے پر ورژن نمبر */
+      + '<div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD3011MO149') + '</bdi>' + (window.mdPkgShort && mdPkgShort() ? ' · ' + esc(mdPkgShort()) : '') + '</div>' + (window.mdTourBtn ? mdTourBtn() : '') + (window.mdUpdBox ? mdUpdBox(true) : '')   /* MD2511WE098 (مالک کا حکم): تالے کے صفحے پر ورژن نمبر */
       + '</div>' + artBot();
   }
   function bioArea(){
@@ -7425,7 +7553,7 @@ details.jm94x>.in{padding:0 8px 8px}
 })();
 </script>
 <script id="jma053">
-window.MD_NOTE = { v: 'MD3011MO148', n: '📊 سبق / سبقی / منزل کی ہر رپورٹ میں نمبر 10 میں سے اور رنگ (8–10 سبز، 6–7 پیلا، 1–5 سرخ)۔ · 🔄 لاگ اِن، ہوم اور کوڈ والے صفحے پر «آخری بار ایپ کب اپڈیٹ ہوئی» — تاریخ، وقت، ورژن اور کتنی دیر پہلے۔ · ✅ پورا دن غیر حاضر / رخصت: دو بار تصدیق، بٹن پر تعداد، تعداد دبانے سے فہرست + «↩ واپس حاضر»۔ · 🌫️ حاضری میں «⛔ مکمل غیر حاضر» اور «🏠 مکمل رخصت» — ایک ٹچ میں آج کی سب نشستیں، بچہ دھواں بن کر آج کی قطار سے غائب، کل خود واپس؛ «↩ واپس» سے ہٹائیں' };
+window.MD_NOTE = { v: 'MD3011MO149', n: '🎬 «ٹیک اے ٹور» — 2 منٹ کا رہنما ٹور: نیا داخلہ، روزانہ حاضری، سبق/سبقی/منزل، رپورٹیں؛ لاگ اِن، سائن اپ اور ہوم پر بٹن۔ · 📊 سبق / سبقی / منزل کی ہر رپورٹ میں نمبر 10 میں سے اور رنگ (8–10 سبز، 6–7 پیلا، 1–5 سرخ)۔ · 🔄 لاگ اِن، ہوم اور کوڈ والے صفحے پر «آخری بار ایپ کب اپڈیٹ ہوئی» — تاریخ، وقت، ورژن اور کتنی دیر پہلے۔ · ✅ پورا دن غیر حاضر / رخصت: دو بار تصدیق، بٹن پر تعداد، تعداد دبانے سے فہرست + «↩ واپس حاضر»۔ · 🌫️ حاضری میں «⛔ مکمل غیر حاضر» اور «🏠 مکمل رخصت» — ایک ٹچ میں آج کی سب نشستیں، بچہ دھواں بن کر آج کی قطار سے غائب، کل خود واپس؛ «↩ واپس» سے ہٹائیں' };
 /* MD2411TU081 (مالک کا حکم — «کروم کا ڈیٹا اڑنے سے ایپ کا ڈیٹا کیوں اڑتا ہے»): براؤزر سے پکی جگہ (persist) — فون کی جگہ کم ہونے پر خودکار صفائی سے محفوظ؛ صارف خود «Clear data» کرے تو صرف ڈرائیو بیک اپ */
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(function(ok){ if(!ok) navigator.storage.persist(); }); } catch (e) {}
 (function(){
