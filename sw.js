@@ -1,5 +1,5 @@
 // جامعہ امتحانی سافٹ ویئر — سروس ورکر (آف لائن سپورٹ)
-const CACHE_NAME = 'jamia-hifz-cache-MD0112TU153';
+const CACHE_NAME = 'jamia-hifz-cache-MD0112TU154';
 const CORE_ASSETS = [
   './index.html',
   './poster.js',

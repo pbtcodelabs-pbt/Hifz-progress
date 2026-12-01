@@ -61,6 +61,14 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
 #jmaDash .x62 .r129 button{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:46px;border:2px solid #fff;border-radius:14px;background:linear-gradient(180deg,#f1f5f9,#dbe3ec);color:#0f172a;box-shadow:0 3px 8px rgba(15,23,42,.14);font:400 clamp(19px,5.4vw,23px)/1 'Jameel Noori Nastaleeq Kasheeda',var(--nastaliq),serif;cursor:pointer}
 #jmaDash .x62 .r129 i{width:24px;height:24px;display:block;flex:none;color:#475569}#jmaDash .x62 .r129 i svg{width:100%;height:100%}
 #jmaDash .x62 .r129 span{padding-top:5px}
+#jmaDash .x62 .a154{display:grid;gap:10px;margin:12px 3% 0}
+#jmaDash .x62 .a154 button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:88px;padding:8px 6px;border:2px solid #fff;border-radius:16px;color:#fff;box-shadow:0 3px 10px rgba(15,23,42,.2);font:400 clamp(17px,4.9vw,21px)/1.55 'Jameel Noori Nastaleeq Kasheeda',var(--nastaliq),serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#jmaDash .x62 .a154 .s{background:linear-gradient(135deg,#16a34a,#166534)}
+#jmaDash .x62 .a154 .c{background:linear-gradient(135deg,#d97706,#b45309)}
+#jmaDash .x62 .a154 i{width:32px;height:32px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+#jmaDash .x62 .a154 .s i{color:#166534}#jmaDash .x62 .a154 .c i{color:#b45309}
+#jmaDash .x62 .a154 i svg{width:20px;height:20px}
+#jmaDash .x62 .a154 span{text-align:center;padding-top:3px}
 #jmaDash .x62 .bk62{margin:8px auto 0!important;padding:1px 12px!important;font-size:13px!important;line-height:1.7!important;border-radius:999px!important}
 #jmaDash .x62 #jmtBtn{margin-top:6px!important}
 #jmaDash .x62 .v62{margin:6px 0 4px!important}
@@ -188,7 +196,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
         return '<div style="display:flex;align-items:center;gap:8px;margin:3px 0;direction:rtl"><b style="width:44px;font-size:14px">' + k[1] + '</b><span style="flex:1;height:12px;background:#e5e7eb;border-radius:7px;overflow:hidden;direction:ltr;-webkit-print-color-adjust:exact;print-color-adjust:exact"><i style="display:block;height:100%;width:' + (n * 10) + '%;background:' + c + ';-webkit-print-color-adjust:exact;print-color-adjust:exact"></i></span><b style="width:44px;text-align:left;direction:ltr;font-family:Arial,sans-serif;color:' + (v == null ? '#64748b' : c) + '">' + (v == null ? '—' : n + '/10') + '</b></div>'; }).join('') + '</div>'; };
 
   /* ---- آخری اپڈیٹ ---- */
-  var VER = 'MD0112TU153', K = 'md_upd_info', info = null;
+  var VER = 'MD0112TU154', K = 'md_upd_info', info = null;
   try{ info = JSON.parse(localStorage.getItem(K) || 'null'); }catch(e){}
   if(!info || info.v !== VER){ info = { v: VER, t: Date.now(), p: (info && info.v) || '' }; try{ localStorage.setItem(K, JSON.stringify(info)); }catch(e){} }
   window.MD_VER = VER;
@@ -280,8 +288,8 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
       a: function(){ var dots = [0, 1, 2, 3].map(function(i){ return '<i class="pp" style="display:inline-block;width:18px;height:18px;border-radius:50%;background:' + G + ';margin:4px;animation-delay:' + (1 + i * .8) + 's"></i>'; }).join('');
         return '<div style="text-align:center"><div class="fld a" style="font-weight:800">👤 قاری صاحب (استاد)</div><div style="margin:8px 0">' + dots + '</div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px">' + [1, 2, 3, 4, 5, 6, 7, 8, 9].map(function(n){ return '<div style="background:#e2e8f0;border-radius:8px;padding:4px;font:700 15px Arial">' + n + '</div>'; }).join('') + '</div></div><div class="fing" style="left:40%;top:60%;animation-delay:1s">👆</div>'; } },
     { d: 10, hd: '🏠 ہوم', h: 'نیا داخلہ — پہلا قدم',
-      p: 'ہوم سے «طلبہ — داخلہ و پروفائل» کھولیں۔ وہاں اوپر «➕ نیا داخلہ» کا بٹن ہے۔ اسے دبائیں اور نیا فارم کھل جائے گا۔ پہلے سے داخل طلبہ کو نام یا رول نمبر سے تلاش بھی کر سکتے ہیں۔',
-      a: function(){ return '<div class="fld a" style="background:#f1f5f9">🔍 نام یا رول نمبر سے تلاش</div><div class="fld a tp" style="background:#dcfce7;border-color:' + G + ';font-weight:800;animation-delay:.3s">➕ نیا داخلہ</div>'
+      p: 'ہوم پر سبز بٹن «➕ نیا طالب علم شامل کریں» دبائیں — نیا فارم سیدھا کھل جائے گا۔ پہلے سے داخل طلبہ کو «طلبہ پروفائل» میں نام یا رول نمبر سے تلاش بھی کر سکتے ہیں۔',
+      a: function(){ return '<div class="fld a" style="background:#f1f5f9">🔍 نام یا رول نمبر سے تلاش</div><div class="fld a tp" style="background:#dcfce7;border-color:' + G + ';font-weight:800;animation-delay:.3s">➕ نیا طالب علم شامل کریں</div>'
         + ['H1 — محمد احمد', 'H2 — عبداللہ', 'G1 — حسن علی'].map(function(x, i){ return '<div class="fld a" style="animation-delay:' + (1 + i * .5) + 's">👤 ' + x + '</div>'; }).join('') + '<div class="fing" style="left:30%;top:22%;animation-delay:1.6s">👆</div>'; } },
     { d: 14, hd: '➕ نیا داخلہ', h: 'داخلے کا فارم بھریں',
       p: 'طالب علم کا مکمل نام، والد کا نام اور والد کا موبائل نمبر لکھیں۔ پھر جماعت اور ذمہ دار استاد چنیں۔ رول نمبر شعبے کے حرف کے ساتھ خود آ جاتا ہے: گردان کا G، حفظ کا H اور ناظرہ کا N۔ آخر میں تعلیمی حیثیت لکھیں، مثلاً حفظ میں کتنے پارے ہو چکے، پھر «محفوظ» دبائیں۔',
@@ -351,7 +359,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
       <img src="logo.png" alt="Madrasah Logo" class="home-logo" onerror="this.style.display='none'">
     </div>
     <div class="home-title" id="homeMadrasaName"></div>
-    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD0112TU153</div>
+    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD0112TU154</div>
     <div id="mdUpdHome"></div>
     <button type="button" class="mdtour-btn" onclick="mdTourOpen()">🎬 ٹیک اے ٹور — ویڈیو دیکھیں</button>
     <div id="tfWidgetHome" style="display:flex;justify-content:center;margin:8px 0 6px;"></div>
@@ -2745,6 +2753,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
     else { c = { id: 'MC' + t.toString(36), name: nm, incharge: tc.trim(), created: t, upd: t, dev: devId() }; MC.push(c); }
     if(!saveCls()) return; try{ jmaAudit(id ? 'جماعت بدلی' : 'نئی جماعت (نیا نظام)', '', nm, tc); }catch(e){}
     curCls = c.id; stuDraw();
+    try{ var S0 = $('jmaStu'); if(!(S0 && S0.style.display === 'block') && window.jmaToast) jmaToast('✅ جماعت «' + nm + '» بن گئی'); }catch(e){}
   }
   function stuDraw(){
     var el = $('jmaStu'), allowed = cls().filter(function(c){ return okCls(c.id); });
@@ -2763,7 +2772,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
       + '<div style="font-size:14px;color:#475569;margin:6px 2px 0">کل: <span class="jm2-n">' + stuOf(curCls).filter(jmaCatOk).length + '</span> طلبہ' + (qq ? ' · ملے: <span class="jm2-n">' + list.length + '</span>' : '') + '</div>'
       + (window.jmaLegend || '')
       + (list.length ? '<div class="jm2-grid">' + list.map(function(s){ var cb = window.jmaCardBits ? jmaCardBits(s.sid) : { cls: '', html: '' }; if(window.jmaKhatmTag) cb = { cls: cb.cls, html: cb.html + jmaKhatmTag(s) }; return '<div class="jm2-c' + cb.cls + '" data-p="' + E(s.sid) + '">' + (canAdmin() ? '<button type="button" class="jm2-cdel" data-a="cdel" data-sid="' + E(s.sid) + '" title="طالب علم حذف کریں">🗑</button>' : '') + '<span class="rl">' + (s.roll ? E(jmaRL(s)) : '—') + '</span><div class="ph" style="' + photoBg(s.photo) + '">' + (s.photo ? '' : '👤') + '</div><div class="tx"><div class="nm">' + E(s.n) + '</div><div class="fa">' + (s.w ? 'ولد ' + E(s.w) : '&nbsp;') + '</div>' + cb.html + '</div></div>'; }).join('') + '</div>'
-        : '<div class="jm2-empty">' + (qq ? 'کوئی طالب علم نہیں ملا' : 'اس جماعت میں ابھی کوئی طالب علم نہیں — «➕ نیا داخلہ» دبائیں') + '</div>')
+        : '<div class="jm2-empty">' + (qq ? 'کوئی طالب علم نہیں ملا' : 'اس جماعت میں ابھی کوئی طالب علم نہیں — ہوم پر «➕ نیا طالب علم شامل کریں» دبائیں') + '</div>')
       + goneBox(curCls)
       + '</div>';
     var i = $('jm2Q'); if(i){ i.oninput = function(){ q = i.value; var pos = i.selectionStart; stuDraw(); var j = $('jm2Q'); j.focus(); try{ j.setSelectionRange(pos, pos); }catch(e){} }; }
@@ -2774,6 +2783,25 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
   function blank(){ var c = curCls || (MC[0] || {}).id || ''; return { sid: '', n: '', w: '', grd: '', mob: '', rel: 'والد', admDate: today(), gender: 'طالب', photo: '', classId: c, roll: String(nextRoll(c, '', 'h')), tId: '', tName: '', status: 'حفظ جاری', bParas: {}, bPao: {}, surahs: '', nazra: '', qaida: '', notes: '', addr: '' }; }
   function teachers(){ var t = []; try{ (JSON.parse(localStorage.getItem('jamia_users_v1') || '[]') || []).forEach(function(u){ if(u && !u.off && u.role === 'teacher') t.push({ id: u.id, name: u.name }); }); }catch(e){}
     cls().forEach(function(c){ if(c.incharge && !t.some(function(x){ return x.name === c.incharge; })) t.push({ id: '', name: c.incharge }); }); return t; }
+  /* MD0112TU154 (ہیلپ ڈیسک #517، عبدالحفیظ): ہوم پر دو بٹن — «➕ نیا طالب علم شامل کریں» (سیدھا بنیادی پروفائل / داخلہ فارم) اور «➕ نئی جماعت شامل کریں» */
+  window.jmaHomeAddStu = function(){
+    window.jmaCatCur = null;
+    var allowed = cls().filter(function(c){ return okCls(c.id); });
+    if(!allowed.length){
+      if(canAdmin()){ alert('پہلے ایک جماعت بنائیں — پھر اس میں طالب علم شامل ہو سکے گا'); clsForm(); }
+      else alert('آپ کے لیے کوئی جماعت مقرر نہیں — منتظم سے رابطہ کریں');
+      return;
+    }
+    if(!curCls || !allowed.some(function(c){ return c.id === curCls; })) curCls = allowed[0].id;
+    jmaAdmOpen();
+  };
+  window.jmaHomeAddCls = function(){ clsForm(); };
+  (function(){   /* داخلہ / پروفائل بند ہوں تو ہوم کی گنتی خود تازہ */
+    function watch(id){ var el = $(id); if(!el){ setTimeout(function(){ watch(id); }, 500); return; }
+      new MutationObserver(function(){ if(el.style.display !== 'none') return; var D = $('jmaDash'), S = $('jmaStu');
+        if(D && D.style.display === 'block' && !(S && S.style.display === 'block') && window.jmaDashOpen){ var y = D.scrollTop; try{ jmaDashOpen(); }catch(e){} D.scrollTop = y; } }).observe(el, { attributes: true, attributeFilter: ['style'] }); }
+    ['jmaAdm', 'jmaPro'].forEach(watch);
+  })();
   window.jmaAdmOpen = function(sid){
     var s = sid ? bySid(sid) : null;
     if(sid && !s){ alert('طالب علم نہیں ملا'); return; }
@@ -4543,6 +4571,8 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
       else if(d === 'att') pickClass(function(id){ jmaAttOpen(id); });
       else if(d === 'exm') pickClass(function(id){ jmaExmOpen(id); });
       else if(d === 'rep') pickClass(function(id){ if(window.jmaRepMenu) jmaRepMenu(id); });
+      else if(d === 'addstu'){ if(window.jmaHomeAddStu) jmaHomeAddStu(); }
+      else if(d === 'addcls'){ if(window.jmaHomeAddCls) jmaHomeAddCls(); }
       else if(d === 'fee') jmaFeeOpen();
       else if(d === 'ann'){ AF = null; $('jmaAnn').style.display = 'block'; annDraw(); }
       else if(d === 'mgr') jmaMgrOpen(can('users') ? 'users' : 'me');
@@ -5269,7 +5299,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
   }, true);
 })();
 </script>
-<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD0112TU153" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
+<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD0112TU154" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
 <script>
 /* 🔐 PBT-DEVHUB (مالک کا حکم، 16 نومبر 2026): ہیلپ ڈیسک «🔐 سب ڈویلپر پینل» سے سیدھا یہاں کا ڈویلپر پینل (`?devpanel=1`)
    + ایک مشترکہ پاس ورڈ: ہیلپ ڈیسک اسی ویب سائٹ پر `pbt_devpass_v1` = SHA-256('PBTDEV|' + پاس ورڈ) رکھتا ہے — یہ پینل اسے بھی مانتا ہے (`pbtHubPwOk`)۔ */
@@ -6767,7 +6797,7 @@ body.jm7v #jm51nav{display:none!important}
       + '<div id="jm52bio"></div>'
       + '<button type="button" class="lk" data-a="forgot">پن بھول گئے؟ — تاریخ پیدائش سے نیا پن</button>'
       + '<div class="row3"><button type="button" class="ask72" data-a="ask">💬 سوال</button><button type="button" class="ask72 sh74" data-a="share">📲 شیئر</button><button type="button" class="ask72 mdtour-btn">🎬 ٹور</button></div>'
-      + '<div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD0112TU153') + '</bdi>' + (window.mdPkgShort && mdPkgShort() ? ' · ' + esc(mdPkgShort()) : '') + '</div>' + (window.mdUpdBox ? mdUpdBox('line') : '')   /* MD2511WE098 (مالک کا حکم): تالے کے صفحے پر ورژن نمبر */
+      + '<div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD0112TU154') + '</bdi>' + (window.mdPkgShort && mdPkgShort() ? ' · ' + esc(mdPkgShort()) : '') + '</div>' + (window.mdUpdBox ? mdUpdBox('line') : '')   /* MD2511WE098 (مالک کا حکم): تالے کے صفحے پر ورژن نمبر */
       + '</div>' + artBot();
   }
   function bioArea(){
@@ -7583,7 +7613,7 @@ sy += 62 + S.n * rh;
 })();
 </script>
 <script id="jma053">
-window.MD_NOTE = { v: 'MD0112TU153', n: '🧭 حفاظتی تالا: یہ صفحہ کسی دوسری ایپ (AIO وغیرہ) کے اندر غلطی سے کھلے تو خود اسی ایپ پر واپس۔' };
+window.MD_NOTE = { v: 'MD0112TU154', n: '➕ ہوم پر دو نئے بٹن: «نیا طالب علم شامل کریں» (سیدھا داخلہ فارم) اور «نئی جماعت شامل کریں»؛ «☰ مزید» سے پرانا «نیا داخلہ» ہٹا دیا۔' };
 /* MD2411TU081 (مالک کا حکم — «کروم کا ڈیٹا اڑنے سے ایپ کا ڈیٹا کیوں اڑتا ہے»): براؤزر سے پکی جگہ (persist) — فون کی جگہ کم ہونے پر خودکار صفائی سے محفوظ؛ صارف خود «Clear data» کرے تو صرف ڈرائیو بیک اپ */
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(function(ok){ if(!ok) navigator.storage.persist(); }); } catch (e) {}
 (function(){
@@ -7882,6 +7912,11 @@ try { if (navigator.storage && navigator.storage.persist) navigator.storage.pers
       + '<div class="tot142"><span>👥 کل طلبہ کرام</span><b>' + ((CC.g || 0) + (CC.h || 0) + (CC.n || 0)) + '</b><small>گردان ' + (CC.g || 0) + ' · حفظ ' + (CC.h || 0) + ' · ناظرہ ' + (CC.n || 0) + '</small></div>'   /* MD2911SU142 (مالک کا حکم): تینوں شعبوں کا جوڑ ایک کیپسول میں */
       + '<div class="g129">' + ctile('g', 'گردان', CI.g) + ctile('h', 'حفظ', CI.h) + ctile('n', 'ناظرہ', CI.n) + '</div>'
       + '<div class="r129"><button type="button" data-d="rep"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 12h8M8 16h8M8 8h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></i><span>رپورٹس</span></button></div>'
+      + (function(){   /* MD0112TU154 (ہیلپ ڈیسک #517): ہوم پر دو بٹن، پلس کے نشان کے ساتھ */
+          var PL = '<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg></i>';
+          var canC = (typeof jmaCan !== 'function') || jmaCan('classes');
+          return '<div class="a154" style="grid-template-columns:repeat(' + (canC ? 2 : 1) + ',1fr)"><button type="button" class="s" data-d="addstu">' + PL + '<span>نیا طالب علم شامل کریں</span></button>'
+            + (canC ? '<button type="button" class="c" data-d="addcls">' + PL + '<span>نئی جماعت شامل کریں</span></button>' : '') + '</div>'; })()
       + (bkOk ? '' : '<button type="button" class="bk62" data-k54="drive">☁️ ' + (on ? 'آج کا بیک اپ ابھی نہیں ہوا — دبائیں' : 'ڈرائیو بیک اپ جوڑیں — ریکارڈ محفوظ رکھیں') + '</button>')
       + '<button type="button" class="lo102" data-k54="out" aria-label="لاگ آؤٹ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><path d="M6.6 6.8a8 8 0 1 0 10.8 0" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>لاگ آؤٹ</span></button>'   /* MD2511WE103 (مالک کا حکم): لاگ آؤٹ اوپر تصویر کے کونے سے نیچے خالی جگہ میں */
       + '<nav class="nv62">'
@@ -8729,7 +8764,7 @@ body.jm7v #jm7Print{padding-bottom:110px!important}
   function sheet(){
     var w = document.querySelector('#jmaStu .jm2-wrap'); if(!w) return;
     var has = function(sel){ return !!w.querySelector(sel); };
-    var it = [['new', '➕ نیا داخلہ', '#16a34a', '.jm2-add[data-a="new"]'], ['exm', '🎓 امتحانات', '#d97706', '[data-exm-open]'], ['crep', '📄 جماعت کی ماہانہ رپورٹ', '#475569', '[data-crep]'], ['fee', '💰 فیس', '#0369a1', '[data-fee-open]']].filter(function(x){ return has(x[3]); });
+    var it = [['exm', '🎓 امتحانات', '#d97706', '[data-exm-open]'], ['crep', '📄 جماعت کی ماہانہ رپورٹ', '#475569', '[data-crep]'], ['fee', '💰 فیس', '#0369a1', '[data-fee-open]']].filter(function(x){ return has(x[3]); });
     if(!window.jmaCan || jmaCan('classes')) it.unshift(['roll', '🔢 رول نمبر ترتیب (اوپر / نیچے)', '#7c3aed', '@roll']);
     it.unshift(['koff', '🔒 سبق / سبقی / منزل بند (جماعت یا بچہ)', '#b45309', '@koff']);
     var s = $('j101sh'); if(!s){ s = document.createElement('div'); s.id = 'j101sh'; document.body.appendChild(s); s.addEventListener('click', function(e){ var b = e.target.closest('[data-j101do]'); if(e.target === s || e.target.closest('.x')){ s.style.display = 'none'; return; } if(b){ s.style.display = 'none'; var dd = b.getAttribute('data-j101do'); if(dd === '@roll'){ rollOpen(); return; } if(dd === '@koff'){ if(window.jmaKoffOpen) jmaKoffOpen(rcid()); return; } var o = document.querySelector('#jmaStu .jm2-wrap ' + dd); if(o) o.click(); } }); }
@@ -9158,7 +9193,7 @@ body.jm7v #jm7Print{padding-bottom:110px!important}
   wrap(); setTimeout(wrap, 0);
 })();
 </script>
-<script src="poster.js?v=MD0112TU153"></script>
+<script src="poster.js?v=MD0112TU154"></script>
 <style id="jma120css">
 /* MD2611TH122 (مالک کا حکم): طالب علم کی تصویر ہر جگہ چورس — گول کہیں نہیں؛ «کس نے سنا» فہرست = ہوم والے چورس خانے (تصویر، نیچے دائیں رول + نام) */
 .jm2-c .ph,.jm2-photo .pv,#jm35 .nm .av,#jm7Print .rec73 td.ph img,#jm7Print .p87 .ph,.jm41av,#jm35 .rw .ph .av,#jm96 .r .ph,#jm97 .r .ph,.j101hd .ph,#j109 .rw .ph{border-radius:10px!important}
@@ -9373,7 +9408,7 @@ html body .pbtPw686:active{transform:scale(.92)}
   async function openStu(){ closeTop(); if(!isShown('jmaStu') && window.jmaStuOpen){ try{ window.jmaStuOpen(); }catch(e){} } await until(function(){ return isShown('jmaStu'); }, 1500); await wait(250); }
   async function openMenu(){ await openStu(); if(!$('j101sh')){ var b = vq('#jmaStu [data-j101menu]'); if(b) b.click(); await until(function(){ return $('j101sh'); }, 1200); await wait(250); } }
   function admBtn(){ var l = document.querySelectorAll('#j101sh button[data-j101do]'); for(var i = 0; i < l.length; i++) if(/نیا داخلہ/.test(l[i].textContent)) return l[i]; return null; }
-  async function openAdm(){ if(isShown('jmaAdm')) return; await openMenu(); var b = admBtn(); if(b) b.click(); await until(function(){ return isShown('jmaAdm'); }, 1500); await wait(300); }
+  async function openAdm(){ if(isShown('jmaAdm')) return; closeAll(); if(window.jmaHomeAddStu){ try{ window.jmaHomeAddStu(); }catch(e){} } await until(function(){ return isShown('jmaAdm'); }, 1500); await wait(300); }
   async function openAtt(){ if(isShown('jmaAtt')) return; await openStu(); var b = vq('#jmaStu [data-j117att]'); if(b) b.click(); await until(function(){ return isShown('jmaAtt'); }, 1500); await wait(300); }
   async function openEnt(){ if(isShown('jmaEnt')) return; await openStu(); var b = vq('#jmaStu [data-j101e="sabaq"]'); if(b) b.click(); await until(function(){ return isShown('jmaEnt'); }, 1500); await wait(300); }
   async function openPro(){ if(!isShown('jmaPro')){ await openStu(); var b = vq('#jmaStu [data-j101pro]'); if(b) b.click(); await until(function(){ return isShown('jmaPro'); }, 1500); await wait(300); }
@@ -9391,10 +9426,8 @@ html body .pbtPw686:active{transform:scale(.92)}
       sel: function(){ return hasClass() ? vq('#jmaStu .jm2-chips') : vq('#jmaStu [data-a="cls"]'); },
       x: function(){ return hasClass() ? 'اوپر آپ کی جماعت کا نام لکھا ہے۔ ایک سے زیادہ جماعتیں ہوں تو جس نام پر ٹچ کریں گے اس کے بچے نیچے آ جائیں گے۔' : 'جماعت کے بغیر بچے داخل نہیں ہو سکتے۔ اس سبز بٹن «پہلی جماعت بنائیں» کو دبائیں، جماعت کا نام لکھیں (مثلاً «حفظ کلاس ایک»)، استاد کا نام لکھیں اور «محفوظ کریں» دبائیں۔ یہ کام صرف ایک بار کا ہے۔'; },
       n: function(){ return hasClass() ? '' : 'جماعت صرف مہتمم / منتظم بنا سکتا ہے۔'; } },
-    { t: 'نیا بچہ داخل کرنے کا راستہ', need: 'cls', go: openStu, sel: function(){ return vq('#jmaStu [data-j101menu]'); },
-      x: 'نیا بچہ داخل کرنا ہو تو پہلے اس «☰ مزید» بٹن کو دبائیں۔' },
-    { t: '➕ نیا داخلہ', need: 'cls', go: openMenu, sel: admBtn,
-      x: 'نیچے سے جو فہرست کھلی ہے اس میں «➕ نیا داخلہ» کا بٹن دبائیں۔ اس سے بچے کا فارم کھل جائے گا۔' },
+    { t: '➕ نیا طالب علم شامل کریں', need: 'cls', go: goHome, sel: function(){ return vq('#jmaDash .a154 [data-d="addstu"]'); },
+      x: 'نیا بچہ داخل کرنا ہو تو ہوم پر سبز بٹن «➕ نیا طالب علم شامل کریں» دبائیں۔ اس سے بچے کا فارم سیدھا کھل جائے گا۔' },
     { t: 'بچے کا نام اور والد کا نام', need: 'cls', go: openAdm, sel: function(){ return vq('#jmaAdm [data-f="n"]'); },
       x: 'پہلے خانے میں بچے کا پورا نام لکھیں، اس کے نیچے والد کا نام۔ ان دونوں پر سرخ ستارہ ہے — یہ ضروری ہیں۔ باقی معلومات (موبائل نمبر، پتہ وغیرہ) ضرورت ہو تو بھر دیں۔' },
     { t: 'داخلہ چار مرحلوں میں', need: 'cls', go: openAdm, sel: function(){ return vq('#jmaAdm .jm2-steps'); },
