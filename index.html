@@ -189,7 +189,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
         return '<div style="display:flex;align-items:center;gap:8px;margin:3px 0;direction:rtl"><b style="width:44px;font-size:14px">' + k[1] + '</b><span style="flex:1;height:12px;background:#e5e7eb;border-radius:7px;overflow:hidden;direction:ltr;-webkit-print-color-adjust:exact;print-color-adjust:exact"><i style="display:block;height:100%;width:' + (n * 10) + '%;background:' + c + ';-webkit-print-color-adjust:exact;print-color-adjust:exact"></i></span><b style="width:44px;text-align:left;direction:ltr;font-family:Arial,sans-serif;color:' + (v == null ? '#64748b' : c) + '">' + (v == null ? '—' : n + '/10') + '</b></div>'; }).join('') + '</div>'; };
 
   /* ---- آخری اپڈیٹ ---- */
-  var VER = 'MD0212WE157', K = 'md_upd_info', info = null;
+  var VER = 'MD0212WE158', K = 'md_upd_info', info = null;
   try{ info = JSON.parse(localStorage.getItem(K) || 'null'); }catch(e){}
   if(!info || info.v !== VER){ info = { v: VER, t: Date.now(), p: (info && info.v) || '' }; try{ localStorage.setItem(K, JSON.stringify(info)); }catch(e){} }
   window.MD_VER = VER;
@@ -352,7 +352,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
       <img src="logo.png" alt="Madrasah Logo" class="home-logo" onerror="this.style.display='none'">
     </div>
     <div class="home-title" id="homeMadrasaName"></div>
-    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD0212WE157</div>
+    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD0212WE158</div>
     <div id="mdUpdHome"></div>
     <button type="button" class="mdtour-btn" onclick="mdTourOpen()">🎬 ٹیک اے ٹور — ویڈیو دیکھیں</button>
     <div id="tfWidgetHome" style="display:flex;justify-content:center;margin:8px 0 6px;"></div>
@@ -5295,7 +5295,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
   }, true);
 })();
 </script>
-<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD0212WE157" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
+<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD0212WE158" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
 <script>
 /* 🔐 PBT-DEVHUB (مالک کا حکم، 16 نومبر 2026): ہیلپ ڈیسک «🔐 سب ڈویلپر پینل» سے سیدھا یہاں کا ڈویلپر پینل (`?devpanel=1`)
    + ایک مشترکہ پاس ورڈ: ہیلپ ڈیسک اسی ویب سائٹ پر `pbt_devpass_v1` = SHA-256('PBTDEV|' + پاس ورڈ) رکھتا ہے — یہ پینل اسے بھی مانتا ہے (`pbtHubPwOk`)۔ */
@@ -6260,7 +6260,7 @@ body.jm7v #jm7Print.ls .pg{width:285mm;min-height:198mm}
     }
     el.innerHTML = h + '</div>';
   }
-  /* 🆔 MD0212WE157 (مالک کا حکم — سبزی منڈی کے ملازم جیسا): استاد کا موبائل 5 ہندسوں کی «جوڑنے کی ID» بناتا ہے (AIO worker /mdjoin)؛
+  /* 🆔 MD0212WE158 (مالک کا حکم — سبزی منڈی کے ملازم جیسا): استاد کا موبائل 5 ہندسوں کی «جوڑنے کی ID» بناتا ہے (AIO worker /mdjoin)؛
      مہتمم اپنے موبائل کے «📱 دو موبائل» میں وہی ID لکھ کر «جوڑ دیں» → جوڑنے کا کوڈ سرور پر اسی ID کے لیے → استاد کا موبائل خود اٹھا کر جڑ جاتا ہے۔
      استاد کو کوڈ لکھنا / واٹس ایپ نہیں؛ استاد کے موبائل پر پیکج کا ذکر نہیں (jamia_act_v4.staff)۔ کلید mdjoin_v1 = {code, dev, name} */
   var JWA = 'https://aio-pos-verify.pbtcodelabs.workers.dev/mdjoin', LK = null, LKC = '';
@@ -6833,7 +6833,7 @@ body.jm7v #jm51nav{display:none!important}
       + '<div id="jm52bio"></div>'
       + '<button type="button" class="lk" data-a="forgot">پن بھول گئے؟ — تاریخ پیدائش سے نیا پن</button>'
       + '<div class="row3"><button type="button" class="ask72" data-a="ask">💬 سوال</button><button type="button" class="ask72 sh74" data-a="share">📲 شیئر</button><button type="button" class="ask72 mdtour-btn">🎬 ٹور</button></div>'
-      + '<div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD0212WE157') + '</bdi>' + (window.mdPkgShort && mdPkgShort() ? ' · ' + esc(mdPkgShort()) : '') + '</div>' + (window.mdUpdBox ? mdUpdBox('line') : '')   /* MD2511WE098 (مالک کا حکم): تالے کے صفحے پر ورژن نمبر */
+      + '<div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD0212WE158') + '</bdi>' + (window.mdPkgShort && mdPkgShort() ? ' · ' + esc(mdPkgShort()) : '') + '</div>' + (window.mdUpdBox ? mdUpdBox('line') : '')   /* MD2511WE098 (مالک کا حکم): تالے کے صفحے پر ورژن نمبر */
       + '</div>' + artBot();
   }
   function bioArea(){
@@ -7649,7 +7649,7 @@ sy += 62 + S.n * rh;
 })();
 </script>
 <script id="jma053">
-window.MD_NOTE = { v: 'MD0212WE157', n: '🆔 استاد کا موبائل جوڑنا آسان: قاری صاحب کے موبائل پر «جوڑنے کی ID» بنتی ہے، مہتمم صاحب اپنے موبائل کے «☁️ دو موبائل» میں وہی ID لکھیں — قاری صاحب کا موبائل خود جڑ جاتا ہے' };
+window.MD_NOTE = { v: 'MD0212WE158', n: '🎬 لاگ اِن اور سائن اپ صفحے پر «مکمل رہنمائی — ویڈیو» — دیکھیں، ڈاؤن لوڈ یا شیئر کریں' };
 /* MD2411TU081 (مالک کا حکم — «کروم کا ڈیٹا اڑنے سے ایپ کا ڈیٹا کیوں اڑتا ہے»): براؤزر سے پکی جگہ (persist) — فون کی جگہ کم ہونے پر خودکار صفائی سے محفوظ؛ صارف خود «Clear data» کرے تو صرف ڈرائیو بیک اپ */
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(function(ok){ if(!ok) navigator.storage.persist(); }); } catch (e) {}
 (function(){
@@ -9226,7 +9226,7 @@ body.jm7v #jm7Print{padding-bottom:110px!important}
   wrap(); setTimeout(wrap, 0);
 })();
 </script>
-<script src="poster.js?v=MD0212WE157"></script>
+<script src="poster.js?v=MD0212WE158"></script>
 <style id="jma120css">
 /* MD2611TH122 (مالک کا حکم): طالب علم کی تصویر ہر جگہ چورس — گول کہیں نہیں؛ «کس نے سنا» فہرست = ہوم والے چورس خانے (تصویر، نیچے دائیں رول + نام) */
 .jm2-c .ph,.jm2-photo .pv,#jm35 .nm .av,#jm7Print .rec73 td.ph img,#jm7Print .p87 .ph,.jm41av,#jm35 .rw .ph .av,#jm96 .r .ph,#jm97 .r .ph,.j101hd .ph,#j109 .rw .ph{border-radius:10px!important}
@@ -9842,6 +9842,53 @@ html body .pbtPw686:active{transform:scale(.92)}
     var cid = b.getAttribute('data-cid') || b.getAttribute('data-crep') || curClass() || '';
     if(k === 'srep') window.jmaStuRepMenu(cid); else window.jmaClsRepMenu(cid);
   }, true);
+})();
+</script>
+<style id="jma158css">
+.v158b{display:block;width:calc(100% - 16px);margin:6px 8px;border:0;border-radius:14px;background:linear-gradient(180deg,#7c3aed,#5b21b6);color:#fff;font-family:var(--font-nastaleeq,'Jameel Noori Nastaleeq'),serif;font-size:17px;line-height:1.8;padding:6px 10px;box-shadow:0 4px 0 #3b0764;cursor:pointer}
+#md28su .v158b{width:100%;margin:8px 0 4px}
+#v158{position:fixed;inset:0;z-index:2147483600;background:rgba(0,0,0,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px;direction:rtl;font-family:var(--font-nastaleeq,'Jameel Noori Nastaleeq'),serif}
+#v158 video{max-width:100%;max-height:calc(100vh - 120px);border-radius:12px;background:#000}
+#v158 .bt{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;justify-content:center}
+#v158 .bt button{border:0;border-radius:12px;padding:6px 14px;font:inherit;font-size:16px;line-height:1.8;color:#fff;background:#059669;cursor:pointer}
+#v158 .bt .x{background:#b91c1c}
+</style>
+<script id="jma158">
+/* MD0212WE158 (مالک کا حکم): تالے / لاگ اِن (#jm52) اور سائن اپ (#md28su) پر «🎬 مکمل رہنمائی — ویڈیو» — دیکھیں، ⬇️ ڈاؤن لوڈ، 📤 شیئر (ویڈیو ہیلپ ڈیسک میں بھی) */
+(function(){
+  var VU = 'https://pbtcodelabs-pbt.github.io/help/media/madrasa-guide-ur.mp4', NAME = 'Madrasa-Guide-Urdu.mp4', blob = null;
+  function get(){ return blob ? Promise.resolve(blob) : fetch(VU).then(function(r){ if(!r.ok) throw 0; return r.blob(); }).then(function(b){ blob = b; return b; }); }
+  function msg(t){ try{ if(window.jmaToast) return jmaToast(t); }catch(e){} alert(t); }
+  function open(){
+    if(document.getElementById('v158')) return;
+    var o = document.createElement('div'); o.id = 'v158';
+    o.innerHTML = '<video src="' + VU + '" controls autoplay playsinline preload="auto"></video><div class="bt"><button type="button" data-v="dl">⬇️ ڈاؤن لوڈ</button><button type="button" data-v="sh">📤 شیئر</button><button type="button" class="x" data-v="x">✕ بند کریں</button></div>';
+    document.body.appendChild(o);
+    o.addEventListener('click', function(e){
+      var b = e.target.closest('[data-v]'); if(!b) return; var k = b.getAttribute('data-v');
+      if(k === 'x'){ try{ o.querySelector('video').pause(); }catch(_){} o.remove(); return; }
+      var t = b.textContent; b.textContent = '⏳ ...'; b.disabled = true;
+      get().then(function(bl){
+        b.textContent = t; b.disabled = false;
+        if(k === 'dl'){ var a = document.createElement('a'); a.href = window.URL.createObjectURL(bl); a.download = NAME; document.body.appendChild(a); a.click(); a.remove(); return; }
+        var fl = new File([bl], NAME, {type:'video/mp4'});
+        if(navigator.canShare && navigator.canShare({files:[fl]})){ b.textContent = '📤 ابھی شیئر کریں'; b.onclick = function(){ b.onclick = null; navigator.share({files:[fl], text:'🕌 مدرسہ مینجمنٹ — مکمل رہنمائی'}).catch(function(){}); b.textContent = t; }; }
+        else if(navigator.share){ navigator.share({title:'مدرسہ مینجمنٹ — رہنمائی', url:VU}).catch(function(){}); }
+        else { window.open('https://wa.me/?text=' + encodeURIComponent('🕌 مدرسہ مینجمنٹ — مکمل رہنمائی\n' + VU), '_blank'); }
+      }).catch(function(){ b.textContent = t; b.disabled = false; msg('انٹرنیٹ چیک کریں'); });
+    });
+  }
+  window.mdGuideVideo = open;
+  function btn(){ var x = document.createElement('button'); x.type = 'button'; x.className = 'v158b'; x.textContent = '🎬 مکمل رہنمائی — ویڈیو'; return x; }
+  document.addEventListener('click', function(e){ var b = e.target && e.target.closest && e.target.closest('.v158b'); if(!b) return; e.preventDefault(); e.stopPropagation(); open(); }, true);
+  function put(){
+    try{
+      var r = document.querySelector('#jm52 .row3'); if(r && !r.parentNode.querySelector('.v158b')) r.parentNode.insertBefore(btn(), r.nextSibling);
+      var s = document.querySelector('#md28su .bx'); if(s && !s.querySelector('.v158b')){ var sb = s.querySelector('.sub'); if(sb) sb.parentNode.insertBefore(btn(), sb.nextSibling); else s.insertBefore(btn(), s.firstChild); }
+    }catch(e){}
+  }
+  var t = 0; new MutationObserver(function(){ if(t) return; t = setTimeout(function(){ t = 0; put(); }, 250); }).observe(document.documentElement, {childList:true, subtree:true});
+  put();
 })();
 </script>
 </body></html>
