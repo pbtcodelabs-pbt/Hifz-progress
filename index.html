@@ -189,7 +189,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
         return '<div style="display:flex;align-items:center;gap:8px;margin:3px 0;direction:rtl"><b style="width:44px;font-size:14px">' + k[1] + '</b><span style="flex:1;height:12px;background:#e5e7eb;border-radius:7px;overflow:hidden;direction:ltr;-webkit-print-color-adjust:exact;print-color-adjust:exact"><i style="display:block;height:100%;width:' + (n * 10) + '%;background:' + c + ';-webkit-print-color-adjust:exact;print-color-adjust:exact"></i></span><b style="width:44px;text-align:left;direction:ltr;font-family:Arial,sans-serif;color:' + (v == null ? '#64748b' : c) + '">' + (v == null ? '—' : n + '/10') + '</b></div>'; }).join('') + '</div>'; };
 
   /* ---- آخری اپڈیٹ ---- */
-  var VER = 'MD0312TH167', K = 'md_upd_info', info = null;
+  var VER = 'MD0312TH168', K = 'md_upd_info', info = null;
   try{ info = JSON.parse(localStorage.getItem(K) || 'null'); }catch(e){}
   if(!info || info.v !== VER){ info = { v: VER, t: Date.now(), p: (info && info.v) || '' }; try{ localStorage.setItem(K, JSON.stringify(info)); }catch(e){} }
   window.MD_VER = VER;
@@ -352,7 +352,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
       <img src="logo.png" alt="Madrasah Logo" class="home-logo" onerror="this.style.display='none'">
     </div>
     <div class="home-title" id="homeMadrasaName"></div>
-    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD0312TH167</div>
+    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD0312TH168</div>
     <div id="mdUpdHome"></div>
     <button type="button" class="mdtour-btn" onclick="mdTourOpen()">🎬 ٹیک اے ٹور — ویڈیو دیکھیں</button>
     <div id="tfWidgetHome" style="display:flex;justify-content:center;margin:8px 0 6px;"></div>
@@ -5324,7 +5324,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
   }, true);
 })();
 </script>
-<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD0312TH167" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
+<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD0312TH168" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
 <script>
 /* 🔐 PBT-DEVHUB (مالک کا حکم، 16 نومبر 2026): ہیلپ ڈیسک «🔐 سب ڈویلپر پینل» سے سیدھا یہاں کا ڈویلپر پینل (`?devpanel=1`)
    + ایک مشترکہ پاس ورڈ: ہیلپ ڈیسک اسی ویب سائٹ پر `pbt_devpass_v1` = SHA-256('PBTDEV|' + پاس ورڈ) رکھتا ہے — یہ پینل اسے بھی مانتا ہے (`pbtHubPwOk`)۔ */
@@ -6873,7 +6873,7 @@ body.jm7v #jm51nav{display:none!important}
       + '<div id="jm52bio"></div>'
       + '<button type="button" class="lk" data-a="forgot">پن بھول گئے؟ — تاریخ پیدائش سے نیا پن</button>'
       + '<div class="row3"><button type="button" class="ask72" data-a="ask">💬 سوال</button><button type="button" class="ask72 sh74" data-a="share">📲 شیئر</button><button type="button" class="ask72 mdtour-btn">🎬 ٹور</button></div>'
-      + '<div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD0312TH167') + '</bdi>' + (window.mdPkgShort && mdPkgShort() ? ' · ' + esc(mdPkgShort()) : '') + '</div>' + (window.mdUpdBox ? mdUpdBox('line') : '')   /* MD2511WE098 (مالک کا حکم): تالے کے صفحے پر ورژن نمبر */
+      + '<div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD0312TH168') + '</bdi>' + (window.mdPkgShort && mdPkgShort() ? ' · ' + esc(mdPkgShort()) : '') + '</div>' + (window.mdUpdBox ? mdUpdBox('line') : '')   /* MD2511WE098 (مالک کا حکم): تالے کے صفحے پر ورژن نمبر */
       + '</div>' + artBot();
   }
   function bioArea(){
@@ -7693,7 +7693,7 @@ sy += 62 + S.n * rh;
 })();
 </script>
 <script id="jma053">
-window.MD_NOTE = { v: 'MD0312TH167', n: '🔄 استاد والے موبائل پر داخل بچہ اب مین موبائل پر بھی خود پہنچتا ہے؛ 🔗 روزانہ اندراج میں ہر بچے کے ساتھ «والدین» کا بٹن — لنک دونوں موبائلوں سے بنے / بھیجا جائے' };
+window.MD_NOTE = { v: 'MD0312TH168', n: '👂 «کس نے سنا» میں طالب علم چننے کی بڑی فہرست — اوپر نام / رول سے تلاش، بڑی قطاریں؛ ✏️ بدلیں اب اسی صفحے پر (پرانا فارم نہیں)' };
 /* MD2411TU081 (مالک کا حکم — «کروم کا ڈیٹا اڑنے سے ایپ کا ڈیٹا کیوں اڑتا ہے»): براؤزر سے پکی جگہ (persist) — فون کی جگہ کم ہونے پر خودکار صفائی سے محفوظ؛ صارف خود «Clear data» کرے تو صرف ڈرائیو بیک اپ */
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(function(ok){ if(!ok) navigator.storage.persist(); }); } catch (e) {}
 (function(){
@@ -9279,7 +9279,7 @@ body.jm7v #jm7Print{padding-bottom:110px!important}
   wrap(); setTimeout(wrap, 0);
 })();
 </script>
-<script src="poster.js?v=MD0312TH167"></script>
+<script src="poster.js?v=MD0312TH168"></script>
 <style id="jma120css">
 /* MD2611TH122 (مالک کا حکم): طالب علم کی تصویر ہر جگہ چورس — گول کہیں نہیں؛ «کس نے سنا» فہرست = ہوم والے چورس خانے (تصویر، نیچے دائیں رول + نام) */
 .jm2-c .ph,.jm2-photo .pv,#jm35 .nm .av,#jm7Print .rec73 td.ph img,#jm7Print .p87 .ph,.jm41av,#jm35 .rw .ph .av,#jm96 .r .ph,#jm97 .r .ph,.j101hd .ph,#j109 .rw .ph{border-radius:10px!important}
@@ -10119,6 +10119,19 @@ html body .pbtPw686:active{transform:scale(.92)}
 #j162 .lis>button.on{background:var(--g2);border-color:var(--g2);color:#fff}
 #j162 .lis>button.stu{padding:0 14px 0 4px}
 #j162 .lis>button.stu:after{content:'▾';position:absolute;left:4px;top:0;font-size:10px}
+#j162 .lsh{position:fixed;inset:0;z-index:2147483300;background:rgba(15,23,42,.55);display:flex;align-items:flex-end;justify-content:center}
+#j162 .lsb{background:#fff;width:100%;max-width:520px;height:80vh;border-radius:18px 18px 0 0;display:flex;flex-direction:column;box-shadow:0 -8px 30px rgba(0,0,0,.3)}
+#j162 .lst{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:2px solid var(--g3)}
+#j162 .lst b{font:20px/1.9 'Jameel Noori Nastaleeq',serif;color:var(--g2)}
+#j162 .lst button{border:0;background:#fee2e2;color:#b91c1c;border-radius:50%;width:40px;height:40px;font-size:20px;font-weight:900;cursor:pointer}
+#j162 .lsq{margin:10px 12px;padding:10px 14px;font:18px/1.6 'Jameel Noori Nastaleeq',Arial,serif;border:2px solid var(--g2);border-radius:12px;direction:rtl;outline:0}
+#j162 .lsr{flex:1;overflow-y:auto;padding:0 10px 16px;-webkit-overflow-scrolling:touch}
+#j162 .lsr button{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;margin:0 0 6px;border:1.5px solid #e2e8f0;border-radius:12px;background:#fff;padding:4px 12px;cursor:pointer;text-align:right}
+#j162 .lsr button .n{flex:0 0 auto;min-width:46px;text-align:center;font:800 16px/32px Arial,sans-serif;color:#fff;background:var(--g2);border-radius:9px;padding:0 6px}
+#j162 .lsr button .t{flex:1;font:21px/2 'Jameel Noori Nastaleeq',serif;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#j162 .lsr button .ok{font-size:20px;color:var(--g2);font-weight:900}
+#j162 .lsr button.sel{background:var(--g3);border-color:var(--g2)}
+#j162 .lsr button:disabled{opacity:.35}
 #j162 .dl{position:absolute;z-index:25;left:0;right:0;top:100%;margin-top:2px;background:#fff;border:1.5px solid var(--g2);border-radius:8px;box-shadow:0 6px 16px rgba(0,0,0,.2);max-height:240px;overflow-y:auto}
 #j162 .dl button{display:flex;gap:5px;width:100%;border:0;border-bottom:1px solid #f1f5f9;background:#fff;font:13px/1.95 'Jameel Noori Nastaleeq',serif;padding:0 6px;white-space:nowrap;cursor:pointer;text-align:right;color:#1f2937}
 #j162 .dl button .n{font-size:11px;color:var(--g2);line-height:25px}
@@ -10274,12 +10287,14 @@ html body .pbtPw686:active{transform:scale(.92)}
     if(er){ C.err[sid + '|' + k] = er; toast('⚠️ ' + er); draw(); return false; }
     C.err[sid + '|' + k] = '';
     var date = window.jmaWorkDate ? jmaWorkDate() : pk(), ses = curSes(), A = EN(), u = me(), t = Date.now();
-    var dup = A.find(function(e){ return !e.del && e.sid === sid && e.date === date && e.kind === k && e.ses === ses; });
+    var old = d.edit ? A.find(function(e){ return e.id === d.edit && !e.del; }) : null;
+    if(old){ date = old.date; ses = old.ses; old.del = t; old.upd = t; }   /* MD0312TH168: اسی صفحے پر ترمیم — پرانا اندراج نشان سے ہٹا، نیا اسی تاریخ / نشست پر */
+    var dup = old ? null : A.find(function(e){ return !e.del && e.sid === sid && e.date === date && e.kind === k && e.ses === ses; });
     if(dup){ if(!confirm('«' + SES[ses] + '» کا ' + KN[k] + ' پہلے سے درج ہے۔ پرانے کی جگہ یہ محفوظ کریں؟')) return false; dup.del = t; dup.upd = t; }
     var rec = { src: cat(s) === 'n' ? (d.src || 'p') : '', sid: sid, kind: k, date: date, ses: ses, items: items, lis: { type: d.lis.type, id: d.lis.id || '', name: d.lis.name || '' }, atkan: 0, mist: d.mist || 0, perf: '', note: '', upd: t, dev: devId() };
     if(rec.src === 'q' || rec.src === 't' || cat(s) === 'g') rec.gar = 1;   /* MD2811SA130 / 132: گردان، قاعدہ، تیسواں پارہ — نئے حفظ میں نہیں گنے جاتے */
     rec.id = 'E' + t.toString(36) + Math.random().toString(36).slice(2, 5); rec.t = t; rec.by = u.name; rec.byId = u.id;
-    A.push(rec); if(!jma019.saveEN()){ A.pop(); return false; }
+    A.push(rec); if(!jma019.saveEN()){ A.pop(); if(old){ delete old.del; } return false; }
     var M = AT(), ak = sid + '|' + date; if(M[ak] && M[ak].day === 'absent' && !M[ak].full){ M[ak].day = 'present'; M[ak].fixedBy = u.name; M[ak].fixedAt = t; M[ak].upd = t; jma019.saveAT(); }
     try{ if(window.jmaAudit) jmaAudit('روزانہ اندراج', sid, s.n, KN[k] + ' · ' + date); }catch(x){}
     delete C.dr[sid + '|' + k]; if(C.re && C.re[sid]) delete C.re[sid];
@@ -10301,7 +10316,7 @@ html body .pbtPw686:active{transform:scale(.92)}
     var es = todayEnts(sid).filter(function(e){ return e.kind === k; }), L = es[es.length - 1];
     var rk = window.jmaRank ? jmaRank(sid) : null, r = rk && rk.list.find(function(x){ return x.k[0] === k; }), n10 = r ? T10(r.pct) : null;
     var h = '<div class="col' + (d.pao.length === 4 ? ' full' : '') + (C.flash === k ? ' flash' : '') + '" data-j2c="' + k + '"><div class="ch" data-j2lk="' + k + '"><b>' + KN[k] + '</b>' + (n10 != null ? '<span style="background:' + ({ '#16a34a': '#dcfce7', '#eab308': '#fef9c3', '#dc2626': '#fee2e2' }[C10(n10)] || '#fff') + ';color:' + C10(n10) + '">' + n10 + '/10</span>' : '') + '</div>';
-    if(L && !C.open){
+    if(L && C.open !== k){   /* MD0312TH168: صرف وہی کالم کھلے جو ✏️ / ➕ سے کھولا */
       return h + '<div class="dn0"><b>✓</b>' + KN[k] + ' محفوظ ہو گیا' + (es.length > 1 ? ' (' + N(es.length) + ')' : '') + '<div class="sm">' + E(qty(L)) + (L.mist ? ' · غلطی ' + N(L.mist) : '') + '<br>سنا: ' + E((L.lis && L.lis.name) || '—') + ' · ' + E(SES[L.ses] || '') + '</div>'
         + '<button type="button" data-j2ed="' + E(L.id) + '">✏️ بدلیں</button><button type="button" data-j2new="' + k + '">➕ اور</button></div>' + lockHTML(s, k) + '</div>';
     }
@@ -10322,13 +10337,16 @@ html body .pbtPw686:active{transform:scale(.92)}
       + '<button type="button" class="stu' + (ls.type === 'student' ? ' on' : '') + '" data-j2lis="student">' + (ls.type === 'student' && ls.id ? E(RL(bySid(ls.id) || {}) + ' ' + ls.name) : '🧒 طالب علم') + '</button>'
       + (C.dd === key ? ddHTML(s, ls) : '') + '</div>';
     if(C.err[key]) h += '<div class="er">⚠️ ' + E(C.err[key]) + '</div>';
-    h += '<button type="button" class="sv" data-j2sv="' + k + '">💾 ' + KN[k] + ' محفوظ کریں</button>';
+    h += '<button type="button" class="sv" data-j2sv="' + k + '">💾 ' + KN[k] + (d.edit ? ' — تبدیلی محفوظ کریں' : ' محفوظ کریں') + '</button>';
     if(L) h += '<button type="button" class="sv" style="background:#e2e8f0;color:#334155;border-bottom-color:#cbd5e1" data-j2close="1">✕ واپس</button>';
     return h + '</div>' + lockHTML(s, k) + '</div>';
   }
   function ddHTML(s, ls){
     var M = stuAll().filter(function(x){ return x && !x.del && x.n && x.classId === s.classId && !(window.jmaGone && jmaGone(x)); }).sort(function(a, b){ return (parseInt(a.roll, 10) || 1e9) - (parseInt(b.roll, 10) || 1e9) || String(a.n).localeCompare(String(b.n), 'ur'); });
-    return '<div class="dl">' + M.map(function(x){ return '<button type="button" data-j2lsid="' + E(x.sid) + '" class="' + (ls.id === x.sid ? 'sel' : '') + '"' + (x.sid === s.sid ? ' disabled' : '') + '><span class="n">' + E(RL(x)) + '</span>' + E(x.n) + (x.sid === s.sid ? ' (خود)' : '') + '</button>'; }).join('') + '</div>';
+    /* MD0312TH168 (مالک کا حکم — «باریک فہرست نیچے پھنستی ہے»): نیچے سے بڑی شیٹ، اوپر تلاش (نام / رول)، بڑی قطاریں */
+    return '<div class="lsh"><div class="lsb"><div class="lst"><b>🧒 سننے والا طالب علم</b><button type="button" data-j2ddx="1">✕</button></div>'
+      + '<input id="j162lq" class="lsq" type="search" autocomplete="off" placeholder="🔍 نام یا رول نمبر لکھیں">'
+      + '<div class="lsr">' + M.map(function(x){ return '<button type="button" data-j2lsid="' + E(x.sid) + '" data-q="' + E((RL(x) + ' ' + x.roll + ' ' + x.n).toLowerCase()) + '" class="' + (ls.id === x.sid ? 'sel' : '') + '"' + (x.sid === s.sid ? ' disabled' : '') + '><span class="n">' + E(RL(x)) + '</span><span class="t">' + E(x.n) + (x.sid === s.sid ? ' (خود)' : '') + '</span>' + (ls.id === x.sid ? '<span class="ok">✓</span>' : '') + '</button>'; }).join('') + '</div></div></div>';
   }
   function lockHTML(s, k){
     if(off(s.sid, k)){ var cls = window.jmaKindOffWhy && /جماعت/.test(jmaKindOffWhy(s.sid, k));
@@ -10470,7 +10488,7 @@ html body .pbtPw686:active{transform:scale(.92)}
       function(){ if(window.jmaKoffFlip) jmaKoffFlip(sid, k); toast((was ? '🔓 ' : '🔒 ') + s.n + ' — ' + KN[k] + (was ? ' کھل گئی' : ' بند')); if(!was && doneOf(sid)) setTimeout(function(){ fly(sid); }, 150); }); }
   /* ——— کلک ——— */
   function curSid(){ return C.cur[curCat() || 'h']; }
-  function setV(key, v){ var el = document.querySelector('#j162 [data-j2v="' + key + '"]'); if(el){ el.textContent = v || (key === 'ruku' ? '—' : 0); var bx = el.parentNode; if(key === 'mist' || key === 'atkan') bx.classList.toggle('bad', v > 0); } }
+  function setV(key, v, k){ var el = document.querySelector('#j162 ' + (k ? '[data-j2c="' + k + '"] ' : '') + '[data-j2v="' + key + '"]');   /* MD0312TH168: اسی کالم کا ہندسہ (پہلے سبق والے خانے میں بدلتا تھا) */ if(el){ el.textContent = v || (key === 'ruku' ? '—' : 0); var bx = el.parentNode; if(key === 'mist' || key === 'atkan') bx.classList.toggle('bad', v > 0); } }
   document.addEventListener('click', function(e){
     var root = $('j162'), t = e.target; if(!root || !t.closest || !root.contains(t)){ if(C.list && root && !(t.closest && t.closest('#j162 .srch'))){ C.list = false; var sl = root.querySelector('.sl'); if(sl) sl.remove(); } return; }
     if(LP.fired && LP.el && LP.el.contains(t)){ LP.fired = false; e.stopPropagation(); e.preventDefault(); return; }
@@ -10490,12 +10508,17 @@ html body .pbtPw686:active{transform:scale(.92)}
     if((x = b.getAttribute('data-j2a'))){ if(!window.jmaSetSesNow) return; var si = curSes(); jmaSetSesNow(sid, si, x === 'l' ? 'a' : x, x === 'l' ? 'رخصت' : ''); toast('✓ ' + s.n + ' — ' + SES[si] + ': ' + ({ p: 'حاضر', h: 'آدھی', a: 'غیر حاضر', l: 'رخصت' })[x]); return; }
     if((x = b.getAttribute('data-j2full'))){ cf('<div class="q">' + E(s.n) + ' — آج پورا دن ' + (x === 'leave' ? 'رخصت' : 'غیر حاضر') + '؟</div><div class="s">آج کی سب نشستوں پر لگ جائے گا۔ «↩ واپس» سے ہٹ سکتا ہے۔</div><div class="bb"><button type="button" class="y">ہاں</button><button type="button" class="n0">نہیں</button></div>', function(){ if(window.jmaFullDay) jmaFullDay(sid, x); var nx = nextPend(LAST.L, sid, 1); if(nx) C.cur[curCat() || 'h'] = nx; }); return; }
     if(b.hasAttribute('data-j2undo')){ if(window.jmaFullUndo) jmaFullUndo(sid); return; }
-    if((x = b.getAttribute('data-j2ed'))){ if(window.jmaEntOpen) jmaEntOpen(sid, null, x); return; }
-    if((x = b.getAttribute('data-j2new'))){ C.open = x; draw(); return; }
-    if(b.hasAttribute('data-j2close')){ C.open = ''; draw(); return; }
+    if((x = b.getAttribute('data-j2ed'))){   /* MD0312TH168 (مالک کا حکم): «✏️ بدلیں» اسی صفحے پر — پرانا فارم نہیں */
+      var ed = EN().find(function(e){ return e.id === x && !e.del; }); if(!ed){ return; }
+      var it0 = (ed.items || [])[0] || {}, l0 = ed.lis || {};
+      C.dr[sid + '|' + ed.kind] = { para: it0.para || 1, pao: (it0.pao || []).slice(), ruku: it0.ruku || 0, lines: it0.lines || 0, mist: ed.mist || 0, atkan: 0, lis: { type: l0.type || 'teacher', id: l0.id || '', name: l0.name || '' }, src: ed.src || (it0.src || ''), tk: it0.tk || 0, sur: it0.sur || 0, edit: ed.id };
+      C.open = ed.kind; C.err[sid + '|' + ed.kind] = ''; draw(); return; }
+    if((x = b.getAttribute('data-j2new'))){ var dn = C.dr[sid + '|' + x]; if(dn && dn.edit) delete C.dr[sid + '|' + x]; C.open = x; draw(); return; }
+    if(b.hasAttribute('data-j2close')){ if(C.open) delete C.dr[sid + '|' + C.open]; C.open = ''; C.dd = ''; draw(); return; }
+    if(b.hasAttribute('data-j2ddx')){ C.dd = ''; draw(); return; }
     if(!k) return; var d = draft(sid, k), key = sid + '|' + k;
     if((x = b.getAttribute('data-j2s'))){ var dv = +b.getAttribute('data-d'), mx = { para: 30, ruku: 40, lines: 400, mist: 99, atkan: 99 }[x], mn = x === 'para' ? 1 : 0;
-      d[x] = Math.max(mn, Math.min(mx, (d[x] || 0) + dv)); if(x === 'para'){ d.pao = []; draw(); return; } setV(x, d[x]); C.err[key] = ''; return; }
+      d[x] = Math.max(mn, Math.min(mx, (d[x] || 0) + dv)); if(x === 'para'){ d.pao = []; draw(); return; } setV(x, d[x], k); C.err[key] = ''; return; }
     if((x = b.getAttribute('data-j2pao'))){ var q = +x, ix = d.pao.indexOf(q); if(ix > -1) d.pao.splice(ix, 1); else d.pao.push(q); draw(); return; }
     if(b.hasAttribute('data-j2fp')){ d.pao = d.pao.length === 4 ? [] : [1, 2, 3, 4]; draw(); return; }
     if((x = b.getAttribute('data-j2src'))){ d.src = x; draw(); return; }
@@ -10504,6 +10527,7 @@ html body .pbtPw686:active{transform:scale(.92)}
     if((x = b.getAttribute('data-j2sv'))){ if(saveCol(sid, x)){ C.open = ''; } return; }
   }, true);
   document.addEventListener('change', function(e){ var t = e.target; if(!t.closest || !t.closest('#j162')) return; var x = t.getAttribute('data-j2sel'); if(!x) return; var k = t.closest('[data-j2c]').getAttribute('data-j2c'), d = draft(curSid(), k); d[x] = +t.value || 0; }, true);
+  document.addEventListener('input', function(e){ if(e.target && e.target.id === 'j162lq'){ var q = e.target.value.replace(/[۰-۹]/g, function(d){ return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d); }).trim().toLowerCase(); document.querySelectorAll('#j162 .lsr button').forEach(function(bt){ bt.style.display = !q || (bt.getAttribute('data-q') || '').indexOf(q) > -1 ? '' : 'none'; }); return; } }, true);
   document.addEventListener('input', function(e){ if(!e.target || e.target.id !== 'j162q') return; C.q = e.target.value.replace(/[۰-۹]/g, function(d){ return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d); }); var r = document.querySelector('#j162 .sl .rows'); if(r) r.innerHTML = rowsHTML(LAST.L, curSid()); }, true);
 
   /* ================= 📋 تازہ ترین اندراج رپورٹ ================= */
