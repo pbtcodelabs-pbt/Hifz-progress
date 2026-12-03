@@ -189,7 +189,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
         return '<div style="display:flex;align-items:center;gap:8px;margin:3px 0;direction:rtl"><b style="width:44px;font-size:14px">' + k[1] + '</b><span style="flex:1;height:12px;background:#e5e7eb;border-radius:7px;overflow:hidden;direction:ltr;-webkit-print-color-adjust:exact;print-color-adjust:exact"><i style="display:block;height:100%;width:' + (n * 10) + '%;background:' + c + ';-webkit-print-color-adjust:exact;print-color-adjust:exact"></i></span><b style="width:44px;text-align:left;direction:ltr;font-family:Arial,sans-serif;color:' + (v == null ? '#64748b' : c) + '">' + (v == null ? '—' : n + '/10') + '</b></div>'; }).join('') + '</div>'; };
 
   /* ---- آخری اپڈیٹ ---- */
-  var VER = 'MD0212WE158', K = 'md_upd_info', info = null;
+  var VER = 'MD0312TH159', K = 'md_upd_info', info = null;
   try{ info = JSON.parse(localStorage.getItem(K) || 'null'); }catch(e){}
   if(!info || info.v !== VER){ info = { v: VER, t: Date.now(), p: (info && info.v) || '' }; try{ localStorage.setItem(K, JSON.stringify(info)); }catch(e){} }
   window.MD_VER = VER;
@@ -352,7 +352,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
       <img src="logo.png" alt="Madrasah Logo" class="home-logo" onerror="this.style.display='none'">
     </div>
     <div class="home-title" id="homeMadrasaName"></div>
-    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD0212WE158</div>
+    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD0312TH159</div>
     <div id="mdUpdHome"></div>
     <button type="button" class="mdtour-btn" onclick="mdTourOpen()">🎬 ٹیک اے ٹور — ویڈیو دیکھیں</button>
     <div id="tfWidgetHome" style="display:flex;justify-content:center;margin:8px 0 6px;"></div>
@@ -3229,7 +3229,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
   function openEnt(sid, kind, id){
     var s = stu(sid); if(!s) return;
     if(id){ var e = EN.find(function(x){ return x.id === id; }); if(!e) return; F = JSON.parse(JSON.stringify(e)); F._old = true; }
-    else F = { id: '', sid: sid, kind: kind || 'sabaq', date: pkDate(), ses: guessSes(), items: [], lis: { type: '', id: '', name: '' }, atkan: 0, mist: 0, perf: '', note: '' };
+    else F = { id: '', sid: sid, kind: kind || 'sabaq', date: (window.jmaWorkDate ? jmaWorkDate() : pkDate()), ses: guessSes(), items: [], lis: { type: '', id: '', name: '' }, atkan: 0, mist: 0, perf: '', note: '' };
     F._sname = s.n; if(isNaz(sid)){ if(!F.src) F.src = F._old ? 'p' : lastSrc(sid); } else F.src = ''; $('jmaEnt').style.display = 'block'; draw();
   }
   window.jmaEntOpen = openEnt;
@@ -5295,7 +5295,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
   }, true);
 })();
 </script>
-<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD0212WE158" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
+<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD0312TH159" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
 <script>
 /* 🔐 PBT-DEVHUB (مالک کا حکم، 16 نومبر 2026): ہیلپ ڈیسک «🔐 سب ڈویلپر پینل» سے سیدھا یہاں کا ڈویلپر پینل (`?devpanel=1`)
    + ایک مشترکہ پاس ورڈ: ہیلپ ڈیسک اسی ویب سائٹ پر `pbt_devpass_v1` = SHA-256('PBTDEV|' + پاس ورڈ) رکھتا ہے — یہ پینل اسے بھی مانتا ہے (`pbtHubPwOk`)۔ */
@@ -6833,7 +6833,7 @@ body.jm7v #jm51nav{display:none!important}
       + '<div id="jm52bio"></div>'
       + '<button type="button" class="lk" data-a="forgot">پن بھول گئے؟ — تاریخ پیدائش سے نیا پن</button>'
       + '<div class="row3"><button type="button" class="ask72" data-a="ask">💬 سوال</button><button type="button" class="ask72 sh74" data-a="share">📲 شیئر</button><button type="button" class="ask72 mdtour-btn">🎬 ٹور</button></div>'
-      + '<div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD0212WE158') + '</bdi>' + (window.mdPkgShort && mdPkgShort() ? ' · ' + esc(mdPkgShort()) : '') + '</div>' + (window.mdUpdBox ? mdUpdBox('line') : '')   /* MD2511WE098 (مالک کا حکم): تالے کے صفحے پر ورژن نمبر */
+      + '<div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD0312TH159') + '</bdi>' + (window.mdPkgShort && mdPkgShort() ? ' · ' + esc(mdPkgShort()) : '') + '</div>' + (window.mdUpdBox ? mdUpdBox('line') : '')   /* MD2511WE098 (مالک کا حکم): تالے کے صفحے پر ورژن نمبر */
       + '</div>' + artBot();
   }
   function bioArea(){
@@ -7649,7 +7649,7 @@ sy += 62 + S.n * rh;
 })();
 </script>
 <script id="jma053">
-window.MD_NOTE = { v: 'MD0212WE158', n: '🎬 لاگ اِن اور سائن اپ صفحے پر «مکمل رہنمائی — ویڈیو» — دیکھیں، ڈاؤن لوڈ یا شیئر کریں' };
+window.MD_NOTE = { v: 'MD0312TH159', n: '📅 روزانہ اندراج کے صفحے پر تاریخ: ہمیشہ آج کی تاریخ، ‹ دبا کر یا پہیہ گھما کر پچھلا دن — اسی دن کی حاضری اور سبق / سبقی / منزل؛ صفحہ بند ہوتے ہی واپس آج' };
 /* MD2411TU081 (مالک کا حکم — «کروم کا ڈیٹا اڑنے سے ایپ کا ڈیٹا کیوں اڑتا ہے»): براؤزر سے پکی جگہ (persist) — فون کی جگہ کم ہونے پر خودکار صفائی سے محفوظ؛ صارف خود «Clear data» کرے تو صرف ڈرائیو بیک اپ */
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(function(ok){ if(!ok) navigator.storage.persist(); }); } catch (e) {}
 (function(){
@@ -8788,6 +8788,7 @@ body.jm7v #jm7Print{padding-bottom:110px!important}
     box.innerHTML = '<div class="j101cnt">آج مکمل: <b>' + done + '</b> / <b>' + L.length + '</b> · باقی: <b>' + (L.length - done) + '</b> <button type="button" class="j101pro" data-j101full="1" style="float:left">' + (full ? '🔼 فہرست بند' : '📋 پوری فہرست') + '</button></div>'
       + (full ? '' : pillsHTML(L, fly) + focusHTML(L));   /* MD2611TH115 (مالک کا حکم): گولیاں اوپر سامنے، نیچے نہیں */
     grid.parentNode.insertBefore(box, grid);
+    try{ if(window.jmaWDBar) jmaWDBar(box); }catch(e){}   /* MD0312TH159: تاریخ کا پہیہ */
     setTimeout(function(){ var p = $('j101p'), on = p && p.querySelector('.on'); if(on){ try{ p.scrollLeft = on.offsetLeft - p.clientWidth / 2 + on.clientWidth / 2; }catch(e){} } }, 0);
   }
   var t = 0; function soon(){ clearTimeout(t); t = setTimeout(function(){ if(busy) return; busy = true; try{ render(); }catch(e){ try{ console.warn('jma101', e); }catch(x){} } busy = false; }, 0); }
@@ -9226,7 +9227,7 @@ body.jm7v #jm7Print{padding-bottom:110px!important}
   wrap(); setTimeout(wrap, 0);
 })();
 </script>
-<script src="poster.js?v=MD0212WE158"></script>
+<script src="poster.js?v=MD0312TH159"></script>
 <style id="jma120css">
 /* MD2611TH122 (مالک کا حکم): طالب علم کی تصویر ہر جگہ چورس — گول کہیں نہیں؛ «کس نے سنا» فہرست = ہوم والے چورس خانے (تصویر، نیچے دائیں رول + نام) */
 .jm2-c .ph,.jm2-photo .pv,#jm35 .nm .av,#jm7Print .rec73 td.ph img,#jm7Print .p87 .ph,.jm41av,#jm35 .rw .ph .av,#jm96 .r .ph,#jm97 .r .ph,.j101hd .ph,#j109 .rw .ph{border-radius:10px!important}
@@ -9889,6 +9890,49 @@ html body .pbtPw686:active{transform:scale(.92)}
   }
   var t = 0; new MutationObserver(function(){ if(t) return; t = setTimeout(function(){ t = 0; put(); }, 250); }).observe(document.documentElement, {childList:true, subtree:true});
   put();
+})();
+</script>
+<style id="jma159css">
+/* MD0312TH159 (مالک کا حکم): روزانہ اندراج کے صفحے پر تاریخ — ہمیشہ آج، پہیے / ◀ ▶ سے پچھلا دن، اسی دن کی حاضری و اندراج */
+.j159{display:flex;align-items:center;gap:6px;margin:0 0 10px;padding:6px;border-radius:16px;background:#ecfdf5;border:1.5px solid #86efac;direction:rtl}
+.j159.past{background:#fff7ed;border-color:#fb923c}
+.j159 .ar{flex:none;width:52px;height:48px;border-radius:12px;border:1.5px solid #86efac;background:#fff;font:inherit;font-size:12.5px;color:#0f5132;line-height:1.35;padding:0}
+.j159 .ar:disabled{opacity:.35}
+.j159 .md{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px}
+.j159 .md input{display:none}
+.j159 .md .jm41b{width:100%;justify-content:center;font-size:16px}
+.j159 .lb{font-size:12.5px;line-height:1.6;color:#166534}
+.j159.past .lb{color:#9a3412;font-weight:700}
+.j159 .td{flex:none;border:0;border-radius:10px;background:#16a34a;color:#fff;padding:6px 9px;font:inherit;font-size:13px}
+</style>
+<script id="jma159">
+/* MD0312TH159 (مالک کا حکم — «پرانی تاریخ کا اندراج / حاضری، چھوٹا خوبصورت پہیہ، ہر وقت آج کی تاریخ»):
+   «حفظ — روزانہ اندراج» (#jmaStu) کے اوپر تاریخ کی پٹی: ◀ ایک دن پیچھے · 📅 تاریخ (دبائیں = پہیہ jm41، آگے کی تاریخ بند) · ▶ ایک دن آگے؛
+   چنی تاریخ = window.__jmaWD — صرف جب یہ صفحہ کھلا ہو jmaPkDate() یہی دیتا ہے (حاضری jmaSetSesNow، گولیوں کی گنتی، نیا اندراج jmaEntOpen)؛
+   صفحہ بند ہوتے ہی واپس آج۔ پرانی تاریخ پر پٹی نارنجی + «⚠️ پرانی تاریخ کا اندراج» + «آج پر واپس»۔ کوئی ڈیٹا / کلید نیا نہیں۔ */
+(function(){
+  'use strict';
+  var real = window.jmaPkDate; if(!real || real.__wd) return;
+  function open(){ var e = document.getElementById('jmaStu'); return !!(e && e.style.display === 'block'); }
+  var w = function(t){ if(!t && window.__jmaWD && open()) return window.__jmaWD; return real.apply(this, arguments); }; w.__wd = 1; window.jmaPkDate = w;
+  window.jmaWorkDate = function(){ return (window.__jmaWD && open()) ? window.__jmaWD : real(); };
+  setInterval(function(){ if(window.__jmaWD && !open()){ window.__jmaWD = null; } }, 800);
+  function add(d, n){ var p = d.split('-').map(Number), x = new Date(Date.UTC(p[0], p[1] - 1, p[2] + n)); return x.toISOString().slice(0, 10); }
+  function set(d){ var today = real(); if(!d || d >= today) d = null; window.__jmaWD = d; try{ document.dispatchEvent(new Event('jma-changed')); }catch(e){} }
+  window.jmaWDBar = function(box){
+    var today = real(), cur = window.__jmaWD || today, past = cur !== today;
+    var b = document.createElement('div'); b.className = 'j159' + (past ? ' past' : '');
+    b.innerHTML = '<button type="button" class="ar" data-wd="-1" aria-label="ایک دن پیچھے">پچھلا<br>دن</button>'
+      + '<div class="md"><input type="date" id="j159in" max="' + today + '" value="' + cur + '"><span class="lb">' + (past ? '⚠️ پرانی تاریخ کا اندراج / حاضری' : '📅 آج کی تاریخ — پرانے دن کے لیے «پچھلا دن» دبائیں یا تاریخ گھمائیں') + '</span></div>'
+      + (past ? '<button type="button" class="td" data-wd="0">آج پر واپس</button>' : '')
+      + '<button type="button" class="ar" data-wd="1" aria-label="ایک دن آگے"' + (past ? '' : ' disabled') + '>اگلا<br>دن</button>';
+    box.insertBefore(b, box.firstChild);
+    var inp = b.querySelector('input'); try{ if(window.jma41Deco) jma41Deco(inp); }catch(e){}
+    inp.addEventListener('change', function(){ set(inp.value); });
+    b.addEventListener('click', function(e){ var x = e.target.closest('[data-wd]'); if(!x) return; e.stopPropagation(); var n = +x.getAttribute('data-wd');
+      if(n === 0) set(null); else { var d = add(cur, n); if(d > today) return; set(d); } });
+    var cnt = box.querySelector('.j101cnt'); if(cnt && past){ cnt.innerHTML = cnt.innerHTML.replace('آج مکمل', 'اس دن مکمل'); }
+  };
 })();
 </script>
 </body></html>
