@@ -189,7 +189,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
         return '<div style="display:flex;align-items:center;gap:8px;margin:3px 0;direction:rtl"><b style="width:44px;font-size:14px">' + k[1] + '</b><span style="flex:1;height:12px;background:#e5e7eb;border-radius:7px;overflow:hidden;direction:ltr;-webkit-print-color-adjust:exact;print-color-adjust:exact"><i style="display:block;height:100%;width:' + (n * 10) + '%;background:' + c + ';-webkit-print-color-adjust:exact;print-color-adjust:exact"></i></span><b style="width:44px;text-align:left;direction:ltr;font-family:Arial,sans-serif;color:' + (v == null ? '#64748b' : c) + '">' + (v == null ? '—' : n + '/10') + '</b></div>'; }).join('') + '</div>'; };
 
   /* ---- آخری اپڈیٹ ---- */
-  var VER = 'MD0312TH170', K = 'md_upd_info', info = null;
+  var VER = 'MD0312TH171', K = 'md_upd_info', info = null;
   try{ info = JSON.parse(localStorage.getItem(K) || 'null'); }catch(e){}
   if(!info || info.v !== VER){ info = { v: VER, t: Date.now(), p: (info && info.v) || '' }; try{ localStorage.setItem(K, JSON.stringify(info)); }catch(e){} }
   window.MD_VER = VER;
@@ -352,7 +352,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
       <img src="logo.png" alt="Madrasah Logo" class="home-logo" onerror="this.style.display='none'">
     </div>
     <div class="home-title" id="homeMadrasaName"></div>
-    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD0312TH170</div>
+    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD0312TH171</div>
     <div id="mdUpdHome"></div>
     <button type="button" class="mdtour-btn" onclick="mdTourOpen()">🎬 ٹیک اے ٹور — ویڈیو دیکھیں</button>
     <div id="tfWidgetHome" style="display:flex;justify-content:center;margin:8px 0 6px;"></div>
@@ -5325,7 +5325,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
   }, true);
 })();
 </script>
-<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD0312TH170" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
+<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD0312TH171" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
 <script>
 /* 🔐 PBT-DEVHUB (مالک کا حکم، 16 نومبر 2026): ہیلپ ڈیسک «🔐 سب ڈویلپر پینل» سے سیدھا یہاں کا ڈویلپر پینل (`?devpanel=1`)
    + ایک مشترکہ پاس ورڈ: ہیلپ ڈیسک اسی ویب سائٹ پر `pbt_devpass_v1` = SHA-256('PBTDEV|' + پاس ورڈ) رکھتا ہے — یہ پینل اسے بھی مانتا ہے (`pbtHubPwOk`)۔ */
@@ -7694,7 +7694,7 @@ sy += 62 + S.n * rh;
 })();
 </script>
 <script id="jma053">
-window.MD_NOTE = { v: 'MD0312TH170', n: '📸 تصویر پوری صاف (چہرہ نہیں کٹتا، نام نیچے) · سب تصویروں کا پس منظر آسمانی نیلا (نئی بھی خود) · ± بٹن بڑے · ترتیب: لائنیں، رکوع، کس نے سنا، غلطیاں · سننے والے کی فہرست میں گول تصویریں' };
+window.MD_NOTE = { v: 'MD0312TH171', n: '📋 روزانہ اندراج کا سر کمپیکٹ: تصویر پر رول، نیچے نام · والدین کا چھوٹا بٹن کونے میں · پچھلا / اگلا باریک بٹن تلاش کے نیچے' };
 /* MD2411TU081 (مالک کا حکم — «کروم کا ڈیٹا اڑنے سے ایپ کا ڈیٹا کیوں اڑتا ہے»): براؤزر سے پکی جگہ (persist) — فون کی جگہ کم ہونے پر خودکار صفائی سے محفوظ؛ صارف خود «Clear data» کرے تو صرف ڈرائیو بیک اپ */
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(function(ok){ if(!ok) navigator.storage.persist(); }); } catch (e) {}
 (function(){
@@ -9280,7 +9280,7 @@ body.jm7v #jm7Print{padding-bottom:110px!important}
   wrap(); setTimeout(wrap, 0);
 })();
 </script>
-<script src="poster.js?v=MD0312TH170"></script>
+<script src="poster.js?v=MD0312TH171"></script>
 <style id="jma120css">
 /* MD2611TH122 (مالک کا حکم): طالب علم کی تصویر ہر جگہ چورس — گول کہیں نہیں؛ «کس نے سنا» فہرست = ہوم والے چورس خانے (تصویر، نیچے دائیں رول + نام) */
 .jm2-c .ph,.jm2-photo .pv,#jm35 .nm .av,#jm7Print .rec73 td.ph img,#jm7Print .p87 .ph,.jm41av,#jm35 .rw .ph .av,#jm96 .r .ph,#jm97 .r .ph,.j101hd .ph,#j109 .rw .ph{border-radius:10px!important}
@@ -10411,10 +10411,11 @@ html body .pbtPw686:active{transform:scale(.92)}
       + '<button type="button" class="dt' + (past ? ' past' : '') + '" data-j2dt="1">' + (past ? '⚠️ پرانی' : (window.jmaUrDay ? E(String(jmaUrDay(wd)).replace(/<[^>]*>/g, '')) : '📅 آج')) + '<span class="n">' + (+dp[2]) + '/' + (+dp[1]) + ' ▾</span></button>'
       + '<button type="button" class="mn" data-j2menu="1" title="مزید">☰</button></div>';
     if(!s) return h + '<div class="bx" style="padding:16px;text-align:center">اس شعبے میں ابھی کوئی طالب علم نہیں</div></div>';
-    h += '<div class="bx sw"><div class="pic" data-j2pro="1" style="' + bg(s.photo) + '">' + (s.photo ? '' : '👦') + '</div><div class="mid"><div class="nm">' + E(s.n) + '</div>'
-      + '<div class="rl">رول ' + N(E(RL(s))) + ' · ' + JMA_CATS[cat(s)].n + kh + ' · ' + N((i + 1) + '/' + L.length) + '</div>'
+    /* MD0312TH171 (مالک کا حکم): تصویر کے نیچے رول (تصویر کی نچلی پٹی) اور نام؛ والدین کا چھوٹا بٹن کونے میں؛ پچھلا / اگلا باریک بٹن تلاش کے نیچے */
+    h += '<div class="bx sw"><div class="pc"><div class="pic" data-j2pro="1" style="' + bg(s.photo) + '">' + (s.photo ? '' : '👦') + '<span class="rb">' + N(E(RL(s))) + '</span></div><div class="nm">' + E(s.n) + '</div></div><div class="mid">'
+      + '<div class="tp"><div class="rl">' + JMA_CATS[cat(s)].n + kh + ' · ' + N((i + 1) + '/' + L.length) + '</div><button type="button" class="par167" data-j91="' + E(s.sid) + '" title="والدین کے لیے لنک">🔗 والدین</button></div>'
       + '<button type="button" class="pk" data-j2ls="1"><span>🔍 طالب علم چنیں</span><b>▼</b></button>' + (C.list ? listHTML(L, cur) : '')
-      + '<div class="arr"><button type="button" class="pv" data-j2nav="-1"' + (L.length < 2 ? ' disabled' : '') + '>▶ پچھلا</button><button type="button" class="par167" data-j91="' + E(s.sid) + '" title="والدین کے لیے لنک">🔗 والدین</button><button type="button" class="nx" data-j2nav="1"' + (L.length < 2 ? ' disabled' : '') + '>اگلا ◀</button></div></div>'
+      + '<div class="arr"><button type="button" class="pv" data-j2nav="-1"' + (L.length < 2 ? ' disabled' : '') + '>› پچھلا</button><button type="button" class="nx" data-j2nav="1"' + (L.length < 2 ? ' disabled' : '') + '>اگلا ‹</button></div></div>'
       + barsHTML(cur) + '</div>'
       + (doneOf(cur) ? '<div class="okb">✅ ' + E(s.n) + ' کا آج کا ریکارڈ مکمل<small>· تبدیلی کے لیے ✏️ بدلیں</small></div>' : '')
       + attHTML(cur);
@@ -10695,5 +10696,24 @@ html body .pbtPw686:active{transform:scale(.92)}
 .a117 .t .bd span,#j101p .bd9 .n{line-height:2!important}
 .a117 .t.a .bd{background:#fef2f2}.a117 .t.h .bd{background:#fffbeb}
 #j162 .pic{background-position:center top!important;background-size:cover!important}
+</style>
+<style id="md171hd">
+/* MD0312TH171: روزانہ اندراج کا سر — کمپیکٹ */
+#j162 .sw{align-items:flex-start;padding:6px 8px}
+#j162 .pc{flex:none;width:92px;display:flex;flex-direction:column;align-items:center;gap:2px}
+#j162 .pc .pic{width:92px;height:96px;position:relative;overflow:hidden}
+#j162 .pic .rb{position:absolute;left:0;right:0;bottom:0;background:rgba(6,78,59,.88);color:#fff;text-align:center;font:800 14px/20px Arial,sans-serif;letter-spacing:.5px}
+#j162.dn .pic .rb{bottom:24px;background:rgba(6,78,59,.7)}
+#j162 .pc .nm{width:100%;font-size:19px;line-height:1.55;text-align:center}
+#j162 .mid{gap:6px;padding-top:2px}
+#j162 .tp{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0}
+#j162 .tp .rl{flex:1;min-width:0}
+#j162 .tp .par167{flex:none;height:26px;padding:0 9px;border:1px solid #075985;border-radius:13px;background:linear-gradient(180deg,#0ea5e9,#0369a1);color:#fff;font:13px/24px 'Jameel Noori Nastaleeq',serif;cursor:pointer;white-space:nowrap}
+#j162 .pk{height:30px;font-size:15px}
+#j162 .arr{gap:8px}
+#j162 .arr button{height:26px;font:14px/24px 'Jameel Noori Nastaleeq',serif;border-radius:13px;box-shadow:0 2px 0 #0a3a23;white-space:nowrap}
+#j162 .arr button.pv{box-shadow:0 2px 0 #1e293b}
+#j162 .arr button:active{transform:translateY(1px)}
+@media (max-width:370px){#j162 .pc,#j162 .pc .pic{width:78px}#j162 .pc .pic{height:84px}#j162 .pc .nm{font-size:17px}}
 </style>
 </body></html>
