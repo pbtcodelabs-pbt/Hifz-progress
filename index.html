@@ -189,7 +189,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
         return '<div style="display:flex;align-items:center;gap:8px;margin:3px 0;direction:rtl"><b style="width:44px;font-size:14px">' + k[1] + '</b><span style="flex:1;height:12px;background:#e5e7eb;border-radius:7px;overflow:hidden;direction:ltr;-webkit-print-color-adjust:exact;print-color-adjust:exact"><i style="display:block;height:100%;width:' + (n * 10) + '%;background:' + c + ';-webkit-print-color-adjust:exact;print-color-adjust:exact"></i></span><b style="width:44px;text-align:left;direction:ltr;font-family:Arial,sans-serif;color:' + (v == null ? '#64748b' : c) + '">' + (v == null ? '—' : n + '/10') + '</b></div>'; }).join('') + '</div>'; };
 
   /* ---- آخری اپڈیٹ ---- */
-  var VER = 'MD0312TH176', K = 'md_upd_info', info = null;
+  var VER = 'MD0312TH177', K = 'md_upd_info', info = null;
   try{ info = JSON.parse(localStorage.getItem(K) || 'null'); }catch(e){}
   if(!info || info.v !== VER){ info = { v: VER, t: Date.now(), p: (info && info.v) || '' }; try{ localStorage.setItem(K, JSON.stringify(info)); }catch(e){} }
   window.MD_VER = VER;
@@ -352,7 +352,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
       <img src="logo.png" alt="Madrasah Logo" class="home-logo" onerror="this.style.display='none'">
     </div>
     <div class="home-title" id="homeMadrasaName"></div>
-    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD0312TH176</div>
+    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD0312TH177</div>
     <div id="mdUpdHome"></div>
     <button type="button" class="mdtour-btn" onclick="mdTourOpen()">🎬 ٹیک اے ٹور — ویڈیو دیکھیں</button>
     <div id="tfWidgetHome" style="display:flex;justify-content:center;margin:8px 0 6px;"></div>
@@ -5325,7 +5325,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
   }, true);
 })();
 </script>
-<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD0312TH176" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
+<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD0312TH177" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
 <script>
 /* 🔐 PBT-DEVHUB (مالک کا حکم، 16 نومبر 2026): ہیلپ ڈیسک «🔐 سب ڈویلپر پینل» سے سیدھا یہاں کا ڈویلپر پینل (`?devpanel=1`)
    + ایک مشترکہ پاس ورڈ: ہیلپ ڈیسک اسی ویب سائٹ پر `pbt_devpass_v1` = SHA-256('PBTDEV|' + پاس ورڈ) رکھتا ہے — یہ پینل اسے بھی مانتا ہے (`pbtHubPwOk`)۔ */
@@ -6874,7 +6874,7 @@ body.jm7v #jm51nav{display:none!important}
       + '<div id="jm52bio"></div>'
       + '<button type="button" class="lk" data-a="forgot">پن بھول گئے؟ — تاریخ پیدائش سے نیا پن</button>'
       + '<div class="row3"><button type="button" class="ask72" data-a="ask">💬 سوال</button><button type="button" class="ask72 sh74" data-a="share">📲 شیئر</button><button type="button" class="ask72 mdtour-btn">🎬 ٹور</button></div>'
-      + '<div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD0312TH176') + '</bdi>' + (window.mdPkgShort && mdPkgShort() ? ' · ' + esc(mdPkgShort()) : '') + '</div>' + (window.mdUpdBox ? mdUpdBox('line') : '')   /* MD2511WE098 (مالک کا حکم): تالے کے صفحے پر ورژن نمبر */
+      + '<div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD0312TH177') + '</bdi>' + (window.mdPkgShort && mdPkgShort() ? ' · ' + esc(mdPkgShort()) : '') + '</div>' + (window.mdUpdBox ? mdUpdBox('line') : '')   /* MD2511WE098 (مالک کا حکم): تالے کے صفحے پر ورژن نمبر */
       + '</div>' + artBot();
   }
   function bioArea(){
@@ -7694,7 +7694,7 @@ sy += 62 + S.n * rh;
 })();
 </script>
 <script id="jma053">
-window.MD_NOTE = { v: 'MD0312TH176', n: '🎨 روزانہ اندراج نئے ڈیزائن میں (تصویر، ٹیب، والدین، تلاش، پچھلا / اگلا، نام کی پٹی)؛ سبق / سبقی / منزل کا عنوان بیچ میں کشیدہ؛ محفوظ خانے چھوٹے؛ فہرست میں مکمل گہرے سبز نیچے' };
+window.MD_NOTE = { v: 'MD0312TH177', n: '✍️ نام کا بڑا ڈبہ ختم — نام تصویر کے نیچے؛ «طالب علم چنیں» پٹی ختم، صرف 🔍 بائیں کونے میں (دبائیں تو پوری فہرست)' };
 /* MD2411TU081 (مالک کا حکم — «کروم کا ڈیٹا اڑنے سے ایپ کا ڈیٹا کیوں اڑتا ہے»): براؤزر سے پکی جگہ (persist) — فون کی جگہ کم ہونے پر خودکار صفائی سے محفوظ؛ صارف خود «Clear data» کرے تو صرف ڈرائیو بیک اپ */
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(function(ok){ if(!ok) navigator.storage.persist(); }); } catch (e) {}
 (function(){
@@ -9280,7 +9280,7 @@ body.jm7v #jm7Print{padding-bottom:110px!important}
   wrap(); setTimeout(wrap, 0);
 })();
 </script>
-<script src="poster.js?v=MD0312TH176"></script>
+<script src="poster.js?v=MD0312TH177"></script>
 <style id="jma120css">
 /* MD2611TH122 (مالک کا حکم): طالب علم کی تصویر ہر جگہ چورس — گول کہیں نہیں؛ «کس نے سنا» فہرست = ہوم والے چورس خانے (تصویر، نیچے دائیں رول + نام) */
 .jm2-c .ph,.jm2-photo .pv,#jm35 .nm .av,#jm7Print .rec73 td.ph img,#jm7Print .p87 .ph,.jm41av,#jm35 .rw .ph .av,#jm96 .r .ph,#jm97 .r .ph,.j101hd .ph,#j109 .rw .ph{border-radius:10px!important}
@@ -10409,17 +10409,16 @@ html body .pbtPw686:active{transform:scale(.92)}
     try{ var K = window.jmaKhatm && cat(s) === 'h' ? jmaKhatm(s) : null; if(K && K.date) kh = ' · 🏁 ' + N(K.date.toLocaleDateString('en-GB', { month: 'short', year: 'numeric' })); }catch(e){}
     var wd = pk(), past = !!(window.__jmaWD), dp = wd.split('-');
     /* MD0312TH175 (مالک کا حکم — دیا گیا نمونہ): دائیں تصویر کا فریم (نیچے سبز پٹی میں رول)، ساتھ اوپر شعبے کے ٹیب + ☰🔍، نیچے کارڈ (والدین، تاریخ، تلاش، پچھلا / اگلا + پٹیاں)، پھر پوری چوڑائی میں نام */
-    var tabs = '<div class="top"><div class="ms"><button type="button" data-j2menu="1" title="مزید">☰</button><button type="button" data-j2ls="1" title="سب طلبہ کی فہرست">🔍</button></div><div class="dep">' + ['h', 'g', 'n'].map(function(k){ return '<button type="button" data-j2dep="' + k + '" class="' + (curCat() === k ? 'on ' : '') + 'd' + k + '"><i>' + CATI[k] + '</i><span><b>' + JMA_CATS[k].n + '</b><small>' + N(cc[k][0] + '/' + cc[k][1]) + '</small></span></button>'; }).join('') + '</div></div>';
+    var tabs = '<div class="top"><div class="dep">' + ['h', 'g', 'n'].map(function(k){ return '<button type="button" data-j2dep="' + k + '" class="' + (curCat() === k ? 'on ' : '') + 'd' + k + '"><i>' + CATI[k] + '</i><span><b>' + JMA_CATS[k].n + '</b><small>' + N(cc[k][0] + '/' + cc[k][1]) + '</small></span></button>'; }).join('') + '</div><div class="ms"><button type="button" data-j2menu="1" title="مزید">☰</button><button type="button" data-j2ls="1" title="سب طلبہ کی فہرست">🔍</button></div></div>';
     var dtb = '<button type="button" class="dt' + (past ? ' past' : '') + '" data-j2dt="1">' + (past ? '⚠️ پرانی ' : '📅 ') + '<span class="n">' + (+dp[2]) + '/' + (+dp[1]) + '</span> ▾</button>';
     var h = '<div id="j162"' + (s0dn(cur) ? ' class="dn"' : '') + '>';
     if(!s) return h + tabs + '<div class="ctl2 bx">' + dtb + '</div><div class="bx" style="padding:16px;text-align:center">اس شعبے میں ابھی کوئی طالب علم نہیں</div></div>';
-    h += '<div class="hx"><div class="phf"><div class="pic" data-j2pro="1" style="' + bg(s.photo) + '">' + (s.photo ? '' : '👦') + '</div><div class="rb2">' + N(E(RL(s))) + (doneOf(cur) ? ' <i>✓</i>' : '') + '</div></div>'
+    h += '<div class="hx"><div class="phf"><div class="pic" data-j2pro="1" style="' + bg(s.photo) + '">' + (s.photo ? '' : '👦') + '</div><div class="rb2">' + N(E(RL(s))) + (doneOf(cur) ? ' <i>✓</i>' : '') + '</div><div class="nmw" style="font-size:' + Math.max(12, Math.min(20, Math.floor(260 / Math.max(1, String(s.n).length)))) + 'px">' + E(s.n) + '</div></div>'
       + '<div class="rt">' + tabs + '<div class="ctl2 bx"><div class="cb">'
       + '<div class="r1"><button type="button" class="par167" data-j91="' + E(s.sid) + '" title="والدین کے لیے لنک">🔗 والدین</button>' + dtb + '</div>'
-      + '<button type="button" class="pk" data-j2ls="1"><span>🔍 طالب علم چنیں</span><b>▼</b></button>' + (C.list ? listHTML(L, cur) : '')
+      + (C.list ? listHTML(L, cur) : '')
       + '<div class="arr"><button type="button" class="pv" data-j2nav="-1"' + (L.length < 2 ? ' disabled' : '') + '><b>›</b> پچھلا</button><button type="button" class="nx" data-j2nav="1"' + (L.length < 2 ? ' disabled' : '') + '>اگلا <b>‹</b></button></div></div>'
       + barsHTML(cur) + '</div></div></div>'
-      + '<div class="nmw" style="font-size:' + Math.max(16, Math.min(28, Math.floor(620 / Math.max(1, String(s.n).length)))) + 'px">' + E(s.n) + '<small>' + JMA_CATS[cat(s)].n + kh + ' · ' + N((i + 1) + '/' + L.length) + '</small></div>'
       + (doneOf(cur) ? '<div class="okb">✅ ' + E(s.n) + ' کا آج کا ریکارڈ مکمل<small>· تبدیلی کے لیے ✏️ بدلیں</small></div>' : '')
       + attHTML(cur);
     if(!outOf(cur)) h += '<div class="cols' + (kinds(s).length === 1 ? ' one' : '') + '">' + kinds(s).map(function(k){ return colHTML(s, k); }).join('') + '</div>';
@@ -10751,7 +10750,8 @@ html body .pbtPw686:active{transform:scale(.92)}
 /* MD0312TH173: طالب علم کا نام ہمیشہ ایک لائن میں پورا — جگہ سے بڑا ہو تو فونٹ خود چھوٹا (کبھی کٹے یا دو لائن نہیں) */
 (function(){ var t = 0;
   function fit(){ t = 0; var el = document.querySelector('#j162 .nmw'); if(!el || !el.clientWidth) return; var fs = parseFloat(el.style.fontSize) || 24, k = 0;
-    while(el.scrollWidth > el.clientWidth + 1 && fs > 11 && k++ < 30){ fs -= 1; el.style.fontSize = fs + 'px'; } }
+    el.classList.remove('wide'); while(el.scrollWidth > el.clientWidth + 1 && fs > 12 && k++ < 30){ fs -= 1; el.style.fontSize = fs + 'px'; }
+    if(el.scrollWidth > el.clientWidth + 1){ el.classList.add('wide'); } }   /* MD0312TH177: پھر بھی لمبا ہو تو تصویر کے نیچے بائیں کو پھیل جاتا ہے — کٹتا نہیں */
   new MutationObserver(function(){ if(!t) t = requestAnimationFrame(fit); }).observe(document.documentElement, { childList: true, subtree: true });
   window.addEventListener('resize', fit);
 })();
@@ -10803,5 +10803,13 @@ html body .pbtPw686:active{transform:scale(.92)}
 #j162 .sl .rows button.dn{background:linear-gradient(90deg,#15803d,#166534)!important;border-color:#14532d!important;color:#fff!important}
 #j162 .sl .rows button.dn .nn{color:#fff}
 #j162 .sl .rows button.dn .bd{background:#fff!important;color:#15803d!important}
+</style>
+<style id="md177">
+/* MD0312TH177 (مالک کا حکم): نام کا بڑا ڈبہ ختم — نام تصویر کے نیچے (فریم کے اندر، ایک لائن)؛ «طالب علم چنیں» پٹی ختم — صرف 🔍 بائیں کونے میں */
+#j162 .phf{overflow:visible}
+#j162 .phf .nmw{margin:0!important;padding:1px 3px!important;border:0!important;border-radius:0 0 12px 12px!important;background:#fff!important;box-shadow:none!important;text-align:center;line-height:1.75!important;color:#0b5a2f}
+#j162 .top .ms{order:9}
+#j162 .phf .nmw.wide{width:max-content;max-width:none;align-self:flex-start;position:relative;z-index:3;border:2px solid var(--gold)!important;border-radius:12px!important;margin:2px -3px -3px 0!important;padding:0 8px!important;box-shadow:0 2px 6px rgba(0,0,0,.15)!important}
+#j162 .ctl2 .cb{gap:8px}
 </style>
 </body></html>
