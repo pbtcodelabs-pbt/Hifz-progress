@@ -189,7 +189,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
         return '<div style="display:flex;align-items:center;gap:8px;margin:3px 0;direction:rtl"><b style="width:44px;font-size:14px">' + k[1] + '</b><span style="flex:1;height:12px;background:#e5e7eb;border-radius:7px;overflow:hidden;direction:ltr;-webkit-print-color-adjust:exact;print-color-adjust:exact"><i style="display:block;height:100%;width:' + (n * 10) + '%;background:' + c + ';-webkit-print-color-adjust:exact;print-color-adjust:exact"></i></span><b style="width:44px;text-align:left;direction:ltr;font-family:Arial,sans-serif;color:' + (v == null ? '#64748b' : c) + '">' + (v == null ? '—' : n + '/10') + '</b></div>'; }).join('') + '</div>'; };
 
   /* ---- آخری اپڈیٹ ---- */
-  var VER = 'MD0312TH175', K = 'md_upd_info', info = null;
+  var VER = 'MD0312TH176', K = 'md_upd_info', info = null;
   try{ info = JSON.parse(localStorage.getItem(K) || 'null'); }catch(e){}
   if(!info || info.v !== VER){ info = { v: VER, t: Date.now(), p: (info && info.v) || '' }; try{ localStorage.setItem(K, JSON.stringify(info)); }catch(e){} }
   window.MD_VER = VER;
@@ -352,7 +352,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
       <img src="logo.png" alt="Madrasah Logo" class="home-logo" onerror="this.style.display='none'">
     </div>
     <div class="home-title" id="homeMadrasaName"></div>
-    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD0312TH175</div>
+    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD0312TH176</div>
     <div id="mdUpdHome"></div>
     <button type="button" class="mdtour-btn" onclick="mdTourOpen()">🎬 ٹیک اے ٹور — ویڈیو دیکھیں</button>
     <div id="tfWidgetHome" style="display:flex;justify-content:center;margin:8px 0 6px;"></div>
@@ -5325,7 +5325,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
   }, true);
 })();
 </script>
-<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD0312TH175" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
+<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD0312TH176" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
 <script>
 /* 🔐 PBT-DEVHUB (مالک کا حکم، 16 نومبر 2026): ہیلپ ڈیسک «🔐 سب ڈویلپر پینل» سے سیدھا یہاں کا ڈویلپر پینل (`?devpanel=1`)
    + ایک مشترکہ پاس ورڈ: ہیلپ ڈیسک اسی ویب سائٹ پر `pbt_devpass_v1` = SHA-256('PBTDEV|' + پاس ورڈ) رکھتا ہے — یہ پینل اسے بھی مانتا ہے (`pbtHubPwOk`)۔ */
@@ -6874,7 +6874,7 @@ body.jm7v #jm51nav{display:none!important}
       + '<div id="jm52bio"></div>'
       + '<button type="button" class="lk" data-a="forgot">پن بھول گئے؟ — تاریخ پیدائش سے نیا پن</button>'
       + '<div class="row3"><button type="button" class="ask72" data-a="ask">💬 سوال</button><button type="button" class="ask72 sh74" data-a="share">📲 شیئر</button><button type="button" class="ask72 mdtour-btn">🎬 ٹور</button></div>'
-      + '<div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD0312TH175') + '</bdi>' + (window.mdPkgShort && mdPkgShort() ? ' · ' + esc(mdPkgShort()) : '') + '</div>' + (window.mdUpdBox ? mdUpdBox('line') : '')   /* MD2511WE098 (مالک کا حکم): تالے کے صفحے پر ورژن نمبر */
+      + '<div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD0312TH176') + '</bdi>' + (window.mdPkgShort && mdPkgShort() ? ' · ' + esc(mdPkgShort()) : '') + '</div>' + (window.mdUpdBox ? mdUpdBox('line') : '')   /* MD2511WE098 (مالک کا حکم): تالے کے صفحے پر ورژن نمبر */
       + '</div>' + artBot();
   }
   function bioArea(){
@@ -7694,7 +7694,7 @@ sy += 62 + S.n * rh;
 })();
 </script>
 <script id="jma053">
-window.MD_NOTE = { v: 'MD0312TH175', n: '🎨 روزانہ اندراج نئے ڈیزائن میں: دائیں تصویر (نیچے رول)، اوپر شعبے + ☰🔍، والدین · تاریخ · تلاش · پچھلا / اگلا + پٹیاں، نام الگ پٹی میں؛ محفوظ خانے چھوٹے؛ فہرست میں مکمل گہرے سبز نیچے' };
+window.MD_NOTE = { v: 'MD0312TH176', n: '🎨 روزانہ اندراج نئے ڈیزائن میں (تصویر، ٹیب، والدین، تلاش، پچھلا / اگلا، نام کی پٹی)؛ سبق / سبقی / منزل کا عنوان بیچ میں کشیدہ؛ محفوظ خانے چھوٹے؛ فہرست میں مکمل گہرے سبز نیچے' };
 /* MD2411TU081 (مالک کا حکم — «کروم کا ڈیٹا اڑنے سے ایپ کا ڈیٹا کیوں اڑتا ہے»): براؤزر سے پکی جگہ (persist) — فون کی جگہ کم ہونے پر خودکار صفائی سے محفوظ؛ صارف خود «Clear data» کرے تو صرف ڈرائیو بیک اپ */
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(function(ok){ if(!ok) navigator.storage.persist(); }); } catch (e) {}
 (function(){
@@ -9280,7 +9280,7 @@ body.jm7v #jm7Print{padding-bottom:110px!important}
   wrap(); setTimeout(wrap, 0);
 })();
 </script>
-<script src="poster.js?v=MD0312TH175"></script>
+<script src="poster.js?v=MD0312TH176"></script>
 <style id="jma120css">
 /* MD2611TH122 (مالک کا حکم): طالب علم کی تصویر ہر جگہ چورس — گول کہیں نہیں؛ «کس نے سنا» فہرست = ہوم والے چورس خانے (تصویر، نیچے دائیں رول + نام) */
 .jm2-c .ph,.jm2-photo .pv,#jm35 .nm .av,#jm7Print .rec73 td.ph img,#jm7Print .p87 .ph,.jm41av,#jm35 .rw .ph .av,#jm96 .r .ph,#jm97 .r .ph,.j101hd .ph,#j109 .rw .ph{border-radius:10px!important}
@@ -10794,6 +10794,9 @@ html body .pbtPw686:active{transform:scale(.92)}
 #j162 .nmw{display:block;margin:0 0 6px;padding:2px 10px;text-align:center;white-space:nowrap;overflow:visible;font-family:var(--font-kasheeda),'Jameel Noori Nastaleeq',serif;font-weight:bold;color:#0b5a2f;line-height:1.75;border:2px solid #e9d38a;border-radius:16px;background:linear-gradient(180deg,#f7fde9,#e7f7d4);box-shadow:inset 0 1px 0 #fff,0 2px 6px rgba(0,0,0,.08)}
 #j162 .nmw small{display:block;font:11px/1.4 'Jameel Noori Nastaleeq',serif;color:#64748b;font-weight:400}
 #j162 .cols{align-items:start}
+#j162 .ch{position:relative;justify-content:center!important;min-height:34px}
+#j162 .ch b{flex:1;text-align:center;font-family:var(--font-kasheeda),'Jameel Noori Nastaleeq Kasheeda','Jameel Noori Nastaleeq',serif!important;font-size:21px!important}
+#j162 .ch span{position:absolute;left:5px;top:50%;transform:translateY(-50%)}   /* MD0312TH176: سبق / سبقی / منزل کا عنوان بیچ میں، کشیدہ */
 #j162 .dn0{padding:6px 3px!important}#j162 .dn0 button{display:inline-block!important;width:auto!important;margin:4px 1px 0!important;padding:0 4px!important;font-size:12px!important;white-space:nowrap}
 @media (max-width:420px){#j162 .phf{width:92px}#j162 .ctl2{padding:5px 4px;gap:4px}#j162 .ctl2 .bars{width:74px}#j162 .b2 span:first-child{width:24px}#j162 .ctl2 .par167{padding:0 8px;font-size:13px}#j162 .ctl2 .dt{padding:0 5px}#j162 .ctl2 .arr button{font-size:13px}#j162 .top .ms{width:40px}#j162 .top .dep button i{display:none}#j162 .key{display:none}}
 /* مکمل بچے فہرست میں گہرے سبز */
