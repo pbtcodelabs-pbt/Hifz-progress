@@ -67,7 +67,7 @@ function rr9(c, x, y, w, h, r){ c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y +
     var m = (D.at && D.at.m) || {}, h = D.h || {}, kh = D.kh;
     var khT = kh ? (kh.done ? 'حفظ مکمل' : (function(){ var x = new Date(kh.d + 'T12:00:00'); return MN[x.getMonth()] + ' ' + x.getFullYear(); })()) : '';
     var tip = !rk.length ? '' : rk.length < 2 ? '' : weak
-      ? '⚠️ ' + w.k + ' کمزور جا رہی ہے' + (w.m || w.a ? ' — روزانہ اوسط' + (w.a ? ' اٹکن ' + w.a : '') + (w.m ? ' غلطی ' + w.m : '') : '') + ' · ' + w.k + ' پر مزید محنت کی ضرورت ہے۔ ✅ سب سے مضبوط: ' + b.k + '۔'
+      ? '⚠️ ' + w.k + ' کمزور جا رہی ہے' + (w.m ? ' — روزانہ اوسط' + (w.m ? ' غلطی ' + w.m : '') : '') + ' · ' + w.k + ' پر مزید محنت کی ضرورت ہے۔ ✅ سب سے مضبوط: ' + b.k + '۔'
       : '✅ ماشاء اللہ، تینوں اچھے جا رہے ہیں — سب سے مضبوط: ' + b.k + '۔';
     var paras = h.pct != null ? String(Math.round(h.pct * 30 / 10) / 10) : null;   /* قرآن کا % → پارے (6.4) */
     return { rk: rk, by: by, w: weak ? w : null, b: b, avg: avg, m: m, h: h, khT: khT, tip: tip, weak: weak, paras: paras };
@@ -89,7 +89,7 @@ function rr9(c, x, y, w, h, r){ c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y +
       + '<div class="rk"><div class="t">📈 سبق · سبقی · منزل <small>(پچھلے ' + N((D.rk && D.rk.d) || 10) + ' دن)</small></div>' + bars(S)
       + (S.tip ? '<div class="tip' + (S.weak ? '' : ' ok') + '">' + E(S.tip).replace(/(\d+(\.\d+)?)/g, '<span class="n">$1</span>') + '</div>' : !S.rk.length ? '<div class="tip ok">چند دن کے اندراج کے بعد یہاں سبق / سبقی / منزل کا موازنہ آئے گا۔</div>' : '') + '</div>';
     H += '<details' + op + '><summary>📊 <b>کارکردگی کی تفصیل</b>' + (S.avg != null ? '<em>اوسط ' + S.avg + '/100</em>' : '') + '<i>▾</i></summary><div class="in">'
-      + (S.rk.length ? ORD.filter(function(k){ return S.by[k]; }).map(function(k){ var x = S.by[k]; return '• ' + k + ': ' + (x.m ? 'روزانہ غلطی ' + N(x.m) : 'غلطی نہیں') + (k !== 'سبق' ? (x.a ? ' · اٹکن ' + N(x.a) : ' · اٹکن نہیں') : '') + (x.tr >= 5 ? ' · پچھلے دنوں سے بہتر ↑' : x.tr <= -5 ? ' · پچھلے دنوں سے کمزور ↓' : ''); }).join('<br>') : 'ابھی کم ریکارڈ') + '</div></details>';
+      + (S.rk.length ? ORD.filter(function(k){ return S.by[k]; }).map(function(k){ var x = S.by[k]; return '• ' + k + ': ' + (x.m ? 'روزانہ غلطی ' + N(x.m) : 'غلطی نہیں') + (x.tr >= 5 ? ' · پچھلے دنوں سے بہتر ↑' : x.tr <= -5 ? ' · پچھلے دنوں سے کمزور ↓' : ''); }).join('<br>') : 'ابھی کم ریکارڈ') + '</div></details>';
     H += '<details' + op + '><summary>🕌 <b>حاضری</b>' + (S.m.pct != null ? '<em>' + S.m.pct + '%</em>' : '') + '<i>▾</i></summary><div class="in">'
       + E(ymN(A.ym)) + ': ' + (S.m.n ? 'حاضر ' + N(S.m.p) + ' · آدھی ' + N(S.m.h) + ' · غیر حاضر ' + N(S.m.a) + ' نشستیں' : 'ابھی درج نہیں')
       + '<br>' + E(ymN(A.pym)) + ': ' + (pm.n ? N(pm.pct + '%') + ' (حاضر ' + N(pm.p) + ' · غیر حاضر ' + N(pm.a) + ')' : '—')
@@ -99,7 +99,7 @@ function rr9(c, x, y, w, h, r){ c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y +
       + (D.kh ? '<br>🏁 ' + (D.kh.done ? 'الحمدللہ حفظ مکمل' : 'موجودہ رفتار سے ختم کی متوقع تاریخ: ' + dt(D.kh.d) + ' ' + N(D.kh.d.slice(0, 4))) : '') + '</div></details>';
     H += '<details' + op + '><summary>📝 <b>روزانہ ریکارڈ</b><em>30</em><i>▾</i></summary><div class="in">' + ((D.days || []).map(function(x){
       var six = '<span class="six">' + x.a.map(function(v, i){ return v === 'c' ? '' : '<u class="' + (v || '') + '" title="' + SES[i] + '">' + (v === 'p' ? 'ح' : v === 'h' ? '½' : v === 'a' ? 'غ' : '·') + '</u>'; }).join('') + '</span>';
-      return '<div class="day"><h5>' + dt(x.d) + six + '</h5>' + (x.e.length ? x.e.map(function(e){ var k = KN[e.k] || [e.k, '']; return '<div class="e"><b class="' + k[1] + '" style="font-weight:400">' + k[0] + ':</b> ' + E(e.q).replace(/(\d+)/g, '<span class="n">$1</span>') + (e.at ? ' · اٹکن ' + N(e.at) : '') + (e.m ? ' · غلطی ' + N(e.m) : '') + (e.p ? ' · ' + E(e.p) : '') + (e.l ? ' · سنا: ' + E(e.l) : '') + '</div>'; }).join('') : '<div class="e" style="color:#94a3b8">اندراج نہیں</div>') + '</div>';
+      return '<div class="day"><h5>' + dt(x.d) + six + '</h5>' + (x.e.length ? x.e.map(function(e){ var k = KN[e.k] || [e.k, '']; return '<div class="e"><b class="' + k[1] + '" style="font-weight:400">' + k[0] + ':</b> ' + E(e.q).replace(/(\d+)/g, '<span class="n">$1</span>') + (e.m ? ' · غلطی ' + N(e.m) : '') + (e.p ? ' · ' + E(e.p) : '') + (e.l ? ' · سنا: ' + E(e.l) : '') + '</div>'; }).join('') : '<div class="e" style="color:#94a3b8">اندراج نہیں</div>') + '</div>';
     }).join('') || 'ابھی ریکارڈ نہیں') + '<div style="font-size:12px;color:#64748b">ح = حاضر · ½ = آدھی · غ = غیر حاضر (ہر خانہ ایک نشست)</div></div></details>';
     if(o.btns) H += '<div class="sh">' + o.btns + '</div>';
     if(o.foot) H += '<div class="ft">' + o.foot + '</div>';

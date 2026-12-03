@@ -189,7 +189,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
         return '<div style="display:flex;align-items:center;gap:8px;margin:3px 0;direction:rtl"><b style="width:44px;font-size:14px">' + k[1] + '</b><span style="flex:1;height:12px;background:#e5e7eb;border-radius:7px;overflow:hidden;direction:ltr;-webkit-print-color-adjust:exact;print-color-adjust:exact"><i style="display:block;height:100%;width:' + (n * 10) + '%;background:' + c + ';-webkit-print-color-adjust:exact;print-color-adjust:exact"></i></span><b style="width:44px;text-align:left;direction:ltr;font-family:Arial,sans-serif;color:' + (v == null ? '#64748b' : c) + '">' + (v == null ? '—' : n + '/10') + '</b></div>'; }).join('') + '</div>'; };
 
   /* ---- آخری اپڈیٹ ---- */
-  var VER = 'MD0312TH163', K = 'md_upd_info', info = null;
+  var VER = 'MD0312TH164', K = 'md_upd_info', info = null;
   try{ info = JSON.parse(localStorage.getItem(K) || 'null'); }catch(e){}
   if(!info || info.v !== VER){ info = { v: VER, t: Date.now(), p: (info && info.v) || '' }; try{ localStorage.setItem(K, JSON.stringify(info)); }catch(e){} }
   window.MD_VER = VER;
@@ -299,9 +299,9 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
       a: function(){ var big = function(t, c, a){ return '<span class="cell" style="position:absolute;left:calc(50% - 32px);top:30px;width:64px;height:60px;font-size:30px;background:' + c + ';opacity:0;animation:mdtFade 6s linear infinite;animation-delay:' + a + 's;border-radius:14px">' + t + '</span>'; };
         return '<div style="position:relative;height:100px">' + big('ح', G, 0) + big('½', Y, 2) + big('غ', R, 4) + '</div><div class="chip pp tp" style="background:' + R + ';display:block;text-align:center;animation-delay:.5s">⛔ مکمل غیر حاضر</div><div class="chip pp tp" style="background:' + B + ';display:block;text-align:center;animation-delay:1s">🏠 مکمل رخصت</div>'; } },
     { d: 12, hd: '📖 روزانہ اندراج', h: 'سبق لکھنا',
-      p: 'روزانہ اندراج میں بچے کو چنیں اور «سبق» کھولیں۔ پارہ اور لائنوں کی تعداد لکھیں، اور سنانے کی کیفیت چنیں۔ اگر بچے نے غلطی کی ہو تو غلطی گنیں، اور رک کر دہرائے تو اٹکن گنیں۔ اٹکن آدھی غلطی کے برابر ہے۔ پھر محفوظ کر دیں۔',
+      p: 'روزانہ اندراج میں بچے کو چنیں اور «سبق» کھولیں۔ پارہ اور لائنوں کی تعداد لکھیں، اور سنانے کی کیفیت چنیں۔ اگر بچے نے غلطی کی ہو تو غلطی گنیں، ہر غلطی پر 10 میں سے ایک نمبر کم ہوتا ہے۔ پھر محفوظ کر دیں۔',
       a: function(){ return fld('📖 سبق — پارہ', 'پارہ 29 — سورۃ الملک', .3) + fld('لائنیں', '<b style="font:800 18px Arial">7</b>', 1.2)
-        + '<div class="a" style="animation-delay:2.2s;display:flex;gap:8px;justify-content:center;margin:6px 0"><span class="chip" style="background:' + R + '">غلطی 1</span><span class="chip" style="background:' + Y + '">اٹکن 2</span></div>'
+        + '<div class="a" style="animation-delay:2.2s;display:flex;gap:8px;justify-content:center;margin:6px 0"><span class="chip" style="background:' + R + '">غلطی 1</span></div>'
         + '<div class="chip pp" style="background:' + G + ';display:block;text-align:center;animation-delay:4s">✅ محفوظ</div>'; } },
     { d: 8, hd: '🔁 سبقی اور 📚 منزل', h: 'سبقی اور منزل',
       p: 'سبقی میں پچھلے دنوں کا یاد کیا ہوا دہرایا جاتا ہے، اور منزل میں پورا پرانا حفظ۔ ان کا اندراج بھی اسی طرح ہوتا ہے، اور ہر ایک الگ محفوظ ہوتا ہے۔ جو نہ سنائے اس کے آگے «نہیں سنایا» رہتا ہے۔',
@@ -312,7 +312,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
       a: function(){ var b = function(l, n, c, d){ var v = '<div class="a" style="animation-delay:' + d + 's;display:flex;align-items:center;gap:6px;margin:10px 0"><b style="width:40px">' + l + '</b><div class="pb" style="flex:1"><i style="--w:' + n * 10 + '%;background:' + c + ';animation-delay:' + (d + .3) + 's"></i></div><b style="width:36px;direction:ltr;color:' + c + ';font-family:Arial">' + n + '/10</b></div>'; return v; };
         return b('سبق', 4, R, .2) + b('سبقی', 7, Y, 1.2) + b('منزل', 9, G, 2.2) + '<div class="a" style="animation-delay:3.4s;text-align:center;font-size:12px"><span class="chip" style="background:' + R + '">1–5</span><span class="chip" style="background:' + Y + '">6–7</span><span class="chip" style="background:' + G + '">8–10</span></div>'; } },
     { d: 10, hd: '📄 رپورٹیں', h: 'رپورٹیں اور پرنٹ',
-      p: 'کارکردگی رپورٹ ایک دن، ہفتے یا مہینے کی بنتی ہے۔ ایک بچے کا کارڈ بھی نکلتا ہے اور پوری جماعت کی فہرست بھی۔ اس میں حاضری، سبق، سبقی، منزل، غلطیاں اور اٹکن سب ہوتے ہیں۔ رپورٹ پرنٹ کریں یا والدین کو بھیجیں۔',
+      p: 'کارکردگی رپورٹ ایک دن، ہفتے یا مہینے کی بنتی ہے۔ ایک بچے کا کارڈ بھی نکلتا ہے اور پوری جماعت کی فہرست بھی۔ اس میں حاضری، سبق، سبقی، منزل، اور غلطیاں سب ہوتی ہیں۔ رپورٹ پرنٹ کریں یا والدین کو بھیجیں۔',
       a: function(){ return '<div class="fld a" style="background:#fff;border:2px solid #cbd5e1;padding:8px"><b>📊 کارکردگی رپورٹ — محمد احمد</b><div style="margin-top:6px">🕌 حاضری <b style="color:' + G + '">92%</b></div><div>📖 سبق <b style="color:' + G + '">9/10</b> · 🔁 سبقی <b style="color:' + Y + '">7/10</b> · 📚 منزل <b style="color:' + R + '">4/10</b></div></div><div style="text-align:center;margin-top:10px"><span class="chip pp tp" style="background:#0f172a;animation-delay:1.2s">🖨️ پرنٹ</span><span class="chip pp tp" style="background:#25d366;animation-delay:1.7s">📤 بھیجیں</span></div>'; } },
     { d: 8, hd: '🧰 مزید سہولتیں', h: 'امتحان، فیس اور اعلانات',
       p: 'اسی ایپ میں امتحانات کے نمبر اور نتیجہ، فیس اور حساب، اور اعلانات بھی ہیں۔ ختم قرآن کا تخمینہ بھی دیکھا جا سکتا ہے کہ بچہ کتنے عرصے میں مکمل کرے گا۔ سب کچھ ایک ہی جگہ ہے۔',
@@ -352,7 +352,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
       <img src="logo.png" alt="Madrasah Logo" class="home-logo" onerror="this.style.display='none'">
     </div>
     <div class="home-title" id="homeMadrasaName"></div>
-    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD0312TH163</div>
+    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD0312TH164</div>
     <div id="mdUpdHome"></div>
     <button type="button" class="mdtour-btn" onclick="mdTourOpen()">🎬 ٹیک اے ٹور — ویڈیو دیکھیں</button>
     <div id="tfWidgetHome" style="display:flex;justify-content:center;margin:8px 0 6px;"></div>
@@ -3223,7 +3223,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
   function qtyTxt(e){ return (e.items || []).map(function(it){ if(window.jmaNzLbl && it.src){ var zz = jmaNzLbl(it); if(zz) return zz; } var p = []; if(it.lines) p.push(it.lines + ' لائن'); if(it.ruku) p.push(it.ruku + ' رکوع'); if(it.pao && it.pao.length) p.push(it.pao.length === 4 ? 'مکمل پارہ' : it.pao.length + ' پاؤ (' + it.pao.map(function(q){ return PAO[q - 1]; }).join('، ') + ')'); return 'پارہ ' + it.para + ': ' + (p.join(' + ') || '—'); }).join(' · '); }
   function entLine(e){ var k = KINDS.find(function(x){ return x[0] === e.kind; });
     return '<div class="jm3-ent" data-ed="' + E(e.id) + '"><b style="color:' + k[3] + '">' + k[1] + '</b> · ' + SES[e.ses] + ' — ' + E(qtyTxt(e))
-      + (e.kind !== 'sabaq' && e.atkan ? ' · اٹکن: <span class="jm2-n">' + e.atkan + '</span>' : '') + (e.mist ? ' · غلطیاں: <span class="jm2-n">' + e.mist + '</span>' : '') + (e.perf ? ' · ' + E(e.perf) : '')
+      + (e.mist ? ' · غلطیاں: <span class="jm2-n">' + e.mist + '</span>' : '') + (e.perf ? ' · ' + E(e.perf) : '')
       + '<br><span style="font-size:13px;color:#64748b">سنا: ' + E(e.lis ? e.lis.name : '—') + (e.lis && e.lis.type === 'student' ? ' (طالب علم)' : '') + ' · درج: ' + E(e.by || '—') + (e.date !== pkDate(e.t) ? ' · بعد میں درج <span class="jm2-n">' + fmtD(pkDate(e.t)) + '</span>' : '') + '</span></div>'; }
   window.jmaProToday = function(s){
     var d = pkDate(), es = dayEntries(s.sid, d), a = AT[s.sid + '|' + d];
@@ -3360,7 +3360,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
       /* MD2511WE090 (مالک کا حکم): ڈراپ ڈاؤن کی جگہ چنا ہوا طالب علم (رول · نام · تصویر) کا خانہ؛ دبائیں تو نیچے سے فہرست `#jm90` (رول دائیں، نام، واضح تصویر) */
       + (F.lis.type === 'student' ? '<button type="button" class="jm90f' + (picked ? ' ok' : '') + '" data-lpick="1">' + (picked ? '<b class="r">' + E(jmaRL(picked) || '–') + '</b><span class="n">' + E(picked.n) + '</span>' + (picked.photo ? '<img src="' + E(picked.photo) + '" alt="">' : '<i class="ph">👤</i>') + '<small>بدلیں ▾</small>' : '🔽 سننے والے طالب علم کا نام چنیں') + '</button>' : '')
       + '<div style="font-size:13px;color:#64748b;margin-top:4px">سنانے والا: ' + E(F._sname) + '</div></div>';
-    h += '<div class="jm2-card"><h4>📊 جانچ</h4>' + '<div class="jm5-row">' + (F.kind === 'sabaq' && !naz ? '' : '<div class="jm5-col"><span>اٹکن</span>' + wheel('atkan', F.atkan) + '</div>') + '<div class="jm5-col"><span>غلطیاں</span>' + wheel('mist', F.mist) + '</div></div>'
+    h += '<div class="jm2-card"><h4>📊 جانچ</h4>' + '<div class="jm5-row">' + '<div class="jm5-col"><span>غلطیاں</span>' + wheel('mist', F.mist) + '</div></div>'
       + '<label class="jm2-l">کارکردگی</label><div class="jm2-opts">' + PERF.map(function(p){ return '<button data-perf="' + p + '" class="' + (F.perf === p ? 'on' : '') + '">' + p + '</button>'; }).join('') + '</div>'
       + '<label class="jm2-l">نوٹ (اختیاری)</label><input class="jm2-in" id="jm3Note" value="' + E(F.note || '') + '"></div>';
     h += '<div class="jm2-err" id="jm3Err"></div><div class="jm2-nav">' + (F._old ? '<button class="jm2-btn r" data-del="1" style="flex:0 0 auto">🗑️</button>' : '') + '<button class="jm2-btn" data-sv="1">✅ ' + k[1] + ' محفوظ کریں</button></div></div>';
@@ -3383,7 +3383,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
     var dup = findDup();
     if(dup){ if(!confirm('اس نشست کا ' + KINDS.find(function(x){ return x[0] === F.kind; })[1] + ' پہلے سے درج ہے۔ پرانے کی جگہ یہ محفوظ کریں؟\n(مختلف نشست ہو تو اوپر نشست بدل لیں)')) return; dup.del = Date.now(); dup.upd = Date.now(); }
     if(F.kind === 'sabaq' && !isNaz(F.sid)) F.atkan = 0;
-    var t = Date.now(), u = me(), rec = { src: F.src || '', sid: F.sid, kind: F.kind, date: F.date, ses: F.ses, items: F.items, lis: F.lis, atkan: F.atkan || 0, mist: F.mist || 0, perf: F.perf || '', note: F.note, upd: t, dev: devId() };
+    var t = Date.now(), u = me(), rec = { src: F.src || '', sid: F.sid, kind: F.kind, date: F.date, ses: F.ses, items: F.items, lis: F.lis, atkan: 0, mist: F.mist || 0, perf: F.perf || '', note: F.note, upd: t, dev: devId() };
     if(F.src === 'q' || F.src === 't') rec.gar = 1;   /* MD2811SA132: قاعدہ / تیسواں پارہ حفظ کے حساب میں نہیں */
     if(F._old){ var e = EN.find(function(x){ return x.id === F.id; }); Object.assign(e, rec, { editBy: u.name, editAt: t }); }
     else { rec.id = 'E' + t.toString(36) + Math.random().toString(36).slice(2, 5); rec.t = t; rec.by = u.name; rec.byId = u.id; if(isGar(F.sid)) rec.gar = 1; EN.push(rec); }   /* MD2811SA130: گردان کا سبق نیا حفظ نہیں — حفظ کے حساب (پارہ وار پیش رفت) میں نہیں گنا جاتا */
@@ -4056,7 +4056,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
 <!-- ============================================================
      MD2311MO023 — جامعہ مینجمنٹ، مرحلہ 9 (مالک کا حکم): خودکار تعلیمی و تربیتی تجزیہ — صرف اصل ریکارڈ سے، کوئی فرضی فیصد نہیں
      پیمانہ (واضح، مستقل): ہر اندراج کی کارکردگی ممتاز 100 / بہت اچھا 85 / اچھا 70 / مناسب 55 / کمزور 35 — اس میں سے
-     10 میں سے؛ ہر غلطی پر 1 نمبر کم، ہر 2 اٹکن پر 1 نمبر کم (1 اٹکن = آدھا نمبر)؛ شعبے کا فیصد = مدت کے ایسے اندراجوں کی اوسط۔
+     10 میں سے؛ ہر غلطی پر 1 نمبر کم؛ شعبے کا فیصد = مدت کے ایسے اندراجوں کی اوسط۔
      صرف وہ اندراج گنے جاتے ہیں جن میں استاد نے کارکردگی چنی ہو (صرف اٹکن سے کبھی فیصد نہیں)؛ کم از کم 5 ہوں ورنہ «معلومات ناکافی»۔
      ============================================================ -->
 <style id="jma023css">
@@ -4078,7 +4078,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
   function dAgo(n){ var d = new Date(Date.now() - n * 864e5); try{ return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Karachi' }).format(d); }catch(e){ return d.toISOString().slice(0, 10); } }
   function fmtD(s){ var p = String(s || '').split('-'); return p.length === 3 ? (+p[2]) + '/' + (+p[1]) + '/' + p[0] : s; }
   function ents(sid, from, to){ var L = (window.jma019 && jma019.EN()) || []; return L.filter(function(e){ return !e.del && e.sid === sid && e.date >= from && (!to || e.date <= to); }); }
-  function score(e){ return Math.max(0, 100 - ((+e.mist || 0) + (+e.atkan || 0) * 0.5) * 10);   /* MD3011MO151 (مالک کا حکم): 10 − غلطیاں − اٹکن/2 */ }
+  function score(e){ return Math.max(0, 100 - (+e.mist || 0) * 10);   /* MD0312TH164 (مالک کا حکم): 10 میں سے، ہر غلطی −1 — اٹکن کا نظام ختم */ }
   /* ہر شعبے کا فیصد — صرف کارکردگی والے اندراجوں سے */
   function areaScores(sid, from, to){
     var o = {}; K.forEach(function(k){ var L = ents(sid, from, to).filter(function(e){ return e.kind === k[0]; }), sc = L.map(score).filter(function(v){ return v != null; });
@@ -4090,9 +4090,9 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
     var from = dAgo(DAYS - 1), mid = dAgo(14), A = areaScores(sid, from), prevA = areaScores(sid, dAgo(2 * DAYS - 1), dAgo(DAYS));
     var rev = ents(sid, from).filter(function(e){ return e.kind !== 'sabaq'; });
     var r1 = rev.filter(function(e){ return e.date < mid; }), r2 = rev.filter(function(e){ return e.date >= mid; });
-    var trend = null; if(r1.length >= 3 && r2.length >= 3){ var a1 = avg(r1, function(e){ return (e.atkan || 0) + (e.mist || 0); }), a2 = avg(r2, function(e){ return (e.atkan || 0) + (e.mist || 0); }); trend = { a1: a1, a2: a2, dir: a2 < a1 - 0.3 ? 'down' : a2 > a1 + 0.3 ? 'up' : 'same' }; }
+    var trend = null; if(r1.length >= 3 && r2.length >= 3){ var a1 = avg(r1, function(e){ return (e.mist || 0); }), a2 = avg(r2, function(e){ return (e.mist || 0); }); trend = { a1: a1, a2: a2, dir: a2 < a1 - 0.3 ? 'down' : a2 > a1 + 0.3 ? 'up' : 'same' }; }
     var para = {}; rev.forEach(function(e){ (e.items || []).forEach(function(it){ if(!it.para) return; var p = para[it.para] = para[it.para] || { atkan: 0, mist: 0, n: 0 }; p.n++; p.atkan += (e.atkan || 0); p.mist += (e.mist || 0); }); });
-    var hard = Object.keys(para).map(function(p){ return { p: +p, v: para[p].atkan + para[p].mist, n: para[p].n }; }).filter(function(x){ return x.n >= 2 && x.v > 0; }).sort(function(a, b){ return b.v - a.v; }).slice(0, 3);
+    var hard = Object.keys(para).map(function(p){ return { p: +p, v: para[p].mist, n: para[p].n }; }).filter(function(x){ return x.n >= 2 && x.v > 0; }).sort(function(a, b){ return b.v - a.v; }).slice(0, 3);
     var now = dAgo(0), ym = now.slice(0, 7), pm = (function(){ var d = new Date(now + 'T12:00:00'); d.setMonth(d.getMonth() - 1); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); })();
     var att = window.jmaMonthAtt ? { cur: jmaMonthAtt(sid, ym), prev: jmaMonthAtt(sid, pm) } : null;
     var ex = []; try{ (window.jma021 ? jma021.EX() : []).filter(function(x){ return !x.del && (x.students || []).indexOf(sid) > -1; }).sort(function(a, b){ return a.date < b.date ? -1 : 1; }).forEach(function(x){ var r = jma021.calc(x).rows.find(function(q){ return q.st.sid === sid; }); if(r && r.done) ex.push({ name: x.name, date: x.date, pct: r.pct }); }); }catch(e){}
@@ -4108,7 +4108,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
     if(weak.length) s.push(weak.join(' اور ') + ' میں مزید محنت کی ضرورت ہے۔');
     if(weak.indexOf('منزل') > -1) s.push('منزل کے پرانے حصوں کی روزانہ دہرائی کروائیں۔');
     if(weak.indexOf('سبقی') > -1) s.push('سبقی گھر پر ایک بار سن لیا کریں۔');
-    if(z.hard.length) s.push('پارہ ' + z.hard.map(function(h){ return h.p; }).join('، ') + ' میں اٹکن / غلطیاں زیادہ ہیں — ان کی خاص دہرائی کروائیں۔');
+    if(z.hard.length) s.push('پارہ ' + z.hard.map(function(h){ return h.p; }).join('، ') + ' میں غلطیاں زیادہ ہیں — ان کی خاص دہرائی کروائیں۔');
     if(z.att && z.att.cur.pct != null && z.att.cur.pct < 80) s.push('حاضری بہتر بنانے کی ضرورت ہے۔');
     if(z.akh && z.akh.obs >= 5){ var need = Object.keys(z.akh.per).filter(function(k){ var p = z.akh.per[k]; return p.n >= 3 && p[3] * 2 > p.n; }); if(need.length) s.push('تربیت کے کچھ پہلوؤں پر توجہ درکار ہے، استاد سے بات کر لیں۔'); }
     return s.length ? s.join(' ') : null;
@@ -4119,9 +4119,9 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
     h += '<div class="jm9-bars">' + K.map(function(k){ var a = z.A[k[0]], pp = z.prevA[k[0]].pct;
       return '<div><span style="color:' + k[2] + '">' + k[1] + '</span>' + (a.pct != null ? '<b style="color:' + jmaBarCol(a.pct) + '">' + jmaT10(a.pct) + '<span style="font-size:13px">/10</span></b><i><s style="--c:' + jmaBarCol(a.pct) + ';width:' + (jmaT10(a.pct) * 10) + '%"></s></i>' + (pp != null ? '<span style="font-size:12px;color:#64748b">پچھلا ' + jmaT10(pp) + '/10 ' + (a.pct > pp ? '⬆️' : a.pct < pp ? '⬇️' : '=') + '</span>' : '') : '<span style="font-size:13px;color:#64748b;display:block;margin-top:4px">معلومات ناکافی<br>(<span class="jm2-n">' + a.rated + '</span>/' + MIN + ' جانچ والے اندراج)</span>') + '</div>'; }).join('') + '</div>';
     var L = [];
-    if(z.trend) L.push('🔁 سبقی / منزل میں اٹکن + غلطیاں فی اندراج: پہلے <span class="jm2-n">' + z.trend.a1.toFixed(1) + '</span> → اب <span class="jm2-n">' + z.trend.a2.toFixed(1) + '</span> ' + (z.trend.dir === 'down' ? '— ✅ بہتری' : z.trend.dir === 'up' ? '— ⚠️ اضافہ' : '— تقریباً برابر'));
-    else L.push('🔁 اٹکن کا رجحان: معلومات ناکافی');
-    if(z.hard.length) L.push('📍 زیادہ اٹکن / غلطیاں: ' + z.hard.map(function(x){ return 'پارہ <span class="jm2-n">' + x.p + '</span> (' + x.v + ')'; }).join('، '));
+    if(z.trend) L.push('🔁 سبقی / منزل میں غلطیاں فی اندراج: پہلے <span class="jm2-n">' + z.trend.a1.toFixed(1) + '</span> → اب <span class="jm2-n">' + z.trend.a2.toFixed(1) + '</span> ' + (z.trend.dir === 'down' ? '— ✅ بہتری' : z.trend.dir === 'up' ? '— ⚠️ اضافہ' : '— تقریباً برابر'));
+    else L.push('🔁 غلطیوں کا رجحان: معلومات ناکافی');
+    if(z.hard.length) L.push('📍 زیادہ غلطیاں: ' + z.hard.map(function(x){ return 'پارہ <span class="jm2-n">' + x.p + '</span> (' + x.v + ')'; }).join('، '));
     if(z.att){ var c = z.att.cur, p = z.att.prev; L.push('🕌 حاضری: ' + (c.pct != null ? 'اس مہینے <span class="jm2-n">' + c.pct + '%</span>' : 'اس مہینے درج نہیں') + (p.pct != null ? ' · پچھلے مہینے <span class="jm2-n">' + p.pct + '%</span>' + (c.pct != null ? (c.pct > p.pct ? ' ⬆️' : c.pct < p.pct ? ' ⬇️' : '') : '') : '')); }
     if(z.ex.length) L.push('🎓 امتحان: ' + z.ex.slice(-2).map(function(x){ return E(x.name) + ' <span class="jm2-n">' + x.pct + '%</span>'; }).join(' → ') + (z.ex.length > 1 ? (z.ex[z.ex.length - 1].pct > z.ex[z.ex.length - 2].pct ? ' ⬆️ بہتری' : z.ex[z.ex.length - 1].pct < z.ex[z.ex.length - 2].pct ? ' ⬇️ کمی' : '') : ''));
     else L.push('🎓 امتحان: ابھی کوئی مکمل نتیجہ نہیں');
@@ -4129,7 +4129,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
     h += L.map(function(x){ return '<div class="jm9-li">' + x + '</div>'; }).join('');
     var adv = advice(z, st.n);
     h += adv ? '<div class="jm9-rec">👪 والدین کے لیے: ' + E(adv) + '</div>' : '<div class="jm9-rec" style="background:#f8fafc;border-color:#cbd5e1;color:#475569">👪 والدین کے لیے سفارش ابھی نہیں — کافی ریکارڈ جمع ہونے پر خود بنے گی</div>';
-    h += '<div class="jm9-rule">پیمانہ: 10 میں سے؛ ہر غلطی پر 1 نمبر کم، ہر 2 اٹکن پر 1 نمبر کم (1 اٹکن = آدھا نمبر)۔ کم از کم ' + MIN + '۔</div>';
+    h += '<div class="jm9-rule">پیمانہ: 10 میں سے؛ ہر غلطی پر 1 نمبر کم۔ کم از کم ' + MIN + '۔</div>';
     return h + '</div>';
   };
   window.jma023 = { analyse: analyse, score: score, advice: advice };
@@ -4189,7 +4189,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
     var att = window.jmaMonthAtt ? jmaMonthAtt(sid, ym) : null;
     var sc = {}; ['sabaq', 'sabqi', 'manzil'].forEach(function(k){ var L = EN.filter(function(e){ return e.kind === k; }), v = L.map(function(e){ return window.jma023 ? jma023.score(e) : null; }).filter(function(x){ return x != null; });
       sc[k] = { n: L.length, rated: v.length, pct: v.length >= 5 ? Math.round(v.reduce(function(a, b){ return a + b; }, 0) / v.length) : null }; });
-    var para = {}; EN.filter(function(e){ return e.kind !== 'sabaq'; }).forEach(function(e){ (e.items || []).forEach(function(it){ if(!it.para) return; var p = para[it.para] = para[it.para] || { v: 0, n: 0 }; p.n++; p.v += (e.atkan || 0) + (e.mist || 0); }); });
+    var para = {}; EN.filter(function(e){ return e.kind !== 'sabaq'; }).forEach(function(e){ (e.items || []).forEach(function(it){ if(!it.para) return; var p = para[it.para] = para[it.para] || { v: 0, n: 0 }; p.n++; p.v += (e.mist || 0); }); });
     var hard = Object.keys(para).map(function(p){ return { p: +p, v: para[p].v, n: para[p].n }; }).filter(function(x){ return x.n >= 2 && x.v > 0; }).sort(function(a, b){ return b.v - a.v; }).slice(0, 3);
     var ex = []; try{ (window.jma021 ? jma021.EX() : []).filter(function(x){ return !x.del && x.date.slice(0, 7) === ym && (x.students || []).indexOf(sid) > -1; }).forEach(function(x){ var c = jma021.calc(x), r = c.rows.find(function(q){ return q.st.sid === sid; }); if(r) ex.push({ x: x, r: r }); }); }catch(e){}
     var akh = ((window.jma022 && jma022.AK()) || []).filter(function(a){ return !a.del && a.sid === sid && a.parent && a.date.slice(0, 7) === ym; });
@@ -4208,11 +4208,11 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
     h += '<h3>📖 سبق / سبقی / منزل — روزانہ تفصیل</h3>';
     if(D.EN.length){ var byDay = {}; D.EN.forEach(function(e){ (byDay[e.date] = byDay[e.date] || []).push(e); });
       h += '<table><tr><th>تاریخ</th><th>سبق</th><th>سبقی</th><th>منزل</th></tr>' + Object.keys(byDay).sort().map(function(d){ return '<tr><td class="n">' + fmtD(d) + '</td>' + ['sabaq', 'sabqi', 'manzil'].map(function(k){ var L = byDay[d].filter(function(e){ return e.kind === k; });
-        return '<td style="text-align:right">' + (L.length ? L.map(function(e){ return E(qty(e)) + (e.kind !== 'sabaq' && e.atkan ? ' · اٹکن ' + e.atkan : '') + (e.mist ? ' · غلطی ' + e.mist : '') + (e.perf ? ' · ' + E(e.perf) : ''); }).join('<br>') : '—') + '</td>'; }).join('') + '</tr>'; }).join('') + '</table>';
+        return '<td style="text-align:right">' + (L.length ? L.map(function(e){ return E(qty(e)) + (e.mist ? ' · غلطی ' + e.mist : '') + (e.perf ? ' · ' + E(e.perf) : ''); }).join('<br>') : '—') + '</td>'; }).join('') + '</tr>'; }).join('') + '</table>';
     } else h += '<div>اس مہینے کا کوئی اندراج نہیں</div>';
     h += '<h3>📊 کارکردگی کا تجزیہ (10 میں سے)</h3><table><tr><th>شعبہ</th><th>اندراج</th><th>جانچ والے</th><th>نمبر</th></tr>' + ['sabaq', 'sabqi', 'manzil'].map(function(k){ var x = D.sc[k]; return '<tr><td>' + KN[k] + '</td><td class="n">' + x.n + '</td><td class="n">' + x.rated + '</td><td class="n">' + (x.pct != null ? jmaBarCell(x.pct) : 'معلومات ناکافی') + '</td></tr>'; }).join('') + '</table>'
-      + (D.hard.length ? '<div>زیادہ اٹکن / غلطیاں: ' + D.hard.map(function(x){ return 'پارہ <b class="n">' + x.p + '</b>'; }).join('، ') + '</div>' : '')
-      + '<div style="font-size:12px">پیمانہ: 10 میں سے؛ ہر غلطی پر 1 نمبر کم، ہر 2 اٹکن پر 1 نمبر کم (1 اٹکن = آدھا نمبر)؛ کم از کم 5 اندراج</div>';
+      + (D.hard.length ? '<div>زیادہ غلطیاں: ' + D.hard.map(function(x){ return 'پارہ <b class="n">' + x.p + '</b>'; }).join('، ') + '</div>' : '')
+      + '<div style="font-size:12px">پیمانہ: 10 میں سے؛ ہر غلطی پر 1 نمبر کم؛ کم از کم 5 اندراج</div>';
     h += '<h3>🎓 امتحانات</h3>' + (D.ex.length ? '<table><tr><th>امتحان</th><th>تاریخ</th><th>حاصل</th><th>فیصد</th><th>نتیجہ</th><th>پوزیشن</th></tr>' + D.ex.map(function(q){ var r = q.r; return '<tr><td>' + E(q.x.name) + '</td><td class="n">' + fmtD(q.x.date) + '</td><td class="n">' + (r.done ? r.got + '/' + r.tot : '—') + '</td><td class="n">' + (r.done ? r.pct + '%' : '—') + '</td><td>' + (r.done ? (r.pass ? 'کامیاب' : 'ناکام') : 'نامکمل') + '</td><td class="n">' + (r.pos || '—') + '</td></tr>'; }).join('') + '</table>' : '<div>اس مہینے کوئی امتحان نہیں</div>');
     h += '<h3>🌱 تربیتی مشاہدات</h3>' + (D.akh.length ? D.akh.map(function(a){ return '<div>• <span class="n">' + fmtD(a.date) + '</span> — ' + (a.type === 'obs' ? 'روزانہ مشاہدہ' + (a.text ? ': ' + E(a.text) : '') : E(a.text || '')) + '</div>'; }).join('') : '<div>اس مہینے والدین کے لیے کوئی تربیتی نوٹ نہیں</div>');
     h += '<h3>✍️ استاد کی سفارش</h3><div class="note">' + (D.note ? E(D.note) : D.adv ? E(D.adv) : 'اس مہینے سفارش کے لیے کافی ریکارڈ نہیں') + '</div>';
@@ -4277,7 +4277,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
     return '<div class="pg rp"><div class="hd"><img src="logo.png" onerror="this.remove()"> <span class="t">' + E(madName()) + '</span><div class="s">جماعت کی ماہانہ رپورٹ — ' + E(c.name || '') + (c.incharge ? ' (' + E(c.incharge) + ')' : '') + ' — ' + mName(ym) + '</div></div>'
       + '<table><tr><th>رول</th><th>نام</th><th>حاضری</th><th>سبق (کارکردگی)</th><th>سبقی</th><th>منزل</th><th>آخری امتحان</th></tr>' + (rows || '<tr><td colspan="7">کوئی طالب علم نہیں</td></tr>') + '</table>'
       + '<h3>👳 اساتذہ کے اندراجات</h3>' + (Object.keys(by).length ? '<table><tr><th>استاد</th><th>اندراج</th></tr>' + Object.keys(by).map(function(k){ return '<tr><td>' + E(k) + '</td><td class="n">' + by[k] + '</td></tr>'; }).join('') + '</table>' : '<div>اس مہینے کوئی اندراج نہیں</div>')
-      + '<div style="font-size:12px;margin-top:6px">قوسین میں کارکردگی 10 میں سے — 8 تا 10 سبز، 6 تا 7 پیلا، 1 تا 5 سرخ (کم از کم 5 جانچ والے اندراج ہوں تو)</div></div>';
+      + '<div style="font-size:12px;margin-top:6px">قوسین میں کارکردگی 10 میں سے — 9 تا 10 سبز، 6 تا 8 پیلا، 1 تا 5 سرخ (کم از کم 5 جانچ والے اندراج ہوں تو)</div></div>';
   }
   window.jmaClassReport = classReport;
 
@@ -5324,7 +5324,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
   }, true);
 })();
 </script>
-<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD0312TH163" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
+<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD0312TH164" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
 <script>
 /* 🔐 PBT-DEVHUB (مالک کا حکم، 16 نومبر 2026): ہیلپ ڈیسک «🔐 سب ڈویلپر پینل» سے سیدھا یہاں کا ڈویلپر پینل (`?devpanel=1`)
    + ایک مشترکہ پاس ورڈ: ہیلپ ڈیسک اسی ویب سائٹ پر `pbt_devpass_v1` = SHA-256('PBTDEV|' + پاس ورڈ) رکھتا ہے — یہ پینل اسے بھی مانتا ہے (`pbtHubPwOk`)۔ */
@@ -5400,7 +5400,7 @@ window.pbtHubPwOk = async function(p){
     if(!EN.length) return '';
     return '<div class="td">' + EN.map(function(e){ var k = KINDS.find(function(x){ return x[0] === e.kind; }) || KINDS[0];
       var q = (e.items || []).map(function(it){ if(window.jmaNzLbl && it.src){ var zz = jmaNzLbl(it); if(zz) return zz; } var p = []; if(it.lines) p.push(N(it.lines) + ' لائن'); if(it.ruku) p.push(N(it.ruku) + ' رکوع'); if(it.pao && it.pao.length) p.push(it.pao.length === 4 ? 'مکمل پارہ' : it.pao.map(function(x){ return PAO[x - 1]; }).join('، ') + ' پاؤ'); return 'پارہ ' + N(it.para) + ' <span class="pnm">(' + jmaParaName(it.para) + ')</span>' + (p.length ? ': ' + p.join(' + ') : ''); }).join(' · ') || '—';
-      var x = []; if(e.kind !== 'sabaq' && e.atkan) x.push('اٹکن ' + N(e.atkan)); if(e.mist) x.push('غلطی ' + N(e.mist)); if(e.perf) x.push('<b>' + E(e.perf) + '</b>');
+      var x = []; if(e.mist) x.push('غلطی ' + N(e.mist)); if(e.perf) x.push('<b>' + E(e.perf) + '</b>');
       if(e.lis && e.lis.name) x.push('👂 ' + E(e.lis.name));
       return '<div style="--c:' + k[2] + '" data-ed="' + E(e.id) + '" data-es="' + E(sid) + '" data-ek="' + e.kind + '"><b>' + k[1] + ':</b> ' + q + (x.length ? ' <span class="m">· ' + x.join(' · ') + '</span>' : '') + '</div>'; }).join('') + '</div>';
   }
@@ -5792,11 +5792,11 @@ body.jm7v #jm7Print.ls .pg{width:285mm;min-height:198mm}
     return { row: row, why: why.filter(function(v, i, s2){ return s2.indexOf(v) === i; }).join('، '), ab: rr.every(function(v){ return v === 'a'; }) }; }
   function atStr(row){ return row.filter(function(v){ return v !== 'c'; }).map(function(v){ return v === 'p' ? 'ح' : v === 'h' ? '½' : v === 'a' ? 'غ' : '·'; }).join(' '); }
   function ENs(sid, P){ return ((window.jma019 && jma019.EN()) || []).filter(function(e){ return !e.del && e.sid === sid && e.date >= P.a && e.date <= P.b; }); }
-  function score(e){ return Math.max(0, 100 - ((+e.mist || 0) + (+e.atkan || 0) * 0.5) * 10);   /* MD3011MO151 (مالک کا حکم): 10 − غلطیاں − اٹکن/2 */ }
+  function score(e){ return Math.max(0, 100 - (+e.mist || 0) * 10);   /* MD0312TH164 (مالک کا حکم): 10 میں سے، ہر غلطی −1 — اٹکن کا نظام ختم */ }
   function itemTxt(it){ if(window.jmaNzLbl && it.src){ var zz = jmaNzLbl(it); if(zz) return zz; } var p = []; if(it.lines) p.push(it.lines + ' لائن'); if(it.ruku) p.push(it.ruku + ' رکوع'); if(it.pao && it.pao.length) p.push(it.pao.length === 4 ? 'مکمل پارہ' : 'پاؤ ' + it.pao.join('،'));
     return 'پ<span class="n">' + E(it.para) + '</span>' + (p.length ? ': ' + p.join('، ') : ''); }
   function entTxt(L){ if(!L.length) return '—'; return L.map(function(e){ var q = (e.items || []).map(itemTxt).join(' + ') || '✓', x = [];
-      if(e.kind !== 'sabaq' && e.atkan) x.push('اٹکن ' + e.atkan); if(e.mist) x.push('غلطی ' + e.mist); if(e.perf) x.push(e.perf); if(e.lis && (e.lis.name || e.lis.type)) x.push('سنا: ' + (e.lis.type === 'student' ? (e.lis.name || 'طالب علم') : 'استاد' + (e.lis.name && e.lis.name !== 'استاد' ? ' (' + e.lis.name + ')' : '')));
+      if(e.mist) x.push('غلطی ' + e.mist); if(e.perf) x.push(e.perf); if(e.lis && (e.lis.name || e.lis.type)) x.push('سنا: ' + (e.lis.type === 'student' ? (e.lis.name || 'طالب علم') : 'استاد' + (e.lis.name && e.lis.name !== 'استاد' ? ' (' + e.lis.name + ')' : '')));
       return '<span class="k">' + q + (x.length ? ' <span class="sm">(' + E(x.join('، ')) + ')</span>' : '') + '</span>'; }).join(''); }
   /* ایک طالب علم کا مدت کا جوڑ */
   function sumOf(sid, P){
@@ -5812,7 +5812,7 @@ body.jm7v #jm7Print.ls .pg{width:285mm;min-height:198mm}
     return { c: c, n: n, pct: n ? Math.round((c.p + c.h * 0.5) * 100 / n) : null, abDays: abDays, k: k, scK: scK, atkan: at, mist: mi, sc: sc.length ? Math.round(sc.reduce(function(a, b){ return a + b; }, 0) / sc.length) : null, scN: sc.length, days: Object.keys(days).length };
   }
   function qty(o){ var p = []; if(o.lines) p.push(o.lines + ' لائن'); if(o.ruku) p.push(o.ruku + ' رکوع'); if(o.pao) p.push(o.pao + ' پاؤ'); return '<span class="n">' + o.days + '</span> دن' + (p.length ? '<span class="k sm">' + p.join('، ') + '</span>' : ''); }
-  var KEY = '<div class="key">حاضری: ح = حاضر · ½ = آدھی · غ = غیر حاضر · · = درج نہیں (6 نشستیں: فجر سے پہلے، فجر کے بعد، ناشتے کے بعد، ظہر کے بعد، مغرب کے بعد، عشاء کے بعد) · پ = پارہ · کارکردگی 10 میں سے: 8 تا 10 سبز، 6 تا 7 پیلا، 1 تا 5 سرخ (ہر غلطی گھٹاتی ہے، اٹکن = آدھی غلطی)؛ قوسین میں جانچ والے اندراج</div>';
+  var KEY = '<div class="key">حاضری: ح = حاضر · ½ = آدھی · غ = غیر حاضر · · = درج نہیں (6 نشستیں: فجر سے پہلے، فجر کے بعد، ناشتے کے بعد، ظہر کے بعد، مغرب کے بعد، عشاء کے بعد) · پ = پارہ · کارکردگی 10 میں سے: 9 تا 10 سبز، 6 تا 8 پیلا، 1 تا 5 سرخ (ہر غلطی پر 1 نمبر کم)؛ قوسین میں جانچ والے اندراج</div>';
   function report(cid, sid, P){
     var c = cls(cid), info = E(c.name || '') + (c.incharge ? ' (' + E(c.incharge) + ')' : '') + ' — ' + E(P.nm) + ': ' + (P.one ? dLbl(P.a) : '<span class="n">' + fmtD(P.a) + '</span> تا <span class="n">' + fmtD(P.b) + '</span>');
     if(sid) return card(cid, sid, P, c);   /* MD2411TU087: ایک طالب علم = پروفائل کارڈ */
@@ -5824,7 +5824,7 @@ body.jm7v #jm7Print.ls .pg{width:285mm;min-height:198mm}
         var cnt = at ? at.row.filter(function(v){ return v === 'p' || v === 'h'; }).length : 0;
         rows.push('<tr' + (at && at.ab ? ' class="ab"' : '') + '><td>' + dLbl(ds) + '</td><td class="at">' + (at ? atStr(at.row) : '—') + '</td><td class="n">' + (at ? cnt + '/' + at.row.filter(function(v){ return v !== 'c'; }).length : '—') + '</td><td class="nm" style="white-space:normal">' + by('sabaq') + '</td><td class="nm" style="white-space:normal">' + by('sabqi') + '</td><td class="nm" style="white-space:normal">' + by('manzil') + '</td><td class="sm">' + E(at ? at.why : '') + '</td></tr>'); }
       var sumBox = '<div class="sum"><div>درج دن: <b>' + R.days + '</b></div><div>حاضری: <b>' + (R.pct != null ? R.pct + '%' : '—') + '</b> <span class="sm">(ح ' + R.c.p + ' · ½ ' + R.c.h + ' · غ ' + R.c.a + ')</span></div><div>پورے دن غیر حاضر: <b>' + R.abDays + '</b></div><div>کارکردگی: <b>' + (R.sc != null ? R.sc + '/100' : '—') + '</b> <span class="sm">(' + R.scN + ')</span></div>'
-        + '<div>سبق: ' + qty(R.k.sabaq) + '</div><div>سبقی: ' + qty(R.k.sabqi) + '</div><div>منزل: ' + qty(R.k.manzil) + '</div><div>اٹکن: <b>' + R.atkan + '</b> · غلطی: <b>' + R.mist + '</b></div></div>';
+        + '<div>سبق: ' + qty(R.k.sabaq) + '</div><div>سبقی: ' + qty(R.k.sabqi) + '</div><div>منزل: ' + qty(R.k.manzil) + '</div><div>غلطی: <b>' + R.mist + '</b></div></div>';
       jmaPrintNow('<div class="pg p86">' + head(info + '<br>مکمل کارکردگی رپورٹ — <b>' + E(s.n || '') + '</b>' + (s.roll ? ' (رول <span class="n">' + E(jmaRL(s)) + '</span>)' : '') + (s.w ? ' ولد ' + E(s.w) : '')) + sumBox
         + '<table class="lst"><colgroup><col style="width:11%"><col style="width:11%"><col style="width:5%"><col style="width:22%"><col style="width:20%"><col style="width:20%"><col style="width:11%"></colgroup><thead><tr><th>تاریخ / دن</th><th>حاضری (6 نشستیں)</th><th>حاضر</th><th>سبق</th><th>سبقی</th><th>منزل</th><th>وجہ</th></tr></thead><tbody>'
         + (rows.join('') || '<tr><td colspan="7">اس مدت میں کوئی ریکارڈ درج نہیں</td></tr>') + '</tbody></table>' + KEY + '</div>', 'landscape', 'کارکردگی رپورٹ — ' + (s.n || ''));
@@ -5841,15 +5841,15 @@ body.jm7v #jm7Print.ls .pg{width:285mm;min-height:198mm}
         + (rows || '<tr><td colspan="7">ابھی کوئی طالب علم داخل نہیں</td></tr>') + '</tbody></table>' + KEY + '</div>', 'landscape', 'جماعت کی کارکردگی — ' + fmtD(P.a));
       return;
     }
-    var RR = L.map(function(st){ return { st: st, R: sumOf(st.sid, P) }; }).sort(function(x, y){ return (y.R.sc == null ? -1 : y.R.sc) - (x.R.sc == null ? -1 : x.R.sc) || (x.R.mist + x.R.atkan / 2) - (y.R.mist + y.R.atkan / 2); }), rk = 0;   /* MD2911SU139: 🏅 بورڈ — کارکردگی کی ترتیب */
+    var RR = L.map(function(st){ return { st: st, R: sumOf(st.sid, P) }; }).sort(function(x, y){ return (y.R.sc == null ? -1 : y.R.sc) - (x.R.sc == null ? -1 : x.R.sc) || x.R.mist - y.R.mist; }), rk = 0;   /* MD2911SU139: 🏅 بورڈ — کارکردگی کی ترتیب */
     var SC = RR.filter(function(o){ return o.R.sc != null; }), board = SC.length >= 2 ? '<div class="sum" style="background:#fef9c3"><div>🏃 سب سے آگے: <b>' + SC.slice(0, Math.max(1, Math.min(3, Math.floor(SC.length / 2)))).map(function(o){ return E(o.st.n) + ' (' + jmaChip10(o.R.sc) + ')'; }).join('، ') + '</b></div><div>🐢 توجہ چاہیے: <b>' + SC.slice(-Math.max(1, Math.min(3, Math.floor(SC.length / 2)))).reverse().map(function(o){ return E(o.st.n) + ' (' + jmaChip10(o.R.sc) + ')'; }).join('، ') + '</b></div></div>' : '';
     rows = RR.map(function(o){ var st = o.st, R = o.R; T.c.p += R.c.p; T.c.h += R.c.h; T.c.a += R.c.a; T.ab += R.abDays; T.at += R.atkan; T.mi += R.mist; KIND.forEach(function(x){ T.k[x[0]] += R.k[x[0]].days; });
-      return '<tr><td class="n">' + (R.sc != null ? '🏅' + (++rk) : '—') + '</td><td class="n">' + E(jmaRL(st) || '') + '</td><td class="nm">' + E(st.n) + '</td><td class="n">' + R.days + '</td><td class="n">' + R.c.p + ' / ' + R.c.h + ' / ' + R.c.a + '</td><td class="n">' + (R.pct != null ? R.pct + '%' : '—') + '</td><td class="n">' + R.abDays + '</td><td>' + qty(R.k.sabaq) + '</td><td>' + qty(R.k.sabqi) + '</td><td>' + qty(R.k.manzil) + '</td><td class="n">' + R.atkan + ' / ' + R.mist + '</td><td class="n">' + (R.sc != null ? jmaChip10(R.sc) + ' <span class="sm">(' + R.scN + ')</span><div class="sm" style="white-space:nowrap">' + jmaChips3(R.scK) + '</div>' : '—') + '</td></tr>'; }).join('');
+      return '<tr><td class="n">' + (R.sc != null ? '🏅' + (++rk) : '—') + '</td><td class="n">' + E(jmaRL(st) || '') + '</td><td class="nm">' + E(st.n) + '</td><td class="n">' + R.days + '</td><td class="n">' + R.c.p + ' / ' + R.c.h + ' / ' + R.c.a + '</td><td class="n">' + (R.pct != null ? R.pct + '%' : '—') + '</td><td class="n">' + R.abDays + '</td><td>' + qty(R.k.sabaq) + '</td><td>' + qty(R.k.sabqi) + '</td><td>' + qty(R.k.manzil) + '</td><td class="n">' + R.mist + '</td><td class="n">' + (R.sc != null ? jmaChip10(R.sc) + ' <span class="sm">(' + R.scN + ')</span><div class="sm" style="white-space:nowrap">' + jmaChips3(R.scK) + '</div>' : '—') + '</td></tr>'; }).join('');
     var tn = T.c.p + T.c.h + T.c.a;
     jmaPrintNow('<div class="pg p86 p86c">' + head(info + '<br>پوری جماعت کی مکمل کارکردگی — <span class="n">' + L.length + '</span> طلبہ') + classTiles(L, P)
-      + board + '<table class="lst"><colgroup><col style="width:4%"><col style="width:4%"><col style="width:12%"><col style="width:5%"><col style="width:9%"><col style="width:6%"><col style="width:6%"><col style="width:13%"><col style="width:12%"><col style="width:12%"><col style="width:7%"><col style="width:9%"></colgroup><thead><tr><th>🏅</th><th>رول</th><th>نام</th><th>درج دن</th><th>نشستیں ح / ½ / غ</th><th>حاضری</th><th>پورے دن غ</th><th>سبق</th><th>سبقی</th><th>منزل</th><th>اٹکن / غلطی</th><th>کارکردگی</th></tr></thead><tbody>'
+      + board + '<table class="lst"><colgroup><col style="width:4%"><col style="width:4%"><col style="width:12%"><col style="width:5%"><col style="width:9%"><col style="width:6%"><col style="width:6%"><col style="width:13%"><col style="width:12%"><col style="width:12%"><col style="width:7%"><col style="width:9%"></colgroup><thead><tr><th>🏅</th><th>رول</th><th>نام</th><th>درج دن</th><th>نشستیں ح / ½ / غ</th><th>حاضری</th><th>پورے دن غ</th><th>سبق</th><th>سبقی</th><th>منزل</th><th>غلطی</th><th>کارکردگی</th></tr></thead><tbody>'
       + (rows || '<tr><td colspan="12">ابھی کوئی طالب علم داخل نہیں</td></tr>')
-      + (L.length ? '<tr class="tot"><td></td><td></td><td class="nm">کل جماعت</td><td></td><td class="n">' + T.c.p + ' / ' + T.c.h + ' / ' + T.c.a + '</td><td class="n">' + (tn ? Math.round((T.c.p + T.c.h * 0.5) * 100 / tn) + '%' : '—') + '</td><td class="n">' + T.ab + '</td><td class="n">' + T.k.sabaq + ' دن</td><td class="n">' + T.k.sabqi + ' دن</td><td class="n">' + T.k.manzil + ' دن</td><td class="n">' + T.at + ' / ' + T.mi + '</td><td></td></tr>' : '')
+      + (L.length ? '<tr class="tot"><td></td><td></td><td class="nm">کل جماعت</td><td></td><td class="n">' + T.c.p + ' / ' + T.c.h + ' / ' + T.c.a + '</td><td class="n">' + (tn ? Math.round((T.c.p + T.c.h * 0.5) * 100 / tn) + '%' : '—') + '</td><td class="n">' + T.ab + '</td><td class="n">' + T.k.sabaq + ' دن</td><td class="n">' + T.k.sabqi + ' دن</td><td class="n">' + T.k.manzil + ' دن</td><td class="n">' + T.mi + '</td><td></td></tr>' : '')
       + '</tbody></table>' + KEY + '</div>', 'landscape', 'جماعت کی مکمل کارکردگی');
   }
 
@@ -5878,13 +5878,13 @@ body.jm7v #jm7Print.ls .pg{width:285mm;min-height:198mm}
       + tile('g', '📖', 'سبق', '<span class="n">' + R.k.sabaq.days + '</span> دن', q(R.k.sabaq))
       + tile('b', '🔁', 'سبقی', '<span class="n">' + R.k.sabqi.days + '</span> دن', q(R.k.sabqi))
       + tile('v', '📚', 'منزل', '<span class="n">' + R.k.manzil.days + '</span> دن', q(R.k.manzil))
-      + tile('o', '⚠️', 'اٹکن / غلطی', '<span class="n">' + R.atkan + ' / ' + R.mist + '</span>', '')
+      + tile('o', '⚠️', 'غلطیاں', '<span class="n">' + R.mist + '</span>', '')
       + tile('y', '⭐', 'کارکردگی', R.sc != null ? '<span class="n">' + jmaChip10(R.sc) + '</span>' : '—', R.scN ? R.scN + ' جانچ والے اندراج' : 'جانچ درج نہیں')
       + tile('t', '📅', 'مدت', '<span class="n">' + days.filter(function(x){ return !x.fut; }).length + '</span> دن', P.one ? 'ایک دن' : '')
       + '</div>'
       + jmaBars3(R.scK) + (window.jmaRankHTML ? jmaRankHTML(sid) : '')   /* MD2511WE090: سبق / سبقی / منزل کی درجہ بندی */
       + '<div class="sh">📋 دن بہ دن ریکارڈ</div>' + (days.map(dayBox).join('') || '<div class="dy"><div class="abm">اس مدت میں کوئی ریکارڈ درج نہیں</div></div>')
-      + '<div class="ky">ح = حاضر · ½ = آدھی · غ = غیر حاضر · · = درج نہیں (6 نشستیں: فجر سے پہلے سے عشاء کے بعد تک) · پ = پارہ · کارکردگی 10 میں سے (8 تا 10 سبز، 6 تا 7 پیلا، 1 تا 5 سرخ؛ اٹکن = آدھی غلطی)</div>'
+      + '<div class="ky">ح = حاضر · ½ = آدھی · غ = غیر حاضر · · = درج نہیں (6 نشستیں: فجر سے پہلے سے عشاء کے بعد تک) · پ = پارہ · کارکردگی 10 میں سے (9 تا 10 سبز، 6 تا 8 پیلا، 1 تا 5 سرخ؛ ہر غلطی پر 1 نمبر کم)</div>'
       + '</div></div>';
     jmaPrintNow(html, 'portrait', 'کارکردگی — ' + (s.n || ''));
   }
@@ -6863,7 +6863,7 @@ body.jm7v #jm51nav{display:none!important}
       + '<div id="jm52bio"></div>'
       + '<button type="button" class="lk" data-a="forgot">پن بھول گئے؟ — تاریخ پیدائش سے نیا پن</button>'
       + '<div class="row3"><button type="button" class="ask72" data-a="ask">💬 سوال</button><button type="button" class="ask72 sh74" data-a="share">📲 شیئر</button><button type="button" class="ask72 mdtour-btn">🎬 ٹور</button></div>'
-      + '<div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD0312TH163') + '</bdi>' + (window.mdPkgShort && mdPkgShort() ? ' · ' + esc(mdPkgShort()) : '') + '</div>' + (window.mdUpdBox ? mdUpdBox('line') : '')   /* MD2511WE098 (مالک کا حکم): تالے کے صفحے پر ورژن نمبر */
+      + '<div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD0312TH164') + '</bdi>' + (window.mdPkgShort && mdPkgShort() ? ' · ' + esc(mdPkgShort()) : '') + '</div>' + (window.mdUpdBox ? mdUpdBox('line') : '')   /* MD2511WE098 (مالک کا حکم): تالے کے صفحے پر ورژن نمبر */
       + '</div>' + artBot();
   }
   function bioArea(){
@@ -7085,7 +7085,7 @@ body.jm7v #jm51nav{display:none!important}
   'use strict';
   var PS = { 'ممتاز': 100, 'بہت اچھا': 85, 'اچھا': 70, 'مناسب': 55, 'کمزور': 35 }, KN = [['sabaq', 'سبق', '#16a34a'], ['sabqi', 'سبقی', '#2563eb'], ['manzil', 'منزل', '#9333ea']];
   function dAdd(ds, n){ var d = new Date(ds + 'T12:00:00'); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); }
-  function sc(e){ return Math.max(0, 100 - ((+e.mist || 0) + (+e.atkan || 0) * 0.5) * 10);   /* MD3011MO151 (مالک کا حکم): 10 − غلطیاں − اٹکن/2 */ }
+  function sc(e){ return Math.max(0, 100 - (+e.mist || 0) * 10);   /* MD0312TH164 (مالک کا حکم): 10 میں سے، ہر غلطی −1 — اٹکن کا نظام ختم */ }
   window.jmaRank = function(sid, days){
     var t = window.jmaPkDate ? jmaPkDate() : new Date().toISOString().slice(0, 10), EN = (window.jma019 && jma019.EN()) || [];
     var pick = function(n){ var a = dAdd(t, -(n - 1)); return EN.filter(function(e){ return !e.del && e.sid === sid && e.date >= a && e.date <= t; }); };
@@ -7095,19 +7095,19 @@ body.jm7v #jm51nav{display:none!important}
       var avg = function(a){ return a.length ? Math.round(a.reduce(function(s, e){ return s + sc(e); }, 0) / a.length) : null; };
       var o = x.filter(function(e){ return e.date < mid; }), nw = x.filter(function(e){ return e.date >= mid; }), ao = avg(o), an = avg(nw);
       var dd = {}; x.forEach(function(e){ dd[e.date] = 1; }); var nd = Object.keys(dd).length || 1;
-      return { k: k, n: x.length, pct: avg(x), tr: (ao != null && an != null) ? an - ao : 0, mist: Math.round(x.reduce(function(s, e){ return s + (e.mist || 0); }, 0) * 10 / nd) / 10, atk: Math.round(x.reduce(function(s, e){ return s + (e.kind === 'sabaq' ? 0 : (e.atkan || 0)); }, 0) * 10 / nd) / 10 }; });
+      return { k: k, n: x.length, pct: avg(x), tr: (ao != null && an != null) ? an - ao : 0, mist: Math.round(x.reduce(function(s, e){ return s + (e.mist || 0); }, 0) * 10 / nd) / 10, atk: 0 }; });
     return { days: D, list: R.filter(function(r){ return r.pct != null; }).sort(function(a, b){ return b.pct - a.pct || a.mist - b.mist; }), none: R.filter(function(r){ return r.pct == null; }) };
   };
   window.jmaRankHTML = function(sid, days){
     var X = jmaRank(sid, days); if(!X.list.length && !X.none.some(function(r){ return r.n; })) return '';
-    var col = function(p){ return p >= 85 ? '#16a34a' : p >= 70 ? '#65a30d' : p >= 55 ? '#d97706' : '#dc2626'; };
+    var col = function(p){ return window.jmaBarCol ? jmaBarCol(p) : (p >= 85 ? '#16a34a' : p >= 55 ? '#eab308' : '#dc2626'); };   /* MD0312TH164: 9–10 سبز، 6–8 پیلا، 1–5 سرخ */
     var h = '<div class="jm90rk"><h4>📈 سبق · سبقی · منزل — کون اوپر، کون نیچے <small>(پچھلے ' + X.days + ' دن)</small></h4>';
-    h += X.list.map(function(r, i){ return '<div class="r"><span class="i">' + (i + 1) + '</span><b style="color:' + r.k[2] + '">' + r.k[1] + '</b><div class="bar"><i style="width:' + (jmaT10(r.pct) * 10) + '%;background:' + jmaBarCol(r.pct) + '"></i></div><span class="p">' + jmaT10(r.pct) + '/10' + (r.tr >= 5 ? ' ↑' : r.tr <= -5 ? ' ↓' : '') + '<small>' + (r.mist ? 'غ ' + r.mist : '') + (r.atk ? ' ا ' + r.atk : '') + '</small></span></div>'; }).join('');
+    h += X.list.map(function(r, i){ return '<div class="r"><span class="i">' + (i + 1) + '</span><b style="color:' + r.k[2] + '">' + r.k[1] + '</b><div class="bar"><i style="width:' + (jmaT10(r.pct) * 10) + '%;background:' + jmaBarCol(r.pct) + '"></i></div><span class="p">' + jmaT10(r.pct) + '/10' + (r.tr >= 5 ? ' ↑' : r.tr <= -5 ? ' ↓' : '') + '<small>' + (r.mist ? 'غ ' + r.mist : '') + '' + '</small></span></div>'; }).join('');
     X.none.forEach(function(r){ h += '<div class="r" style="opacity:.6"><span class="i">–</span><b style="color:' + r.k[2] + '">' + r.k[1] + '</b><span style="grid-column:span 2;font-size:13px;color:#64748b">ابھی کم ریکارڈ</span></div>'; });
     if(X.list.length >= 2){ var w = X.list[X.list.length - 1], b = X.list[0];
-      h += w.pct < 85 || b.pct - w.pct >= 10 ? '<div class="tip">⚠️ <b>' + w.k[1] + '</b> نسبتاً کمزور (' + jmaT10(w.pct) + '/10) — ' + (w.mist || w.atk ? 'غلطیاں / اٹکن زیادہ، ' : '') + w.k[1] + ' کو ٹائٹ کرنے اور مزید محنت کی ضرورت ہے۔ سب سے مضبوط: <b>' + b.k[1] + '</b> (' + jmaT10(b.pct) + '/10)</div>'
+      h += w.pct < 85 || b.pct - w.pct >= 10 ? '<div class="tip">⚠️ <b>' + w.k[1] + '</b> نسبتاً کمزور (' + jmaT10(w.pct) + '/10) — ' + (w.mist ? 'غلطیاں زیادہ، ' : '') + w.k[1] + ' کو ٹائٹ کرنے اور مزید محنت کی ضرورت ہے۔ سب سے مضبوط: <b>' + b.k[1] + '</b> (' + jmaT10(b.pct) + '/10)</div>'
         : '<div class="tip ok">✅ تینوں اچھے جا رہے ہیں — سب سے مضبوط: <b>' + b.k[1] + '</b> (' + jmaT10(b.pct) + '/10)</div>'; }
-    h += '<div style="font-size:11.5px;color:#64748b;margin-top:2px">غ = روزانہ اوسط غلطیاں · ا = اٹکن · ↑ / ↓ = پچھلے دنوں سے بہتر / کمزور</div></div>';
+    h += '<div style="font-size:11.5px;color:#64748b;margin-top:2px">غ = روزانہ اوسط غلطیاں · ↑ / ↓ = پچھلے دنوں سے بہتر / کمزور</div></div>';
     return h;
   };
 })();
@@ -7154,7 +7154,7 @@ body.jm7v #jm51nav{display:none!important}
     for(var d = t; d >= from; d = dAdd(d, -1)){
       var r = AT[s.sid + '|' + d] || null, on = window.jmaSesOn ? jmaSesOn(d) : [1, 1, 1, 1, 1, 1], a = [];
       for(var i = 0; i < 6; i++){ if(!on[i]){ a.push('c'); continue; } var x = r && r.s && r.s[i]; a.push(x && x.st ? x.st : (r && r.day === 'absent' ? 'a' : '')); }
-      var es = EN.filter(function(e){ return e.date === d; }).map(function(e){ return { k: e.kind, q: qty(e), at: e.kind === 'sabaq' ? 0 : (e.atkan || 0), m: e.mist || 0, p: e.perf || '', l: e.lis ? (e.lis.name || '') + (e.lis.type === 'student' ? ' (طالب علم)' : '') : '' }; });
+      var es = EN.filter(function(e){ return e.date === d; }).map(function(e){ return { k: e.kind, q: qty(e), at: 0, m: e.mist || 0, p: e.perf || '', l: e.lis ? (e.lis.name || '') + (e.lis.type === 'student' ? ' (طالب علم)' : '') : '' }; });
       if(es.length || a.some(function(v){ return v && v !== 'c'; })) days.push({ d: d, a: a, e: es, w: r && r.reason ? r.reason : '' });
     }
     var rk = window.jmaRank ? jmaRank(s.sid) : null, H = null, K = null; try{ H = jmaHifzCalc(s); }catch(e){} try{ K = jmaKhatm(s); }catch(e){}
@@ -7279,7 +7279,7 @@ details.jm88i>summary::-webkit-details-marker{display:none}
     var tri = card.querySelector(':scope > .jm2-tri'), add = card.querySelector(':scope > .jm3-add'); if(!tri || !add) return;
     var row = document.createElement('div'); row.className = 'jm88t';
     row.innerHTML = KN.map(function(k){ var x = es.filter(function(e){ return e.kind === k[0]; }), L = x[x.length - 1];
-      var sm = L ? qty(L) + (k[0] !== 'sabaq' && L.atkan ? ' · اٹکن <span class="n">' + L.atkan + '</span>' : '') + (L.mist ? ' · غلطی <span class="n">' + L.mist + '</span>' : '') + (L.lis && L.lis.name ? ' · سنا: ' + String(L.lis.name).replace(/[<>&"]/g, '') : '') + (x.length > 1 ? ' (<span class="n">' + x.length + '</span>)' : '') : '➕ اندراج کریں';
+      var sm = L ? qty(L) + (L.mist ? ' · غلطی <span class="n">' + L.mist + '</span>' : '') + (L.lis && L.lis.name ? ' · سنا: ' + String(L.lis.name).replace(/[<>&"]/g, '') : '') + (x.length > 1 ? ' (<span class="n">' + x.length + '</span>)' : '') : '➕ اندراج کریں';
       return '<button type="button" data-ent="' + k[0] + '" class="' + (L ? 'ok' : '') + '" style="--c:' + k[2] + '"><b>' + (L ? '✔ ' : '') + k[1] + '</b><span>' + sm + '</span></button>'; }).join('');
     tri.style.display = 'none'; add.style.display = 'none'; add.after(row);
     var lines = Array.prototype.slice.call(card.querySelectorAll(':scope > .jm3-ent'));
@@ -7441,7 +7441,7 @@ details.jm94x>.in{padding:0 8px 8px}
   var E = function(t){ return String(t == null ? '' : t).replace(/[&<>"']/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var PS = { 'ممتاز': 100, 'بہت اچھا': 85, 'اچھا': 70, 'مناسب': 55, 'کمزور': 35 };
   var KN = [['sabaq', 'سبق', '#16a34a'], ['sabqi', 'سبقی', '#2563eb'], ['manzil', 'منزل', '#9333ea'], ['att', 'حاضری', '#0f766e']];
-  function sc(e){ return Math.max(0, 100 - ((+e.mist || 0) + (+e.atkan || 0) * 0.5) * 10);   /* MD3011MO151 (مالک کا حکم): 10 − غلطیاں − اٹکن/2 */ }
+  function sc(e){ return Math.max(0, 100 - (+e.mist || 0) * 10);   /* MD0312TH164 (مالک کا حکم): 10 میں سے، ہر غلطی −1 — اٹکن کا نظام ختم */ }
   function today(){ return window.jmaPkDate ? jmaPkDate() : new Date().toISOString().slice(0, 10); }
   function dAdd(ds, n){ var d = new Date(ds + 'T12:00:00'); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); }
   function EN(){ try{ return (window.jma019 && jma019.EN()) || []; }catch(e){ return []; } }
@@ -7524,8 +7524,8 @@ details.jm94x>.in{padding:0 8px 8px}
     var t = today(), a = dAdd(t, -13), x = EN().filter(function(e){ return !e.del && e.sid === s.sid && e.kind === k && e.date >= a && e.date <= t; });
     if(x.length < 2){ a = dAdd(t, -29); x = EN().filter(function(e){ return !e.del && e.sid === s.sid && e.kind === k && e.date >= a && e.date <= t; }); }
     if(!x.length) return null;
-    var pct = Math.round(x.reduce(function(s2, e){ return s2 + sc(e); }, 0) / x.length), mist = x.reduce(function(s2, e){ return s2 + (e.mist || 0); }, 0), atk = x.reduce(function(s2, e){ return s2 + (k === 'sabaq' ? 0 : (e.atkan || 0)); }, 0);
-    return { pct: pct, sub: 'غ ' + mist + (k === 'sabaq' ? '' : ' · ا ' + atk) + ' · ' + x.length + ' دن', mist: mist + atk, n: x.length };
+    var pct = Math.round(x.reduce(function(s2, e){ return s2 + sc(e); }, 0) / x.length), mist = x.reduce(function(s2, e){ return s2 + (e.mist || 0); }, 0), atk = 0;
+    return { pct: pct, sub: 'غ ' + mist + ' · ' + x.length + ' دن', mist: mist + atk, n: x.length };
   }
   function draw(){
     var el = $('jm96'); if(!el) return;
@@ -7535,7 +7535,7 @@ details.jm94x>.in{padding:0 8px 8px}
     var rows = stuList(R.cls).map(function(s){ return { s: s, v: score(s, R.k) }; });
     var has = rows.filter(function(r){ return r.v; }), none = rows.filter(function(r){ return !r.v; });
     has.sort(function(a, b){ return R.weak ? (a.v.pct - b.v.pct || (b.v.mist || 0) - (a.v.mist || 0)) : (b.v.pct - a.v.pct || (a.v.mist || 0) - (b.v.mist || 0)); });
-    var col = function(p){ return p >= 85 ? '#16a34a' : p >= 70 ? '#65a30d' : p >= 55 ? '#d97706' : '#dc2626'; };
+    var col = function(p){ return window.jmaBarCol ? jmaBarCol(p) : (p >= 85 ? '#16a34a' : p >= 55 ? '#eab308' : '#dc2626'); };   /* MD0312TH164: 9–10 سبز، 6–8 پیلا، 1–5 سرخ */
     var h = '<div class="tp"><button type="button" data-j96="x" aria-label="واپس">→</button><b>🏅 کارکردگی کی درجہ بندی</b></div><div class="w">';
     if(cls.length > 1) h += '<div class="ch">' + cls.map(function(c){ return '<button type="button" data-j96c="' + E(c.id) + '" class="' + (c.id === R.cls ? 'on' : '') + '">' + E(c.name) + '</button>'; }).join('') + '</div>';
     h += '<div class="tb">' + KN.map(function(x){ return '<button type="button" data-j96k="' + x[0] + '" class="' + (x[0] === R.k ? 'on' : '') + '" style="background:' + x[2] + '">' + x[1] + '</button>'; }).join('') + '</div>';
@@ -7544,7 +7544,7 @@ details.jm94x>.in{padding:0 8px 8px}
     else if(!has.length) h += '<div class="em">' + K[1] + ' کا ابھی کافی ریکارڈ نہیں — اندراج ہوتے ہی درجہ بندی خود بنے گی</div>';
     h += has.map(function(r, i){ return '<div class="r" data-j96p="' + E(r.s.sid) + '"><span class="i" style="background:' + jmaBarCol(r.v.pct) + '">' + (i + 1) + '</span><span class="ph" style="' + photoBg(r.s.photo) + '">' + (r.s.photo ? '' : '👤') + '</span><div class="tx"><b>' + (r.s.roll ? '<span class="rl">' + E(jmaRL(r.s)) + '</span> ' : '') + E(r.s.n) + '</b><small>' + E(r.v.sub) + '</small></div><div class="bar"><i style="width:' + (jmaT10(r.v.pct) * 10) + '%;background:' + jmaBarCol(r.v.pct) + '"></i></div><span class="p">' + jmaT10(r.v.pct) + '/10</span></div>'; }).join('');
     if(none.length && has.length) h += '<div class="nt">ابھی ریکارڈ کم: ' + none.map(function(r){ return E(r.s.n); }).join('، ') + '</div>';
-    h += '<div class="nt">' + (R.k === 'att' ? 'اس مہینے کی حاضری کا فیصد (آدھی = نصف)۔' : 'پچھلے 14 دن (کم ہوں تو 30 دن) کا اوسط — ہر غلطی −1 اور ہر 2 اٹکن −1 (10 میں سے)؛ غ = غلطیاں، ا = اٹکن۔') + ' طالب علم دبائیں تو پروفائل کھلتا ہے۔</div></div>';
+    h += '<div class="nt">' + (R.k === 'att' ? 'اس مہینے کی حاضری کا فیصد (آدھی = نصف)۔' : 'پچھلے 14 دن (کم ہوں تو 30 دن) کا اوسط — ہر غلطی −1 (10 میں سے)؛ غ = غلطیاں۔') + ' طالب علم دبائیں تو پروفائل کھلتا ہے۔</div></div>';
     el.innerHTML = h;
   }
   window.jmaRankOpen = function(){ var el = $('jm96'); if(!el){ el = document.createElement('div'); el.id = 'jm96'; el.className = 'no-print'; document.body.appendChild(el); } el.style.display = 'block'; draw(); };
@@ -7605,7 +7605,7 @@ return '<div class="c">' + c.rows.map(function(r){
       }).join('') + '</div>';
     }).join('') + '</div></div>';
     }).join('');
-    h += '<div class="nt">پچھلے 14 دن (کم ہوں تو 30 دن) کا اوسط — اٹکن اور غلطیاں نمبر کم کرتی ہیں۔ «ریکارڈ کم» والے طلبہ ہر حصے کے آخر میں ہیں۔ یہ صفحہ صرف استاد / منتظم کے لیے ہے، والدین کے لنک میں نہیں جاتا۔</div></div>';
+    h += '<div class="nt">پچھلے 14 دن (کم ہوں تو 30 دن) کا اوسط — ہر غلطی ایک نمبر کم کرتی ہے۔ «ریکارڈ کم» والے طلبہ ہر حصے کے آخر میں ہیں۔ یہ صفحہ صرف استاد / منتظم کے لیے ہے، والدین کے لنک میں نہیں جاتا۔</div></div>';
     el.innerHTML = h;
   }
   window.jmaClassPerfOpen = function(cid){
@@ -7679,7 +7679,7 @@ sy += 62 + S.n * rh;
 })();
 </script>
 <script id="jma053">
-window.MD_NOTE = { v: 'MD0312TH163', n: '📐 روزانہ اندراج اب ایک ہی صفحے پر: اوپر کے بڑے ڈبے (جماعت، رپورٹس، بڑی تاریخ) ہٹے — ایک چھوٹی قطار میں حفظ / گردان / ناظرہ، تاریخ اور ☰ مزید؛ رپورٹیں ہوم کے «رپورٹس» میں؛ ✅ «آج مکمل» ایک لائن میں (سلائیڈ کریں) — کسی بچے کو دیر تک دبائیں تو «ریکارڈ میں تبدیلی؟» → اوکے پر وہ دوبارہ اوپر فعال، محفوظ کرتے ہی پھر اڑ کر نیچے' };
+window.MD_NOTE = { v: 'MD0312TH164', n: '✂️ «اٹکن» کا نظام پوری ایپ سے ختم (قاری صاحبان کا حکم) — اب صرف غلطیاں: سبق، سبقی، منزل ہر ایک 10 نمبر کا، ہر غلطی پر 1 نمبر کم؛ رنگ 9–10 سبز، 6–8 پیلا، 1–5 سرخ؛ اندراج کا صفحہ اور چھوٹا' };
 /* MD2411TU081 (مالک کا حکم — «کروم کا ڈیٹا اڑنے سے ایپ کا ڈیٹا کیوں اڑتا ہے»): براؤزر سے پکی جگہ (persist) — فون کی جگہ کم ہونے پر خودکار صفائی سے محفوظ؛ صارف خود «Clear data» کرے تو صرف ڈرائیو بیک اپ */
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(function(ok){ if(!ok) navigator.storage.persist(); }); } catch (e) {}
 (function(){
@@ -8773,7 +8773,7 @@ body.jm7v #jm7Print{padding-bottom:110px!important}
     var cells = SES.map(function(n, k){ if(!sesOn(k)) return ''; var x = att(cur, k); return '<button type="button" data-j101s="' + k + '" class="' + (x ? x.st : '') + (k === si ? ' on' : '') + '">' + SH[k] + '<b>' + (x ? STT[x.st] + (x.reason === 'رخصت' ? ' ·رخصت' : '') : '—') + '</b></button>'; }).join('');
     var tl = KN.map(function(k){ var x = es.filter(function(e){ return e.kind === k[0]; }), Lx = x[x.length - 1];
       if(st.off[k[0]] && !Lx) return '<button type="button" class="j109l" data-j109o="' + E(cur) + '" style="--c:' + k[2] + '"><b>🔒 ' + k[1] + '</b><span>' + (window.jmaKindOffWhy ? jmaKindOffWhy(cur, k[0]) : 'بند') + '</span></button>';
-      var sm = Lx ? E(qty(Lx)) + (k[0] !== 'sabaq' && Lx.atkan ? ' · اٹکن ' + Lx.atkan : '') + (Lx.mist ? ' · غلطی ' + Lx.mist : '') : '➕ اندراج کریں';
+      var sm = Lx ? E(qty(Lx)) + (Lx.mist ? ' · غلطی ' + Lx.mist : '') : '➕ اندراج کریں';
       return '<button type="button" data-j101e="' + k[0] + '" class="' + (Lx ? 'ok' : '') + '" style="--c:' + k[2] + '"><b>' + (Lx ? '✔ ' : '') + k[1] + '</b><span>' + sm + '</span></button>'; }).join('');
     return '<div class="j101f' + (st.done ? ' done' : '') + '">'
       + '<div class="j101hd"><button type="button" class="nv" data-j101n="-1"' + (i <= 0 ? ' disabled' : '') + ' title="پچھلا">›</button>'
@@ -9261,7 +9261,7 @@ body.jm7v #jm7Print{padding-bottom:110px!important}
   wrap(); setTimeout(wrap, 0);
 })();
 </script>
-<script src="poster.js?v=MD0312TH163"></script>
+<script src="poster.js?v=MD0312TH164"></script>
 <style id="jma120css">
 /* MD2611TH122 (مالک کا حکم): طالب علم کی تصویر ہر جگہ چورس — گول کہیں نہیں؛ «کس نے سنا» فہرست = ہوم والے چورس خانے (تصویر، نیچے دائیں رول + نام) */
 .jm2-c .ph,.jm2-photo .pv,#jm35 .nm .av,#jm7Print .rec73 td.ph img,#jm7Print .p87 .ph,.jm41av,#jm35 .rw .ph .av,#jm96 .r .ph,#jm97 .r .ph,.j101hd .ph,#j109 .rw .ph{border-radius:10px!important}
@@ -10204,7 +10204,7 @@ html body .pbtPw686:active{transform:scale(.92)}
   function absNow(sid){ if(outOf(sid)) return true; var a = attOf(sid, curSes()); return !!(a && a.st === 'a'); }
   function T10(p){ return window.jmaT10 ? jmaT10(p) : Math.round(p / 10); }
   function C10(n){ return window.jmaC10 ? jmaC10(n) : (n >= 9 ? '#16a34a' : n >= 6 ? '#eab308' : '#dc2626'); }
-  function sc(e){ return Math.max(0, 100 - ((+e.mist || 0) + (e.kind === 'sabaq' ? 0 : (+e.atkan || 0)) * 0.5) * 10); }
+  function sc(e){ return Math.max(0, 100 - (+e.mist || 0) * 10); }   /* MD0312TH164: ہر غلطی −1 (10 میں سے)، اٹکن ختم */
   function lastEnt(sid, k){ return EN().filter(function(e){ return !e.del && e.sid === sid && e.kind === k; }).sort(function(a, b){ return a.date < b.date ? 1 : a.date > b.date ? -1 : (b.t || 0) - (a.t || 0); })[0] || null; }
   function qty(e){ return (e.items || []).map(function(it){ if(window.jmaNzLbl && it.src){ var z = jmaNzLbl(it); if(z) return z; } var q = []; if(it.lines) q.push(it.lines + ' لائن'); if(it.ruku) q.push(it.ruku + ' رکوع'); if(it.pao && it.pao.length) q.push(it.pao.length === 4 ? 'مکمل پارہ' : it.pao.length + ' پاؤ'); return 'پارہ ' + it.para + ' ' + pn(it.para) + (q.length ? ' · ' + q.join(' ') : ''); }).join('، '); }
   function NZ(){ return window.jmaNzLists || { TK: [], SUR: [] }; }
@@ -10234,7 +10234,7 @@ html body .pbtPw686:active{transform:scale(.92)}
     var date = window.jmaWorkDate ? jmaWorkDate() : pk(), ses = curSes(), A = EN(), u = me(), t = Date.now();
     var dup = A.find(function(e){ return !e.del && e.sid === sid && e.date === date && e.kind === k && e.ses === ses; });
     if(dup){ if(!confirm('«' + SES[ses] + '» کا ' + KN[k] + ' پہلے سے درج ہے۔ پرانے کی جگہ یہ محفوظ کریں؟')) return false; dup.del = t; dup.upd = t; }
-    var rec = { src: cat(s) === 'n' ? (d.src || 'p') : '', sid: sid, kind: k, date: date, ses: ses, items: items, lis: { type: d.lis.type, id: d.lis.id || '', name: d.lis.name || '' }, atkan: atkOk(s, k) ? (d.atkan || 0) : 0, mist: d.mist || 0, perf: '', note: '', upd: t, dev: devId() };
+    var rec = { src: cat(s) === 'n' ? (d.src || 'p') : '', sid: sid, kind: k, date: date, ses: ses, items: items, lis: { type: d.lis.type, id: d.lis.id || '', name: d.lis.name || '' }, atkan: 0, mist: d.mist || 0, perf: '', note: '', upd: t, dev: devId() };
     if(rec.src === 'q' || rec.src === 't' || cat(s) === 'g') rec.gar = 1;   /* MD2811SA130 / 132: گردان، قاعدہ، تیسواں پارہ — نئے حفظ میں نہیں گنے جاتے */
     rec.id = 'E' + t.toString(36) + Math.random().toString(36).slice(2, 5); rec.t = t; rec.by = u.name; rec.byId = u.id;
     A.push(rec); if(!jma019.saveEN()){ A.pop(); return false; }
@@ -10260,7 +10260,7 @@ html body .pbtPw686:active{transform:scale(.92)}
     var rk = window.jmaRank ? jmaRank(sid) : null, r = rk && rk.list.find(function(x){ return x.k[0] === k; }), n10 = r ? T10(r.pct) : null;
     var h = '<div class="col' + (d.pao.length === 4 ? ' full' : '') + (C.flash === k ? ' flash' : '') + '" data-j2c="' + k + '"><div class="ch" data-j2lk="' + k + '"><b>' + KN[k] + '</b>' + (n10 != null ? '<span style="background:' + ({ '#16a34a': '#dcfce7', '#eab308': '#fef9c3', '#dc2626': '#fee2e2' }[C10(n10)] || '#fff') + ';color:' + C10(n10) + '">' + n10 + '/10</span>' : '') + '</div>';
     if(L && !C.open){
-      return h + '<div class="dn0"><b>✓</b>' + KN[k] + ' محفوظ ہو گیا' + (es.length > 1 ? ' (' + N(es.length) + ')' : '') + '<div class="sm">' + E(qty(L)) + (L.mist ? ' · غلطی ' + N(L.mist) : '') + (L.atkan ? ' · اٹکن ' + N(L.atkan) : '') + '<br>سنا: ' + E((L.lis && L.lis.name) || '—') + ' · ' + E(SES[L.ses] || '') + '</div>'
+      return h + '<div class="dn0"><b>✓</b>' + KN[k] + ' محفوظ ہو گیا' + (es.length > 1 ? ' (' + N(es.length) + ')' : '') + '<div class="sm">' + E(qty(L)) + (L.mist ? ' · غلطی ' + N(L.mist) : '') + '<br>سنا: ' + E((L.lis && L.lis.name) || '—') + ' · ' + E(SES[L.ses] || '') + '</div>'
         + '<button type="button" data-j2ed="' + E(L.id) + '">✏️ بدلیں</button><button type="button" data-j2new="' + k + '">➕ اور</button></div>' + lockHTML(s, k) + '</div>';
     }
     h += '<div class="cb">';
@@ -10274,7 +10274,7 @@ html body .pbtPw686:active{transform:scale(.92)}
         + '<div class="pl0">پاؤ</div><div class="pao">' + [1, 2, 3, 4].map(function(q){ return '<button type="button" data-j2pao="' + q + '" class="' + (d.pao.indexOf(q) > -1 ? 'on' : '') + '">' + q + '</button>'; }).join('') + '</div>'
         + stepper('ruku', d.ruku, 'رکوع') + (linesOk(s, k) ? stepper('lines', d.lines, 'لائنیں') : '');
     }
-    h += stepper('mist', d.mist, 'غلطیاں', d.mist > 0) + (atkOk(s, k) ? stepper('atkan', d.atkan, 'اٹکن', d.atkan > 0) : '');
+    h += stepper('mist', d.mist, 'غلطیاں', d.mist > 0) ;
     var ls = d.lis || {};
     h += '<div class="lis"><button type="button" data-j2lis="teacher" class="' + (ls.type === 'teacher' ? 'on' : '') + '">👳 استاد محترم' + (ls.type === 'teacher' ? ' نے سنا' : '') + '</button>'
       + '<button type="button" class="stu' + (ls.type === 'student' ? ' on' : '') + '" data-j2lis="student">' + (ls.type === 'student' && ls.id ? E(RL(bySid(ls.id) || {}) + ' ' + ls.name) : '🧒 طالب علم') + '</button>'
