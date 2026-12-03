@@ -189,7 +189,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
         return '<div style="display:flex;align-items:center;gap:8px;margin:3px 0;direction:rtl"><b style="width:44px;font-size:14px">' + k[1] + '</b><span style="flex:1;height:12px;background:#e5e7eb;border-radius:7px;overflow:hidden;direction:ltr;-webkit-print-color-adjust:exact;print-color-adjust:exact"><i style="display:block;height:100%;width:' + (n * 10) + '%;background:' + c + ';-webkit-print-color-adjust:exact;print-color-adjust:exact"></i></span><b style="width:44px;text-align:left;direction:ltr;font-family:Arial,sans-serif;color:' + (v == null ? '#64748b' : c) + '">' + (v == null ? '—' : n + '/10') + '</b></div>'; }).join('') + '</div>'; };
 
   /* ---- آخری اپڈیٹ ---- */
-  var VER = 'MD0312TH182', K = 'md_upd_info', info = null;
+  var VER = 'MD0312TH183', K = 'md_upd_info', info = null;
   try{ info = JSON.parse(localStorage.getItem(K) || 'null'); }catch(e){}
   if(!info || info.v !== VER){ info = { v: VER, t: Date.now(), p: (info && info.v) || '' }; try{ localStorage.setItem(K, JSON.stringify(info)); }catch(e){} }
   window.MD_VER = VER;
@@ -352,7 +352,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
       <img src="logo.png" alt="Madrasah Logo" class="home-logo" onerror="this.style.display='none'">
     </div>
     <div class="home-title" id="homeMadrasaName"></div>
-    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD0312TH182</div>
+    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD0312TH183</div>
     <div id="mdUpdHome"></div>
     <button type="button" class="mdtour-btn" onclick="mdTourOpen()">🎬 ٹیک اے ٹور — ویڈیو دیکھیں</button>
     <div id="tfWidgetHome" style="display:flex;justify-content:center;margin:8px 0 6px;"></div>
@@ -5325,7 +5325,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
   }, true);
 })();
 </script>
-<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD0312TH182" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
+<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD0312TH183" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
 <script>
 /* 🔐 PBT-DEVHUB (مالک کا حکم، 16 نومبر 2026): ہیلپ ڈیسک «🔐 سب ڈویلپر پینل» سے سیدھا یہاں کا ڈویلپر پینل (`?devpanel=1`)
    + ایک مشترکہ پاس ورڈ: ہیلپ ڈیسک اسی ویب سائٹ پر `pbt_devpass_v1` = SHA-256('PBTDEV|' + پاس ورڈ) رکھتا ہے — یہ پینل اسے بھی مانتا ہے (`pbtHubPwOk`)۔ */
@@ -6874,7 +6874,7 @@ body.jm7v #jm51nav{display:none!important}
       + '<div id="jm52bio"></div>'
       + '<button type="button" class="lk" data-a="forgot">پن بھول گئے؟ — تاریخ پیدائش سے نیا پن</button>'
       + '<div class="row3"><button type="button" class="ask72" data-a="ask">💬 سوال</button><button type="button" class="ask72 sh74" data-a="share">📲 شیئر</button><button type="button" class="ask72 mdtour-btn">🎬 ٹور</button></div>'
-      + '<div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD0312TH182') + '</bdi>' + (window.mdPkgShort && mdPkgShort() ? ' · ' + esc(mdPkgShort()) : '') + '</div>' + (window.mdUpdBox ? mdUpdBox('line') : '')   /* MD2511WE098 (مالک کا حکم): تالے کے صفحے پر ورژن نمبر */
+      + '<div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD0312TH183') + '</bdi>' + (window.mdPkgShort && mdPkgShort() ? ' · ' + esc(mdPkgShort()) : '') + '</div>' + (window.mdUpdBox ? mdUpdBox('line') : '')   /* MD2511WE098 (مالک کا حکم): تالے کے صفحے پر ورژن نمبر */
       + '</div>' + artBot();
   }
   function bioArea(){
@@ -7694,7 +7694,7 @@ sy += 62 + S.n * rh;
 })();
 </script>
 <script id="jma053">
-window.MD_NOTE = { v: 'MD0312TH182', n: '🎨 سب پرانی تصویروں کا پس منظر اب واقعی اسٹوڈیو نیلا ہو جاتا ہے (پہلے رکا ہوا تھا)؛ «اگلا» بٹن کانپنا بند' };
+window.MD_NOTE = { v: 'MD0312TH183', n: '💬 واٹس ایپ بھیجنے سے پہلے نمبر سامنے — غلط ہو تو وہیں درست کریں؛ نیا «📇 واٹس ایپ میں رابطہ خود چنیں»' };
 /* MD2411TU081 (مالک کا حکم — «کروم کا ڈیٹا اڑنے سے ایپ کا ڈیٹا کیوں اڑتا ہے»): براؤزر سے پکی جگہ (persist) — فون کی جگہ کم ہونے پر خودکار صفائی سے محفوظ؛ صارف خود «Clear data» کرے تو صرف ڈرائیو بیک اپ */
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(function(ok){ if(!ok) navigator.storage.persist(); }); } catch (e) {}
 (function(){
@@ -9280,7 +9280,7 @@ body.jm7v #jm7Print{padding-bottom:110px!important}
   wrap(); setTimeout(wrap, 0);
 })();
 </script>
-<script src="poster.js?v=MD0312TH182"></script>
+<script src="poster.js?v=MD0312TH183"></script>
 <style id="jma120css">
 /* MD2611TH122 (مالک کا حکم): طالب علم کی تصویر ہر جگہ چورس — گول کہیں نہیں؛ «کس نے سنا» فہرست = ہوم والے چورس خانے (تصویر، نیچے دائیں رول + نام) */
 .jm2-c .ph,.jm2-photo .pv,#jm35 .nm .av,#jm7Print .rec73 td.ph img,#jm7Print .p87 .ph,.jm41av,#jm35 .rw .ph .av,#jm96 .r .ph,#jm97 .r .ph,.j101hd .ph,#j109 .rw .ph{border-radius:10px!important}
@@ -10632,13 +10632,18 @@ html body .pbtPw686:active{transform:scale(.92)}
     d.style.cssText = 'position:fixed;inset:0;z-index:2147483600;background:rgba(15,23,42,.6);display:flex;align-items:flex-end;justify-content:center';
     d.innerHTML = '<div style="background:#fff;width:100%;max-width:520px;border-radius:18px 18px 0 0;padding:14px 14px 22px;box-shadow:0 -8px 30px rgba(0,0,0,.3)">'
       + '<div style="font:20px/2 \'Jameel Noori Nastaleeq\',serif;color:#14532d;text-align:center">کس واٹس ایپ سے بھیجیں؟</div>'
+      + (w.ph ? '<div style="font:14px/1.9 \'Jameel Noori Nastaleeq\',serif;color:#475569;text-align:center">یہ نمبر درست ہے؟ غلط ہو تو یہیں ٹھیک کریں</div><input id="md169ph" inputmode="tel" dir="ltr" value="' + (w.ph.indexOf('92') === 0 ? '0' + w.ph.slice(2) : w.ph) + '" style="display:block;width:100%;box-sizing:border-box;margin:2px 0 6px;padding:10px;border:2px solid #16a34a;border-radius:12px;font:800 22px Arial,sans-serif;text-align:center;letter-spacing:1px;color:#0f172a">' : '')
       + B.map(function(b){ return '<button type="button" data-p="' + b[0] + '" style="display:block;width:100%;margin:8px 0;padding:14px;border:0;border-radius:14px;background:' + b[2] + ';color:#fff;font:800 18px Arial,sans-serif;cursor:pointer">' + b[1] + (b[0] === last ? ' ✓' : '') + '</button>'; }).join('')
+      + '<button type="button" data-p="any" style="display:block;width:100%;margin:8px 0;padding:12px;border:2px solid #16a34a;border-radius:14px;background:#f0fdf4;color:#14532d;font:17px/1.9 \'Jameel Noori Nastaleeq\',serif;cursor:pointer">📇 واٹس ایپ میں رابطہ خود چنیں (نمبر کے بغیر)</button>'
       + '<button type="button" data-p="share" style="display:block;width:100%;margin:8px 0;padding:12px;border:2px solid #cbd5e1;border-radius:14px;background:#fff;color:#334155;font:17px/1.9 \'Jameel Noori Nastaleeq\',serif;cursor:pointer">📤 کوئی اور ایپ (شیئر)</button>'
       + '<button type="button" data-p="x" style="display:block;width:100%;margin:4px 0 0;padding:8px;border:0;background:none;color:#64748b;font:16px/1.9 \'Jameel Noori Nastaleeq\',serif;cursor:pointer">✕ بند</button></div>';
-    d.addEventListener('click', function(e){ var b = e.target.closest && e.target.closest('button[data-p]'); if(e.target === d){ d.remove(); return; } if(!b) return; var p = b.getAttribute('data-p'); d.remove();
+    d.addEventListener('click', function(e){ var b = e.target.closest && e.target.closest('button[data-p]'); if(e.target === d){ d.remove(); return; } if(!b) return; var p = b.getAttribute('data-p');
+      var ip = d.querySelector('#md169ph'); if(ip){ var v = String(ip.value || '').replace(/[٠-٩]/g, function(c){ return c.charCodeAt(0) - 1632; }).replace(/[۰-۹]/g, function(c){ return c.charCodeAt(0) - 1776; }).replace(/\D/g, ''); if(/^0\d{10}$/.test(v)) v = '92' + v.slice(1); if(/^3\d{9}$/.test(v)) v = '92' + v; if(v) w.ph = v; }   /* MD0312TH183: درست کیا نمبر */
+      d.remove();
+      if(p === 'any'){ var pk = ''; try{ pk = localStorage.getItem(K) || 'com.whatsapp'; }catch(x){ pk = 'com.whatsapp'; } go({ ph: '', tx: w.tx }, pk, 'https://wa.me/?text=' + encodeURIComponent(w.tx)); return; }   /* MD0312TH183: واٹس ایپ کی اپنی فہرست سے رابطہ چنیں */
       if(p === 'x') return;
       if(p === 'share'){ var t = w.tx || ''; if(navigator.share){ navigator.share({ text: t }).catch(function(){}); } else { try{ navigator.clipboard.writeText(t); alert('📋 پیغام کاپی ہو گیا — جس ایپ میں چاہیں پیسٹ کریں'); }catch(x){ prompt('کاپی کریں', t); } } return; }
-      go(w, p, u); }, true);
+      go(w, p, 'https://wa.me/' + w.ph + '?text=' + encodeURIComponent(w.tx)); }, true);
     document.body.appendChild(d); return true;
   }
   window.open = function(u){ if(u && parse(u) && pick(u)) return null; return O.apply(window, arguments); };
