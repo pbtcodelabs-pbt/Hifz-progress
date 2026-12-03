@@ -189,7 +189,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
         return '<div style="display:flex;align-items:center;gap:8px;margin:3px 0;direction:rtl"><b style="width:44px;font-size:14px">' + k[1] + '</b><span style="flex:1;height:12px;background:#e5e7eb;border-radius:7px;overflow:hidden;direction:ltr;-webkit-print-color-adjust:exact;print-color-adjust:exact"><i style="display:block;height:100%;width:' + (n * 10) + '%;background:' + c + ';-webkit-print-color-adjust:exact;print-color-adjust:exact"></i></span><b style="width:44px;text-align:left;direction:ltr;font-family:Arial,sans-serif;color:' + (v == null ? '#64748b' : c) + '">' + (v == null ? '—' : n + '/10') + '</b></div>'; }).join('') + '</div>'; };
 
   /* ---- آخری اپڈیٹ ---- */
-  var VER = 'MD0312TH166', K = 'md_upd_info', info = null;
+  var VER = 'MD0312TH167', K = 'md_upd_info', info = null;
   try{ info = JSON.parse(localStorage.getItem(K) || 'null'); }catch(e){}
   if(!info || info.v !== VER){ info = { v: VER, t: Date.now(), p: (info && info.v) || '' }; try{ localStorage.setItem(K, JSON.stringify(info)); }catch(e){} }
   window.MD_VER = VER;
@@ -352,7 +352,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
       <img src="logo.png" alt="Madrasah Logo" class="home-logo" onerror="this.style.display='none'">
     </div>
     <div class="home-title" id="homeMadrasaName"></div>
-    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD0312TH166</div>
+    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD0312TH167</div>
     <div id="mdUpdHome"></div>
     <button type="button" class="mdtour-btn" onclick="mdTourOpen()">🎬 ٹیک اے ٹور — ویڈیو دیکھیں</button>
     <div id="tfWidgetHome" style="display:flex;justify-content:center;margin:8px 0 6px;"></div>
@@ -5324,7 +5324,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
   }, true);
 })();
 </script>
-<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD0312TH166" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
+<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD0312TH167" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
 <script>
 /* 🔐 PBT-DEVHUB (مالک کا حکم، 16 نومبر 2026): ہیلپ ڈیسک «🔐 سب ڈویلپر پینل» سے سیدھا یہاں کا ڈویلپر پینل (`?devpanel=1`)
    + ایک مشترکہ پاس ورڈ: ہیلپ ڈیسک اسی ویب سائٹ پر `pbt_devpass_v1` = SHA-256('PBTDEV|' + پاس ورڈ) رکھتا ہے — یہ پینل اسے بھی مانتا ہے (`pbtHubPwOk`)۔ */
@@ -6063,6 +6063,11 @@ body.jm7v #jm7Print.ls .pg{width:285mm;min-height:198mm}
     (D.EX || []).forEach(function(x){ if(x && x.id) add('records', 'exm', x.id, x.classId, x); });
     (D.AK || []).forEach(function(a){ if(a && a.id) add('records', 'akh', a.id, clsOf[a.sid], a); });
     var RN = J('jamia_mgmt_rnote_v1', {}) || {}; Object.keys(RN).forEach(function(key){ add('records', 'akh', 'RN:' + key, clsOf[key.split('|')[0]], RN[key]); });
+    /* MD0312TH167 (مالک کا حکم — «استاد والے موبائل پر داخل بچہ (مبشر) مین موبائل پر نہیں گیا»): استاد کو اصولوں میں `stu` لکھنے کی اجازت نہیں — اس لیے
+       استاد کے موبائل کے اپنی جماعتوں کے طلبہ `akh` / `ST:<sid>` میں بھی جاتے ہیں؛ مین / مہتمم موبائل انہیں اصل فہرست میں لگا کر `stu` بھیجتا ہے */
+    var S0 = st(); if(S0 && S0.role === 'teacher' && !S0.owner){ (D.MS || []).forEach(function(s){ if(s && s.sid && (S0.cls || []).indexOf(s.classId) > -1) add('records', 'akh', 'ST:' + s.sid, s.classId, s); }); }
+    /* MD0312TH167: والدین کے لنک (لنک + پن) دونوں موبائلوں پر — `akh` / `PAR:<sid>` */
+    var PAR = J('jamia_mgmt_par_v1', {}) || {}; Object.keys(PAR).forEach(function(sid){ if(PAR[sid] && PAR[sid].tok) add('records', 'akh', 'PAR:' + sid, clsOf[sid], { tok: PAR[sid].tok, pin: PAR[sid].pin, at: PAR[sid].at || 0, mk: PAR[sid].mk || 0, off: PAR[sid].off ? 1 : 0 }); });
     (J('jamia_mgmt_ann_v1', []) || []).forEach(function(a){ if(a && a.id) add('records', 'ann', a.id, '', a); });
     var C = J('jamia_mgmt_cfg_v1', null), SE = J('jamia_mgmt_ses_v1', null), KO = J('jamia_mgmt_koff_v1', null); if(C || SE || KO){ var cv = Object.assign({}, C || {}); if(SE) cv._ses = SE; if(KO) cv._koff = KO; add('records', 'cfg', 'main', '', cv); }   /* MD2611TH109: سبق / سبقی / منزل بند بھی */   /* MD2511WE104: نشستیں بند / چالو بھی دوسرے موبائل پر */
     var F = D.F || {}; add('fees', 'fee', 'plans', '', { plans: F.plans || {}, seq: F.seq || 0 });
@@ -6075,7 +6080,7 @@ body.jm7v #jm7Print.ls .pg{width:285mm;min-height:198mm}
   var applying = false;
   function apply(list){
     applying = true;
-    var D = stores(), touched = {}, RN = null, ANN = null, CF = null, SES = null;
+    var D = stores(), touched = {}, RN = null, ANN = null, CF = null, SES = null, PARX = null;
     list.forEach(function(r){
       var o; try{ o = JSON.parse(r.j); }catch(e){ return; } var id = o.id, v = o.v; if(v == null) return;
       if(r.k === 'stu'){ upsert(D.MS, 'sid', v); touched.MS = 1; }
@@ -6083,6 +6088,8 @@ body.jm7v #jm7Print.ls .pg{width:285mm;min-height:198mm}
       else if(r.k === 'ent'){ upsert(D.EN, 'id', v); touched.EN = 1; }
       else if(r.k === 'att'){ D.AT[id] = v; touched.AT = 1; }
       else if(r.k === 'exm'){ upsert(D.EX, 'id', v); touched.EX = 1; }
+      else if(r.k === 'akh' && String(id).indexOf('ST:') === 0){ var cs = (D.MS || []).find(function(x){ return x && x.sid === v.sid; }); if(v.sid && (!cs || when(v) > when(cs))){ upsert(D.MS, 'sid', v); touched.MS = 1; } }   /* MD0312TH167 */
+      else if(r.k === 'akh' && String(id).indexOf('PAR:') === 0){ PARX = PARX || J('jamia_mgmt_par_v1', {}) || {}; var ps = id.slice(4), pc = PARX[ps]; if(!pc || (+v.mk || 0) > (+pc.mk || 0) || (pc.tok === v.tok && !pc.pin)){ if(v.off){ delete PARX[ps]; } else PARX[ps] = Object.assign({}, pc && pc.tok === v.tok ? pc : {}, { tok: v.tok, pin: v.pin, mk: +v.mk || 0, at: pc && pc.tok === v.tok ? pc.at : 0 }); } }
       else if(r.k === 'akh'){ if(String(id).indexOf('RN:') === 0){ RN = RN || J('jamia_mgmt_rnote_v1', {}) || {}; RN[id.slice(3)] = v; } else { upsert(D.AK, 'id', v); touched.AK = 1; } }
       else if(r.k === 'ann'){ ANN = ANN || J('jamia_mgmt_ann_v1', []) || []; upsert(ANN, 'id', v); }
       else if(r.k === 'cfg'){ if(v._ses && v._ses.hist){ SES = SES || J('jamia_mgmt_ses_v1', null) || { hist: [] }; var hm = {}; (SES.hist || []).concat(v._ses.hist).forEach(function(h){ if(h && h.from && (!hm[h.from] || (+h.t || 0) >= (+hm[h.from].t || 0))) hm[h.from] = h; }); SES = { hist: Object.keys(hm).sort().map(function(k){ return hm[k]; }) }; } if(v._koff && window.jmaKoffMerge){ try{ jmaKoffMerge(v._koff); }catch(e){} } v = Object.assign({}, v); delete v._ses; delete v._koff;
@@ -6092,6 +6099,7 @@ body.jm7v #jm7Print.ls .pg{width:285mm;min-height:198mm}
       else if(r.k === 'fexp'){ D.F.exp = D.F.exp || []; upsert(D.F.exp, 'id', v); touched.F = 1; }
     });
     Object.keys(touched).forEach(function(k){ try{ localStorage.setItem(KEYS[k], JSON.stringify(D[k])); }catch(e){} });
+    try{ if(PARX) localStorage.setItem('jamia_mgmt_par_v1', JSON.stringify(PARX)); }catch(e){}
     try{ if(RN) localStorage.setItem('jamia_mgmt_rnote_v1', JSON.stringify(RN)); if(ANN) localStorage.setItem('jamia_mgmt_ann_v1', JSON.stringify(ANN)); if(CF) localStorage.setItem('jamia_mgmt_cfg_v1', JSON.stringify(CF)); if(SES && JSON.stringify(SES) !== JSON.stringify(J('jamia_mgmt_ses_v1', null))) localStorage.setItem('jamia_mgmt_ses_v1', JSON.stringify(SES)); }catch(e){}
     applying = false;
     refreshUI();
@@ -6104,6 +6112,8 @@ body.jm7v #jm7Print.ls .pg{width:285mm;min-height:198mm}
     try{ if(vis('jmaDash') && !vis('jmaEnt') && window.jmaDashOpen) jmaDashOpen(); }catch(e){}
   }
 
+  /* MD0312TH167: جڑا موبائل (مین نہ ہو) سرور پر والدین کی رپورٹ اپنی فائربیس پہچان سے بھیجے */
+  window.jmaCloudTok = function(){ var S = st(); if(!S || !S.md) return Promise.resolve(null); return token(S).then(function(t){ return { md: S.md, ftok: t, role: S.role || '' }; }).catch(function(){ return null; }); };
   /* ---------------- اختیار (کون کیا بھیج سکتا ہے) ---------------- */
   function boss(S){ return S.role === 'admin' || S.role === 'moh' || S.owner; }
   function canSend(S, r){
@@ -6863,7 +6873,7 @@ body.jm7v #jm51nav{display:none!important}
       + '<div id="jm52bio"></div>'
       + '<button type="button" class="lk" data-a="forgot">پن بھول گئے؟ — تاریخ پیدائش سے نیا پن</button>'
       + '<div class="row3"><button type="button" class="ask72" data-a="ask">💬 سوال</button><button type="button" class="ask72 sh74" data-a="share">📲 شیئر</button><button type="button" class="ask72 mdtour-btn">🎬 ٹور</button></div>'
-      + '<div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD0312TH166') + '</bdi>' + (window.mdPkgShort && mdPkgShort() ? ' · ' + esc(mdPkgShort()) : '') + '</div>' + (window.mdUpdBox ? mdUpdBox('line') : '')   /* MD2511WE098 (مالک کا حکم): تالے کے صفحے پر ورژن نمبر */
+      + '<div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD0312TH167') + '</bdi>' + (window.mdPkgShort && mdPkgShort() ? ' · ' + esc(mdPkgShort()) : '') + '</div>' + (window.mdUpdBox ? mdUpdBox('line') : '')   /* MD2511WE098 (مالک کا حکم): تالے کے صفحے پر ورژن نمبر */
       + '</div>' + artBot();
   }
   function bioArea(){
@@ -7164,10 +7174,13 @@ body.jm7v #jm51nav{display:none!important}
       rk: rk ? { d: rk.days, l: rk.list.map(function(x){ return { k: x.k[1], p: x.pct, tr: x.tr, m: x.mist, a: x.atk }; }) } : null,
       h: H ? { pct: H.pct, full: H.full, part: H.part } : null, kh: K && K.ok && K.date ? { d: K.date.toISOString().slice(0, 10), tr: K.trend || '' } : (K && K.done ? { done: 1 } : null), days: days };
   }
+  /* MD0312TH167: مین موبائل (MD ID + dev) یا جڑا موبائل (فائربیس پہچان — سرور مدرسے کی رکنیت دیکھتا ہے) — دونوں سے */
+  async function who(){ var m = md(); if(m.id && m.dev) return { id: m.id, dev: m.dev }; var c = window.jmaCloudTok ? await jmaCloudTok() : null; return c && c.md ? { id: c.md, ftok: c.ftok } : null; }
   async function push(sid, withPin){
-    var m = md(), o = P(), x = o[sid], s = stu(sid); if(!m.id || !m.dev || !x || !s) return { ok: false, reason: 'none' };
+    var w = await who(), o = P(), x = o[sid], s = stu(sid); if(!w || !x || !s) return { ok: false, reason: 'none' };
     var data = JSON.stringify(build(s)), h = data.length + ':' + data.slice(-400);
-    var r = await fetch(W + '/mdpar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ op: 'put', id: m.id, dev: m.dev, sid: sid, tok: x.tok, pin: withPin ? x.pin : '', data: data }) }).then(function(z){ return z.json(); });
+    var r = await fetch(W + '/mdpar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ op: 'put', sid: sid, tok: x.tok, pin: withPin ? x.pin : '', data: data }, w)) }).then(function(z){ return z.json(); });
+    if(r && r.ok && withPin){ o = P(); if(o[sid]){ o[sid].sent = 1; setP(o); } }
     if(r && r.ok){ o = P(); if(o[sid]){ o[sid].at = Date.now(); o[sid].h = h; setP(o); } } return r;
   }
   window.jmaParData = function(sid){ var s = stu(sid); return s ? build(s) : null; };   /* MD2511WE092: پوسٹر بھی یہی ڈیٹا */
@@ -7187,19 +7200,20 @@ body.jm7v #jm51nav{display:none!important}
       if(a === 'cp'){ try{ await navigator.clipboard.writeText(msg); b.textContent = '✅ کاپی ہو گیا'; }catch(x2){ prompt('کاپی کریں', msg); } return; }
       if(a === 'up'){ b.textContent = '⏳…'; var r = await push(sid, false).catch(function(){ return null; }); b.textContent = r && r.ok ? '✅ تازہ ہو گئی' : '📶 انٹرنیٹ / سرور — دوبارہ'; return; }
       if(a === 'new'){ if(!confirm('نیا لنک اور نیا پن بنائیں؟ پرانا لنک فوراً بند ہو جائے گا — والدین کو نیا بھیجنا ہو گا۔')) return; return make(sid, true); }
-      if(a === 'off'){ if(!confirm('یہ لنک بند کریں؟ والدین رپورٹ نہیں دیکھ سکیں گے۔')) return; var m = md(); try{ await fetch(W + '/mdpar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ op: 'del', id: m.id, dev: m.dev, sid: sid }) }); }catch(x3){} var p2 = P(); delete p2[sid]; setP(p2); o.remove(); try{ jmaProRedraw(); }catch(x4){} return; } }, true);
+      if(a === 'off'){ if(!confirm('یہ لنک بند کریں؟ والدین رپورٹ نہیں دیکھ سکیں گے۔')) return; var w3 = await who(); try{ if(w3) await fetch(W + '/mdpar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ op: 'del', sid: sid }, w3)) }); }catch(x3){} var p2 = P(); delete p2[sid]; setP(p2); try{ document.dispatchEvent(new Event('jma-changed')); }catch(x4){} o.remove(); try{ jmaProRedraw(); }catch(x4){} return; } }, true);
     document.body.appendChild(o);
   }
   async function make(sid, fresh){
-    var m = md(); if(!m.id || !m.dev){ alert('والدین کا لنک صرف مین موبائل سے بنتا ہے (جس پر مدرسے کی MD ID ہے)۔ پہلے سائن اپ مکمل کریں / انٹرنیٹ چالو کریں۔'); return; }
-    var o = P(); if(!o[sid] || fresh) o[sid] = { tok: rnd(20), pin: pin4(), at: 0 }; setP(o);
+    var w = await who(); if(!w){ alert('والدین کا لنک مین موبائل یا مدرسے سے جڑے موبائل سے بنتا ہے — پہلے سائن اپ / «دو موبائل» کا جوڑ مکمل کریں اور انٹرنیٹ چالو کریں۔'); return; }
+    var o = P(); if(!o[sid] || fresh) o[sid] = { tok: rnd(20), pin: pin4(), at: 0, mk: Date.now() }; setP(o);
     var r = await push(sid, true).catch(function(){ return null; });
     if(!r || !r.ok){ alert(r && r.reason === 'none' ? '⚠️ یہ موبائل مدرسے کا مین موبائل نہیں — لنک یہاں سے نہیں بنے گا' : '📶 سرور تک نہیں پہنچ سکے — انٹرنیٹ چالو کر کے دوبارہ دبائیں'); return; }
+    try{ document.dispatchEvent(new Event('jma-changed')); }catch(x0){}   /* دوسرے موبائل پر بھی یہی لنک (jma039) */
     try{ jmaProRedraw(); }catch(x){} sheet(sid, fresh ? '✅ نیا لنک بن گیا — پرانا بند' : '✅ رپورٹ سرور پر چلی گئی');
   }
   window.addEventListener('click', function(e){ var b = e.target && e.target.closest && e.target.closest('[data-j91]'); if(!b) return; e.stopPropagation(); e.preventDefault(); var sid = b.getAttribute('data-j91'); if(P()[sid]) sheet(sid); else make(sid, false); }, true);
   /* خودکار تازگی */
-  var T = 0; function auto(){ clearTimeout(T); T = setTimeout(async function(){ if(!navigator.onLine) return; var o = P(); for(var sid in o){ var s = stu(sid); if(!s) continue; var data = JSON.stringify(build(s)), h = data.length + ':' + data.slice(-400); if(h === o[sid].h) continue; try{ await push(sid, false); }catch(e){} } }, 40000); }
+  var T = 0; function auto(){ clearTimeout(T); T = setTimeout(async function(){ if(!navigator.onLine) return; var o = P(); for(var sid in o){ var s = stu(sid); if(!s) continue; var data = JSON.stringify(build(s)), h = data.length + ':' + data.slice(-400); if(h === o[sid].h && o[sid].sent) continue; try{ await push(sid, !o[sid].sent); }catch(e){} } }, 40000); }
   document.addEventListener('jma-changed', auto); setInterval(auto, 15 * 60000); setTimeout(auto, 20000);
   window.jmaParBuild = build;
 })();
@@ -7679,7 +7693,7 @@ sy += 62 + S.n * rh;
 })();
 </script>
 <script id="jma053">
-window.MD_NOTE = { v: 'MD0312TH166', n: '👦 طالب علم کی فہرست نئی، خوبصورت (کشیدہ، تصویر، رول) — لکیر ختم: مکمل = سبز «✓ مکمل»، باقی = پیلا، غیر حاضر = سرخ؛ مکمل بچے کے صفحے پر سبز ربن «✓ مکمل» + سبز کنارہ؛ 🔢 رول نمبر ہر شعبے میں ہمیشہ 1 سے مسلسل (خالی / دہرا خود درست)' };
+window.MD_NOTE = { v: 'MD0312TH167', n: '🔄 استاد والے موبائل پر داخل بچہ اب مین موبائل پر بھی خود پہنچتا ہے؛ 🔗 روزانہ اندراج میں ہر بچے کے ساتھ «والدین» کا بٹن — لنک دونوں موبائلوں سے بنے / بھیجا جائے' };
 /* MD2411TU081 (مالک کا حکم — «کروم کا ڈیٹا اڑنے سے ایپ کا ڈیٹا کیوں اڑتا ہے»): براؤزر سے پکی جگہ (persist) — فون کی جگہ کم ہونے پر خودکار صفائی سے محفوظ؛ صارف خود «Clear data» کرے تو صرف ڈرائیو بیک اپ */
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(function(ok){ if(!ok) navigator.storage.persist(); }); } catch (e) {}
 (function(){
@@ -9265,7 +9279,7 @@ body.jm7v #jm7Print{padding-bottom:110px!important}
   wrap(); setTimeout(wrap, 0);
 })();
 </script>
-<script src="poster.js?v=MD0312TH166"></script>
+<script src="poster.js?v=MD0312TH167"></script>
 <style id="jma120css">
 /* MD2611TH122 (مالک کا حکم): طالب علم کی تصویر ہر جگہ چورس — گول کہیں نہیں؛ «کس نے سنا» فہرست = ہوم والے چورس خانے (تصویر، نیچے دائیں رول + نام) */
 .jm2-c .ph,.jm2-photo .pv,#jm35 .nm .av,#jm7Print .rec73 td.ph img,#jm7Print .p87 .ph,.jm41av,#jm35 .rw .ph .av,#jm96 .r .ph,#jm97 .r .ph,.j101hd .ph,#j109 .rw .ph{border-radius:10px!important}
@@ -10016,6 +10030,7 @@ html body .pbtPw686:active{transform:scale(.92)}
 #j162 .arr button.pv{background:linear-gradient(180deg,#64748b,#334155);box-shadow:0 4px 0 #1e293b,0 6px 10px rgba(0,0,0,.25);border-color:#1e293b}
 #j162 .arr button:active{transform:translateY(3px);box-shadow:0 1px 0 #0a3a23}
 #j162 .arr button:disabled{opacity:.35}
+#j162 .arr button.par167{flex:0 0 auto;padding:0 9px;font-size:14px;background:linear-gradient(180deg,#0ea5e9,#0369a1);box-shadow:0 4px 0 #075985,0 6px 10px rgba(0,0,0,.25);border-color:#075985}
 #j162 .bars{width:96px;flex:none;display:flex;flex-direction:column;justify-content:center;gap:5px}
 #j162 .b2{display:flex;align-items:center;gap:3px;font-size:12px;line-height:1.2}
 #j162 .b2 span:first-child{width:28px}
@@ -10370,7 +10385,7 @@ html body .pbtPw686:active{transform:scale(.92)}
     h += '<div class="bx sw"><div class="pic" data-j2pro="1" style="' + bg(s.photo) + '">' + (s.photo ? '' : '👦') + '</div><div class="mid"><div class="nm">' + E(s.n) + '</div>'
       + '<div class="rl">رول ' + N(E(RL(s))) + ' · ' + JMA_CATS[cat(s)].n + kh + ' · ' + N((i + 1) + '/' + L.length) + '</div>'
       + '<button type="button" class="pk" data-j2ls="1"><span>🔍 طالب علم چنیں</span><b>▼</b></button>' + (C.list ? listHTML(L, cur) : '')
-      + '<div class="arr"><button type="button" class="pv" data-j2nav="-1"' + (L.length < 2 ? ' disabled' : '') + '>▶ پچھلا</button><button type="button" class="nx" data-j2nav="1"' + (L.length < 2 ? ' disabled' : '') + '>اگلا ◀</button></div></div>'
+      + '<div class="arr"><button type="button" class="pv" data-j2nav="-1"' + (L.length < 2 ? ' disabled' : '') + '>▶ پچھلا</button><button type="button" class="par167" data-j91="' + E(s.sid) + '" title="والدین کے لیے لنک">🔗 والدین</button><button type="button" class="nx" data-j2nav="1"' + (L.length < 2 ? ' disabled' : '') + '>اگلا ◀</button></div></div>'
       + barsHTML(cur) + '</div>'
       + (doneOf(cur) ? '<div class="okb">✅ ' + E(s.n) + ' کا آج کا ریکارڈ مکمل<small>· تبدیلی کے لیے ✏️ بدلیں</small></div>' : '')
       + attHTML(cur);
