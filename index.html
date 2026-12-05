@@ -189,7 +189,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
         return '<div style="display:flex;align-items:center;gap:8px;margin:3px 0;direction:rtl"><b style="width:44px;font-size:14px">' + k[1] + '</b><span style="flex:1;height:12px;background:#e5e7eb;border-radius:7px;overflow:hidden;direction:ltr;-webkit-print-color-adjust:exact;print-color-adjust:exact"><i style="display:block;height:100%;width:' + (n * 10) + '%;background:' + c + ';-webkit-print-color-adjust:exact;print-color-adjust:exact"></i></span><b style="width:44px;text-align:left;direction:ltr;font-family:Arial,sans-serif;color:' + (v == null ? '#64748b' : c) + '">' + (v == null ? '—' : n + '/10') + '</b></div>'; }).join('') + '</div>'; };
 
   /* ---- آخری اپڈیٹ ---- */
-  var VER = 'MD0512SA204', K = 'md_upd_info', info = null;
+  var VER = 'MD0512SA205', K = 'md_upd_info', info = null;
   try{ info = JSON.parse(localStorage.getItem(K) || 'null'); }catch(e){}
   if(!info || info.v !== VER){ info = { v: VER, t: Date.now(), p: (info && info.v) || '' }; try{ localStorage.setItem(K, JSON.stringify(info)); }catch(e){} }
   window.MD_VER = VER;
@@ -352,7 +352,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
       <img src="logo.png" alt="Madrasah Logo" class="home-logo" onerror="this.style.display='none'">
     </div>
     <div class="home-title" id="homeMadrasaName"></div>
-    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD0512SA204</div>
+    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD0512SA205</div>
     <div id="mdUpdHome"></div>
     <button type="button" class="mdtour-btn" onclick="mdTourOpen()">🎬 ٹیک اے ٹور — ویڈیو دیکھیں</button>
     <div id="tfWidgetHome" style="display:flex;justify-content:center;margin:8px 0 6px;"></div>
@@ -4860,7 +4860,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
   /* ———— سائن اپ ———— */
   function signup(){
     if($('md28su')) return;
-    var m = me(), o = document.createElement('div'); o.id = 'md28su', EDIT = !!m.id;   /* MD0512SA204: ID بن چکی ہو تو یہی فارم «معلومات بدلیں» بن جائے */
+    var m = me(), o = document.createElement('div'); o.id = 'md28su', EDIT = !!m.id;   /* MD0512SA205: ID بن چکی ہو تو یہی فارم «معلومات بدلیں» بن جائے */
     var mad = m.mad || (function(){ var n = (window.jmaMadName && jmaMadName()) || ''; return n === 'جامعہ' ? '' : n; })();   /* MD2611TH114: «جامعہ» خود سے پہلے سے لکھا نہ آئے */
     o.innerHTML = '<div class="bx">' + (EDIT ? '<h3>✏️ میری معلومات درست کریں</h3><div class="sub">یہ نام اور نمبر آپ کی <b>' + E(m.id) + '</b> کے ساتھ ایڈمن کو نظر آتے ہیں — ID وہی رہے گی</div>'
         : '<h3>🕌 مدرسہ سافٹ ویئر — سائن اپ</h3><div class="sub">اپنی بنیادی معلومات لکھیں — آپ کی <b>MD ID</b> بن جائے گی</div>'
@@ -5068,7 +5068,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
       if(r && r.ok && r.active){
         var exp = r.life ? Date.now() + 100 * 365 * 864e5 : +r.exp;
         if(!old || !old.md || Math.abs((old.expiry || 0) - exp) > 60e3 || !!old.life !== !!r.life){
-          var a = { expiry: exp, uid: (function(){ try{ return _getUid(); }catch(e){ return ''; } })(), md: m.id, devices: r.devices || 1, life: !!r.life, at: (+r.pkgAt > 1e12 ? +r.pkgAt : Date.now()) };   /* MD0512SA204: نیا پیکج لگے تو «از» تاریخ نئی؛ پرانے پیکج کی شروع کی تاریخ نہ چلے */
+          var a = { expiry: exp, uid: (function(){ try{ return _getUid(); }catch(e){ return ''; } })(), md: m.id, devices: r.devices || 1, life: !!r.life, at: (+r.pkgAt > 1e12 ? +r.pkgAt : Date.now()) };   /* MD0512SA205: نیا پیکج لگے تو «از» تاریخ نئی؛ پرانے پیکج کی شروع کی تاریخ نہ چلے */
           a.pkg = (r.devices || 1) > 1 ? 'دو موبائل' : 'ایک موبائل';
           try{ localStorage.setItem(ACT_K, JSON.stringify(a)); }catch(e){}
           var lockOn = ($('lockScreen') || {}).style && $('lockScreen').style.display === 'flex';
@@ -5338,7 +5338,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
   }, true);
 })();
 </script>
-<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD0512SA204" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
+<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD0512SA205" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
 <script>
 /* 🔐 PBT-DEVHUB (مالک کا حکم، 16 نومبر 2026): ہیلپ ڈیسک «🔐 سب ڈویلپر پینل» سے سیدھا یہاں کا ڈویلپر پینل (`?devpanel=1`)
    + ایک مشترکہ پاس ورڈ: ہیلپ ڈیسک اسی ویب سائٹ پر `pbt_devpass_v1` = SHA-256('PBTDEV|' + پاس ورڈ) رکھتا ہے — یہ پینل اسے بھی مانتا ہے (`pbtHubPwOk`)۔ */
@@ -6890,7 +6890,7 @@ body.jm7v #jm51nav{display:none!important}
       + '<div id="jm52bio"></div>'
       + '<button type="button" class="lk" data-a="forgot">پن بھول گئے؟ — تاریخ پیدائش سے نیا پن</button>'
       + '<div class="row3"><button type="button" class="ask72" data-a="ask">💬 سوال</button><button type="button" class="ask72 sh74" data-a="share">📲 شیئر</button><button type="button" class="ask72 mdtour-btn">🎬 ٹور</button></div>'
-      + '<div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD0512SA204') + '</bdi>' + (window.mdPkgShort && mdPkgShort() ? ' · ' + esc(mdPkgShort()) : '') + '</div>' + (window.mdUpdBox ? mdUpdBox('line') : '')   /* MD2511WE098 (مالک کا حکم): تالے کے صفحے پر ورژن نمبر */
+      + '<div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD0512SA205') + '</bdi>' + (window.mdPkgShort && mdPkgShort() ? ' · ' + esc(mdPkgShort()) : '') + '</div>' + (window.mdUpdBox ? mdUpdBox('line') : '')   /* MD2511WE098 (مالک کا حکم): تالے کے صفحے پر ورژن نمبر */
       + '</div>' + artBot();
   }
   function bioArea(){
@@ -7864,7 +7864,7 @@ sy += 62 + S.n * rh;
 })();
 </script>
 <script id="jma053">
-window.MD_NOTE = { v: 'MD0512SA204', n: '📦 نیا پیکج پرانے کو اوور رائٹ کرتا ہے (دن جمع نہیں ہوتے)؛ ✏️ پیکج والے صفحے پر «معلومات بدلیں» (نام / مدرسہ / موبائل)؛ نیا پیکج لگے تو «از» تاریخ نئی؛ 🖼️ بچے کی تصویر اور اس کے خانے کا پس منظر ایک ہی (پوسٹر + والدین کا صفحہ)؛ 💰 ماہانہ چارجز: ہر بچے کی رقم قاری صاحب خود لکھیں؛ 📤 شیئر میں نیا پیغام + APK لنک؛ 🎴 نیا سرخ و سنہری کارکردگی پوسٹر (واٹس ایپ + والدین کا لنک)؛ بچوں کی تصویر خانوں میں پوری، کٹتی نہیں؛ 🔒 ایک موبائل پیکج میں والدین کا لنک پکا بند (پیکج بدلنے سے کھلے گا)؛ دو موبائل میں پن سے چالو / بند، والدین کے بٹن کو لمبا دبائیں = لاک؛ 📣 پہلی اطلاع (پوسٹر + پیغام + جی ہاں / جی نہیں)' };
+window.MD_NOTE = { v: 'MD0512SA205', n: '✅ روزانہ اندراج کی طلبہ لسٹ میں ہر نام کے نیچے آج کا سبق / سبقی / منزل کا ✓ ٹک — جس کا جو سنا گیا وہی لکھا نظر آئے گا' };
 /* MD2411TU081 (مالک کا حکم — «کروم کا ڈیٹا اڑنے سے ایپ کا ڈیٹا کیوں اڑتا ہے»): براؤزر سے پکی جگہ (persist) — فون کی جگہ کم ہونے پر خودکار صفائی سے محفوظ؛ صارف خود «Clear data» کرے تو صرف ڈرائیو بیک اپ */
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(function(ok){ if(!ok) navigator.storage.persist(); }); } catch (e) {}
 (function(){
@@ -9451,7 +9451,7 @@ body.jm7v #jm7Print{padding-bottom:110px!important}
   wrap(); setTimeout(wrap, 0);
 })();
 </script>
-<script src="poster.js?v=MD0512SA204"></script>
+<script src="poster.js?v=MD0512SA205"></script>
 <style id="jma120css">
 /* MD2611TH122 (مالک کا حکم): طالب علم کی تصویر ہر جگہ چورس — گول کہیں نہیں؛ «کس نے سنا» فہرست = ہوم والے چورس خانے (تصویر، نیچے دائیں رول + نام) */
 .jm2-c .ph,.jm2-photo .pv,#jm35 .nm .av,#jm7Print .rec73 td.ph img,#jm7Print .p87 .ph,.jm41av,#jm35 .rw .ph .av,#jm96 .r .ph,#jm97 .r .ph,.j101hd .ph,#j109 .rw .ph{border-radius:10px!important}
@@ -10603,7 +10603,7 @@ html body .pbtPw686:active{transform:scale(.92)}
     var rk = function(sid){ return doneOf(sid) ? 2 : absNow(sid) ? 1 : 0; };   /* MD0312TH172 (مالک کا حکم): باقی (سفید) اوپر، غیر حاضر بیچ، مکمل (سبز) سب سے نیچے */
     R = R.map(function(sid, i){ return [rk(sid), i, sid]; }).sort(function(a, b){ return a[0] - b[0] || a[1] - b[1]; }).map(function(x){ return x[2]; });
     return R.length ? R.map(function(sid){ var s = bySid(sid), d = doneOf(sid), a = !d && absNow(sid);
-      return '<button type="button" data-j2go="' + E(sid) + '" class="' + (d ? 'dn ' : a ? 'ab ' : 'pd ') + (sid === cur ? 'cur' : '') + '"><span class="rn">' + E(RL(s)) + '</span><span class="ph" style="' + bg(s.photo) + '">' + (s.photo ? '' : '👦') + '</span><span class="nn">' + E(s.n) + '</span><span class="bd">' + (d ? '✓ مکمل' : a ? '⛔ غیر حاضر' : 'باقی') + '</span></button>'; }).join('') : '<div class="em">کوئی نہیں ملا</div>';
+      return '<button type="button" data-j2go="' + E(sid) + '" class="' + (d ? 'dn ' : a ? 'ab ' : 'pd ') + (sid === cur ? 'cur' : '') + '"><span class="rn">' + E(RL(s)) + '</span><span class="ph" style="' + bg(s.photo) + '">' + (s.photo ? '' : '👦') + '</span><span class="nw"><span class="nn">' + E(s.n) + '</span><span class="ks">' + kinds(s).filter(function(k){ return hasKind(sid, k); }).map(function(k){ return '<i class="k_' + k + '">' + KN[k] + ' ✓</i>'; }).join('') + '</span></span><span class="bd">' + (d ? '✓ مکمل' : a ? '⛔ غیر حاضر' : 'باقی') + '</span></button>'; }).join('') : '<div class="em">کوئی نہیں ملا</div>';
   }
   function listHTML(L, cur){
     var dn = L.filter(doneOf).length;
@@ -11035,6 +11035,15 @@ html body .pbtPw686:active{transform:scale(.92)}
 #j162 .sl .rows button.dn{background:linear-gradient(90deg,#15803d,#166534)!important;border-color:#14532d!important;color:#fff!important}
 #j162 .sl .rows button.dn .nn{color:#fff}
 #j162 .sl .rows button.dn .bd{background:#fff!important;color:#15803d!important}
+#j162 .sl .rows .nw{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center}
+#j162 .sl .rows .nw .nn{flex:none;line-height:1.5}
+#j162 .sl .rows .ks{display:flex;flex-wrap:wrap;gap:4px;margin-top:1px}
+#j162 .sl .rows .ks:empty{display:none}
+#j162 .sl .rows .ks i{font:700 12px/19px 'Jameel Noori Nastaleeq',serif;font-style:normal;border-radius:10px;padding:0 7px;color:#fff;white-space:nowrap}
+#j162 .sl .rows .ks i.k_sabaq{background:#16a34a}
+#j162 .sl .rows .ks i.k_sabqi{background:#2563eb}
+#j162 .sl .rows .ks i.k_manzil{background:#9333ea}
+#j162 .sl .rows button.dn .ks i{background:#fff!important;color:#15803d!important}
 </style>
 <style id="md177">
 /* MD0312TH177 (مالک کا حکم): نام کا بڑا ڈبہ ختم — نام تصویر کے نیچے (فریم کے اندر، ایک لائن)؛ «طالب علم چنیں» پٹی ختم — صرف 🔍 بائیں کونے میں */
