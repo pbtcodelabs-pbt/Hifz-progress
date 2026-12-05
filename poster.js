@@ -48,7 +48,7 @@ function rr9(c, x, y, w, h, r){ c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y +
       + ".mdp .t1{position:relative;font-family:MDPK,MDPN,serif;font-size:30px;line-height:1.75;color:" + GOLD2 + ";text-shadow:0 2px 4px rgba(0,0,0,.45);padding:0 36px}"
       + ".mdp .t2{position:relative;font-size:15px;color:#fff;line-height:1.8}"
       + ".mdp .id{display:flex;gap:12px;align-items:flex-start;padding:0 14px;margin-top:-44px;position:relative}"
-      + ".mdp .ph{width:112px;height:132px;flex:none;border-radius:18px;border:4px solid " + GOLD + ";box-shadow:0 0 0 2px " + RED + ",0 4px 10px rgba(0,0,0,.3);background:#e5d3a8 center/cover;display:flex;align-items:center;justify-content:center;font-size:44px}"
+      + ".mdp .ph{width:112px;height:132px;flex:none;border-radius:18px;border:4px solid " + GOLD + ";box-shadow:0 0 0 2px " + RED + ",0 4px 10px rgba(0,0,0,.3);background:#8fc4ec center/100% 100% no-repeat;display:flex;align-items:center;justify-content:center;font-size:44px}"
       + ".mdp .who{flex:1;min-width:0;padding-top:50px}"
       + ".mdp .nm{font-family:MDPK,MDPN,serif;font-size:32px;color:#6b0f1a;line-height:1.5}.mdp .fa{font-family:MDPK,MDPN,serif;font-size:21px;color:#8b1a24;line-height:1.5}"
       + ".mdp .mt{font-size:14px;color:#4a2c20;line-height:1.9}"
@@ -109,7 +109,7 @@ function rr9(c, x, y, w, h, r){ c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y +
     var H = '<div class="mdp' + (o.bw ? ' bw' : '') + '"><div class="cd">'
       + '<div class="top"><img class="orn o1" alt="" src="' + O + encodeURIComponent(orn()) + '"><img class="orn o2" alt="" src="' + O + encodeURIComponent(orn()) + '"><img class="mq" alt="" src="' + O + encodeURIComponent(mosque()) + '">'
       + '<div class="t1">' + E(D.mad || 'مدرسہ') + '</div><div class="t2">کارکردگی رپورٹ · ' + E((A.lbl || ymN(A.ym))) + '</div></div>'
-      + '<div class="id"><div class="ph"' + (s.ph ? ' style="background-image:url(' + E(s.ph) + ')"' : '') + '>' + (s.ph ? '' : '👤') + '</div>'
+      + '<div class="id"><div class="ph"' + (s.ph ? ' style="background-image:url(' + E(s.ph) + ')"' : '') + '>' + (s.ph ? '<img alt="" style="display:none" src="' + E(s.ph) + '" onload="MDPoster.fit(this)">' : '👤') + '</div>'
       + '<div class="who"><div class="nm">' + E(s.n) + '</div>' + (s.w ? '<div class="fa">ولد ' + E(s.w) + '</div>' : '') + '<div class="mt">' + infoLine(s) + '</div></div></div>'
       + '<div class="stats"><div><span class="ic">🏆</span><b>' + (S.m.pct != null ? N(S.m.pct + '%') : '—') + '</b>حاضری</div>'
       + (S.paras != null ? '<div><span class="ic">📖</span><b>' + N(S.paras) + '</b>پارے یاد</div>' : '')
@@ -148,6 +148,27 @@ function rr9(c, x, y, w, h, r){ c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y +
   function wrap(c, t, maxW, sz, f){ var ws = String(t).split(' '), L = [], cur = ''; ws.forEach(function(w){ var n = cur ? cur + ' ' + w : w; if(mw(c, n, sz, f) > maxW && cur){ L.push(cur); cur = w; } else cur = n; }); if(cur) L.push(cur); return L; }
   function rr(c, x, y, w, h, r){ c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
   function img(src){ return new Promise(function(res){ if(!src) return res(null); var i = new Image(); i.onload = function(){ res(i); }; i.onerror = function(){ res(null); }; i.src = src; }); }
+  /* MD0512SA201 (مالک کا حکم): تصویر کا اور فریم کا پس منظر ایک ہی — فریم کا خالی حصہ تصویر کے اپنے کنارے کے رنگ سے بھرتا ہے (قطار بہ قطار)، الگ گریڈیئنٹ نہیں */
+  function frame(im, W, H){
+    var cv = document.createElement('canvas'); cv.width = W; cv.height = H; var c = cv.getContext('2d');
+    var k = Math.min(W / im.width, H / im.height), dw = im.width * k, dh = im.height * k, dx = (W - dw) / 2;
+    var NR = 100, NC = 40, sc = document.createElement('canvas'); sc.width = NC; sc.height = NR; var sx = sc.getContext('2d'); sx.drawImage(im, 0, 0, NC, NR);
+    var d = sx.getImageData(0, 0, NC, NR).data, rows = [], r, i, j, t, e;
+    function px(x, y){ var o = (y * NC + x) * 4; return [d[o], d[o + 1], d[o + 2]]; }
+    for(r = 0; r < NR; r++){ var L = [0, 0, 0], R = [0, 0, 0];
+      for(i = 0; i < 3; i++){ for(j = 0; j < 3; j++){ L[j] += px(i, r)[j] / 3; R[j] += px(NC - 1 - i, r)[j] / 3; } }
+      rows.push([(L[0] + R[0]) / 2, (L[1] + R[1]) / 2, (L[2] + R[2]) / 2]); }
+    var LIM = Math.floor(NR * 0.6);   /* نیچے کندھے / کپڑے آ جاتے ہیں — وہاں آخری صاف رنگ ہی جاری رکھیں */
+    for(r = LIM; r < NR; r++) rows[r] = rows[LIM - 1];
+    var sm = rows.map(function(v, y){ var a = [0, 0, 0], n = 0; for(t = -3; t <= 3; t++){ e = rows[Math.max(0, Math.min(NR - 1, y + t))]; a[0] += e[0]; a[1] += e[1]; a[2] += e[2]; n++; } return [a[0] / n, a[1] / n, a[2] / n]; });
+    for(var y = 0; y < H; y++){ var ri = Math.max(0, Math.min(NR - 1, Math.floor(y / dh * NR))), v = sm[ri]; c.fillStyle = 'rgb(' + Math.round(v[0]) + ',' + Math.round(v[1]) + ',' + Math.round(v[2]) + ')'; c.fillRect(0, y, W, 1.5); }
+    c.drawImage(im, dx, 0, dw, dh);
+    return cv;
+  }
+  function fit(el){   /* poster HTML کی تصویر: وہی فریم والا عمل */
+    try{ var p = el.parentNode, W = (p.offsetWidth || 112) * 2, H = (p.offsetHeight || 132) * 2; var cv = frame(el, W, H);
+      p.style.backgroundImage = 'url(' + cv.toDataURL('image/jpeg', 0.92) + ')'; p.style.backgroundSize = '100% 100%'; p.style.backgroundRepeat = 'no-repeat'; el.remove(); }catch(x){}
+  }
   async function png(D, scale){
     css(); scale = scale || 1;
     try{ await Promise.all([document.fonts.load('40px MDPN'), document.fonts.load('40px MDPK')]); }catch(e){}
@@ -180,7 +201,7 @@ function rr9(c, x, y, w, h, r){ c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y +
     c.save(); c.shadowColor = 'rgba(0,0,0,.35)'; c.shadowBlur = 18; rr(c, px - 10, py - 10, PW + 20, PHh + 20, 36); c.fillStyle = GOLD; c.fill(); c.restore();
     rr(c, px - 4, py - 4, PW + 8, PHh + 8, 32); c.fillStyle = RED; c.fill();
     c.save(); rr(c, px, py, PW, PHh, 28); c.clip(); var pg = c.createLinearGradient(0, py, 0, py + PHh); pg.addColorStop(0, '#5aa9e6'); pg.addColorStop(1, '#e8f4fd'); c.fillStyle = pg; c.fillRect(px, py, PW, PHh);
-    if(PH){ var k = Math.min(PW / PH.width, PHh / PH.height); if(PW / PH.width > PHh / PH.height * 1.0 && false) k = k; var iw = PH.width * k, ih = PH.height * k; c.drawImage(PH, px + (PW - iw) / 2, py, iw, ih); }
+    if(PH){ c.drawImage(frame(PH, PW * 2, PHh * 2), px, py, PW, PHh); }
     else { c.fillStyle = '#94a3b8'; c.beginPath(); c.arc(px + PW / 2, py + 120, 50, 0, 7); c.fill(); c.beginPath(); c.ellipse(px + PW / 2, py + 270, 95, 80, 0, Math.PI, 0); c.fill(); }
     c.restore();
     /* نام + ولدیت + رول */
@@ -254,5 +275,5 @@ function rr9(c, x, y, w, h, r){ c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y +
     y += 150; txC(c, '👇 لنک اور پن نیچے پیغام میں ہے — لنک کھول کر «جی ہاں / جی نہیں» دبائیں', W / 2, y, 28, F, '#475569');
     return new Promise(function(res){ cv.toBlob(function(b){ res(b); }, 'image/png'); });
   }
-  window.MDPoster = { css: css, html: html, png: png, share: share, sum: sum, invite: invite };
+  window.MDPoster = { fit: fit, css: css, html: html, png: png, share: share, sum: sum, invite: invite };
 })();
