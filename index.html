@@ -189,7 +189,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
         return '<div style="display:flex;align-items:center;gap:8px;margin:3px 0;direction:rtl"><b style="width:44px;font-size:14px">' + k[1] + '</b><span style="flex:1;height:12px;background:#e5e7eb;border-radius:7px;overflow:hidden;direction:ltr;-webkit-print-color-adjust:exact;print-color-adjust:exact"><i style="display:block;height:100%;width:' + (n * 10) + '%;background:' + c + ';-webkit-print-color-adjust:exact;print-color-adjust:exact"></i></span><b style="width:44px;text-align:left;direction:ltr;font-family:Arial,sans-serif;color:' + (v == null ? '#64748b' : c) + '">' + (v == null ? '—' : n + '/10') + '</b></div>'; }).join('') + '</div>'; };
 
   /* ---- آخری اپڈیٹ ---- */
-  var VER = 'MD0512SA205', K = 'md_upd_info', info = null;
+  var VER = 'MD0612SU206', K = 'md_upd_info', info = null;
   try{ info = JSON.parse(localStorage.getItem(K) || 'null'); }catch(e){}
   if(!info || info.v !== VER){ info = { v: VER, t: Date.now(), p: (info && info.v) || '' }; try{ localStorage.setItem(K, JSON.stringify(info)); }catch(e){} }
   window.MD_VER = VER;
@@ -352,7 +352,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
       <img src="logo.png" alt="Madrasah Logo" class="home-logo" onerror="this.style.display='none'">
     </div>
     <div class="home-title" id="homeMadrasaName"></div>
-    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD0512SA205</div>
+    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD0612SU206</div>
     <div id="mdUpdHome"></div>
     <button type="button" class="mdtour-btn" onclick="mdTourOpen()">🎬 ٹیک اے ٹور — ویڈیو دیکھیں</button>
     <div id="tfWidgetHome" style="display:flex;justify-content:center;margin:8px 0 6px;"></div>
@@ -5338,7 +5338,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
   }, true);
 })();
 </script>
-<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD0512SA205" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
+<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD0612SU206" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
 <script>
 /* 🔐 PBT-DEVHUB (مالک کا حکم، 16 نومبر 2026): ہیلپ ڈیسک «🔐 سب ڈویلپر پینل» سے سیدھا یہاں کا ڈویلپر پینل (`?devpanel=1`)
    + ایک مشترکہ پاس ورڈ: ہیلپ ڈیسک اسی ویب سائٹ پر `pbt_devpass_v1` = SHA-256('PBTDEV|' + پاس ورڈ) رکھتا ہے — یہ پینل اسے بھی مانتا ہے (`pbtHubPwOk`)۔ */
@@ -6890,7 +6890,7 @@ body.jm7v #jm51nav{display:none!important}
       + '<div id="jm52bio"></div>'
       + '<button type="button" class="lk" data-a="forgot">پن بھول گئے؟ — تاریخ پیدائش سے نیا پن</button>'
       + '<div class="row3"><button type="button" class="ask72" data-a="ask">💬 سوال</button><button type="button" class="ask72 sh74" data-a="share">📲 شیئر</button><button type="button" class="ask72 mdtour-btn">🎬 ٹور</button></div>'
-      + '<div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD0512SA205') + '</bdi>' + (window.mdPkgShort && mdPkgShort() ? ' · ' + esc(mdPkgShort()) : '') + '</div>' + (window.mdUpdBox ? mdUpdBox('line') : '')   /* MD2511WE098 (مالک کا حکم): تالے کے صفحے پر ورژن نمبر */
+      + '<div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD0612SU206') + '</bdi>' + (window.mdPkgShort && mdPkgShort() ? ' · ' + esc(mdPkgShort()) : '') + '</div>' + (window.mdUpdBox ? mdUpdBox('line') : '')   /* MD2511WE098 (مالک کا حکم): تالے کے صفحے پر ورژن نمبر */
       + '</div>' + artBot();
   }
   function bioArea(){
@@ -7151,6 +7151,8 @@ body.jm7v #jm51nav{display:none!important}
 #jm94 .g button{border:0;border-radius:12px;padding:8px 4px;font:inherit;font-size:15px;color:#fff;background:#0f766e}
 #jm94 .g .wa{background:#16a34a;grid-column:1/-1;font-size:17px}#jm94 .g .x{background:#fef2f2;color:#b91c1c}#jm94 .g .c{background:#e2e8f0;color:#0f172a}
 #jm94 .nt{font-size:12.5px;color:#64748b;line-height:1.85;margin-top:6px}
+#jm94 .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:4px}#jm94 .g3 button{border:0;border-radius:9px;padding:4px 2px;font:inherit;font-size:13px;line-height:1.6;color:#fff;background:#0f766e}
+#jm94 .g3 .in{background:#16a34a}#jm94 .g3 .pay{background:#b45309}#jm94 .g3 .c{background:#e2e8f0;color:#0f172a}#jm94 .g3 .x{background:#fef2f2;color:#b91c1c}#jm94 .gl{font-size:12px;color:#64748b;margin-top:6px}
 </style>
 <script id="jma091">
 /* 🔗 MD2511WE091 (مالک کا حکم — ONLINE-PLAN §3 «والدین کا لنک، MCS ماڈل»): ہر طالب علم کی ایک تیار رپورٹ (JSON) سرور `/mdpar` پر؛ لنک
@@ -7262,12 +7264,14 @@ body.jm7v #jm51nav{display:none!important}
     var o = document.createElement('div'); o.id = 'jm94';
     o.innerHTML = '<div class="bx"><h3>🔗 والدین کا لنک — ' + E(s.n) + '<button type="button" data-x="1">✕</button></h3>' + (note ? '<div style="color:#15803d;font-size:14px">' + note + '</div>' : '')
       + '<div class="ln">' + E(url) + '</div><div class="pin">🔑 پن: <b>' + E(x.pin) + '</b></div>'
-      + '<div class="g"><button type="button" class="wa" data-a="intro">📣 ' + (x.intro ? 'پہلی اطلاع دوبارہ بھیجیں' : 'پہلی اطلاع بھیجیں (پوسٹر + پیغام)') + '</button><button type="button" class="wa" style="background:#0f766e;font-size:15px" data-a="wa">💬 رپورٹ کا لنک + پن واٹس ایپ پر' + (mob ? '' : ' (نمبر نہیں)') + '</button><button type="button" class="wa" style="background:#b45309;font-size:15px" data-a="pay">💰 ماہانہ چارجز کا پیغام</button><button type="button" class="c" data-a="cp">📋 کاپی</button><button type="button" data-a="up">🔄 ابھی تازہ کریں</button><button type="button" class="c" data-a="new">🆕 نیا لنک / پن</button><button type="button" class="x" data-a="off">⛔ لنک بند کریں</button><button type="button" class="c" data-a="lock">🔒 اس والدین کا لنک لاک</button><button type="button" class="c" data-a="sysoff">🔕 سارا لنک سسٹم بند (پن سے کھلے)</button></div>'
-      + '<div class="nt" style="margin-top:8px">والدین کا جواب (قاری صاحب فیصلہ کریں — لنک جاری رکھنا ہے یا بند): <b>' + (x.ans === 'y' ? '✅ جی ہاں' : x.ans === 'n' ? '❌ جی نہیں' : 'ابھی نہیں آیا') + '</b> <button type="button" data-a="ay" style="border:0;background:#dcfce7;border-radius:8px;padding:1px 8px;font:inherit">✅ جاری رکھیں</button> <button type="button" data-a="an" style="border:0;background:#fee2e2;border-radius:8px;padding:1px 8px;font:inherit">⛔ بند کرنا ہے</button><br>💡 والدین کے بٹن کو <b>لمبا دبائیں</b> = فوراً لاک؛ کھولنے کو ایپ کا پن۔</div>'
-      + '<div class="nt">والدین یہ لنک کھول کر پن لکھیں گے تو صرف اپنے بچے کی رپورٹ دیکھ سکیں گے — کسی اور بچے کی نہیں۔ ریکارڈ بدلتا رہے تو رپورٹ خود تازہ ہوتی رہتی ہے (انٹرنیٹ ہو تو)۔ لنک کسی غلط ہاتھ لگے تو «🆕 نیا لنک» — پرانا فوراً بند۔</div></div>';
+      + '<div class="gl">📤 والدین کو بھیجیں</div><div class="g3"><button type="button" class="in" data-a="wa">💬 لنک + پن' + (mob ? '' : ' ⚠️') + '</button><button type="button" class="in" data-a="intro">📣 ' + (x.intro ? 'دوبارہ اطلاع' : 'پہلی اطلاع') + '</button><button type="button" class="pay" data-a="pay">💰 چارجز</button></div>'
+      + '<div class="gl">🔗 لنک</div><div class="g3"><button type="button" class="c" data-a="cp">📋 کاپی</button><button type="button" data-a="up">🔄 تازہ کریں</button><button type="button" class="c" data-a="more">⋯ مزید</button></div>'
+      + '<div id="jm94more" class="g3" style="display:none;grid-template-columns:1fr 1fr"><button type="button" class="c" data-a="new">🆕 نیا لنک / پن</button><button type="button" class="x" data-a="off">⛔ لنک بند کریں</button><button type="button" class="c" data-a="lock">🔒 اس والدین کا لنک لاک</button><button type="button" class="c" data-a="sysoff">🔕 سارا سسٹم بند</button></div>'
+      + '<div class="nt">والدین کا جواب: <b>' + (x.ans === 'y' ? '✅ جی ہاں' : x.ans === 'n' ? '❌ جی نہیں' : 'ابھی نہیں آیا') + '</b> <button type="button" data-a="ay" style="border:0;background:#dcfce7;border-radius:8px;padding:1px 8px;font:inherit">✅ جاری رکھیں</button> <button type="button" data-a="an" style="border:0;background:#fee2e2;border-radius:8px;padding:1px 8px;font:inherit">⛔ بند کرنا ہے</button></div></div>';
     o.addEventListener('click', async function(e){ var t = e.target; if(t === o){ o.remove(); return; } var b = t.closest && t.closest('button'); if(!b) return; e.stopPropagation(); var a = b.dataset.a;
       if(b.dataset.x){ o.remove(); return; }
       if(a === 'wa'){ var u = (wa ? 'https://wa.me/' + wa : 'https://wa.me/') + '?text=' + encodeURIComponent(msg); window.open(u, '_blank'); return; }
+      if(a === 'more'){ var mm = o.querySelector('#jm94more'); if(mm) mm.style.display = (mm.style.display === 'none' ? 'grid' : 'none'); return; }
       if(a === 'intro'){ o.remove(); intro(sid); return; }
       if(a === 'pay'){ o.remove(); pay(sid); return; }
       if(a === 'lock'){ o.remove(); setLk(sid, true); toastM('🔒 لاک ہو گیا — اس والدین کو لنک / رپورٹ نہیں جائے گی'); return; }
@@ -7864,7 +7868,7 @@ sy += 62 + S.n * rh;
 })();
 </script>
 <script id="jma053">
-window.MD_NOTE = { v: 'MD0512SA205', n: '✅ روزانہ اندراج کی طلبہ لسٹ میں ہر نام کے نیچے آج کا سبق / سبقی / منزل کا ✓ ٹک — جس کا جو سنا گیا وہی لکھا نظر آئے گا' };
+window.MD_NOTE = { v: 'MD0612SU206', n: '🔗 والدین کا لنک کی اسکرین چھوٹی اور گروپوں میں: والدین کو بھیجیں (لنک+پن، پہلی اطلاع، چارجز) اور لنک (کاپی، تازہ، ⋯ مزید)' };
 /* MD2411TU081 (مالک کا حکم — «کروم کا ڈیٹا اڑنے سے ایپ کا ڈیٹا کیوں اڑتا ہے»): براؤزر سے پکی جگہ (persist) — فون کی جگہ کم ہونے پر خودکار صفائی سے محفوظ؛ صارف خود «Clear data» کرے تو صرف ڈرائیو بیک اپ */
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(function(ok){ if(!ok) navigator.storage.persist(); }); } catch (e) {}
 (function(){
@@ -9451,7 +9455,7 @@ body.jm7v #jm7Print{padding-bottom:110px!important}
   wrap(); setTimeout(wrap, 0);
 })();
 </script>
-<script src="poster.js?v=MD0512SA205"></script>
+<script src="poster.js?v=MD0612SU206"></script>
 <style id="jma120css">
 /* MD2611TH122 (مالک کا حکم): طالب علم کی تصویر ہر جگہ چورس — گول کہیں نہیں؛ «کس نے سنا» فہرست = ہوم والے چورس خانے (تصویر، نیچے دائیں رول + نام) */
 .jm2-c .ph,.jm2-photo .pv,#jm35 .nm .av,#jm7Print .rec73 td.ph img,#jm7Print .p87 .ph,.jm41av,#jm35 .rw .ph .av,#jm96 .r .ph,#jm97 .r .ph,.j101hd .ph,#j109 .rw .ph{border-radius:10px!important}
