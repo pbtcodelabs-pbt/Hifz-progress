@@ -148,7 +148,7 @@ function rr9(c, x, y, w, h, r){ c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y +
   function wrap(c, t, maxW, sz, f){ var ws = String(t).split(' '), L = [], cur = ''; ws.forEach(function(w){ var n = cur ? cur + ' ' + w : w; if(mw(c, n, sz, f) > maxW && cur){ L.push(cur); cur = w; } else cur = n; }); if(cur) L.push(cur); return L; }
   function rr(c, x, y, w, h, r){ c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
   function img(src){ return new Promise(function(res){ if(!src) return res(null); var i = new Image(); i.onload = function(){ res(i); }; i.onerror = function(){ res(null); }; i.src = src; }); }
-  /* MD0512SA201 (مالک کا حکم): تصویر کا اور فریم کا پس منظر ایک ہی — فریم کا خالی حصہ تصویر کے اپنے کنارے کے رنگ سے بھرتا ہے (قطار بہ قطار)، الگ گریڈیئنٹ نہیں */
+  /* MD0512SA202 (مالک کا حکم): تصویر کا اور فریم کا پس منظر ایک ہی — فریم کا خالی حصہ تصویر کے اپنے کنارے کے رنگ سے بھرتا ہے (قطار بہ قطار)، الگ گریڈیئنٹ نہیں */
   function frame(im, W, H){
     var cv = document.createElement('canvas'); cv.width = W; cv.height = H; var c = cv.getContext('2d');
     var k = Math.min(W / im.width, H / im.height), dw = im.width * k, dh = im.height * k, dx = (W - dw) / 2;
