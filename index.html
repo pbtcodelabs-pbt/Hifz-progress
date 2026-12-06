@@ -189,7 +189,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
         return '<div style="display:flex;align-items:center;gap:8px;margin:3px 0;direction:rtl"><b style="width:44px;font-size:14px">' + k[1] + '</b><span style="flex:1;height:12px;background:#e5e7eb;border-radius:7px;overflow:hidden;direction:ltr;-webkit-print-color-adjust:exact;print-color-adjust:exact"><i style="display:block;height:100%;width:' + (n * 10) + '%;background:' + c + ';-webkit-print-color-adjust:exact;print-color-adjust:exact"></i></span><b style="width:44px;text-align:left;direction:ltr;font-family:Arial,sans-serif;color:' + (v == null ? '#64748b' : c) + '">' + (v == null ? '—' : n + '/10') + '</b></div>'; }).join('') + '</div>'; };
 
   /* ---- آخری اپڈیٹ ---- */
-  var VER = 'MD#220', K = 'md_upd_info', info = null;
+  var VER = 'MD#221', K = 'md_upd_info', info = null;
   try{ info = JSON.parse(localStorage.getItem(K) || 'null'); }catch(e){}
   if(!info || info.v !== VER){ info = { v: VER, t: Date.now(), p: (info && info.v) || '' }; try{ localStorage.setItem(K, JSON.stringify(info)); }catch(e){} }
   window.MD_VER = VER;
@@ -352,7 +352,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
       <img src="logo.png" alt="Madrasah Logo" class="home-logo" onerror="this.style.display='none'">
     </div>
     <div class="home-title" id="homeMadrasaName"></div>
-    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD#220</div>
+    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD#221</div>
     <div id="mdUpdHome"></div>
     <button type="button" class="mdtour-btn" onclick="mdTourOpen()">🎬 ٹیک اے ٹور — ویڈیو دیکھیں</button>
     <div id="tfWidgetHome" style="display:flex;justify-content:center;margin:8px 0 6px;"></div>
@@ -5171,7 +5171,15 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
   function name(){ var c = cf(); return (c.name && (userSet(c) || !OLD.test(c.name)) && c.name) || md().mad || 'جامعہ'; }
   window.jmaMadName = name;
   window.jmaPassDefault = function(){ var c = cf(); return c.pass != null ? c.pass : 40; };
-  window.jmaCfg = function(){ var c = cf(); return { name: name(), full: c.full || '', teacher: c.teacher || '', sar: c.sar || '', moh: c.moh || md().per || '', addr: c.addr || md().dist || '', phone: c.phone || md().mob || '', logo: c.logo || '' }; };
+  window.jmaCfg = function(){ var c = cf(); return { name: name(), full: c.full || '', teacher: c.teacher || '', sar: c.sar || '', moh: c.moh || md().per || '', addr: c.addr || md().dist || '', phone: c.phone || md().mob || '', logo: c.logo || '', ust: c.ust || '' }; };
+  /* MD#221 (مالک کا حکم، ہیلپ ڈیسک #578): استاد محترم کی تصویر — ترتیبات میں ایک جگہ محفوظ (`cfg.ust`)، «استاد محترم نے سنا» کے کارڈ پر یہی */
+  window.jmaUstSet = function(du){ try{ var c = Object.assign({}, cf(), { ust: du || '', upd: Date.now() }); localStorage.setItem(K, JSON.stringify(c)); if((cf().ust || '') !== (du || '')) throw 0; }catch(e){ alert('❌ تصویر محفوظ نہیں ہو سکی (فون کی جگہ)'); return false; }
+    try{ document.dispatchEvent(new Event('jma-changed')); }catch(e){} try{ if(window.jmaAudit) jmaAudit('استاد کی تصویر', '', du ? 'لگائی' : 'ہٹائی'); }catch(e){} return true; };
+  document.addEventListener('click', function(e){ var b = e.target.closest && e.target.closest('#j162 [data-j2ust]'); if(!b) return; e.stopPropagation();
+    var has = false; try{ has = !!cf().ust; }catch(x){} if(has && !confirm('👳 استاد محترم کی تصویر بدلیں؟')) return; window.jmaUstPick(); }, true);
+  window.jmaUstPick = function(after){ if(!canEdit()){ alert('🔒 استاد محترم کی تصویر صرف منتظم / مہتمم لگا سکتے ہیں'); return; }
+    if(!window.jmaPhotoPick){ alert('تصویر کا آلہ ابھی تیار نہیں — دوبارہ دبائیں'); return; }
+    jmaPhotoPick(function(du){ if(du && window.jmaUstSet(du)){ if(after) after(du); } }, { title: '👳 استاد محترم کی تصویر' }); };
   function paint(){
     try{
       var n = name();
@@ -5194,6 +5202,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
       + '<label>🤲 زیر سرپرستی (ہوم کے اوپر — خالی ہو تو نہیں دکھتا)</label><input id="jm30r" maxlength="60" value="' + v('sar') + '" placeholder="مثلاً مفتی منیر صاحب">'
       + '<label>👤 مہتمم کا نام (ہوم کے اوپر)</label><input id="jm30m" maxlength="40" value="' + v('moh', m.per) + '">'
       + '<label>👳 استاد / قاری صاحب کا نام (ہوم کے اوپر)</label><input id="jm30t" maxlength="60" value="' + v('teacher') + '" placeholder="خالی ہو تو کلاس کے انچارج کا نام">'
+      + '<label>👳 استاد محترم کی تصویر («استاد محترم نے سنا» پر یہی دکھے گی)</label><div class="lg"><span id="jm30ui" style="width:56px;height:62px;border-radius:10px;border:2px solid #d4af37;background:linear-gradient(180deg,#5aa9e6,#e8f4fd) center top/cover no-repeat;display:inline-flex;align-items:center;justify-content:center;font-size:30px;flex:none' + (c.ust ? ';background-image:url(' + JSON.stringify(String(c.ust)).slice(1, -1).replace(/"/g, '%22') + ')' : '') + '">' + (c.ust ? '' : '👳') + '</span><button type="button" id="jm30ub">📷 ' + (c.ust ? 'تصویر بدلیں' : 'تصویر لگائیں') + '</button>' + (c.ust ? '<button type="button" id="jm30ux">✕ ہٹائیں</button>' : '') + '</div>'
       + '<label>📍 پتہ / ضلع</label><input id="jm30a" maxlength="80" value="' + v('addr', m.dist) + '">'
       + '<label>📱 فون نمبر</label><input id="jm30p" class="ltr" inputmode="tel" maxlength="15" value="' + v('phone', m.mob) + '">'
       + '<label>🖼️ لوگو (اختیاری)</label><div class="lg"><img id="jm30i" alt="" src="' + E(logo || 'logo.png') + '"><button type="button" id="jm30lb">📷 لوگو چنیں</button>' + (logo ? '<button type="button" id="jm30lx">✕ ہٹائیں</button>' : '') + '<input type="file" id="jm30lf" accept="image/*" style="display:none"></div>'
@@ -5202,6 +5211,8 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
     if(!ed) o.querySelectorAll('input').forEach(function(i){ i.disabled = true; });
     $('jm30x').onclick = function(){ o.remove(); };
     var newLogo = logo;
+    if($('jm30ub')) $('jm30ub').onclick = function(){ window.jmaUstPick(function(){ var u = $('jm30ui'); if(u){ u.textContent = ''; u.style.backgroundImage = 'url(' + JSON.stringify(String(cf().ust)).slice(1, -1).replace(/"/g, '%22') + ')'; } $('jm30ub').textContent = '📷 تصویر بدلیں'; }); };
+    if($('jm30ux')) $('jm30ux').onclick = function(){ if(!ed || !confirm('استاد محترم کی تصویر ہٹا دیں؟')) return; if(window.jmaUstSet('')){ var u = $('jm30ui'); if(u){ u.style.backgroundImage = ''; u.textContent = '👳'; } this.remove(); } };
     if($('jm30lb')) $('jm30lb').onclick = function(){ if(ed) $('jm30lf').click(); };
     if($('jm30lx')) $('jm30lx').onclick = function(){ if(!ed) return; newLogo = ''; $('jm30i').src = 'logo.png'; };
     $('jm30lf').onchange = function(){ var f = this.files && this.files[0]; this.value = ''; if(!f) return; var u = URL.createObjectURL(f), im = new Image();
@@ -5338,7 +5349,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
   }, true);
 })();
 </script>
-<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD#220" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
+<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD#221" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
 <script>
 /* 🔐 PBT-DEVHUB (مالک کا حکم، 16 نومبر 2026): ہیلپ ڈیسک «🔐 سب ڈویلپر پینل» سے سیدھا یہاں کا ڈویلپر پینل (`?devpanel=1`)
    + ایک مشترکہ پاس ورڈ: ہیلپ ڈیسک اسی ویب سائٹ پر `pbt_devpass_v1` = SHA-256('PBTDEV|' + پاس ورڈ) رکھتا ہے — یہ پینل اسے بھی مانتا ہے (`pbtHubPwOk`)۔ */
@@ -6890,7 +6901,7 @@ body.jm7v #jm51nav{display:none!important}
       + '<div id="jm52bio"></div>'
       + '<button type="button" class="lk" data-a="forgot">پن بھول گئے؟ — تاریخ پیدائش سے نیا پن</button>'
       + '<div class="row3"><button type="button" class="ask72" data-a="ask">💬 سوال</button><button type="button" class="ask72 sh74" data-a="share">📲 شیئر</button><button type="button" class="ask72 mdtour-btn">🎬 ٹور</button></div>'
-      + '<div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD#220') + '</bdi>' + (window.mdPkgShort && mdPkgShort() ? ' · ' + esc(mdPkgShort()) : '') + '</div>' + (window.mdUpdBox ? mdUpdBox('line') : '')   /* MD2511WE098 (مالک کا حکم): تالے کے صفحے پر ورژن نمبر */
+      + '<div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD#221') + '</bdi>' + (window.mdPkgShort && mdPkgShort() ? ' · ' + esc(mdPkgShort()) : '') + '</div>' + (window.mdUpdBox ? mdUpdBox('line') : '')   /* MD2511WE098 (مالک کا حکم): تالے کے صفحے پر ورژن نمبر */
       + '</div>' + artBot();
   }
   function bioArea(){
@@ -7868,7 +7879,7 @@ sy += 62 + S.n * rh;
 })();
 </script>
 <script id="jma053">
-window.MD_NOTE = { v: 'MD#220', n: '💊 سپاروں کے نمبر دائیں کنارے اوپر سے نیچے ایک سیدھ میں، نام پورا (کٹتا نہیں)، کیپسول کم چوڑے' };
+window.MD_NOTE = { v: 'MD#221', n: '👳 استاد محترم کی تصویر: ترتیبات ← مدرسہ پروفائل میں (یا «استاد محترم نے سنا» کارڈ دبا کر) لگائیں — ہر «استاد محترم نے سنا» پر یہی تصویر' };
 /* MD2411TU081 (مالک کا حکم — «کروم کا ڈیٹا اڑنے سے ایپ کا ڈیٹا کیوں اڑتا ہے»): براؤزر سے پکی جگہ (persist) — فون کی جگہ کم ہونے پر خودکار صفائی سے محفوظ؛ صارف خود «Clear data» کرے تو صرف ڈرائیو بیک اپ */
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(function(ok){ if(!ok) navigator.storage.persist(); }); } catch (e) {}
 (function(){
@@ -9456,7 +9467,7 @@ body.jm7v #jm7Print{padding-bottom:110px!important}
   wrap(); setTimeout(wrap, 0);
 })();
 </script>
-<script src="poster.js?v=MD220"></script>
+<script src="poster.js?v=MD221"></script>
 <style id="jma120css">
 /* MD2611TH122 (مالک کا حکم): طالب علم کی تصویر ہر جگہ چورس — گول کہیں نہیں؛ «کس نے سنا» فہرست = ہوم والے چورس خانے (تصویر، نیچے دائیں رول + نام) */
 .jm2-c .ph,.jm2-photo .pv,#jm35 .nm .av,#jm7Print .rec73 td.ph img,#jm7Print .p87 .ph,.jm41av,#jm35 .rw .ph .av,#jm96 .r .ph,#jm97 .r .ph,.j101hd .ph,#j109 .rw .ph{border-radius:10px!important}
@@ -10582,7 +10593,8 @@ html body .pbtPw686:active{transform:scale(.92)}
     return h + '</div>' + lockHTML(s, k) + '</div>';
   }
   function lisCard(ls, k){
-    if(k === 'sabaq' || !ls || ls.type !== 'student' || !ls.id) return '<div class="lc212 lu212"><span class="ph">👳</span><b>استاد محترم</b><small>نے سنا</small></div>';   /* MD#218: استاد کا کارڈ بھی بچے والے کارڈ جتنا */
+    if(k === 'sabaq' || !ls || ls.type !== 'student' || !ls.id){ var up = ''; try{ up = (window.jmaCfg && jmaCfg().ust) || ''; }catch(e){}   /* MD#221: استاد محترم کی اپنی تصویر (ترتیبات) */
+      return '<div class="lc212 lu212' + (up ? ' hu' : '') + '" data-j2ust="1"><span class="ph"' + (up ? ' style="--u:url(' + JSON.stringify(String(up)).slice(1, -1).replace(/"/g, '%22') + ')"' : '') + '>' + (up ? '' : '👳') + '</span><b>استاد محترم</b><small>' + (up ? 'نے سنا' : '📷 تصویر لگائیں') + '</small></div>'; }   /* MD#218: استاد کا کارڈ بھی بچے والے کارڈ جتنا */
     var x = bySid(ls.id) || {};
     return '<div class="lc212"><span class="ph" style="' + bg(x.photo) + '">' + (x.photo ? '' : '👦') + '</span><b>' + E(ls.name || x.n || '') + '</b><small><span class="n">' + E(RL(x)) + '</span> · نے سنا</small></div>';   /* MD#217: تصویر بڑی اوپر، پورا نام نیچے (کٹتا نہیں) */
   }
@@ -11214,6 +11226,9 @@ body:has(.pp207w) #jm66{display:none!important}
 #j162 .d212 .m219{direction:rtl;display:flex;align-items:center;justify-content:center;gap:6px;margin:4px 7px 2px;padding:1px 6px;border-radius:12px;background:#fef08a;border:2px solid #dc2626;box-shadow:0 0 0 2px #fde047 inset}
 #j162 .d212 .m219 .w{font:400 14px/1.8 'Jameel Noori Nastaleeq Kasheeda',serif;color:#dc2626}
 #j162 .d212 .m219 .mn{font:900 18px Arial!important;color:#dc2626!important}
+/* MD#221: استاد محترم کی تصویر کارڈ پر */
+#j162 .d212 .lu212.hu .ph{background:var(--u) center top/cover no-repeat!important;font-size:0!important}
+#j162 .d212 .lu212{cursor:pointer}
 /* MD#218 (مالک کا حکم): تینوں کالم برابر اونچے؛ سننے والے کا کارڈ (بچہ / استاد) ہر کالم میں ایک ہی جگہ اور ایک ہی سائز — سپارے کم ہوں یا زیادہ */
 #j162 .cols{align-items:stretch!important}
 #j162 .cols>.col{display:flex!important;flex-direction:column!important}
