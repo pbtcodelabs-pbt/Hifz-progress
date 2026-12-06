@@ -189,7 +189,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
         return '<div style="display:flex;align-items:center;gap:8px;margin:3px 0;direction:rtl"><b style="width:44px;font-size:14px">' + k[1] + '</b><span style="flex:1;height:12px;background:#e5e7eb;border-radius:7px;overflow:hidden;direction:ltr;-webkit-print-color-adjust:exact;print-color-adjust:exact"><i style="display:block;height:100%;width:' + (n * 10) + '%;background:' + c + ';-webkit-print-color-adjust:exact;print-color-adjust:exact"></i></span><b style="width:44px;text-align:left;direction:ltr;font-family:Arial,sans-serif;color:' + (v == null ? '#64748b' : c) + '">' + (v == null ? '—' : n + '/10') + '</b></div>'; }).join('') + '</div>'; };
 
   /* ---- آخری اپڈیٹ ---- */
-  var VER = 'MD0612SU209', K = 'md_upd_info', info = null;
+  var VER = 'MD0612SU210', K = 'md_upd_info', info = null;
   try{ info = JSON.parse(localStorage.getItem(K) || 'null'); }catch(e){}
   if(!info || info.v !== VER){ info = { v: VER, t: Date.now(), p: (info && info.v) || '' }; try{ localStorage.setItem(K, JSON.stringify(info)); }catch(e){} }
   window.MD_VER = VER;
@@ -352,7 +352,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
       <img src="logo.png" alt="Madrasah Logo" class="home-logo" onerror="this.style.display='none'">
     </div>
     <div class="home-title" id="homeMadrasaName"></div>
-    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD0612SU209</div>
+    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD0612SU210</div>
     <div id="mdUpdHome"></div>
     <button type="button" class="mdtour-btn" onclick="mdTourOpen()">🎬 ٹیک اے ٹور — ویڈیو دیکھیں</button>
     <div id="tfWidgetHome" style="display:flex;justify-content:center;margin:8px 0 6px;"></div>
@@ -5338,7 +5338,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
   }, true);
 })();
 </script>
-<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD0612SU209" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
+<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD0612SU210" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
 <script>
 /* 🔐 PBT-DEVHUB (مالک کا حکم، 16 نومبر 2026): ہیلپ ڈیسک «🔐 سب ڈویلپر پینل» سے سیدھا یہاں کا ڈویلپر پینل (`?devpanel=1`)
    + ایک مشترکہ پاس ورڈ: ہیلپ ڈیسک اسی ویب سائٹ پر `pbt_devpass_v1` = SHA-256('PBTDEV|' + پاس ورڈ) رکھتا ہے — یہ پینل اسے بھی مانتا ہے (`pbtHubPwOk`)۔ */
@@ -6890,7 +6890,7 @@ body.jm7v #jm51nav{display:none!important}
       + '<div id="jm52bio"></div>'
       + '<button type="button" class="lk" data-a="forgot">پن بھول گئے؟ — تاریخ پیدائش سے نیا پن</button>'
       + '<div class="row3"><button type="button" class="ask72" data-a="ask">💬 سوال</button><button type="button" class="ask72 sh74" data-a="share">📲 شیئر</button><button type="button" class="ask72 mdtour-btn">🎬 ٹور</button></div>'
-      + '<div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD0612SU209') + '</bdi>' + (window.mdPkgShort && mdPkgShort() ? ' · ' + esc(mdPkgShort()) : '') + '</div>' + (window.mdUpdBox ? mdUpdBox('line') : '')   /* MD2511WE098 (مالک کا حکم): تالے کے صفحے پر ورژن نمبر */
+      + '<div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD0612SU210') + '</bdi>' + (window.mdPkgShort && mdPkgShort() ? ' · ' + esc(mdPkgShort()) : '') + '</div>' + (window.mdUpdBox ? mdUpdBox('line') : '')   /* MD2511WE098 (مالک کا حکم): تالے کے صفحے پر ورژن نمبر */
       + '</div>' + artBot();
   }
   function bioArea(){
@@ -7868,7 +7868,7 @@ sy += 62 + S.n * rh;
 })();
 </script>
 <script id="jma053">
-window.MD_NOTE = { v: 'MD0612SU209', n: '📖 سپارہ جمع کرنے کے ڈبے میں لائنیں / رکوع کا خانہ چھوٹا (دو ہندسے، 99 تک)، + دائیں − بائیں، دونوں کے بیچ فاصلہ' };
+window.MD_NOTE = { v: 'MD0612SU210', n: '👆 روزانہ اندراج کے + / − اور پاؤ کے بٹن فوراً چلتے ہیں؛ سپارہ ڈبے میں لائنیں / رکوع کے خانے خالی کھلتے ہیں — خود لکھیں یا + دبائیں' };
 /* MD2411TU081 (مالک کا حکم — «کروم کا ڈیٹا اڑنے سے ایپ کا ڈیٹا کیوں اڑتا ہے»): براؤزر سے پکی جگہ (persist) — فون کی جگہ کم ہونے پر خودکار صفائی سے محفوظ؛ صارف خود «Clear data» کرے تو صرف ڈرائیو بیک اپ */
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(function(ok){ if(!ok) navigator.storage.persist(); }); } catch (e) {}
 (function(){
@@ -9455,7 +9455,7 @@ body.jm7v #jm7Print{padding-bottom:110px!important}
   wrap(); setTimeout(wrap, 0);
 })();
 </script>
-<script src="poster.js?v=MD0612SU209"></script>
+<script src="poster.js?v=MD0612SU210"></script>
 <style id="jma120css">
 /* MD2611TH122 (مالک کا حکم): طالب علم کی تصویر ہر جگہ چورس — گول کہیں نہیں؛ «کس نے سنا» فہرست = ہوم والے چورس خانے (تصویر، نیچے دائیں رول + نام) */
 .jm2-c .ph,.jm2-photo .pv,#jm35 .nm .av,#jm7Print .rec73 td.ph img,#jm7Print .p87 .ph,.jm41av,#jm35 .rw .ph .av,#jm96 .r .ph,#jm97 .r .ph,.j101hd .ph,#j109 .rw .ph{border-radius:10px!important}
@@ -10494,7 +10494,7 @@ html body .pbtPw686:active{transform:scale(.92)}
     var s = bySid(sid); if(!s || !window.jma019) return false; var d = draft(sid, k), er = '', items = [];
     if(cat(s) === 'n' && d.src === 'q'){ if(!d.tk) er = '📗 تختی نمبر چنیں'; else items = [{ src: 'q', tk: d.tk }]; }
     else if(cat(s) === 'n' && d.src === 't'){ if(!d.sur) er = '📘 سورت چنیں'; else items = [{ src: 't', sur: d.sur }]; }
-    else { /* MD0612SU209 (مالک کا حکم): ایک اندراج میں کئی سپارے — پاپ اپ سے جمع شدہ `d.items` */
+    else { /* MD0612SU210 (مالک کا حکم): ایک اندراج میں کئی سپارے — پاپ اپ سے جمع شدہ `d.items` */
       var main = (d.para >= 1 && d.para <= 30 && ((linesOk(s, k) && d.lines) || d.ruku || d.pao.length)) ? [{ para: d.para, lines: linesOk(s, k) ? (d.lines || 0) : 0, ruku: d.ruku || 0, pao: d.pao.slice().sort() }] : [];
       items = main.concat((d.items || []).filter(function(it){ return !main.length || it.para !== d.para; })).concat([]).filter(function(it){ return it && it.para >= 1 && it.para <= 30 && (it.lines || it.ruku || (it.pao && it.pao.length)); })
         .map(function(it){ return { para: it.para, lines: linesOk(s, k) ? (it.lines || 0) : 0, ruku: it.ruku || 0, pao: (it.pao || []).slice().sort() }; });
@@ -10546,7 +10546,7 @@ html body .pbtPw686:active{transform:scale(.92)}
       if(d.src === 't') h += '<select class="nz" data-j2sel="sur"><option value="">📘 سورت چنیں</option>' + NZ().SUR.map(function(t, i){ return '<option value="' + (i + 1) + '"' + (d.sur === i + 1 ? ' selected' : '') + '>' + (i + 1) + ' — ' + E(t) + '</option>'; }).join('') + '</select>';
     }
     if(!isN || d.src === 'p'){
-      h += stepper('para', d.para, 'پارہ') + '<div class="pr"><div class="pn' + (pn(d.para).length > 11 ? ' lg' : '') + '">' + E(pn(d.para)) + '</div><button type="button" class="pp208" data-j2pp="' + k + '" title="اور سپارہ جمع کریں">+</button></div>'   /* MD0612SU209 (مالک کا حکم): ڈیزائن ویسا — صرف سپارے کے نام کے خانے پر جمع کا نشان */
+      h += stepper('para', d.para, 'پارہ') + '<div class="pr"><div class="pn' + (pn(d.para).length > 11 ? ' lg' : '') + '">' + E(pn(d.para)) + '</div><button type="button" class="pp208" data-j2pp="' + k + '" title="اور سپارہ جمع کریں">+</button></div>'   /* MD0612SU210 (مالک کا حکم): ڈیزائن ویسا — صرف سپارے کے نام کے خانے پر جمع کا نشان */
         + '<button type="button" class="fp" data-j2fp="1">' + (d.pao.length === 4 ? '✓ ' : '') + 'مکمل پارہ</button>'
         + '<div class="pl0">پاؤ</div><div class="pao">' + [1, 2, 3, 4].map(function(q){ return '<button type="button" data-j2pao="' + q + '" class="' + (d.pao.indexOf(q) > -1 ? 'on' : '') + '">' + q + '</button>'; }).join('') + '</div>'
         + (linesOk(s, k) ? stepper('lines', d.lines, 'لائنیں') : '') + stepper('ruku', d.ruku, 'رکوع');   /* MD0312TH170 (مالک کا حکم): لائنیں اوپر، پھر رکوع */
@@ -10565,7 +10565,7 @@ html body .pbtPw686:active{transform:scale(.92)}
     return h + '</div>' + lockHTML(s, k) + '</div>';
   }
   function itTxt(it, ln){ var q = []; if(it.pao && it.pao.length) q.push(it.pao.length === 4 ? 'مکمل' : 'پاؤ ' + it.pao.slice().sort().join('،')); if(ln && it.lines) q.push(it.lines + ' لائن'); if(it.ruku) q.push(it.ruku + ' رکوع'); return q.join(' · '); }
-  /* ——— MD0612SU209: 30 سپاروں کا پاپ اپ (نام نوری کشیدہ، نیچے چھوٹا نمبر) ——— */
+  /* ——— MD0612SU210: 30 سپاروں کا پاپ اپ (نام نوری کشیدہ، نیچے چھوٹا نمبر) ——— */
   function ppHTML(s){
     var k = C.pp, d = draft(s.sid, k), its = d.items || [], sel = C.ppSel, q = C.ppQ || { pao: [], lines: 0, ruku: 0 }, ln = linesOk(s, k);
     var h = '<div class="pp207w"><div class="pb">'
@@ -10580,7 +10580,7 @@ html body .pbtPw686:active{transform:scale(.92)}
       + '<div class="go"><button type="button" class="c" data-j2ppc="1">✕ رہنے دیں</button><button type="button" class="a" data-j2ppadd="1">➕ یہ سپارہ شامل کریں</button></div></div></div>'; }
     return h + '<div class="ft"><button type="button" class="ok" data-j2ppx="1">✅ محفوظ — واپس' + (its.length ? ' (' + its.length + ' سپارے جمع)' : '') + '</button></div></div></div>';
   }
-  function qst(key, v, lbl){ return '<div class="qs"><div class="lb">' + lbl + '</div><div class="st2"><button type="button" class="p" data-j2ppq="' + key + '" data-d="1">+</button><span>' + (v || 0) + '</span><button type="button" class="m" data-j2ppq="' + key + '" data-d="-1">−</button></div></div>'; }
+  function qst(key, v, lbl){ return '<div class="qs"><div class="lb">' + lbl + '</div><div class="st2"><button type="button" class="p" data-j2ppq="' + key + '" data-d="1">+</button><input class="qin" data-j2ppin="' + key + '" type="text" inputmode="numeric" maxlength="2" autocomplete="off" value="' + (v || '') + '"><button type="button" class="m" data-j2ppq="' + key + '" data-d="-1">−</button></div></div>'; }
   function ddHTML(s, ls){
     /* MD0412FR187 (مالک کا حکم): سننے والا کسی بھی شعبے کا ہو سکتا ہے — حفظ / گردان / ناظرہ سب کے طلبہ، الگ الگ گروہ؛ کھلا شعبہ (اسی بچے کا) سب سے اوپر، ہر گروہ میں پہلے اسی جماعت کے، پھر رول */
     var cc = window.jmaCatCur || jmaStuCat(s), ORD = [cc].concat(['h', 'g', 'n'].filter(function(c){ return c !== cc; }));
@@ -10664,7 +10664,7 @@ html body .pbtPw686:active{transform:scale(.92)}
     return h + '</div>';   /* MD0312TH165 (مالک کا حکم): «آج مکمل» کی پٹی اور اڑنے / دھوئیں والا نظام ختم */
   }
   function draw(){ var b = LAST.box; if(!b || !document.body.contains(b)) return; var o = $('j162'), y = ($('jmaStu') || {}).scrollTop; var w = document.createElement('div'); w.innerHTML = html(LAST.L, LAST.cid); var n = w.firstChild; if(o) o.replaceWith(n); else b.appendChild(n); var st = $('jmaStu'); if(st && y != null) st.scrollTop = y; fitPP(); }
-  /* MD0612SU209: سپارے کا پورا نام خانے میں — کٹے نہیں؛ جگہ کم ہو تو لکھائی خود چھوٹی، پھر بھی نہ آئے تو دو لائن */
+  /* MD0612SU210: سپارے کا پورا نام خانے میں — کٹے نہیں؛ جگہ کم ہو تو لکھائی خود چھوٹی، پھر بھی نہ آئے تو دو لائن */
   function fitPP(){ var L = document.querySelectorAll('#j162 .pp207w .gr .nm'); if(!L.length) return; Array.prototype.forEach.call(L, function(el){ var w = el.parentNode.clientWidth - 4, f = 17; el.style.fontSize = f + 'px'; el.style.whiteSpace = 'nowrap'; while(el.scrollWidth > w && f > 11){ f -= 0.5; el.style.fontSize = f + 'px'; } if(el.scrollWidth > w){ el.style.fontSize = '13px'; el.style.whiteSpace = 'normal'; } }); }
   /* jma101 کا render ہر بار یہ بلاتا ہے */
   window.jma162R = function(box, L, cid){
@@ -10785,14 +10785,15 @@ html body .pbtPw686:active{transform:scale(.92)}
     if((x = b.getAttribute('data-j2new'))){ var dn = C.dr[sid + '|' + x]; if(dn && dn.edit) delete C.dr[sid + '|' + x]; C.open = x; draw(); return; }
     if(b.hasAttribute('data-j2close')){ if(C.open) delete C.dr[sid + '|' + C.open]; C.open = ''; C.dd = ''; draw(); return; }
     if(b.hasAttribute('data-j2ddx')){ C.dd = ''; draw(); return; }
-    /* MD0612SU209: سپاروں کا پاپ اپ */
+    /* MD0612SU210: سپاروں کا پاپ اپ */
     if((x = b.getAttribute('data-j2pp'))){ C.pp = x; C.ppSid = sid; C.ppSel = 0; C.ppQ = null; draw(); return; }
     if(C.pp && b.closest('.pp207w')){ var pd = draft(sid, C.pp), pq = C.ppQ || (C.ppQ = { pao: [], lines: 0, ruku: 0 });
       if(b.hasAttribute('data-j2ppx')){ C.pp = ''; C.ppSel = 0; draw(); return; }
       if((x = b.getAttribute('data-j2ppk'))){ C.pp = x; C.ppSel = 0; C.ppQ = null; draw(); return; }
       if((x = b.getAttribute('data-j2ppp'))){ var pp = +x, ex = (pd.items || []).find(function(it){ return it.para === pp; }); C.ppSel = pp; C.ppQ = ex ? { pao: (ex.pao || []).slice(), lines: ex.lines || 0, ruku: ex.ruku || 0 } : { pao: [], lines: 0, ruku: 0 }; draw(); setTimeout(function(){ var el = document.querySelector('#j162 .pp207w .dt'); if(el){ try{ el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }catch(y){} } }, 30); return; }
-      if((x = b.getAttribute('data-j2ppa')) != null){ var qa = +x; if(!qa) pq.pao = pq.pao.length === 4 ? [] : [1, 2, 3, 4]; else { var ia = pq.pao.indexOf(qa); if(ia > -1) pq.pao.splice(ia, 1); else pq.pao.push(qa); } draw(); return; }
-      if((x = b.getAttribute('data-j2ppq'))){ pq[x] = Math.max(0, Math.min(99, (pq[x] || 0) + (+b.getAttribute('data-d')))); draw(); return; }
+      if((x = b.getAttribute('data-j2ppa')) != null){ var qa = +x; if(!qa) pq.pao = pq.pao.length === 4 ? [] : [1, 2, 3, 4]; else { var ia = pq.pao.indexOf(qa); if(ia > -1) pq.pao.splice(ia, 1); else pq.pao.push(qa); }
+        document.querySelectorAll('#j162 .pp207w [data-j2ppa]').forEach(function(z){ var q = +z.getAttribute('data-j2ppa'); z.classList.toggle('on', q ? pq.pao.indexOf(q) > -1 : pq.pao.length === 4); }); return; }
+      if((x = b.getAttribute('data-j2ppq'))){ pq[x] = Math.max(0, Math.min(99, (pq[x] || 0) + (+b.getAttribute('data-d')))); var qi = document.querySelector('#j162 .pp207w [data-j2ppin="' + x + '"]'); if(qi) qi.value = pq[x] || ''; return; }   /* MD0612SU210: صفحہ دوبارہ نہیں بنتا — فوری */
       if(b.hasAttribute('data-j2ppc')){ C.ppSel = 0; C.ppQ = null; draw(); return; }
       if(b.hasAttribute('data-j2ppadd')){ if(!pq.pao.length && !pq.lines && !pq.ruku){ toast('⚠️ مقدار بتائیں: پاؤ / لائنیں / رکوع'); return; }
         pd.items = (pd.items || []).filter(function(it){ return it.para !== C.ppSel; }); pd.items.push({ para: C.ppSel, pao: pq.pao.slice().sort(), lines: pq.lines || 0, ruku: pq.ruku || 0 });
@@ -10810,6 +10811,15 @@ html body .pbtPw686:active{transform:scale(.92)}
     if((x = b.getAttribute('data-j2lsid'))){ var ls = bySid(x); d.lis = { type: 'student', id: x, name: ls ? ls.n : '' }; C.dd = ''; draw(); return; }
     if((x = b.getAttribute('data-j2sv'))){ if(saveCol(sid, x)){ C.open = ''; } return; }
   }, true);
+  /* MD0612SU210 (مالک کا حکم): لائنیں / رکوع کے خانے میں خود لکھیں (خالی کھلتے ہیں، اردو ہندسے بھی، 99 تک) */
+  document.addEventListener('input', function(e){ var t = e.target; if(!t || !t.getAttribute || !t.getAttribute('data-j2ppin')) return; var v = String(t.value || '').replace(/[۰-۹]/g, function(d){ return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d); }).replace(/[٠-٩]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); }).replace(/\D/g, '').slice(0, 2);
+    if(t.value !== v) t.value = v; var pq = C.ppQ || (C.ppQ = { pao: [], lines: 0, ruku: 0 }); pq[t.getAttribute('data-j2ppin')] = +v || 0; }, true);
+  /* MD0612SU210 (مالک کا حکم — «+ کا ٹچ سست»): انگلی اٹھاتے ہی کام (click کا انتظار نہیں؛ ہلکی سی ہلچل پر بھی رد نہیں) */
+  var FT = { el: null, x: 0, y: 0, t: 0, done: null, at: 0 };
+  document.addEventListener('pointerdown', function(e){ if(e.pointerType === 'mouse') return; var el = e.target.closest && e.target.closest('#j162 [data-j2s],#j162 [data-j2pao],#j162 [data-j2fp],#j162 [data-j2pp],#j162 .pp207w button'); FT.el = el || null; FT.x = e.clientX; FT.y = e.clientY; FT.t = Date.now(); }, true);
+  document.addEventListener('pointerup', function(e){ var el = FT.el; FT.el = null; if(!el || e.pointerType === 'mouse' || !document.body.contains(el)) return; if(Math.abs(e.clientX - FT.x) > 14 || Math.abs(e.clientY - FT.y) > 14 || Date.now() - FT.t > 900) return;
+    var hit = document.elementFromPoint(e.clientX, e.clientY); if(!hit || !(hit === el || el.contains(hit))) return; FT.done = el; FT.at = Date.now(); el.click(); }, true);
+  window.addEventListener('click', function(e){ if(e.isTrusted && FT.done && Date.now() - FT.at < 700 && (e.target === FT.done || (FT.done.contains && FT.done.contains(e.target)) || !document.body.contains(FT.done))){ FT.done = null; e.stopPropagation(); e.preventDefault(); } }, true);
   document.addEventListener('change', function(e){ var t = e.target; if(!t.closest || !t.closest('#j162')) return; var x = t.getAttribute('data-j2sel'); if(!x) return; var k = t.closest('[data-j2c]').getAttribute('data-j2c'), d = draft(curSid(), k); d[x] = +t.value || 0; }, true);
   document.addEventListener('input', function(e){ if(e.target && e.target.id === 'j162lq'){ var q = e.target.value.replace(/[۰-۹]/g, function(d){ return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d); }).trim().toLowerCase(); var vis = {}; document.querySelectorAll('#j162 .lsr button').forEach(function(bt){ var ok = !q || (bt.getAttribute('data-q') || '').indexOf(q) > -1; bt.style.display = ok ? '' : 'none'; if(ok) vis[bt.getAttribute('data-g')] = 1; }); document.querySelectorAll('#j162 .lsr .lsg').forEach(function(g){ g.style.display = vis[g.getAttribute('data-g')] ? '' : 'none'; }); return; } }, true);
   document.addEventListener('input', function(e){ if(!e.target || e.target.id !== 'j162q') return; C.q = e.target.value.replace(/[۰-۹]/g, function(d){ return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d); }); var r = document.querySelector('#j162 .sl .rows'); if(r) r.innerHTML = rowsHTML(LAST.L, curSid()); }, true);
@@ -11032,7 +11042,7 @@ html body .pbtPw686:active{transform:scale(.92)}
 })();
 </script>
 <style id="md207">
-/* MD0612SU209 (مالک کا حکم): کئی سپارے — 30 سپاروں کا پاپ اپ؛ نام نوری نستعلیق کشیدہ (موٹا مصنوعی نہیں)، نیچے چھوٹا نمبر */
+/* MD0612SU210 (مالک کا حکم): کئی سپارے — 30 سپاروں کا پاپ اپ؛ نام نوری نستعلیق کشیدہ (موٹا مصنوعی نہیں)، نیچے چھوٹا نمبر */
 #j162 .pr{position:relative}
 #j162 .pr .pn{padding-left:26px !important}
 #j162 .pr .pp208{position:absolute !important;left:3px !important;top:50% !important;transform:translateY(-50%) !important;width:22px !important;height:22px !important;min-width:0 !important;min-height:0 !important;border-radius:50% !important;border:0 !important;background:#15803d !important;color:#fff !important;font:900 16px/22px Arial !important;padding:0 !important;margin:0 !important;box-shadow:0 1px 3px rgba(0,0,0,.25) !important;z-index:1}
@@ -11080,8 +11090,11 @@ body:has(.pp207w) #jm66{display:none!important}
 .pp207w .qs .lb{text-align:center}
 .pp207w .st2{display:flex;align-items:center;justify-content:center;gap:6px}
 .pp207w .st2 button{width:32px;height:32px;border-radius:50%;border:0;color:#fff;font:900 18px Arial;flex:none;touch-action:manipulation}
+.pp207w .st2 .qin:focus{border-color:#15803d;box-shadow:0 0 0 2px #bbf7d0}
+#j162 button:active,.pp207w button:active{transform:scale(.92);filter:brightness(.92)}
+.pp207w button{touch-action:manipulation;-webkit-tap-highlight-color:rgba(0,0,0,.08)}
 .pp207w .st2 .m{background:#dc2626}.pp207w .st2 .p{background:#15803d}
-.pp207w .st2 span{flex:none;width:46px;height:34px;border:1.5px solid #bbf7d0;border-radius:9px;background:#fff;display:flex;align-items:center;justify-content:center;font:800 17px Arial}
+.pp207w .st2 .qin{flex:none;width:46px;height:34px;box-sizing:border-box;text-align:center;padding:0;outline:none;color:#14532d;border:1.5px solid #bbf7d0;border-radius:9px;background:#fff;display:flex;align-items:center;justify-content:center;font:800 17px Arial}
 .pp207w .go{display:flex;gap:8px;margin-top:9px}
 .pp207w .go button{flex:1;border:0;border-radius:12px;padding:5px 4px;font:400 16px 'Jameel Noori Nastaleeq',serif;line-height:1.7}
 .pp207w .go .a{background:#15803d;color:#fff}.pp207w .go .c{background:#d4af37;color:#3b2a00}
