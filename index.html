@@ -189,7 +189,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
         return '<div style="display:flex;align-items:center;gap:8px;margin:3px 0;direction:rtl"><b style="width:44px;font-size:14px">' + k[1] + '</b><span style="flex:1;height:12px;background:#e5e7eb;border-radius:7px;overflow:hidden;direction:ltr;-webkit-print-color-adjust:exact;print-color-adjust:exact"><i style="display:block;height:100%;width:' + (n * 10) + '%;background:' + c + ';-webkit-print-color-adjust:exact;print-color-adjust:exact"></i></span><b style="width:44px;text-align:left;direction:ltr;font-family:Arial,sans-serif;color:' + (v == null ? '#64748b' : c) + '">' + (v == null ? '—' : n + '/10') + '</b></div>'; }).join('') + '</div>'; };
 
   /* ---- آخری اپڈیٹ ---- */
-  var VER = 'MD#222', K = 'md_upd_info', info = null;
+  var VER = 'MD#223', K = 'md_upd_info', info = null;
   try{ info = JSON.parse(localStorage.getItem(K) || 'null'); }catch(e){}
   if(!info || info.v !== VER){ info = { v: VER, t: Date.now(), p: (info && info.v) || '' }; try{ localStorage.setItem(K, JSON.stringify(info)); }catch(e){} }
   window.MD_VER = VER;
@@ -352,7 +352,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
       <img src="logo.png" alt="Madrasah Logo" class="home-logo" onerror="this.style.display='none'">
     </div>
     <div class="home-title" id="homeMadrasaName"></div>
-    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD#222</div>
+    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD#223</div>
     <div id="mdUpdHome"></div>
     <button type="button" class="mdtour-btn" onclick="mdTourOpen()">🎬 ٹیک اے ٹور — ویڈیو دیکھیں</button>
     <div id="tfWidgetHome" style="display:flex;justify-content:center;margin:8px 0 6px;"></div>
@@ -5349,7 +5349,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
   }, true);
 })();
 </script>
-<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD#222" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
+<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD#223" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
 <script>
 /* 🔐 PBT-DEVHUB (مالک کا حکم، 16 نومبر 2026): ہیلپ ڈیسک «🔐 سب ڈویلپر پینل» سے سیدھا یہاں کا ڈویلپر پینل (`?devpanel=1`)
    + ایک مشترکہ پاس ورڈ: ہیلپ ڈیسک اسی ویب سائٹ پر `pbt_devpass_v1` = SHA-256('PBTDEV|' + پاس ورڈ) رکھتا ہے — یہ پینل اسے بھی مانتا ہے (`pbtHubPwOk`)۔ */
@@ -6901,7 +6901,7 @@ body.jm7v #jm51nav{display:none!important}
       + '<div id="jm52bio"></div>'
       + '<button type="button" class="lk" data-a="forgot">پن بھول گئے؟ — تاریخ پیدائش سے نیا پن</button>'
       + '<div class="row3"><button type="button" class="ask72" data-a="ask">💬 سوال</button><button type="button" class="ask72 sh74" data-a="share">📲 شیئر</button><button type="button" class="ask72 mdtour-btn">🎬 ٹور</button></div>'
-      + '<div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD#222') + '</bdi>' + (window.mdPkgShort && mdPkgShort() ? ' · ' + esc(mdPkgShort()) : '') + '</div>' + (window.mdUpdBox ? mdUpdBox('line') : '')   /* MD2511WE098 (مالک کا حکم): تالے کے صفحے پر ورژن نمبر */
+      + '<div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD#223') + '</bdi>' + (window.mdPkgShort && mdPkgShort() ? ' · ' + esc(mdPkgShort()) : '') + '</div>' + (window.mdUpdBox ? mdUpdBox('line') : '')   /* MD2511WE098 (مالک کا حکم): تالے کے صفحے پر ورژن نمبر */
       + '</div>' + artBot();
   }
   function bioArea(){
@@ -7879,7 +7879,7 @@ sy += 62 + S.n * rh;
 })();
 </script>
 <script id="jma053">
-window.MD_NOTE = { v: 'MD#222', n: '☁️ ہوم پر «بیک اپ · ریسٹور» بٹن — گوگل ڈرائیو پر بیک اپ / ریسٹور، باریک پٹی 100% ✓؛ خودکار بیک اپ: ایپ کھلتے ہی، دن 12 بجے، رات 9 بجے' };
+window.MD_NOTE = { v: 'MD#223', n: '☁️ بیک اپ کی شیٹ چھوٹی — بیک اپ مکمل ✓ ہوتے ہی خود بند ہو جاتی ہے' };
 /* MD2411TU081 (مالک کا حکم — «کروم کا ڈیٹا اڑنے سے ایپ کا ڈیٹا کیوں اڑتا ہے»): براؤزر سے پکی جگہ (persist) — فون کی جگہ کم ہونے پر خودکار صفائی سے محفوظ؛ صارف خود «Clear data» کرے تو صرف ڈرائیو بیک اپ */
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(function(ok){ if(!ok) navigator.storage.persist(); }); } catch (e) {}
 (function(){
@@ -8682,22 +8682,22 @@ try { if (navigator.storage && navigator.storage.persist) navigator.storage.pers
 #md222h .ok{color:#188038}#md222h .no{color:#d93025}
 #md222s{position:fixed;inset:0;z-index:2147483300;background:rgba(32,33,36,.55);display:none;align-items:flex-end;justify-content:center}
 #md222s.on{display:flex}
-#md222s .sh{width:100%;max-width:480px;max-height:92vh;overflow:auto;background:#fff;border-radius:20px 20px 0 0;padding:14px 14px 22px;box-sizing:border-box;font-family:Arial,sans-serif;color:#202124}
-#md222s .hd{display:flex;align-items:center;gap:10px;direction:ltr}#md222s .hd .dl{width:36px;height:32px}
-#md222s .hd b{flex:1;font:700 18px Arial,sans-serif}#md222s .hd .x{border:0;background:#f1f3f4;border-radius:50%;width:34px;height:34px;font-size:18px;cursor:pointer}
-#md222s .em{direction:ltr;font-size:13px;color:#5f6368;margin:2px 0 8px 46px}
-#md222s .lt{direction:rtl;font:400 15px 'Jameel Noori Nastaleeq',serif;line-height:1.9;background:#f8f9fa;border-radius:12px;padding:6px 10px}
-#md222s .lt .n{font:700 14px Arial,sans-serif;direction:ltr;display:inline-block}
-#md222s .bts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-#md222s .bt{border:0;border-radius:24px;padding:11px 8px;font:400 18px 'Jameel Noori Nastaleeq Kasheeda',serif;line-height:1.5;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+#md222s .sh{width:calc(100% - 24px);max-width:380px;max-height:70vh;overflow:auto;background:#fff;border-radius:16px;margin-bottom:14px;padding:9px 11px 11px;box-sizing:border-box;font-family:Arial,sans-serif;color:#202124}
+#md222s .hd{display:flex;align-items:center;gap:10px;direction:ltr}#md222s .hd .dl{width:24px;height:21px}
+#md222s .hd b{flex:1;font:700 14.5px Arial,sans-serif}#md222s .hd .x{border:0;background:#f1f3f4;border-radius:50%;width:26px;height:26px;font-size:13px;cursor:pointer}
+#md222s .em{direction:ltr;font-size:11px;color:#5f6368;margin:0 0 5px 34px}
+#md222s .lt{direction:rtl;font:400 13px 'Jameel Noori Nastaleeq',serif;line-height:1.75;background:#f8f9fa;border-radius:10px;padding:3px 8px}
+#md222s .lt .n{font:700 12px Arial,sans-serif;direction:ltr;display:inline-block}
+#md222s .bts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:7px}
+#md222s .bt{border:0;border-radius:20px;padding:5px 6px;font:400 15px 'Jameel Noori Nastaleeq Kasheeda',serif;line-height:1.5;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
 #md222s .bt.b{background:#1a73e8;color:#fff}#md222s .bt.r{background:#e8f0fe;color:#1967d2}#md222s .bt:disabled{opacity:.55}
-#md222s .pg{height:4px;background:#e8eaed;border-radius:4px;overflow:hidden;margin:14px 0 4px;display:none}#md222s .pg i{display:block;height:100%;width:0;background:#1a73e8;transition:width .35s}
+#md222s .pg{height:4px;background:#e8eaed;border-radius:4px;overflow:hidden;margin:8px 0 2px;display:none}#md222s .pg i{display:block;height:100%;width:0;background:#1a73e8;transition:width .35s}
 #md222s .pg.dn i{background:#188038}
-#md222s .pt{direction:rtl;font:400 13.5px 'Jameel Noori Nastaleeq',serif;color:#5f6368;min-height:20px;display:flex;justify-content:space-between;gap:8px}
+#md222s .pt{direction:rtl;font:400 12.5px 'Jameel Noori Nastaleeq',serif;color:#5f6368;min-height:0;display:flex;justify-content:space-between;gap:8px}
 #md222s .pt .p{font:700 13px Arial,sans-serif;direction:ltr}
 #md222s .rs{margin-top:8px;border:1px solid #dadce0;border-radius:12px;overflow:hidden;display:none}
-#md222s .rw{display:flex;align-items:center;gap:10px;padding:9px 10px;direction:ltr;border-top:1px solid #f1f3f4}#md222s .rw:first-child{border-top:0}
-#md222s .rw .ic{width:26px;height:22px;flex:none}#md222s .rw .nm{flex:1;min-width:0;font:600 14px Arial,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#md222s .rw{display:flex;align-items:center;gap:8px;padding:6px 8px;direction:ltr;border-top:1px solid #f1f3f4}#md222s .rw:first-child{border-top:0}
+#md222s .rw .ic{width:26px;height:22px;flex:none}#md222s .rw .nm{flex:1;min-width:0;font:600 12.5px Arial,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #md222s .rw .nm small{display:block;font:400 12px Arial,sans-serif;color:#5f6368}
 #md222s .tk{width:24px;height:24px;border-radius:50%;background:#188038;color:#fff;display:flex;align-items:center;justify-content:center;font:900 14px Arial;flex:none}
 #md222s .fl .rw{cursor:pointer}#md222s .fl .rw:active{background:#e8f0fe}
@@ -8705,9 +8705,9 @@ try { if (navigator.storage && navigator.storage.persist) navigator.storage.pers
 #md222s .tg{font:700 10.5px Arial,sans-serif;background:#188038;color:#fff;border-radius:6px;padding:1px 6px;margin-left:6px}
 #md222s .sm{font:400 13px 'Jameel Noori Nastaleeq',serif;color:#5f6368;direction:rtl;margin-top:8px;text-align:center}
 #md222s .ok{direction:rtl;text-align:center;margin-top:10px;display:none}
-#md222s .ok .big{width:56px;height:56px;border-radius:50%;background:#188038;color:#fff;font:900 30px/56px Arial;margin:0 auto 4px}
-#md222s .ok b{display:block;font:400 18px 'Jameel Noori Nastaleeq Kasheeda',serif;line-height:1.8;color:#188038}
-#md222s .ok button{margin-top:6px;border:0;border-radius:24px;background:#188038;color:#fff;padding:9px 22px;font:400 17px 'Jameel Noori Nastaleeq Kasheeda',serif;cursor:pointer}
+#md222s .ok .big{width:40px;height:40px;border-radius:50%;background:#188038;color:#fff;font:900 22px/40px Arial;margin:0 auto 2px}
+#md222s .ok b{display:block;font:400 15px 'Jameel Noori Nastaleeq Kasheeda',serif;line-height:1.8;color:#188038}
+#md222s .ok button{margin-top:4px;border:0;border-radius:20px;background:#188038;color:#fff;padding:4px 18px;font:400 15px 'Jameel Noori Nastaleeq Kasheeda',serif;cursor:pointer}
 </style>
 <script id="md222">
 /* ☁️ MD#222 (مالک کا حکم، 6 دسمبر 2026): گوگل ڈرائیو بیک اپ — ہوم پر بٹن؛ شیٹ: ڈرائیو کا اصل نشان، ای میل، آخری بیک اپ؛
@@ -8737,7 +8737,7 @@ try { if (navigator.storage && navigator.storage.persist) navigator.storage.pers
     var i = D() && D().info ? D().info() : {};
     el().innerHTML = '<div class="sh"><div class="hd">' + DL + '<b>Google Drive Backup</b><button class="x" data-m222="x">✕</button></div>'
       + (i.email ? '<div class="em">' + E(i.email) + '</div>' : '<div class="em">' + (apk ? '' : 'Not connected') + '</div>')
-      + '<div class="lt">' + last() + '<br><small>خودکار: ایپ کھلتے ہی · دن <span class="n">12</span> بجے · رات <span class="n">9</span> بجے</small></div>'
+      + '<div class="lt">' + last() + '</div>'
       + (apk ? '<div class="sm">📱 اس ایپ (APK) کے اندر گوگل سائن اِن نہیں چلتا — کروم میں مدرسہ ایپ کھول کر بیک اپ کریں</div>' : '')
       + '<div class="bts"><button class="bt b" data-m222="bk">☁️ بیک اپ کریں</button><button class="bt r" data-m222="rs">⬇️ ریسٹور</button></div>'
       + '<div class="pg"><i></i></div><div class="pt"><span class="t"></span><span class="p"></span></div>'
@@ -8759,7 +8759,9 @@ try { if (navigator.storage && navigator.storage.persist) navigator.storage.pers
       r.innerHTML = '<div class="rw">' + FOLD + '<div class="nm">' + E(i.folder) + '<small>My Drive</small></div></div>'
         + '<div class="rw">' + FILE + '<div class="nm">' + E(i.lastFile || '') + '<small>' + when(i.last) + ' · ' + n + ' students</small></div><span class="tk">✓</span></div>'
         + '<div class="rw">' + FILE + '<div class="nm">' + E(i.latest) + '<small>Latest copy</small></div><span class="tk">✓</span></div>';
-      o.querySelector('.lt').innerHTML = last() + '<br><small>خودکار: ایپ کھلتے ہی · دن <span class="n">12</span> بجے · رات <span class="n">9</span> بجے</small>';
+      o.querySelector('.lt').innerHTML = last();
+      /* MD#223 (مالک کا حکم): بیک اپ مکمل ✓ کے بعد شیٹ خود بند — ہاتھ سے بند نہیں کرنی */
+      setTimeout(function(){ close(); if(window.jmaToast) jmaToast('☁️ بیک اپ مکمل ✓'); }, 1800);
     }).catch(function(){ busy = false; btns(true); P(0, '⚠️ بیک اپ نہیں ہوا'); });
   }
   function doList(){
@@ -8794,6 +8796,7 @@ try { if (navigator.storage && navigator.storage.persist) navigator.storage.pers
     draw(); var o = el(); o.classList.add('on'); P(100, '✓ مکمل');
     var k = o.querySelector('.ok'); k.style.display = 'block';
     k.innerHTML = '<div class="big">✓</div><b>ریسٹور مکمل — آپ کا ریکارڈ پورا آ گیا</b><div class="lt" style="text-align:center"><span class="n">' + n + '</span> طلبہ</div><button data-m222="ok">ایپ کھولیں</button>';
+    setTimeout(close, 6000);
   }
   /* ریسٹور کے بعد ایپ دوبارہ کھلی ہو تو ✓ */
   (function chk(t){ var r = null; try{ r = JSON.parse(sessionStorage.getItem('md222rs') || 'null'); }catch(e){}
@@ -9612,7 +9615,7 @@ body.jm7v #jm7Print{padding-bottom:110px!important}
   wrap(); setTimeout(wrap, 0);
 })();
 </script>
-<script src="poster.js?v=MD222"></script>
+<script src="poster.js?v=MD223"></script>
 <style id="jma120css">
 /* MD2611TH122 (مالک کا حکم): طالب علم کی تصویر ہر جگہ چورس — گول کہیں نہیں؛ «کس نے سنا» فہرست = ہوم والے چورس خانے (تصویر، نیچے دائیں رول + نام) */
 .jm2-c .ph,.jm2-photo .pv,#jm35 .nm .av,#jm7Print .rec73 td.ph img,#jm7Print .p87 .ph,.jm41av,#jm35 .rw .ph .av,#jm96 .r .ph,#jm97 .r .ph,.j101hd .ph,#j109 .rw .ph{border-radius:10px!important}
