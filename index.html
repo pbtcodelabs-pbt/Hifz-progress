@@ -189,7 +189,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
         return '<div style="display:flex;align-items:center;gap:8px;margin:3px 0;direction:rtl"><b style="width:44px;font-size:14px">' + k[1] + '</b><span style="flex:1;height:12px;background:#e5e7eb;border-radius:7px;overflow:hidden;direction:ltr;-webkit-print-color-adjust:exact;print-color-adjust:exact"><i style="display:block;height:100%;width:' + (n * 10) + '%;background:' + c + ';-webkit-print-color-adjust:exact;print-color-adjust:exact"></i></span><b style="width:44px;text-align:left;direction:ltr;font-family:Arial,sans-serif;color:' + (v == null ? '#64748b' : c) + '">' + (v == null ? '—' : n + '/10') + '</b></div>'; }).join('') + '</div>'; };
 
   /* ---- آخری اپڈیٹ ---- */
-  var VER = 'MD#216', K = 'md_upd_info', info = null;
+  var VER = 'MD#217', K = 'md_upd_info', info = null;
   try{ info = JSON.parse(localStorage.getItem(K) || 'null'); }catch(e){}
   if(!info || info.v !== VER){ info = { v: VER, t: Date.now(), p: (info && info.v) || '' }; try{ localStorage.setItem(K, JSON.stringify(info)); }catch(e){} }
   window.MD_VER = VER;
@@ -352,7 +352,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
       <img src="logo.png" alt="Madrasah Logo" class="home-logo" onerror="this.style.display='none'">
     </div>
     <div class="home-title" id="homeMadrasaName"></div>
-    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD#216</div>
+    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD#217</div>
     <div id="mdUpdHome"></div>
     <button type="button" class="mdtour-btn" onclick="mdTourOpen()">🎬 ٹیک اے ٹور — ویڈیو دیکھیں</button>
     <div id="tfWidgetHome" style="display:flex;justify-content:center;margin:8px 0 6px;"></div>
@@ -5338,7 +5338,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
   }, true);
 })();
 </script>
-<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD#216" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
+<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD#217" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
 <script>
 /* 🔐 PBT-DEVHUB (مالک کا حکم، 16 نومبر 2026): ہیلپ ڈیسک «🔐 سب ڈویلپر پینل» سے سیدھا یہاں کا ڈویلپر پینل (`?devpanel=1`)
    + ایک مشترکہ پاس ورڈ: ہیلپ ڈیسک اسی ویب سائٹ پر `pbt_devpass_v1` = SHA-256('PBTDEV|' + پاس ورڈ) رکھتا ہے — یہ پینل اسے بھی مانتا ہے (`pbtHubPwOk`)۔ */
@@ -6890,7 +6890,7 @@ body.jm7v #jm51nav{display:none!important}
       + '<div id="jm52bio"></div>'
       + '<button type="button" class="lk" data-a="forgot">پن بھول گئے؟ — تاریخ پیدائش سے نیا پن</button>'
       + '<div class="row3"><button type="button" class="ask72" data-a="ask">💬 سوال</button><button type="button" class="ask72 sh74" data-a="share">📲 شیئر</button><button type="button" class="ask72 mdtour-btn">🎬 ٹور</button></div>'
-      + '<div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD#216') + '</bdi>' + (window.mdPkgShort && mdPkgShort() ? ' · ' + esc(mdPkgShort()) : '') + '</div>' + (window.mdUpdBox ? mdUpdBox('line') : '')   /* MD2511WE098 (مالک کا حکم): تالے کے صفحے پر ورژن نمبر */
+      + '<div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD#217') + '</bdi>' + (window.mdPkgShort && mdPkgShort() ? ' · ' + esc(mdPkgShort()) : '') + '</div>' + (window.mdUpdBox ? mdUpdBox('line') : '')   /* MD2511WE098 (مالک کا حکم): تالے کے صفحے پر ورژن نمبر */
       + '</div>' + artBot();
   }
   function bioArea(){
@@ -7868,7 +7868,7 @@ sy += 62 + S.n * rh;
 })();
 </script>
 <script id="jma053">
-window.MD_NOTE = { v: 'MD#216', n: '🏠 ہوم: ورژن، تاریخ اور لاگ آؤٹ ایک جیسی اونچائی میں، عین بیچ میں برابر فاصلے سے' };
+window.MD_NOTE = { v: 'MD#217', n: '🎨 تصویروں میں دو پس منظر ختم — صرف بچہ اور اسٹوڈیو نیلا (سب تصویریں ایک بار خود دوبارہ)؛ «کس نے سنا» میں بچے کی بڑی صاف تصویر اور پورا نام' };
 /* MD2411TU081 (مالک کا حکم — «کروم کا ڈیٹا اڑنے سے ایپ کا ڈیٹا کیوں اڑتا ہے»): براؤزر سے پکی جگہ (persist) — فون کی جگہ کم ہونے پر خودکار صفائی سے محفوظ؛ صارف خود «Clear data» کرے تو صرف ڈرائیو بیک اپ */
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(function(ok){ if(!ok) navigator.storage.persist(); }); } catch (e) {}
 (function(){
@@ -9456,7 +9456,7 @@ body.jm7v #jm7Print{padding-bottom:110px!important}
   wrap(); setTimeout(wrap, 0);
 })();
 </script>
-<script src="poster.js?v=MD216"></script>
+<script src="poster.js?v=MD217"></script>
 <style id="jma120css">
 /* MD2611TH122 (مالک کا حکم): طالب علم کی تصویر ہر جگہ چورس — گول کہیں نہیں؛ «کس نے سنا» فہرست = ہوم والے چورس خانے (تصویر، نیچے دائیں رول + نام) */
 .jm2-c .ph,.jm2-photo .pv,#jm35 .nm .av,#jm7Print .rec73 td.ph img,#jm7Print .p87 .ph,.jm41av,#jm35 .rw .ph .av,#jm96 .r .ph,#jm97 .r .ph,.j101hd .ph,#j109 .rw .ph{border-radius:10px!important}
@@ -10584,7 +10584,7 @@ html body .pbtPw686:active{transform:scale(.92)}
   function lisCard(ls, k){
     if(k === 'sabaq' || !ls || ls.type !== 'student' || !ls.id) return '<div class="lt212">👳 استاد محترم نے سنا</div>';
     var x = bySid(ls.id) || {};
-    return '<div class="lc212"><span class="ph" style="' + bg(x.photo) + '">' + (x.photo ? '' : '👦') + '</span><span class="tx"><b>' + E(ls.name || x.n || '') + '</b><small>' + N(E(RL(x))) + ' · نے سنا</small></span></div>';
+    return '<div class="lc212"><span class="ph" style="' + bg(x.photo) + '">' + (x.photo ? '' : '👦') + '</span><b>' + E(ls.name || x.n || '') + '</b><small><span class="n">' + E(RL(x)) + '</span> · نے سنا</small></div>';   /* MD#217: تصویر بڑی اوپر، پورا نام نیچے (کٹتا نہیں) */
   }
   function sumHTML(s, k, es, L){
     return '<div class="dn0 d212"><b>✓</b>' + KN[k] + ' محفوظ' + (es.length > 1 ? ' (' + N(es.length) + ')' : '')
@@ -10972,7 +10972,7 @@ html body .pbtPw686:active{transform:scale(.92)}
    (1) نئی تصویر: `jmaPhotoPick` کا گول فریم والا «✓» خود `mdSkyBg`۔ (2) پرانی سب تصویریں: انٹرنیٹ ہو تو ایک بار خود، ایک ایک کر کے
    (`s.bgSky = 1`، `upd` — دو موبائل پر بھی پہنچتی ہیں)؛ اصل تصویر IndexedDB `md_ph0_v1` میں محفوظ (کبھی ضائع نہیں)۔ ناکامی پر تصویر ویسی۔ */
 (function(){
-  var SKY = '#87CEEB', seg = null, segP = null, DK = 'md_bg6_done';
+  var SKY = '#87CEEB', seg = null, segP = null, DK = 'md_bg7_done';   /* MD#217: نیا دور — ہر تصویر ایک بار دوبارہ (صرف بچہ، ایک پس منظر) */
   window.MD_SKY_ON = true;   /* MD0312TH174 (مالک کا پکا حکم): پس منظر نمبر 6 — اسٹوڈیو نیلا (اوپر #5aa9e6 → نیچے #e8f4fd)، ہر تصویر خود */
   function hsh(d){ d = String(d || ''); var h = 0, st = Math.max(1, Math.floor(d.length / 400)); for(var i = 0; i < d.length; i += st) h = (h * 31 + d.charCodeAt(i)) | 0; return d.length + ':' + h; }
   function done(){ try{ return JSON.parse(localStorage.getItem(DK) || '[]'); }catch(e){ return []; } }
@@ -10997,6 +10997,16 @@ html body .pbtPw686:active{transform:scale(.92)}
       var c = document.createElement('canvas'); c.width = W; c.height = H; var x = c.getContext('2d'); x.drawImage(im, 0, 0);
       var res = S.segment(c), m = res.confidenceMasks && res.confidenceMasks[0]; if(!m) throw new Error('mask');
       var mw = m.width, mh = m.height, f = m.getAsFloat32Array(), D = x.getImageData(0, 0, W, H), p = D.data, cov = 0;
+      /* MD#217 (مالک کا حکم — «تصویر میں دو دو پس منظر»): ماسک میں صرف سب سے بڑا حصہ (بچہ) — کنارے پر بچا پرانا پس منظر کا ٹکڑا ہٹا */
+      (function(){ var N = mw * mh, lab = new Int32Array(N), best = 0, bestN = 0, id = 0, st = new Int32Array(N);
+        for(var q0 = 0; q0 < N; q0++){ if(lab[q0] || f[q0] <= 0.25) continue; id++; var sp = 0, cnt = 0; st[sp++] = q0; lab[q0] = id;
+          while(sp){ var q = st[--sp]; cnt++; var qx = q % mw, qy = (q / mw) | 0;
+            if(qx > 0 && !lab[q - 1] && f[q - 1] > 0.25){ lab[q - 1] = id; st[sp++] = q - 1; }
+            if(qx < mw - 1 && !lab[q + 1] && f[q + 1] > 0.25){ lab[q + 1] = id; st[sp++] = q + 1; }
+            if(qy > 0 && !lab[q - mw] && f[q - mw] > 0.25){ lab[q - mw] = id; st[sp++] = q - mw; }
+            if(qy < mh - 1 && !lab[q + mw] && f[q + mw] > 0.25){ lab[q + mw] = id; st[sp++] = q + mw; } }
+          if(cnt > bestN){ bestN = cnt; best = id; } }
+        if(best){ var g2 = new Float32Array(N); for(var q1 = 0; q1 < N; q1++) g2[q1] = lab[q1] === best ? f[q1] : 0; f = g2; } })();
       var bc = document.createElement('canvas'); bc.width = W; bc.height = H; var bx = bc.getContext('2d'), gr = bx.createLinearGradient(0, 0, 0, H);
       gr.addColorStop(0, '#5aa9e6'); gr.addColorStop(1, '#e8f4fd'); bx.fillStyle = gr; bx.fillRect(0, 0, W, H); var B = bx.getImageData(0, 0, W, H).data;
       for(var yy = 0; yy < H; yy++) for(var xx = 0; xx < W; xx++){
@@ -11019,13 +11029,13 @@ html body .pbtPw686:active{transform:scale(.92)}
   function batch(){
     if(!window.MD_SKY_ON) return;   /* MD0312TH173: مالک کے رنگ چننے تک بند */
     if(run || !navigator.onLine || document.hidden || !window.jmaMgmt) return; var vis = function(id){ var o = document.getElementById(id); return !!(o && getComputedStyle(o).display !== 'none' && o.getClientRects().length); }; if(vis('jm52') || vis('md28su')) return;   /* MD0312TH182: تالا والا ڈبہ ہمیشہ موجود رہتا ہے — صرف نظر آئے تو رکیں */
-    var D0 = done(), L = (jmaMgmt.students() || []).filter(function(s){ if(!s || s.del || s.bgSky === 2 || !s.photo || !/^data:image/.test(s.photo)) return false; if(D0.indexOf(hsh(s.photo)) > -1){ s.bgSky = 2; return false; } return true; });
+    var D0 = done(), L = (jmaMgmt.students() || []).filter(function(s){ if(!s || s.del || s.bgSky === 3 || !s.photo || !/^data:image/.test(s.photo)) return false; if(D0.indexOf(hsh(s.photo)) > -1){ s.bgSky = 3; return false; } return true; });
     if(!L.length) return; run = true; var n = 0, ok = 0;
     (function next(){
       if(n >= L.length){ run = false; busy(''); if(ok){ try{ jmaMgmt.save(); document.dispatchEvent(new Event('jma-changed')); }catch(e){} if(window.jmaToast) jmaToast('🎨 ' + ok + ' تصویروں کا پس منظر اسٹوڈیو نیلا ہو گیا'); } return; }
       var s = L[n++]; busy('🎨 تصویروں کا پس منظر اسٹوڈیو نیلا ہو رہا ہے… ' + n + ' / ' + L.length);
-      keep(s.sid, s.photo).then(function(){ return s.bgSky === 1 ? orig(s.sid) : null; }).then(function(o0){ return window.mdSkyBg(o0 || s.photo); }).then(function(o){ s.photo = o; s.bgSky = 2; s.upd = Date.now(); ok++; if(ok % 5 === 0){ try{ jmaMgmt.save(); }catch(e){} } },
-        function(e){ if(e && e.message === 'noperson'){ s.bgSky = 2; } else if(!seg){ n = L.length; } }).then(function(){ setTimeout(next, 60); });
+      keep(s.sid, s.photo).then(function(){ return s.bgSky === 1 ? orig(s.sid) : null; }).then(function(o0){ return window.mdSkyBg(o0 || s.photo); }).then(function(o){ s.photo = o; s.bgSky = 3; s.upd = Date.now(); ok++; if(ok % 5 === 0){ try{ jmaMgmt.save(); }catch(e){} } },
+        function(e){ if(e && e.message === 'noperson'){ s.bgSky = 3; } else if(!seg){ n = L.length; } }).then(function(){ setTimeout(next, 60); });
     })();
   }
   window.mdSkyBatch = batch;
@@ -11167,6 +11177,11 @@ body:has(.pp207w) #jm66{display:none!important}
 #j162 .lc212 .tx,.pp207w .lc212 .tx{min-width:0;display:flex;flex-direction:column;line-height:1.35}
 #j162 .lc212 b,.pp207w .lc212 b{font:400 14px 'Jameel Noori Nastaleeq Kasheeda',serif;color:#14532d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #j162 .lc212 small,.pp207w .lc212 small{font-size:11.5px;color:#166534}
+#j162 .phf .pic,#j162 .sl .ph,#j162 .lsr .ph{background-color:#8cc4ef!important;background-image:linear-gradient(180deg,#5aa9e6,#e8f4fd)}   /* MD#217: تصویر کے پیچھے ڈبے کا رنگ بھی اسٹوڈیو نیلا */
+#j162 .lc212,.pp207w .lc212{flex-direction:column!important;align-items:center!important;text-align:center!important;gap:2px!important;padding:5px 3px!important;background:#fff!important}
+#j162 .lc212 .ph,.pp207w .lc212 .ph{width:64px!important;height:72px!important;border-radius:10px!important;background-color:#5aa9e6!important;background-size:cover!important;background-position:center 15%!important;border:2px solid #d4af37!important}
+#j162 .lc212 b,.pp207w .lc212 b{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;font:400 14px/1.5 'Jameel Noori Nastaleeq',serif!important;word-break:break-word}
+#j162 .lc212 small .n,.pp207w .lc212 small .n{font:800 12px Arial!important;color:#14532d}
 .pp207w .ls212{margin:8px 10px;padding:6px 10px;border:1.5px solid #bbf7d0;border-radius:14px;background:#fff}
 .pp207w .ls212 .lb{text-align:center}
 .pp207w .ls212 .lis{display:flex!important;flex-direction:row!important;gap:6px;margin-top:3px}
