@@ -196,7 +196,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
         return '<div style="display:flex;align-items:center;gap:8px;margin:3px 0;direction:rtl"><b style="width:44px;font-size:14px">' + k[1] + '</b><span style="flex:1;height:12px;background:#e5e7eb;border-radius:7px;overflow:hidden;direction:ltr;-webkit-print-color-adjust:exact;print-color-adjust:exact"><i style="display:block;height:100%;width:' + (n * 10) + '%;background:' + c + ';-webkit-print-color-adjust:exact;print-color-adjust:exact"></i></span><b style="width:44px;text-align:left;direction:ltr;font-family:Arial,sans-serif;color:' + (v == null ? '#64748b' : c) + '">' + (v == null ? '—' : n + '/10') + '</b></div>'; }).join('') + '</div>'; };
 
   /* ---- آخری اپڈیٹ ---- */
-  var VER = 'MD#230', K = 'md_upd_info', info = null;
+  var VER = 'MD#231', K = 'md_upd_info', info = null;
   try{ info = JSON.parse(localStorage.getItem(K) || 'null'); }catch(e){}
   if(!info || info.v !== VER){ info = { v: VER, t: Date.now(), p: (info && info.v) || '' }; try{ localStorage.setItem(K, JSON.stringify(info)); }catch(e){} }
   window.MD_VER = VER;
@@ -359,7 +359,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
       <img src="logo.png" alt="Madrasah Logo" class="home-logo" onerror="this.style.display='none'">
     </div>
     <div class="home-title" id="homeMadrasaName"></div>
-    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD#230</div>
+    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD#231</div>
     <div id="mdUpdHome"></div>
     <button type="button" class="mdtour-btn" onclick="mdTourOpen()">🎬 ٹیک اے ٹور — ویڈیو دیکھیں</button>
     <div id="tfWidgetHome" style="display:flex;justify-content:center;margin:8px 0 6px;"></div>
@@ -5435,7 +5435,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
   }, true);
 })();
 </script>
-<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD#230" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
+<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD#231" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
 <script>
 /* 🔐 PBT-DEVHUB (مالک کا حکم، 16 نومبر 2026): ہیلپ ڈیسک «🔐 سب ڈویلپر پینل» سے سیدھا یہاں کا ڈویلپر پینل (`?devpanel=1`)
    + ایک مشترکہ پاس ورڈ: ہیلپ ڈیسک اسی ویب سائٹ پر `pbt_devpass_v1` = SHA-256('PBTDEV|' + پاس ورڈ) رکھتا ہے — یہ پینل اسے بھی مانتا ہے (`pbtHubPwOk`)۔ */
@@ -6992,7 +6992,7 @@ body.jm7v #jm51nav{display:none!important}
       + '<div id="jm52bio"></div>'
       + '<button type="button" class="lk" data-a="forgot">پن بھول گئے؟ — تاریخ پیدائش سے نیا پن</button>'
       + '<div class="row3"><button type="button" class="ask72" data-a="ask">💬 سوال</button><button type="button" class="ask72 sh74" data-a="share">📲 شیئر</button><button type="button" class="ask72 mdtour-btn">🎬 ٹور</button></div>'
-      + '<div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD#230') + '</bdi>' + (window.mdPkgShort && mdPkgShort() ? ' · ' + esc(mdPkgShort()) : '') + '</div>' + (window.mdUpdBox ? mdUpdBox('line') : '')   /* MD2511WE098 (مالک کا حکم): تالے کے صفحے پر ورژن نمبر */
+      + '<div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD#231') + '</bdi>' + (window.mdPkgShort && mdPkgShort() ? ' · ' + esc(mdPkgShort()) : '') + '</div>' + (window.mdUpdBox ? mdUpdBox('line') : '')   /* MD2511WE098 (مالک کا حکم): تالے کے صفحے پر ورژن نمبر */
       + '</div>' + artBot();
   }
   function bioArea(){
@@ -7970,7 +7970,7 @@ sy += 62 + S.n * rh;
 })();
 </script>
 <script id="jma053">
-window.MD_NOTE = { v: 'MD#230', n: '☁️ گوگل ڈرائیو بیک اپ اب 30% / 65% پر آگے پیچھے نہیں ہوتا — بڑا ریکارڈ (تصاویر کے ساتھ) نئے طریقے سے جاتا ہے، رکنے پر صاف وجہ' };
+window.MD_NOTE = { v: 'MD#231', n: '☁️ ڈرائیو بیک اپ «http 403» ٹھیک — اجازت میں ڈرائیو کا ✓ نہ لگے تو اگلی بار پورا اجازت صفحہ اور صاف ہدایت؛ پرانا فولڈر خود نیا' };
 /* MD2411TU081 (مالک کا حکم — «کروم کا ڈیٹا اڑنے سے ایپ کا ڈیٹا کیوں اڑتا ہے»): براؤزر سے پکی جگہ (persist) — فون کی جگہ کم ہونے پر خودکار صفائی سے محفوظ؛ صارف خود «Clear data» کرے تو صرف ڈرائیو بیک اپ */
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(function(ok){ if(!ok) navigator.storage.persist(); }); } catch (e) {}
 (function(){
@@ -8575,7 +8575,7 @@ try { if (navigator.storage && navigator.storage.persist) navigator.storage.pers
     var st = Math.random().toString(36).slice(2) + Date.now().toString(36);
     try{ var ik = JSON.stringify({ act: act, st: st, silent: !!silent }); sessionStorage.setItem(IK, ik); localStorage.setItem(IK, ik); }catch(e){}
     var q = new URLSearchParams({ client_id: CLIENT_ID, redirect_uri: REDIRECT, response_type: 'token', scope: SCOPE, include_granted_scopes: 'true', state: st });
-    if(silent) q.set('prompt', 'none'); else if(!meta.email) q.set('prompt', 'consent');
+    if(silent) q.set('prompt', 'none'); else if(!meta.email || meta.forceConsent) q.set('prompt', 'consent');
     if(meta.email) q.set('login_hint', meta.email);
     location.href = 'https://accounts.google.com/o/oauth2/v2/auth?' + q.toString();
     return new Promise(function(){});
@@ -8610,14 +8610,17 @@ try { if (navigator.storage && navigator.storage.persist) navigator.storage.pers
       function vis(){ if(document.hidden){ hid = true; return; } if(hid){ clearTimeout(tmr); tmr = setTimeout(function(){ fin(rej, new Error('apk_back')); }, 6000); } }
       document.addEventListener('visibilitychange', vis);
       tmr = setTimeout(function(){ if(!hid) fin(rej, new Error('apk_noopen')); }, 15000);
-      PBTApp.googleToken({ scope: SCOPE, hint: meta.email || '', prompt: meta.email ? '' : 'consent' }).then(function(t){
+      PBTApp.googleToken({ scope: SCOPE, hint: meta.email || '', prompt: (meta.email && !meta.forceConsent) ? '' : 'consent' }).then(function(t){
         if(!t || !t.access_token) return fin(rej, new Error((t && t.error) || 'denied'));
+        /* MD#231: گوگل کے اجازت صفحے پر «Google Drive» والا ✓ نہ لگے تو ٹوکن ڈرائیو کے بغیر آتا ہے (http 403) */
+        if(t.scope && !/drive\.file/.test(t.scope)){ meta.forceConsent = 1; saveMeta(); return fin(rej, new Error('noscope')); }
+        meta.forceConsent = 0;
         meta.tok = t.access_token; meta.tokExp = Date.now() + (+t.expires_in || 3600) * 1000; saveMeta(); fin(res, meta.tok);
       }, function(e){ fin(rej, new Error((e && (e.error || e.message)) || 'denied')); });
     });
   }
   function api(url, opt){ opt = opt || {}; var o = Object.assign({}, opt, { headers: Object.assign({ Authorization: 'Bearer ' + meta.tok }, opt.headers || {}) });
-    return tfetch(url, o).then(function(r){ if(r.status === 401){ meta.tok = null; meta.tokExp = 0; saveMeta(); throw new Error('expired'); } if(!r.ok) throw new Error('http ' + r.status); return r; }); }
+    return tfetch(url, o).then(function(r){ if(r.status === 401){ meta.tok = null; meta.tokExp = 0; saveMeta(); throw new Error('expired'); } if(!r.ok) return r.text().then(function(tx){ var rs = ''; try{ var j = JSON.parse(tx).error || {}; rs = (j.errors && j.errors[0] && j.errors[0].reason) || j.status || ''; }catch(e){} throw new Error('http ' + r.status + (rs ? ' ' + rs : '')); }, function(){ throw new Error('http ' + r.status); }); return r; }); }
   function who(){ return api('https://www.googleapis.com/oauth2/v3/userinfo').then(function(r){ return r.json(); }).then(function(j){ if(j.email){ meta.email = j.email; saveMeta(); } }).catch(function(){}); }
   function folder(){
     var chk = meta.folderId ? api(DRIVE + '/' + meta.folderId + '?fields=id,trashed').then(function(r){ return r.json(); }).then(function(j){ return j.trashed ? null : j.id; }).catch(function(e){ if(e.message === 'expired') throw e; return null; }) : Promise.resolve(null);
@@ -8647,7 +8650,7 @@ try { if (navigator.storage && navigator.storage.persist) navigator.storage.pers
   }
   function count(){ try{ return ((window.jmaMgmt && jmaMgmt.students()) || []).filter(function(s){ return !s.del; }).length; }catch(e){ return 0; } }
   function P(pct, t){ try{ if(window.md222P) md222P(pct, t); }catch(e){} var g = document.querySelector('#jm55 .pg'), i = g && g.querySelector('i'), x = document.querySelector('#jm55 .pt'); if(g){ g.style.display = 'block'; i.style.width = pct + '%'; } if(x) x.textContent = t || ''; }
-  function backup(interactive){
+  function backup(interactive, again){
     if(busy) return Promise.resolve(false);
     /* MD2511WE104 (دشمن بن کر جانچ): فون کا ڈیٹا مٹ گیا ہو (کروم صاف / نیا فون) اور ڈرائیو دوبارہ جڑے تو خودکار بیک اپ چند سیکنڈ میں خالی ریکارڈ
        «MD-LATEST» کے اوپر لکھ دیتا تھا۔ اب: خالی یا پچھلے بیک اپ سے آدھے سے کم طلبہ ہوں تو خودکار بیک اپ نہیں؛ ہاتھ سے دبانے پر پہلے صاف پوچھتا ہے */
@@ -8667,7 +8670,12 @@ try { if (navigator.storage && navigator.storage.persist) navigator.storage.pers
             return up.then(function(r2){ if(meta.dailyDay !== today()) cleanup(); meta.dailyId = r2.id; meta.dailyDay = today(); meta.lastFile = nm; meta.lastN = n; return n; }); });
       })
       .then(function(n){ meta.last = new Date().toISOString(); meta.lastCount = n; meta.lastDay = today(); meta.failAt = 0; meta.failMsg = ''; saveMeta(); try{ localStorage.setItem('jamia_last_backup_v1', String(Date.now())); }catch(e){} busy = false; P(100, '✅ مکمل'); draw(); try{ var D = $('jmaDash'); if(D && D.style.display === 'block' && $('jm55').style.display !== 'block' && window.jmaDashOpen){ var y = D.scrollTop; jmaDashOpen(); D.scrollTop = y; } }catch(e){} return n; })
-      .catch(function(e){ busy = false; var m = e.message || ''; window.__md229err = m; if(m !== 'need-consent'){ meta.failAt = Date.now(); meta.failMsg = m; saveMeta(); } draw();
+      .catch(function(e){ busy = false; var m = e.message || '';
+        /* MD#231 (مالک — «http 403»): ڈرائیو کی اجازت نہیں ملی → اگلی بار اجازت کا صفحہ پورا (consent)؛ پرانا فولڈر / فائل اس اجازت سے باہر ہو تو صاف کر کے ایک بار خود دوبارہ */
+        if(/insufficient|noscope|ACCESS_TOKEN_SCOPE|PERMISSION_DENIED/i.test(m) || (/^http 403$/.test(m) && !again)){ if(!/^http 403$/.test(m) || again){ meta.tok = null; meta.tokExp = 0; meta.forceConsent = 1; saveMeta(); } }
+        if(!again && /appNotAuthorized|notFound|http 404|^http 403$/.test(m)){ meta.folderId = null; meta.latestId = null; meta.dailyId = null; saveMeta(); return backup(interactive, true); }
+        if(/^http 403$/.test(m)){ meta.tok = null; meta.tokExp = 0; meta.forceConsent = 1; }
+        window.__md229err = m; if(m !== 'need-consent'){ meta.failAt = Date.now(); meta.failMsg = m; saveMeta(); } draw();
         if(m !== 'need-consent' && (interactive || m !== 'expired')) toast(m === 'offline' ? 'انٹرنیٹ نہیں — آن لائن ہو کر دوبارہ' : m === 'unsupported' ? 'ڈرائیو صرف ویب سائٹ والی ایپ میں' : m === 'apk_back' ? '⚠️ گوگل سے اجازت لے کر واپسی نہیں ہوئی — دوبارہ «بیک اپ کریں» دبائیں، اکاؤنٹ چن کر سبز «📲 ایپ میں واپس جائیں» دبائیں' : m === 'apk_noopen' ? '⚠️ کروم نہیں کھلا — فون میں Google Chrome انسٹال / اپڈیٹ کریں، پھر دوبارہ' : /access_denied|denied/.test(m) ? '⚠️ گوگل اکاؤنٹ کی اجازت نہیں ملی (' + m + ')' : '⚠️ ڈرائیو پر بیک اپ نہیں ہو سکا — دوبارہ کوشش کریں');
         return false; });
   }
@@ -8916,7 +8924,7 @@ try { if (navigator.storage && navigator.storage.persist) navigator.storage.pers
     P(3, 'شروع…');
     D().backup(true).then(function(n){
       busy = false; btns(true);
-      if(n === false){ var em = window.__md229err || ''; P(0, em === 'apk_back' ? '⚠️ گوگل سے واپسی نہیں ہوئی — دوبارہ دبائیں، اکاؤنٹ چن کر سبز «📲 ایپ میں واپس جائیں» دبائیں' : em === 'apk_noopen' ? '⚠️ کروم نہیں کھلا — Google Chrome انسٹال / اپڈیٹ کریں' : em === 'timeout' || em === 'net' ? '⚠️ انٹرنیٹ سست / ٹوٹ گیا — اچھے انٹرنیٹ (وائی فائی) پر دوبارہ «بیک اپ کریں» دبائیں' : /http 4(00|13)/.test(em) ? '⚠️ ریکارڈ بہت بڑا تھا — دوبارہ «بیک اپ کریں» دبائیں' : em ? '⚠️ بیک اپ نہیں ہوا (' + em + ')' : '⚠️ بیک اپ نہیں ہوا — انٹرنیٹ دیکھیں'); window.__md229err = ''; return; }
+      if(n === false){ var em = window.__md229err || ''; P(0, em === 'apk_back' ? '⚠️ گوگل سے واپسی نہیں ہوئی — دوبارہ دبائیں، اکاؤنٹ چن کر سبز «📲 ایپ میں واپس جائیں» دبائیں' : em === 'apk_noopen' ? '⚠️ کروم نہیں کھلا — Google Chrome انسٹال / اپڈیٹ کریں' : /noscope|insufficient|SCOPE|^http 403$|PERMISSION_DENIED/i.test(em) ? '⚠️ گوگل نے ڈرائیو کی اجازت نہیں دی — دوبارہ «بیک اپ کریں» دبائیں، اجازت والے صفحے پر «Google Drive» کے سامنے ✓ لگا کر Continue دبائیں' : /storageQuota|quotaExceeded/i.test(em) ? '⚠️ گوگل ڈرائیو کی جگہ بھر گئی ہے — ڈرائیو میں جگہ خالی کریں یا دوسرا جی میل چنیں' : /rateLimit|userRateLimit/i.test(em) ? '⚠️ گوگل نے تھوڑی دیر کے لیے روکا — 2 منٹ بعد دوبارہ دبائیں' : em === 'timeout' || em === 'net' ? '⚠️ انٹرنیٹ سست / ٹوٹ گیا — اچھے انٹرنیٹ (وائی فائی) پر دوبارہ «بیک اپ کریں» دبائیں' : /http 4(00|13)/.test(em) ? '⚠️ ریکارڈ بہت بڑا تھا — دوبارہ «بیک اپ کریں» دبائیں' : em ? '⚠️ بیک اپ نہیں ہوا (' + em + ')' : '⚠️ بیک اپ نہیں ہوا — انٹرنیٹ دیکھیں'); window.__md229err = ''; return; }
       var i = D().info(); P(100, '✓ مکمل');
       var r = o.querySelector('.rs'); r.style.display = 'block';
       r.innerHTML = '<div class="rw">' + FOLD + '<div class="nm">' + E(i.folder) + '<small>My Drive</small></div></div>'
@@ -9786,7 +9794,7 @@ body.jm7v #jm7Print{padding-bottom:110px!important}
   wrap(); setTimeout(wrap, 0);
 })();
 </script>
-<script src="poster.js?v=MD230"></script>
+<script src="poster.js?v=MD231"></script>
 <style id="jma120css">
 /* MD2611TH122 (مالک کا حکم): طالب علم کی تصویر ہر جگہ چورس — گول کہیں نہیں؛ «کس نے سنا» فہرست = ہوم والے چورس خانے (تصویر، نیچے دائیں رول + نام) */
 .jm2-c .ph,.jm2-photo .pv,#jm35 .nm .av,#jm7Print .rec73 td.ph img,#jm7Print .p87 .ph,.jm41av,#jm35 .rw .ph .av,#jm96 .r .ph,#jm97 .r .ph,.j101hd .ph,#j109 .rw .ph{border-radius:10px!important}
