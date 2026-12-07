@@ -189,7 +189,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
         return '<div style="display:flex;align-items:center;gap:8px;margin:3px 0;direction:rtl"><b style="width:44px;font-size:14px">' + k[1] + '</b><span style="flex:1;height:12px;background:#e5e7eb;border-radius:7px;overflow:hidden;direction:ltr;-webkit-print-color-adjust:exact;print-color-adjust:exact"><i style="display:block;height:100%;width:' + (n * 10) + '%;background:' + c + ';-webkit-print-color-adjust:exact;print-color-adjust:exact"></i></span><b style="width:44px;text-align:left;direction:ltr;font-family:Arial,sans-serif;color:' + (v == null ? '#64748b' : c) + '">' + (v == null ? '—' : n + '/10') + '</b></div>'; }).join('') + '</div>'; };
 
   /* ---- آخری اپڈیٹ ---- */
-  var VER = 'MD#224', K = 'md_upd_info', info = null;
+  var VER = 'MD#225', K = 'md_upd_info', info = null;
   try{ info = JSON.parse(localStorage.getItem(K) || 'null'); }catch(e){}
   if(!info || info.v !== VER){ info = { v: VER, t: Date.now(), p: (info && info.v) || '' }; try{ localStorage.setItem(K, JSON.stringify(info)); }catch(e){} }
   window.MD_VER = VER;
@@ -352,7 +352,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
       <img src="logo.png" alt="Madrasah Logo" class="home-logo" onerror="this.style.display='none'">
     </div>
     <div class="home-title" id="homeMadrasaName"></div>
-    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD#224</div>
+    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD#225</div>
     <div id="mdUpdHome"></div>
     <button type="button" class="mdtour-btn" onclick="mdTourOpen()">🎬 ٹیک اے ٹور — ویڈیو دیکھیں</button>
     <div id="tfWidgetHome" style="display:flex;justify-content:center;margin:8px 0 6px;"></div>
@@ -4860,7 +4860,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
   /* ———— سائن اپ ———— */
   function signup(){
     if($('md28su')) return;
-    var m = me(), o = document.createElement('div'); o.id = 'md28su', EDIT = !!m.id;   /* MD0512SA205: ID بن چکی ہو تو یہی فارم «معلومات بدلیں» بن جائے */
+    var m = me(), o = document.createElement('div'); o.id = 'md28su'; var EDIT = !!m.id;   /* MD#225: پہلے بغیر var — strict میں «EDIT is not defined» اور سائن اپ نہیں بنتا تھا */   /* MD0512SA205: ID بن چکی ہو تو یہی فارم «معلومات بدلیں» بن جائے */
     var mad = m.mad || (function(){ var n = (window.jmaMadName && jmaMadName()) || ''; return n === 'جامعہ' ? '' : n; })();   /* MD2611TH114: «جامعہ» خود سے پہلے سے لکھا نہ آئے */
     o.innerHTML = '<div class="bx">' + (EDIT ? '<h3>✏️ میری معلومات درست کریں</h3><div class="sub">یہ نام اور نمبر آپ کی <b>' + E(m.id) + '</b> کے ساتھ ایڈمن کو نظر آتے ہیں — ID وہی رہے گی</div>'
         : '<h3>🕌 مدرسہ سافٹ ویئر — سائن اپ</h3><div class="sub">اپنی بنیادی معلومات لکھیں — آپ کی <b>MD ID</b> بن جائے گی</div>'
@@ -5349,7 +5349,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
   }, true);
 })();
 </script>
-<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD#224" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
+<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD#225" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
 <script>
 /* 🔐 PBT-DEVHUB (مالک کا حکم، 16 نومبر 2026): ہیلپ ڈیسک «🔐 سب ڈویلپر پینل» سے سیدھا یہاں کا ڈویلپر پینل (`?devpanel=1`)
    + ایک مشترکہ پاس ورڈ: ہیلپ ڈیسک اسی ویب سائٹ پر `pbt_devpass_v1` = SHA-256('PBTDEV|' + پاس ورڈ) رکھتا ہے — یہ پینل اسے بھی مانتا ہے (`pbtHubPwOk`)۔ */
@@ -6901,7 +6901,7 @@ body.jm7v #jm51nav{display:none!important}
       + '<div id="jm52bio"></div>'
       + '<button type="button" class="lk" data-a="forgot">پن بھول گئے؟ — تاریخ پیدائش سے نیا پن</button>'
       + '<div class="row3"><button type="button" class="ask72" data-a="ask">💬 سوال</button><button type="button" class="ask72 sh74" data-a="share">📲 شیئر</button><button type="button" class="ask72 mdtour-btn">🎬 ٹور</button></div>'
-      + '<div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD#224') + '</bdi>' + (window.mdPkgShort && mdPkgShort() ? ' · ' + esc(mdPkgShort()) : '') + '</div>' + (window.mdUpdBox ? mdUpdBox('line') : '')   /* MD2511WE098 (مالک کا حکم): تالے کے صفحے پر ورژن نمبر */
+      + '<div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD#225') + '</bdi>' + (window.mdPkgShort && mdPkgShort() ? ' · ' + esc(mdPkgShort()) : '') + '</div>' + (window.mdUpdBox ? mdUpdBox('line') : '')   /* MD2511WE098 (مالک کا حکم): تالے کے صفحے پر ورژن نمبر */
       + '</div>' + artBot();
   }
   function bioArea(){
@@ -7879,7 +7879,7 @@ sy += 62 + S.n * rh;
 })();
 </script>
 <script id="jma053">
-window.MD_NOTE = { v: 'MD#224', n: '☁️ بیک اپ کا بٹن اوپر لاگ آؤٹ کے ساتھ (گوگل ڈرائیو کا نشان)؛ بیک اپ / ریسٹور کے بعد فولڈر، فائل ✓ اور طلبہ، تصویروں، اندراج کی گنتی؛ ہوم کی تصویر بھی بیک اپ میں' };
+window.MD_NOTE = { v: 'MD#225', n: '📱 APK میں گوگل ڈرائیو کا «Error 500» ختم — وہاں بیک اپ فائل بھیجیں / لگائیں کا بٹن، خاموش گوگل سائن اِن بند', n0: '☁️ بیک اپ کا بٹن اوپر لاگ آؤٹ کے ساتھ (گوگل ڈرائیو کا نشان)؛ بیک اپ / ریسٹور کے بعد فولڈر، فائل ✓ اور طلبہ، تصویروں، اندراج کی گنتی؛ ہوم کی تصویر بھی بیک اپ میں' };
 /* MD2411TU081 (مالک کا حکم — «کروم کا ڈیٹا اڑنے سے ایپ کا ڈیٹا کیوں اڑتا ہے»): براؤزر سے پکی جگہ (persist) — فون کی جگہ کم ہونے پر خودکار صفائی سے محفوظ؛ صارف خود «Clear data» کرے تو صرف ڈرائیو بیک اپ */
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(function(ok){ if(!ok) navigator.storage.persist(); }); } catch (e) {}
 (function(){
@@ -8464,7 +8464,7 @@ try { if (navigator.storage && navigator.storage.persist) navigator.storage.pers
   var CLIENT_ID = '954131537356-2be2rne30mje71l9qibosblvj3j0eqoj.apps.googleusercontent.com';
   var SCOPE = 'https://www.googleapis.com/auth/drive.file openid email';
   var REDIRECT = 'https://pbtcodelabs-pbt.github.io/Hifz-progress/';
-  var USE_REDIRECT = location.origin === 'https://pbtcodelabs-pbt.github.io';
+  var USE_REDIRECT = location.origin === 'https://pbtcodelabs-pbt.github.io' && !(window.PBTApp && PBTApp.native);   /* MD#225: APK میں گوگل سائن اِن باہر کھل کر «Error 500» دیتا تھا — وہاں کبھی نہیں */
   var FOLDER = 'Madrasa Backup', LATEST = 'MD-LATEST.json', KEEP = 60, MK = 'mddrive_v1', IK = 'mddrive_intent';
   var DRIVE = 'https://www.googleapis.com/drive/v3/files', UPLOAD = 'https://www.googleapis.com/upload/drive/v3/files';
   var LOAD_AT = Date.now(), busy = false;
@@ -8766,7 +8766,7 @@ try { if (navigator.storage && navigator.storage.persist) navigator.storage.pers
   }
   function el(){ var o = $('md222s'); if(!o){ o = document.createElement('div'); o.id = 'md222s'; document.body.appendChild(o);
     o.addEventListener('click', function(e){ if(e.target === o) close(); var b = e.target.closest('[data-m222]'); if(!b) return; var a = b.dataset.m222;
-      if(a === 'x') close(); else if(a === 'bk') doBackup(); else if(a === 'rs') doList(); else if(a === 'f') doRestore(b.dataset.id, +b.dataset.n || 0, b.dataset.nm || ''); else if(a === 'ok') close(); }); }
+      if(a === 'x') close(); else if(a === 'xf'){ close(); if(window.jmaXferOpen) jmaXferOpen(); } else if(a === 'bk') doBackup(); else if(a === 'rs') doList(); else if(a === 'f') doRestore(b.dataset.id, +b.dataset.n || 0, b.dataset.nm || ''); else if(a === 'ok') close(); }); }
     return o; }
   function close(){ if(busy) return; var o = $('md222s'); if(o) o.classList.remove('on'); }
   function last(){ var i = D() && D().info ? D().info() : {}; if(!i.last) return 'ابھی کوئی بیک اپ نہیں';
@@ -8776,8 +8776,9 @@ try { if (navigator.storage && navigator.storage.persist) navigator.storage.pers
     el().innerHTML = '<div class="sh"><div class="hd">' + DL + '<b>Google Drive Backup</b><button class="x" data-m222="x">✕</button></div>'
       + (i.email ? '<div class="em">' + E(i.email) + '</div>' : '<div class="em">' + (apk ? '' : 'Not connected') + '</div>')
       + '<div class="lt">' + last() + '</div>'
-      + (apk ? '<div class="sm">📱 اس ایپ (APK) کے اندر گوگل سائن اِن نہیں چلتا — کروم میں مدرسہ ایپ کھول کر بیک اپ کریں</div>' : '')
-      + '<div class="bts"><button class="bt b" data-m222="bk">☁️ بیک اپ کریں</button><button class="bt r" data-m222="rs">⬇️ ریسٹور</button></div>'
+      + (apk ? '<div class="sm">📱 اس ایپ (APK) میں گوگل ڈرائیو کا سائن اِن گوگل نہیں چلنے دیتا — بیک اپ کی فائل بنا کر واٹس ایپ / فون / ڈرائیو میں رکھیں</div>'
+        + '<div class="bts"><button class="bt b" data-m222="xf">📤 بیک اپ فائل بھیجیں / لگائیں</button></div>'
+        : '<div class="bts"><button class="bt b" data-m222="bk">☁️ بیک اپ کریں</button><button class="bt r" data-m222="rs">⬇️ ریسٹور</button></div>')
       + '<div class="pg"><i></i></div><div class="pt"><span class="t"></span><span class="p"></span></div>'
       + '<div class="rs"></div><div class="ok"></div></div>';
   }
@@ -8785,7 +8786,7 @@ try { if (navigator.storage && navigator.storage.persist) navigator.storage.pers
     o.querySelector('.pt .t').textContent = t || ''; o.querySelector('.pt .p').textContent = Math.round(p) + '%'; }
   window.md222P = function(p, t){ if($('md222s') && $('md222s').classList.contains('on')) P(p, t); };
   function btns(on){ el().querySelectorAll('.bt').forEach(function(b){ b.disabled = !on; }); }
-  window.md222Open = function(act){ draw(); el().classList.add('on'); if(act === 'backup') setTimeout(doBackup, 200); else if(act === 'restore') setTimeout(doList, 200); };
+  window.md222Open = function(act){ draw(); el().classList.add('on'); if(apk) return; if(act === 'backup') setTimeout(doBackup, 200); else if(act === 'restore') setTimeout(doList, 200); };
   function doBackup(){
     if(busy || !D()) return; busy = true; btns(false); var o = el(); o.querySelector('.rs').style.display = 'none'; o.querySelector('.ok').style.display = 'none';
     P(3, 'شروع…');
@@ -9661,7 +9662,7 @@ body.jm7v #jm7Print{padding-bottom:110px!important}
   wrap(); setTimeout(wrap, 0);
 })();
 </script>
-<script src="poster.js?v=MD224"></script>
+<script src="poster.js?v=MD225"></script>
 <style id="jma120css">
 /* MD2611TH122 (مالک کا حکم): طالب علم کی تصویر ہر جگہ چورس — گول کہیں نہیں؛ «کس نے سنا» فہرست = ہوم والے چورس خانے (تصویر، نیچے دائیں رول + نام) */
 .jm2-c .ph,.jm2-photo .pv,#jm35 .nm .av,#jm7Print .rec73 td.ph img,#jm7Print .p87 .ph,.jm41av,#jm35 .rw .ph .av,#jm96 .r .ph,#jm97 .r .ph,.j101hd .ph,#j109 .rw .ph{border-radius:10px!important}
