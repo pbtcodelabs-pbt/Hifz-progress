@@ -196,7 +196,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
         return '<div style="display:flex;align-items:center;gap:8px;margin:3px 0;direction:rtl"><b style="width:44px;font-size:14px">' + k[1] + '</b><span style="flex:1;height:12px;background:#e5e7eb;border-radius:7px;overflow:hidden;direction:ltr;-webkit-print-color-adjust:exact;print-color-adjust:exact"><i style="display:block;height:100%;width:' + (n * 10) + '%;background:' + c + ';-webkit-print-color-adjust:exact;print-color-adjust:exact"></i></span><b style="width:44px;text-align:left;direction:ltr;font-family:Arial,sans-serif;color:' + (v == null ? '#64748b' : c) + '">' + (v == null ? '—' : n + '/10') + '</b></div>'; }).join('') + '</div>'; };
 
   /* ---- آخری اپڈیٹ ---- */
-  var VER = 'MD#231', K = 'md_upd_info', info = null;
+  var VER = 'MD#232', K = 'md_upd_info', info = null;
   try{ info = JSON.parse(localStorage.getItem(K) || 'null'); }catch(e){}
   if(!info || info.v !== VER){ info = { v: VER, t: Date.now(), p: (info && info.v) || '' }; try{ localStorage.setItem(K, JSON.stringify(info)); }catch(e){} }
   window.MD_VER = VER;
@@ -359,7 +359,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
       <img src="logo.png" alt="Madrasah Logo" class="home-logo" onerror="this.style.display='none'">
     </div>
     <div class="home-title" id="homeMadrasaName"></div>
-    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD#231</div>
+    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD#232</div>
     <div id="mdUpdHome"></div>
     <button type="button" class="mdtour-btn" onclick="mdTourOpen()">🎬 ٹیک اے ٹور — ویڈیو دیکھیں</button>
     <div id="tfWidgetHome" style="display:flex;justify-content:center;margin:8px 0 6px;"></div>
@@ -5435,7 +5435,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
   }, true);
 })();
 </script>
-<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD#231" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
+<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD#232" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
 <script>
 /* 🔐 PBT-DEVHUB (مالک کا حکم، 16 نومبر 2026): ہیلپ ڈیسک «🔐 سب ڈویلپر پینل» سے سیدھا یہاں کا ڈویلپر پینل (`?devpanel=1`)
    + ایک مشترکہ پاس ورڈ: ہیلپ ڈیسک اسی ویب سائٹ پر `pbt_devpass_v1` = SHA-256('PBTDEV|' + پاس ورڈ) رکھتا ہے — یہ پینل اسے بھی مانتا ہے (`pbtHubPwOk`)۔ */
@@ -6992,7 +6992,7 @@ body.jm7v #jm51nav{display:none!important}
       + '<div id="jm52bio"></div>'
       + '<button type="button" class="lk" data-a="forgot">پن بھول گئے؟ — تاریخ پیدائش سے نیا پن</button>'
       + '<div class="row3"><button type="button" class="ask72" data-a="ask">💬 سوال</button><button type="button" class="ask72 sh74" data-a="share">📲 شیئر</button><button type="button" class="ask72 mdtour-btn">🎬 ٹور</button></div>'
-      + '<div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD#231') + '</bdi>' + (window.mdPkgShort && mdPkgShort() ? ' · ' + esc(mdPkgShort()) : '') + '</div>' + (window.mdUpdBox ? mdUpdBox('line') : '')   /* MD2511WE098 (مالک کا حکم): تالے کے صفحے پر ورژن نمبر */
+      + '<div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD#232') + '</bdi>' + (window.mdPkgShort && mdPkgShort() ? ' · ' + esc(mdPkgShort()) : '') + '</div>' + (window.mdUpdBox ? mdUpdBox('line') : '')   /* MD2511WE098 (مالک کا حکم): تالے کے صفحے پر ورژن نمبر */
       + '</div>' + artBot();
   }
   function bioArea(){
@@ -7970,7 +7970,7 @@ sy += 62 + S.n * rh;
 })();
 </script>
 <script id="jma053">
-window.MD_NOTE = { v: 'MD#231', n: '☁️ ڈرائیو بیک اپ «http 403» ٹھیک — اجازت میں ڈرائیو کا ✓ نہ لگے تو اگلی بار پورا اجازت صفحہ اور صاف ہدایت؛ پرانا فولڈر خود نیا' };
+window.MD_NOTE = { v: 'MD#232', n: '☁️ بیک اپ کے ڈبے میں «🔄 جی میل بدلیں» — دوسرا گوگل اکاؤنٹ چن کر بیک اپ (جس کی ڈرائیو بھری ہو)' };
 /* MD2411TU081 (مالک کا حکم — «کروم کا ڈیٹا اڑنے سے ایپ کا ڈیٹا کیوں اڑتا ہے»): براؤزر سے پکی جگہ (persist) — فون کی جگہ کم ہونے پر خودکار صفائی سے محفوظ؛ صارف خود «Clear data» کرے تو صرف ڈرائیو بیک اپ */
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(function(ok){ if(!ok) navigator.storage.persist(); }); } catch (e) {}
 (function(){
@@ -8575,8 +8575,8 @@ try { if (navigator.storage && navigator.storage.persist) navigator.storage.pers
     var st = Math.random().toString(36).slice(2) + Date.now().toString(36);
     try{ var ik = JSON.stringify({ act: act, st: st, silent: !!silent }); sessionStorage.setItem(IK, ik); localStorage.setItem(IK, ik); }catch(e){}
     var q = new URLSearchParams({ client_id: CLIENT_ID, redirect_uri: REDIRECT, response_type: 'token', scope: SCOPE, include_granted_scopes: 'true', state: st });
-    if(silent) q.set('prompt', 'none'); else if(!meta.email || meta.forceConsent) q.set('prompt', 'consent');
-    if(meta.email) q.set('login_hint', meta.email);
+    if(silent) q.set('prompt', 'none'); else if(meta.selAcct) q.set('prompt', 'select_account consent'); else if(!meta.email || meta.forceConsent) q.set('prompt', 'consent');
+    if(meta.email && !meta.selAcct) q.set('login_hint', meta.email);
     location.href = 'https://accounts.google.com/o/oauth2/v2/auth?' + q.toString();
     return new Promise(function(){});
   }
@@ -8610,11 +8610,11 @@ try { if (navigator.storage && navigator.storage.persist) navigator.storage.pers
       function vis(){ if(document.hidden){ hid = true; return; } if(hid){ clearTimeout(tmr); tmr = setTimeout(function(){ fin(rej, new Error('apk_back')); }, 6000); } }
       document.addEventListener('visibilitychange', vis);
       tmr = setTimeout(function(){ if(!hid) fin(rej, new Error('apk_noopen')); }, 15000);
-      PBTApp.googleToken({ scope: SCOPE, hint: meta.email || '', prompt: (meta.email && !meta.forceConsent) ? '' : 'consent' }).then(function(t){
+      PBTApp.googleToken({ scope: SCOPE, hint: meta.selAcct ? '' : (meta.email || ''), prompt: meta.selAcct ? 'select_account consent' : (meta.email && !meta.forceConsent) ? '' : 'consent' }).then(function(t){
         if(!t || !t.access_token) return fin(rej, new Error((t && t.error) || 'denied'));
         /* MD#231: گوگل کے اجازت صفحے پر «Google Drive» والا ✓ نہ لگے تو ٹوکن ڈرائیو کے بغیر آتا ہے (http 403) */
         if(t.scope && !/drive\.file/.test(t.scope)){ meta.forceConsent = 1; saveMeta(); return fin(rej, new Error('noscope')); }
-        meta.forceConsent = 0;
+        meta.forceConsent = 0; meta.selAcct = 0; meta.email = '';
         meta.tok = t.access_token; meta.tokExp = Date.now() + (+t.expires_in || 3600) * 1000; saveMeta(); fin(res, meta.tok);
       }, function(e){ fin(rej, new Error((e && (e.error || e.message)) || 'denied')); });
     });
@@ -8761,7 +8761,9 @@ try { if (navigator.storage && navigator.storage.persist) navigator.storage.pers
     list: function(){ return getToken(true, 'restore').then(function(){ return folder(); }).then(function(){ var q = encodeURIComponent("'" + meta.folderId + "' in parents and trashed=false");
       return api(DRIVE + '?q=' + q + '&orderBy=modifiedTime desc&pageSize=80&fields=files(id,name,modifiedTime,size,appProperties)').then(function(r){ return r.json(); }); }).then(function(j){ return (j.files || []).filter(function(x){ return /\.json$/.test(x.name); }); }); },
     fetchFile: function(id){ return getToken(true, 'restore').then(function(){ return api(DRIVE + '/' + id + '?alt=media'); }).then(function(r){ return r.json(); }); },
-    off: function(){ meta = {}; saveMeta(); } };
+    off: function(){ meta = {}; saveMeta(); },
+    /* MD#232 (مالک — «دوسرا جی میل کیسے چنوں؟»): پرانا جی میل الگ، اگلی اجازت پر گوگل اکاؤنٹ چننے کا صفحہ */
+    switchAcct: function(){ meta = { selAcct: 1, forceConsent: 1 }; saveMeta(); } };
   document.addEventListener('click', function(e){
     var el = $('jm55'); if(!el || !el.contains(e.target)) return; var b = e.target.closest('[data-x55],[data-a55],[data-fid]'); if(!b) return; e.stopPropagation();
     if(b.dataset.x55){ el.style.display = 'none'; if($('jmaDash').style.display === 'block' && window.jmaDashOpen) jmaDashOpen(); return; }
@@ -8827,7 +8829,8 @@ try { if (navigator.storage && navigator.storage.persist) navigator.storage.pers
 #md222s .sh{width:calc(100% - 24px);max-width:380px;max-height:70vh;overflow:auto;background:#fff;border-radius:16px;margin-bottom:14px;padding:9px 11px 11px;box-sizing:border-box;font-family:Arial,sans-serif;color:#202124}
 #md222s .hd{display:flex;align-items:center;gap:10px;direction:ltr}#md222s .hd .dl{width:24px;height:21px}
 #md222s .hd b{flex:1;font:700 14.5px Arial,sans-serif}#md222s .hd .x{border:0;background:#f1f3f4;border-radius:50%;width:26px;height:26px;font-size:13px;cursor:pointer}
-#md222s .em{direction:ltr;font-size:11px;color:#5f6368;margin:0 0 5px 34px}
+#md222s .em{direction:ltr;font-size:11px;color:#5f6368;margin:0 0 5px 34px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#md222s .sw232{direction:rtl;border:1.5px solid #1a73e8;background:#e8f0fe;color:#1a73e8;border-radius:999px;padding:3px 10px;font:700 13px 'Jameel Noori Nastaleeq',serif;cursor:pointer}
 #md222s .lt{direction:rtl;font:400 13px 'Jameel Noori Nastaleeq',serif;line-height:1.75;background:#f8f9fa;border-radius:10px;padding:3px 8px}
 #md222s .lt .n{font:700 12px Arial,sans-serif;direction:ltr;display:inline-block}
 #md222s .bts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:7px}
@@ -8897,7 +8900,7 @@ try { if (navigator.storage && navigator.storage.persist) navigator.storage.pers
   }
   function el(){ var o = $('md222s'); if(!o){ o = document.createElement('div'); o.id = 'md222s'; document.body.appendChild(o);
     o.addEventListener('click', function(e){ if(e.target === o) close(); var b = e.target.closest('[data-m222]'); if(!b) return; var a = b.dataset.m222;
-      if(a === 'x') close(); else if(a === 'nw'){ var U = 'https://github.com/pbtcodelabs-pbt/Hifz-progress/releases/download/madrasa-apk/Madrasa.apk'; try{ if(window.PBTApp && PBTApp.openExternal) PBTApp.openExternal(U); else window.open(U, '_blank'); }catch(e){ location.href = U; } } else if(a === 'xf'){ close(); if(window.jmaXferOpen) jmaXferOpen(); } else if(a === 'bk') doBackup(); else if(a === 'rs') doList(); else if(a === 'f') doRestore(b.dataset.id, +b.dataset.n || 0, b.dataset.nm || ''); else if(a === 'ok') close(); }); }
+      if(a === 'x') close(); else if(a === 'nw'){ var U = 'https://github.com/pbtcodelabs-pbt/Hifz-progress/releases/download/madrasa-apk/Madrasa.apk'; try{ if(window.PBTApp && PBTApp.openExternal) PBTApp.openExternal(U); else window.open(U, '_blank'); }catch(e){ location.href = U; } } else if(a === 'sw'){ if(confirm('🔄 دوسرا جی میل چنیں؟\n\n«OK» دبائیں ← کروم میں گوگل کے اکاؤنٹ آئیں گے ← نیا جی میل چنیں (یا «Use another account» سے نیا لکھیں) ← ✓ لگا کر Continue ← «📲 ایپ میں واپس جائیں»۔\n\nپرانے جی میل کی ڈرائیو میں پڑے بیک اپ ویسے رہیں گے۔')){ D().switchAcct(); draw(); doBackup(); } } else if(a === 'xf'){ close(); if(window.jmaXferOpen) jmaXferOpen(); } else if(a === 'bk') doBackup(); else if(a === 'rs') doList(); else if(a === 'f') doRestore(b.dataset.id, +b.dataset.n || 0, b.dataset.nm || ''); else if(a === 'ok') close(); }); }
     return o; }
   function close(){ var o = $('md222s'); if(o) o.classList.remove('on'); }   /* MD#229: کبھی بند ہونے سے نہ رکے (کام پیچھے چلتا رہے) */
   function last(){ var i = D() && D().info ? D().info() : {}; if(!i.last) return 'ابھی کوئی بیک اپ نہیں';
@@ -8905,7 +8908,7 @@ try { if (navigator.storage && navigator.storage.persist) navigator.storage.pers
   function draw(){
     var i = D() && D().info ? D().info() : {};
     el().innerHTML = '<div class="sh"><div class="hd">' + DL + '<b>Google Drive Backup</b><button class="x" data-m222="x">✕</button></div>'
-      + (i.email ? '<div class="em">' + E(i.email) + '</div>' : '<div class="em">' + (apk ? '' : 'Not connected') + '</div>')
+      + (i.email ? '<div class="em">' + E(i.email) + (apk ? '' : ' <button class="sw232" data-m222="sw">🔄 جی میل بدلیں</button>') + '</div>' : '<div class="em">' + (apk ? '' : 'Not connected') + '</div>')
       + '<div class="lt">' + last() + '</div>'
       + (apk ? '<div class="sm">📱 یہ پرانی ایپ (APK) ہے — اس میں گوگل ڈرائیو نہیں چلتی۔ <b>نئی ایپ</b> ڈاؤن لوڈ کر کے اوپر انسٹال کریں (ریکارڈ نہیں مٹے گا) — پھر یہیں «☁️ بیک اپ کریں» آ جائے گا</div>'
         + '<div class="bts"><button class="bt b" data-m222="nw" style="background:#16a34a">📲 نئی ایپ ڈاؤن لوڈ کریں</button></div>'
@@ -8924,7 +8927,7 @@ try { if (navigator.storage && navigator.storage.persist) navigator.storage.pers
     P(3, 'شروع…');
     D().backup(true).then(function(n){
       busy = false; btns(true);
-      if(n === false){ var em = window.__md229err || ''; P(0, em === 'apk_back' ? '⚠️ گوگل سے واپسی نہیں ہوئی — دوبارہ دبائیں، اکاؤنٹ چن کر سبز «📲 ایپ میں واپس جائیں» دبائیں' : em === 'apk_noopen' ? '⚠️ کروم نہیں کھلا — Google Chrome انسٹال / اپڈیٹ کریں' : /noscope|insufficient|SCOPE|^http 403$|PERMISSION_DENIED/i.test(em) ? '⚠️ گوگل نے ڈرائیو کی اجازت نہیں دی — دوبارہ «بیک اپ کریں» دبائیں، اجازت والے صفحے پر «Google Drive» کے سامنے ✓ لگا کر Continue دبائیں' : /storageQuota|quotaExceeded/i.test(em) ? '⚠️ گوگل ڈرائیو کی جگہ بھر گئی ہے — ڈرائیو میں جگہ خالی کریں یا دوسرا جی میل چنیں' : /rateLimit|userRateLimit/i.test(em) ? '⚠️ گوگل نے تھوڑی دیر کے لیے روکا — 2 منٹ بعد دوبارہ دبائیں' : em === 'timeout' || em === 'net' ? '⚠️ انٹرنیٹ سست / ٹوٹ گیا — اچھے انٹرنیٹ (وائی فائی) پر دوبارہ «بیک اپ کریں» دبائیں' : /http 4(00|13)/.test(em) ? '⚠️ ریکارڈ بہت بڑا تھا — دوبارہ «بیک اپ کریں» دبائیں' : em ? '⚠️ بیک اپ نہیں ہوا (' + em + ')' : '⚠️ بیک اپ نہیں ہوا — انٹرنیٹ دیکھیں'); window.__md229err = ''; return; }
+      if(n === false){ var em = window.__md229err || ''; P(0, em === 'apk_back' ? '⚠️ گوگل سے واپسی نہیں ہوئی — دوبارہ دبائیں، اکاؤنٹ چن کر سبز «📲 ایپ میں واپس جائیں» دبائیں' : em === 'apk_noopen' ? '⚠️ کروم نہیں کھلا — Google Chrome انسٹال / اپڈیٹ کریں' : /noscope|insufficient|SCOPE|^http 403$|PERMISSION_DENIED/i.test(em) ? '⚠️ گوگل نے ڈرائیو کی اجازت نہیں دی — دوبارہ «بیک اپ کریں» دبائیں، اجازت والے صفحے پر «Google Drive» کے سامنے ✓ لگا کر Continue دبائیں' : /storageQuota|quotaExceeded/i.test(em) ? '⚠️ گوگل ڈرائیو کی جگہ بھر گئی ہے — ڈرائیو میں جگہ خالی کریں، یا اوپر «🔄 جی میل بدلیں» دبا کر دوسرا جی میل چنیں' : /rateLimit|userRateLimit/i.test(em) ? '⚠️ گوگل نے تھوڑی دیر کے لیے روکا — 2 منٹ بعد دوبارہ دبائیں' : em === 'timeout' || em === 'net' ? '⚠️ انٹرنیٹ سست / ٹوٹ گیا — اچھے انٹرنیٹ (وائی فائی) پر دوبارہ «بیک اپ کریں» دبائیں' : /http 4(00|13)/.test(em) ? '⚠️ ریکارڈ بہت بڑا تھا — دوبارہ «بیک اپ کریں» دبائیں' : em ? '⚠️ بیک اپ نہیں ہوا (' + em + ')' : '⚠️ بیک اپ نہیں ہوا — انٹرنیٹ دیکھیں'); window.__md229err = ''; return; }
       var i = D().info(); P(100, '✓ مکمل');
       var r = o.querySelector('.rs'); r.style.display = 'block';
       r.innerHTML = '<div class="rw">' + FOLD + '<div class="nm">' + E(i.folder) + '<small>My Drive</small></div></div>'
@@ -9794,7 +9797,7 @@ body.jm7v #jm7Print{padding-bottom:110px!important}
   wrap(); setTimeout(wrap, 0);
 })();
 </script>
-<script src="poster.js?v=MD231"></script>
+<script src="poster.js?v=MD232"></script>
 <style id="jma120css">
 /* MD2611TH122 (مالک کا حکم): طالب علم کی تصویر ہر جگہ چورس — گول کہیں نہیں؛ «کس نے سنا» فہرست = ہوم والے چورس خانے (تصویر، نیچے دائیں رول + نام) */
 .jm2-c .ph,.jm2-photo .pv,#jm35 .nm .av,#jm7Print .rec73 td.ph img,#jm7Print .p87 .ph,.jm41av,#jm35 .rw .ph .av,#jm96 .r .ph,#jm97 .r .ph,.j101hd .ph,#j109 .rw .ph{border-radius:10px!important}
