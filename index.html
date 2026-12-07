@@ -196,7 +196,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
         return '<div style="display:flex;align-items:center;gap:8px;margin:3px 0;direction:rtl"><b style="width:44px;font-size:14px">' + k[1] + '</b><span style="flex:1;height:12px;background:#e5e7eb;border-radius:7px;overflow:hidden;direction:ltr;-webkit-print-color-adjust:exact;print-color-adjust:exact"><i style="display:block;height:100%;width:' + (n * 10) + '%;background:' + c + ';-webkit-print-color-adjust:exact;print-color-adjust:exact"></i></span><b style="width:44px;text-align:left;direction:ltr;font-family:Arial,sans-serif;color:' + (v == null ? '#64748b' : c) + '">' + (v == null ? '—' : n + '/10') + '</b></div>'; }).join('') + '</div>'; };
 
   /* ---- آخری اپڈیٹ ---- */
-  var VER = 'MD#232', K = 'md_upd_info', info = null;
+  var VER = 'MD#233', K = 'md_upd_info', info = null;
   try{ info = JSON.parse(localStorage.getItem(K) || 'null'); }catch(e){}
   if(!info || info.v !== VER){ info = { v: VER, t: Date.now(), p: (info && info.v) || '' }; try{ localStorage.setItem(K, JSON.stringify(info)); }catch(e){} }
   window.MD_VER = VER;
@@ -359,7 +359,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
       <img src="logo.png" alt="Madrasah Logo" class="home-logo" onerror="this.style.display='none'">
     </div>
     <div class="home-title" id="homeMadrasaName"></div>
-    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD#232</div>
+    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD#233</div>
     <div id="mdUpdHome"></div>
     <button type="button" class="mdtour-btn" onclick="mdTourOpen()">🎬 ٹیک اے ٹور — ویڈیو دیکھیں</button>
     <div id="tfWidgetHome" style="display:flex;justify-content:center;margin:8px 0 6px;"></div>
@@ -5435,7 +5435,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
   }, true);
 })();
 </script>
-<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD#232" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
+<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD#233" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
 <script>
 /* 🔐 PBT-DEVHUB (مالک کا حکم، 16 نومبر 2026): ہیلپ ڈیسک «🔐 سب ڈویلپر پینل» سے سیدھا یہاں کا ڈویلپر پینل (`?devpanel=1`)
    + ایک مشترکہ پاس ورڈ: ہیلپ ڈیسک اسی ویب سائٹ پر `pbt_devpass_v1` = SHA-256('PBTDEV|' + پاس ورڈ) رکھتا ہے — یہ پینل اسے بھی مانتا ہے (`pbtHubPwOk`)۔ */
@@ -6992,7 +6992,7 @@ body.jm7v #jm51nav{display:none!important}
       + '<div id="jm52bio"></div>'
       + '<button type="button" class="lk" data-a="forgot">پن بھول گئے؟ — تاریخ پیدائش سے نیا پن</button>'
       + '<div class="row3"><button type="button" class="ask72" data-a="ask">💬 سوال</button><button type="button" class="ask72 sh74" data-a="share">📲 شیئر</button><button type="button" class="ask72 mdtour-btn">🎬 ٹور</button></div>'
-      + '<div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD#232') + '</bdi>' + (window.mdPkgShort && mdPkgShort() ? ' · ' + esc(mdPkgShort()) : '') + '</div>' + (window.mdUpdBox ? mdUpdBox('line') : '')   /* MD2511WE098 (مالک کا حکم): تالے کے صفحے پر ورژن نمبر */
+      + '<div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD#233') + '</bdi>' + (window.mdPkgShort && mdPkgShort() ? ' · ' + esc(mdPkgShort()) : '') + '</div>' + (window.mdUpdBox ? mdUpdBox('line') : '')   /* MD2511WE098 (مالک کا حکم): تالے کے صفحے پر ورژن نمبر */
       + '</div>' + artBot();
   }
   function bioArea(){
@@ -7970,7 +7970,7 @@ sy += 62 + S.n * rh;
 })();
 </script>
 <script id="jma053">
-window.MD_NOTE = { v: 'MD#232', n: '☁️ بیک اپ کے ڈبے میں «🔄 جی میل بدلیں» — دوسرا گوگل اکاؤنٹ چن کر بیک اپ (جس کی ڈرائیو بھری ہو)' };
+window.MD_NOTE = { v: 'MD#233', n: '☁️ ہوم کا بیک اپ بٹن: آج بیک اپ نہیں = سرخ ? اور کنارے پر ہلکی سرخ چمک؛ ہو گیا = سبز ✓ اور سبز کنارہ' };
 /* MD2411TU081 (مالک کا حکم — «کروم کا ڈیٹا اڑنے سے ایپ کا ڈیٹا کیوں اڑتا ہے»): براؤزر سے پکی جگہ (persist) — فون کی جگہ کم ہونے پر خودکار صفائی سے محفوظ؛ صارف خود «Clear data» کرے تو صرف ڈرائیو بیک اپ */
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(function(ok){ if(!ok) navigator.storage.persist(); }); } catch (e) {}
 (function(){
@@ -8821,6 +8821,11 @@ try { if (navigator.storage && navigator.storage.persist) navigator.storage.pers
 #jmaDash .x62 .dt62>#md222h .dl{width:21px;height:19px}
 #jmaDash .x62 .dt62>#md222h .lb{position:absolute;top:100%;left:50%;transform:translateX(-50%);white-space:nowrap;font:400 11px/1.5 'Jameel Noori Nastaleeq Kasheeda',serif;color:#0b6b2c;margin-top:1px}
 #jmaDash .x62 .dt62>#md222h .bd{position:absolute;top:-3px;right:-3px;width:14px;height:14px;border-radius:50%;font:900 9px/14px Arial;color:#fff;text-align:center;border:1.5px solid #fff}
+#jmaDash .x62 .dt62>#md222h.g233n{border-color:#e53935!important}
+#jmaDash .x62 .dt62>#md222h.g233n::before{content:'';position:absolute;inset:-3px;border-radius:50%;pointer-events:none;box-shadow:0 0 6px 3px rgba(229,57,53,.55),0 0 0 2px rgba(229,57,53,.25);animation:g233glow 3.6s ease-in-out infinite}
+#jmaDash .x62 .dt62>#md222h.g233y{border-color:#1e9e4a!important}
+@keyframes g233glow{0%,100%{opacity:.25}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){#jmaDash .x62 .dt62>#md222h.g233n::before{animation:none;opacity:.7}}
 #jmaDash .x62 .dt62>#md222h .bd.ok{background:#188038}#jmaDash .x62 .dt62>#md222h .bd.no{background:#d93025}
 #jmaDash .x62 .dt62>#pbtPw686{grid-row:1;justify-self:start!important}
 #jmaDash .x62 .dt62{margin-bottom:14px!important}
@@ -8988,11 +8993,13 @@ try { if (navigator.storage && navigator.storage.persist) navigator.storage.pers
     var d = $('jmaDash'); if(!d || d.style.display !== 'block') return; var x = d.querySelector('.x62'); if(!x) return;
     var b = $('md222h'), i = D() && D().info ? D().info() : {}, okToday = i.lastDay && i.lastDay === i.today;
     var row = x.querySelector('.dt62'); if(!row) return;
-    var h = DL + '<span class="lb">بیک اپ</span><span class="bd ' + (okToday ? 'ok">✓' : 'no">!') + '</span>';
+    var h = DL + '<span class="lb">بیک اپ</span><span class="bd ' + (okToday ? 'ok">✓' : 'no">?') + '</span>';
     if(!b || b.parentNode !== row){ if(b) b.remove(); b = document.createElement('button'); b.type = 'button'; b.id = 'md222h'; b.setAttribute('aria-label', 'Google Drive Backup');
       b.onclick = function(){ window.md222Open(); }; row.appendChild(b); }
     b.title = i.last ? 'Last backup ' + when(i.last) : 'Not backed up';
     if(b.innerHTML !== h) b.innerHTML = h;
+    /* MD#233 (مالک کا حکم): آج بیک اپ نہیں = سرخ «?» + کنارے پر ہلکی ہلکی سرخ چمک (آہستہ)؛ ہو گیا = سبز ✓ + سبز کنارہ، چمک بند */
+    b.classList.toggle('g233n', !okToday); b.classList.toggle('g233y', !!okToday);
   }
   setInterval(homeBtn, 1200);
 })();
@@ -9797,7 +9804,7 @@ body.jm7v #jm7Print{padding-bottom:110px!important}
   wrap(); setTimeout(wrap, 0);
 })();
 </script>
-<script src="poster.js?v=MD232"></script>
+<script src="poster.js?v=MD233"></script>
 <style id="jma120css">
 /* MD2611TH122 (مالک کا حکم): طالب علم کی تصویر ہر جگہ چورس — گول کہیں نہیں؛ «کس نے سنا» فہرست = ہوم والے چورس خانے (تصویر، نیچے دائیں رول + نام) */
 .jm2-c .ph,.jm2-photo .pv,#jm35 .nm .av,#jm7Print .rec73 td.ph img,#jm7Print .p87 .ph,.jm41av,#jm35 .rw .ph .av,#jm96 .r .ph,#jm97 .r .ph,.j101hd .ph,#j109 .rw .ph{border-radius:10px!important}
