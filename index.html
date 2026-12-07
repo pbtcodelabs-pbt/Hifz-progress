@@ -196,7 +196,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
         return '<div style="display:flex;align-items:center;gap:8px;margin:3px 0;direction:rtl"><b style="width:44px;font-size:14px">' + k[1] + '</b><span style="flex:1;height:12px;background:#e5e7eb;border-radius:7px;overflow:hidden;direction:ltr;-webkit-print-color-adjust:exact;print-color-adjust:exact"><i style="display:block;height:100%;width:' + (n * 10) + '%;background:' + c + ';-webkit-print-color-adjust:exact;print-color-adjust:exact"></i></span><b style="width:44px;text-align:left;direction:ltr;font-family:Arial,sans-serif;color:' + (v == null ? '#64748b' : c) + '">' + (v == null ? '—' : n + '/10') + '</b></div>'; }).join('') + '</div>'; };
 
   /* ---- آخری اپڈیٹ ---- */
-  var VER = 'MD#233', K = 'md_upd_info', info = null;
+  var VER = 'MD#234', K = 'md_upd_info', info = null;
   try{ info = JSON.parse(localStorage.getItem(K) || 'null'); }catch(e){}
   if(!info || info.v !== VER){ info = { v: VER, t: Date.now(), p: (info && info.v) || '' }; try{ localStorage.setItem(K, JSON.stringify(info)); }catch(e){} }
   window.MD_VER = VER;
@@ -359,7 +359,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
       <img src="logo.png" alt="Madrasah Logo" class="home-logo" onerror="this.style.display='none'">
     </div>
     <div class="home-title" id="homeMadrasaName"></div>
-    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD#233</div>
+    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD#234</div>
     <div id="mdUpdHome"></div>
     <button type="button" class="mdtour-btn" onclick="mdTourOpen()">🎬 ٹیک اے ٹور — ویڈیو دیکھیں</button>
     <div id="tfWidgetHome" style="display:flex;justify-content:center;margin:8px 0 6px;"></div>
@@ -5435,7 +5435,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
   }, true);
 })();
 </script>
-<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD#233" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
+<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD#234" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
 <script>
 /* 🔐 PBT-DEVHUB (مالک کا حکم، 16 نومبر 2026): ہیلپ ڈیسک «🔐 سب ڈویلپر پینل» سے سیدھا یہاں کا ڈویلپر پینل (`?devpanel=1`)
    + ایک مشترکہ پاس ورڈ: ہیلپ ڈیسک اسی ویب سائٹ پر `pbt_devpass_v1` = SHA-256('PBTDEV|' + پاس ورڈ) رکھتا ہے — یہ پینل اسے بھی مانتا ہے (`pbtHubPwOk`)۔ */
@@ -6992,7 +6992,7 @@ body.jm7v #jm51nav{display:none!important}
       + '<div id="jm52bio"></div>'
       + '<button type="button" class="lk" data-a="forgot">پن بھول گئے؟ — تاریخ پیدائش سے نیا پن</button>'
       + '<div class="row3"><button type="button" class="ask72" data-a="ask">💬 سوال</button><button type="button" class="ask72 sh74" data-a="share">📲 شیئر</button><button type="button" class="ask72 mdtour-btn">🎬 ٹور</button></div>'
-      + '<div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD#233') + '</bdi>' + (window.mdPkgShort && mdPkgShort() ? ' · ' + esc(mdPkgShort()) : '') + '</div>' + (window.mdUpdBox ? mdUpdBox('line') : '')   /* MD2511WE098 (مالک کا حکم): تالے کے صفحے پر ورژن نمبر */
+      + '<div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD#234') + '</bdi>' + (window.mdPkgShort && mdPkgShort() ? ' · ' + esc(mdPkgShort()) : '') + '</div>' + (window.mdUpdBox ? mdUpdBox('line') : '')   /* MD2511WE098 (مالک کا حکم): تالے کے صفحے پر ورژن نمبر */
       + '</div>' + artBot();
   }
   function bioArea(){
@@ -7970,7 +7970,7 @@ sy += 62 + S.n * rh;
 })();
 </script>
 <script id="jma053">
-window.MD_NOTE = { v: 'MD#233', n: '☁️ ہوم کا بیک اپ بٹن: آج بیک اپ نہیں = سرخ ? اور کنارے پر ہلکی سرخ چمک؛ ہو گیا = سبز ✓ اور سبز کنارہ' };
+window.MD_NOTE = { v: 'MD#234', n: '🔒 روزانہ اندراج: سبق / سبقی / منزل کے ہر خانے کے اوپر 🔒 بٹن — ایک ٹچ میں بند، بند خانے میں «🔓 کھولیں»؛ ☰ میں پوری جماعت کی بندش' };
 /* MD2411TU081 (مالک کا حکم — «کروم کا ڈیٹا اڑنے سے ایپ کا ڈیٹا کیوں اڑتا ہے»): براؤزر سے پکی جگہ (persist) — فون کی جگہ کم ہونے پر خودکار صفائی سے محفوظ؛ صارف خود «Clear data» کرے تو صرف ڈرائیو بیک اپ */
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(function(ok){ if(!ok) navigator.storage.persist(); }); } catch (e) {}
 (function(){
@@ -9804,7 +9804,7 @@ body.jm7v #jm7Print{padding-bottom:110px!important}
   wrap(); setTimeout(wrap, 0);
 })();
 </script>
-<script src="poster.js?v=MD233"></script>
+<script src="poster.js?v=MD234"></script>
 <style id="jma120css">
 /* MD2611TH122 (مالک کا حکم): طالب علم کی تصویر ہر جگہ چورس — گول کہیں نہیں؛ «کس نے سنا» فہرست = ہوم والے چورس خانے (تصویر، نیچے دائیں رول + نام) */
 .jm2-c .ph,.jm2-photo .pv,#jm35 .nm .av,#jm7Print .rec73 td.ph img,#jm7Print .p87 .ph,.jm41av,#jm35 .rw .ph .av,#jm96 .r .ph,#jm97 .r .ph,.j101hd .ph,#j109 .rw .ph{border-radius:10px!important}
@@ -10895,7 +10895,7 @@ html body .pbtPw686:active{transform:scale(.92)}
     var sid = s.sid, key = sid + '|' + k, d = draft(sid, k), c = cat(s), isN = c === 'n';
     var es = todayEnts(sid).filter(function(e){ return e.kind === k; }), L = es[es.length - 1];
     var rk = window.jmaRank ? jmaRank(sid) : null, r = rk && rk.list.find(function(x){ return x.k[0] === k; }), n10 = r ? T10(r.pct) : null;
-    var h = '<div class="col' + (d.pao.length === 4 ? ' full' : '') + (C.flash === k ? ' flash' : '') + '" data-j2c="' + k + '"><div class="ch" data-j2lk="' + k + '"><b>' + KN[k] + '</b>' + '</div>';   /* MD0312TH180: خانے کے عنوان پر نمبر نہیں — نمبر صرف اوپر کی پٹیوں میں */
+    var h = '<div class="col' + (d.pao.length === 4 ? ' full' : '') + (C.flash === k ? ' flash' : '') + '" data-j2c="' + k + '"><div class="ch" data-j2lk="' + k + '"><b>' + KN[k] + '</b><button type="button" class="lkb" data-j2lkb="' + k + '" aria-label="بند کریں">🔒</button></div>';   /* MD0312TH180: خانے کے عنوان پر نمبر نہیں — نمبر صرف اوپر کی پٹیوں میں */
     if(!isN){   /* MD#212 (مالک کا حکم): کالم چھوٹا — خالی ہو تو «اندراج کریں» + ➕ (سب کچھ پاپ اپ میں)؛ محفوظ ہو تو خلاصہ + سننے والے کی تصویر / نام / رول */
       if(L) return h + sumHTML(s, k, es, L) + lockHTML(s, k) + '</div>';
       return h + '<div class="e212"><p>اندراج کریں</p><button type="button" class="pl212" data-j2pp="' + k + '">+</button></div>' + lockHTML(s, k) + '</div>';
@@ -10993,7 +10993,7 @@ html body .pbtPw686:active{transform:scale(.92)}
   }
   function lockHTML(s, k){
     if(off(s.sid, k)){ var cls = window.jmaKindOffWhy && /جماعت/.test(jmaKindOffWhy(s.sid, k));
-      return '<div class="lk" data-j2lk="' + k + '"><div class="i">🔒</div><div class="m">' + (cls ? 'پوری جماعت کی ' : 'اس بچے کی ') + KN[k] + '<br>عارضی طور پر بند ہے</div><div class="u">کھولنے کے لیے دیر تک دبائیں</div></div>'; }
+      return '<div class="lk" data-j2lk="' + k + '"><div class="i">🔒</div><div class="m">' + (cls ? 'پوری جماعت کی ' : 'اس بچے کی ') + KN[k] + '<br>عارضی طور پر بند ہے</div><button type="button" class="ulk" data-j2lkb="' + k + '">🔓 کھولیں</button></div>'; }
     if(absNow(s.sid)) return '<div class="lk"><div class="i" style="background:#b91c1c">⛔</div><div class="m">' + (outOf(s.sid) ? 'آج پورا دن ' + (outOf(s.sid) === 'leave' ? 'رخصت' : 'غیر حاضر') : E(SES[curSes()]) + '<br>غیر حاضر') + '</div><div class="u">اندراج کے لیے پہلے «✓ حاضر» لگائیں</div></div>';
     return '';
   }
@@ -11121,6 +11121,7 @@ html body .pbtPw686:active{transform:scale(.92)}
       + (past ? '<button type="button" data-m="today"><span>↩ آج کی تاریخ پر واپس</span><span></span></button>' : '')
       + '<button type="button" data-m="full"><span>📋 پوری فہرست (حذف / ترمیم)</span><span></span></button>'
       + '<button type="button" data-m="new"><span>➕ نیا داخلہ</span><span></span></button>'
+      + '<button type="button" data-m="lock"><span>🔒 سبق / سبقی / منزل بند کریں — پوری جماعت یا کوئی بچہ</span><span></span></button>'
       + '<button type="button" data-m="more"><span>🎓 امتحان · 🔢 رول نمبر · 🔒 بندش</span><span></span></button>'
       + '</div><div class="s" style="font-size:12px">نشست یا سبق / سبقی / منزل کو دیر تک دبائیں = چھپائیں / عارضی بند · رپورٹیں ہوم کے «رپورٹس» میں</div><div class="bb"><button type="button" class="n0">بند کریں</button></div>';
     cf(h, function(b){ var x = b.getAttribute('data-mcl'), m = b.getAttribute('data-m'), q = function(sel){ var e = document.querySelector(sel); if(e) e.click(); };
@@ -11129,6 +11130,7 @@ html body .pbtPw686:active{transform:scale(.92)}
       if(m === 'today'){ q('#jmaStu .j159 [data-wd="0"]'); return; }
       if(m === 'full'){ q('#jmaStu [data-j101full]'); return; }
       if(m === 'new'){ q('#jmaStu .jm2-add[data-a="new"]'); return; }
+      if(m === 'lock'){ var s0 = bySid(curSid()); setTimeout(function(){ if(window.jmaKoffOpen) jmaKoffOpen(s0 && s0.classId, s0 && s0.sid); }, 60); return; }
       if(m === 'more'){ setTimeout(function(){ q('#jmaStu [data-j101menu]'); }, 50); return; }
       return false; });
   }
@@ -11137,6 +11139,9 @@ html body .pbtPw686:active{transform:scale(.92)}
     var was = off(sid, k);
     cf('<div class="q">' + (was ? '🔓 ' + E(s.n) + ' کی ' + KN[k] + ' دوبارہ کھول دیں؟' : '🔒 ' + E(s.n) + ' کی ' + KN[k] + ' عارضی طور پر بند کر دیں؟') + '</div><div class="s">' + (was ? 'کھلنے کے بعد روزانہ اندراج میں پھر آئے گی۔' : 'جب تک بند ہے اس کا اندراج نہیں ہوگا اور آج کا کام مکمل گنا جائے گا۔ دوبارہ دیر تک دبائیں تو کھل جائے گی۔') + '</div><div class="bb"><button type="button" class="y">' + (was ? '🔓 ہاں، کھولیں' : '🔒 ہاں، بند کریں') + '</button><button type="button" class="n0">نہیں</button></div>',
       function(){ if(window.jmaKoffFlip) jmaKoffFlip(sid, k); toast((was ? '🔓 ' : '🔒 ') + s.n + ' — ' + KN[k] + (was ? ' کھل گئی' : ' بند')); if(!was && doneOf(sid)) setTimeout(function(){ fly(sid); }, 150); }); }
+  /* MD#234 (مالک کا حکم — «سبق / سبقی / منزل بند کرنے کا بٹن سامنے ہو»): ہر خانے کے سر پر 🔒، بند خانے میں «🔓 کھولیں» */
+  ['pointerdown', 'touchstart', 'mousedown'].forEach(function(ev){ document.addEventListener(ev, function(e){ var b = e.target.closest && e.target.closest('#j162 [data-j2lkb]'); if(b) e.stopPropagation(); }, true); });
+  document.addEventListener('click', function(e){ var b = e.target.closest && e.target.closest('#j162 [data-j2lkb]'); if(!b) return; e.stopPropagation(); e.preventDefault(); askLock(b.getAttribute('data-j2lkb')); }, true);
   /* ——— کلک ——— */
   function curSid(){ return C.cur[curCat() || 'h']; }
   /* MD0312TH180: نیچے کی پٹی (#jm66) کے تیر = پچھلا / اگلا طالب علم (جب روزانہ اندراج سب سے اوپر ہو) */
@@ -11668,6 +11673,8 @@ body:has(.pp207w) #jm66{display:none!important}
 #j162 .ctl2 .r2{display:flex;justify-content:center}#j162 .ctl2 .r2 .dt{min-width:96px}#j162 .ctl2 .cb{gap:6px!important}
 #j162 .col{border:4px double #15803d!important;border-radius:16px!important;box-shadow:0 2px 8px rgba(15,23,42,.08)}
 #j162 .col .ch{border-radius:11px 11px 0 0}
+#j162 .ch .lkb{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;border:1.5px solid rgba(255,255,255,.85);background:rgba(255,255,255,.18);color:#fff;font-size:12px;line-height:1;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation}
+#j162 .lk .ulk{margin-top:8px;border:0;border-radius:99px;background:#16a34a;color:#fff;padding:6px 16px;font:400 15px/1.7 'Jameel Noori Nastaleeq',serif;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.2)}
 </style>
 <style id="md179">
 /* MD0312TH179 (مالک کا حکم): جب تینوں خانے محفوظ (چھوٹی حالت) ہوں تو سب برابر اونچائی؛ بٹن نیچے ایک سیدھ میں؛ نمبر کا ٹکڑا عنوان پر نہ چڑھے */
