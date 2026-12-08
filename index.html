@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ur" dir="rtl" style="--zoom: 1; --nastaliq: var(--font-kasheeda);"><head>
 <meta charset="UTF-8">
+<script>window.mdNum = function(id){ return String(id || '').replace(/^MD/i, ''); };   /* MD#236 (مالک کا حکم): ID صرف نمبر دکھے / کاپی ہو — «MD» صرف لیبل میں */</script>
 <script id="pbtwvOauth">/* ☁️ MD#226 (مالک کا حکم — «ساری APK گوگل ڈرائیو میں بیک اپ دیں»): سب ویب ویو APK (مدرسہ، سبزی / فروٹ منڈی، مکتبہ…) کا گوگل سائن اِن کروم میں ہوتا ہے
    اور گوگل یہاں (کنسول میں درج پتہ) واپس بھیجتا ہے — state «pbtwv~<پیکج>~…» ہو تو یہ صفحہ ایپ نہیں کھولتا، بس ٹوکن اسی APK کو لوٹاتا ہے (pbtwv://oauth)۔ یہ حصہ سب سے اوپر ہی رہے۔ */
 (function(){try{var h=location.hash||'',m=/(?:^#|&)state=pbtwv(?:~|%7E)([A-Za-z0-9_.]+)(?:~|%7E)/.exec(h);if(!m||window.PBTAppNative)return;
@@ -196,7 +197,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
         return '<div style="display:flex;align-items:center;gap:8px;margin:3px 0;direction:rtl"><b style="width:44px;font-size:14px">' + k[1] + '</b><span style="flex:1;height:12px;background:#e5e7eb;border-radius:7px;overflow:hidden;direction:ltr;-webkit-print-color-adjust:exact;print-color-adjust:exact"><i style="display:block;height:100%;width:' + (n * 10) + '%;background:' + c + ';-webkit-print-color-adjust:exact;print-color-adjust:exact"></i></span><b style="width:44px;text-align:left;direction:ltr;font-family:Arial,sans-serif;color:' + (v == null ? '#64748b' : c) + '">' + (v == null ? '—' : n + '/10') + '</b></div>'; }).join('') + '</div>'; };
 
   /* ---- آخری اپڈیٹ ---- */
-  var VER = 'MD#235', K = 'md_upd_info', info = null;
+  var VER = 'MD#236', K = 'md_upd_info', info = null;
   try{ info = JSON.parse(localStorage.getItem(K) || 'null'); }catch(e){}
   if(!info || info.v !== VER){ info = { v: VER, t: Date.now(), p: (info && info.v) || '' }; try{ localStorage.setItem(K, JSON.stringify(info)); }catch(e){} }
   window.MD_VER = VER;
@@ -359,7 +360,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
       <img src="logo.png" alt="Madrasah Logo" class="home-logo" onerror="this.style.display='none'">
     </div>
     <div class="home-title" id="homeMadrasaName"></div>
-    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD#235</div>
+    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD#236</div>
     <div id="mdUpdHome"></div>
     <button type="button" class="mdtour-btn" onclick="mdTourOpen()">🎬 ٹیک اے ٹور — ویڈیو دیکھیں</button>
     <div id="tfWidgetHome" style="display:flex;justify-content:center;margin:8px 0 6px;"></div>
@@ -4875,7 +4876,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
     if($('md28su')) return;
     var m = me(), o = document.createElement('div'); o.id = 'md28su'; var EDIT = !!m.id;   /* MD#225: پہلے بغیر var — strict میں «EDIT is not defined» اور سائن اپ نہیں بنتا تھا */   /* MD0512SA205: ID بن چکی ہو تو یہی فارم «معلومات بدلیں» بن جائے */
     var mad = m.mad || (function(){ var n = (window.jmaMadName && jmaMadName()) || ''; return n === 'جامعہ' ? '' : n; })();   /* MD2611TH114: «جامعہ» خود سے پہلے سے لکھا نہ آئے */
-    o.innerHTML = '<div class="bx">' + (EDIT ? '<h3>✏️ میری معلومات درست کریں</h3><div class="sub">یہ نام اور نمبر آپ کی <b>' + E(m.id) + '</b> کے ساتھ ایڈمن کو نظر آتے ہیں — ID وہی رہے گی</div>'
+    o.innerHTML = '<div class="bx">' + (EDIT ? '<h3>✏️ میری معلومات درست کریں</h3><div class="sub">یہ نام اور نمبر آپ کی ID <b>' + E(mdNum(m.id)) + '</b> کے ساتھ ایڈمن کو نظر آتے ہیں — ID وہی رہے گی</div>'
         : '<h3>🕌 مدرسہ سافٹ ویئر — سائن اپ</h3>'
       + '<button type="button" class="mv227" id="md227b">🔄 نیا موبائل لیا ہے؟ پرانا اکاؤنٹ واپس لائیں<small>پہلے سے سائن اپ ہے تو نیا سائن اپ نہیں — نام، MD ID، پیکج اور ریکارڈ واپس</small></button>'
       + '<div class="sub">پہلی بار؟ اپنی بنیادی معلومات لکھیں — آپ کی <b>MD ID</b> بن جائے گی</div>'
@@ -4969,10 +4970,10 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
     var su = $('md28su'); if(su) su.remove();
     check(true).then(function(){ after(); try{ var dsh = $('jmaDash'); if(dsh && dsh.style.display === 'block' && window.jmaDashOpen) jmaDashOpen(); }catch(e){}
       if(r.okey && window.jmaCloud && jmaCloud.claim){
-        mvMsg('☁️ ' + m.id + ' — آپ کا اکاؤنٹ واپس آ گیا ✓<br>⏳ اب سارا ریکارڈ آن لائن سے آ رہا ہے… انٹرنیٹ چالو رکھیں', '');
-        jmaCloud.claim(m.id, r.okey, m.per || 'منتظم').then(function(){ mvMsg('✅ سب کچھ واپس آ گیا — ' + m.id + '<br>نام، پیکج اور سارا ریکارڈ (طلبہ، اندراج، حاضری)', 'ok'); setTimeout(function(){ location.reload(); }, 2500); },
-          function(e){ mvMsg('✅ ' + m.id + ' — نام اور پیکج واپس آ گئے<br>⚠️ آن لائن ریکارڈ نہیں آ سکا (' + E(e && e.message || '') + ')', 'rec'); });
-      } else mvMsg('✅ ' + m.id + ' — آپ کا اکاؤنٹ اور پیکج واپس آ گئے<br>اب ریکارڈ واپس لائیں:', 'rec');
+        mvMsg('☁️ ' + mdNum(m.id) + ' — آپ کا اکاؤنٹ واپس آ گیا ✓<br>⏳ اب سارا ریکارڈ آن لائن سے آ رہا ہے… انٹرنیٹ چالو رکھیں', '');
+        jmaCloud.claim(m.id, r.okey, m.per || 'منتظم').then(function(){ mvMsg('✅ سب کچھ واپس آ گیا — ' + mdNum(m.id) + '<br>نام، پیکج اور سارا ریکارڈ (طلبہ، اندراج، حاضری)', 'ok'); setTimeout(function(){ location.reload(); }, 2500); },
+          function(e){ mvMsg('✅ ' + mdNum(m.id) + ' — نام اور پیکج واپس آ گئے<br>⚠️ آن لائن ریکارڈ نہیں آ سکا (' + E(e && e.message || '') + ')', 'rec'); });
+      } else mvMsg('✅ ' + mdNum(m.id) + ' — آپ کا اکاؤنٹ اور پیکج واپس آ گئے<br>اب ریکارڈ واپس لائیں:', 'rec');
     });
   }
   function mvMsg(h, kind){
@@ -4992,7 +4993,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
     o.style.cssText = 'position:fixed;inset:0;z-index:2147483580;background:rgba(2,44,34,.6);display:flex;align-items:center;justify-content:center;padding:18px;font-family:\'Jameel Noori Nastaleeq Kasheeda\',\'Jameel Noori Nastaleeq\',serif';
     o.innerHTML = '<div style="background:#fff;border-radius:22px;max-width:360px;width:100%;padding:18px 16px;text-align:center;box-shadow:0 16px 40px rgba(0,0,0,.35);border:3px solid #d4af37">'
       + '<div style="font-size:46px;line-height:1.2">🎉</div><div style="font-size:24px;color:#065f46;line-height:2">خوش آمدید!</div>'
-      + (id ? '<div style="font-size:16px;color:#334155;line-height:1.9">آپ کی MD ID</div><div style="font:900 32px Arial,sans-serif;color:#065f46;letter-spacing:2px;direction:ltr">' + E(id) + '</div>' : '<div style="font-size:16px;color:#92400e;line-height:1.9">📶 انٹرنیٹ نہیں — ID انٹرنیٹ آتے ہی خود بنے گی</div>')
+      + (id ? '<div style="font-size:16px;color:#334155;line-height:1.9">آپ کی MD ID</div><div style="font:900 32px Arial,sans-serif;color:#065f46;letter-spacing:2px;direction:ltr">' + E(mdNum(id)) + '</div>' : '<div style="font-size:16px;color:#92400e;line-height:1.9">📶 انٹرنیٹ نہیں — ID انٹرنیٹ آتے ہی خود بنے گی</div>')
       + '<div style="margin:8px 0;background:#ecfdf5;border-radius:12px;padding:6px;font-size:18px;color:#065f46;line-height:1.9">🎁 3 دن مفت — سب کچھ کھلا ہے</div>'
       + '<div style="font-size:14px;color:#475569;line-height:1.9">اگلا قدم: ایپ کا تالا (4 ہندسوں کا پن) بنائیں، پھر «طلبہ» میں پہلی جماعت</div>'
       + '<button type="button" style="margin-top:10px;width:100%;border:0;border-radius:14px;padding:10px;background:linear-gradient(135deg,#16a34a,#065f46);color:#fff;font:inherit;font-size:20px;line-height:1.8;cursor:pointer">✅ شروع کریں</button></div>';
@@ -5014,7 +5015,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
   }
   function idCard(withPkg){
     var m = me(); if(!m.id && !m.pend) return '';
-    return '<div class="md28id"><div class="t">🆔 آپ کی MD ID</div><div class="v">' + E(m.id || '⏳') + '</div>' + (m.id ? '' : '<div class="s">📶 انٹرنیٹ آتے ہی ID بنے گی</div>') + stHTML()
+    return '<div class="md28id"><div class="t">🆔 آپ کی MD ID</div><div class="v">' + E(mdNum(m.id) || '⏳') + '</div>' + (m.id ? '' : '<div class="s">📶 انٹرنیٹ آتے ہی ID بنے گی</div>') + stHTML()
       + '<div class="s" style="font-size:13px">پیکج اسی ID پر لگتا ہے — یہ فون خود چالو ہو جاتا ہے، کوئی کوڈ نہیں</div>'
       + '<div class="r">' + (withPkg ? '<button type="button" class="p" data-md28="pk">📦 پیکج دیکھیں</button>' : '') + (m.id ? '<button type="button" data-md28="cp">📋 کاپی</button><button type="button" data-md28="ed">✏️ معلومات بدلیں</button>' : '') + '<button type="button" data-md28="rf">🔄 تازہ کریں</button></div></div>';
   }
@@ -5032,7 +5033,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
   /* MD2611TH123 (مالک کا حکم): دوسرا فون پرانی ID پر بیٹھ جائے تو ڈیٹا مٹائے بغیر اس فون کی نئی ID — ID کے نمبر پر 7 بار دبائیں */
   function resetId(){
     var m = me(); if(!m.id) return;
-    if(!confirm('🆕 اس فون کی ID ' + m.id + ' ختم کر کے نئی ID بنائیں؟\n\n• مدرسے کا سارا ڈیٹا ویسا ہی رہے گا\n• اس ID کا پیکج / ٹرائل اس فون سے ہٹ جائے گا (اصل فون پر ویسا چلتا رہے گا)\n• نئی ID پر نیا 3 دن کا ٹرائل شروع ہو گا\n\nٹھیک ہے؟')) return;
+    if(!confirm('🆕 اس فون کی ID ' + mdNum(m.id) + ' ختم کر کے نئی ID بنائیں؟\n\n• مدرسے کا سارا ڈیٹا ویسا ہی رہے گا\n• اس ID کا پیکج / ٹرائل اس فون سے ہٹ جائے گا (اصل فون پر ویسا چلتا رہے گا)\n• نئی ID پر نیا 3 دن کا ٹرائل شروع ہو گا\n\nٹھیک ہے؟')) return;
     var keep = { mad: m.mad, per: m.per, mob: m.mob, dist: m.dist, rid: Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-4) };
     save(keep);
     try{ var a = jget(ACT_K); if(a && a.md) localStorage.removeItem(ACT_K); }catch(e){}
@@ -5049,7 +5050,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
     var k = b.getAttribute('data-md28');
     if(k === 'pk') openPkg();
     else if(k === 'ed') signup();
-    else if(k === 'cp'){ var id = me().id || ''; try{ navigator.clipboard.writeText(id).then(function(){ b.textContent = '✅ کاپی'; }, function(){ prompt('MD ID', id); }); }catch(x){ prompt('MD ID', id); } }
+    else if(k === 'cp'){ var id = mdNum(me().id); try{ navigator.clipboard.writeText(id).then(function(){ b.textContent = '✅ کاپی'; }, function(){ prompt('MD ID', id); }); }catch(x){ prompt('MD ID', id); } }
     else if(k === 'rf'){ b.disabled = true; b.textContent = '⏳'; last = 0; (me().id ? check(true) : reg()).then(function(){ b.disabled = false; b.textContent = '🔄 تازہ کریں'; paint(); }); }
   });
 
@@ -5435,7 +5436,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
   }, true);
 })();
 </script>
-<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD#235" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
+<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD#236" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
 <script>
 /* 🔐 PBT-DEVHUB (مالک کا حکم، 16 نومبر 2026): ہیلپ ڈیسک «🔐 سب ڈویلپر پینل» سے سیدھا یہاں کا ڈویلپر پینل (`?devpanel=1`)
    + ایک مشترکہ پاس ورڈ: ہیلپ ڈیسک اسی ویب سائٹ پر `pbt_devpass_v1` = SHA-256('PBTDEV|' + پاس ورڈ) رکھتا ہے — یہ پینل اسے بھی مانتا ہے (`pbtHubPwOk`)۔ */
@@ -6363,6 +6364,7 @@ body.jm7v #jm7Print.ls .pg{width:285mm;min-height:198mm}
   /* ---------------- مالک کا نیا موبائل ---------------- */
   function claim(md, key, name){
     md = String(md || '').trim().toUpperCase(); key = String(key || '').replace(/\s/g, '').toUpperCase();
+    md = String(md || '').trim().toUpperCase(); if(/^\d{3,8}$/.test(md)) md = 'MD' + md;   /* MD#236: صرف نمبر بھی چلے */
     if(!/^MD\d{3,8}$/.test(md) || key.length < 8) return Promise.reject(new Error('MD ID اور خفیہ کوڈ درست لکھیں'));
     var S = { md: md, on: false, h: {}, lp: {}, name: name || 'منتظم' };
     return newUser().then(function(a){ S.auth = a;
@@ -6401,7 +6403,7 @@ body.jm7v #jm7Print.ls .pg{width:285mm;min-height:198mm}
         + '<div class="t" style="margin-top:10px">👑 مالک کا موبائل بدلا / گم ہوا؟ کوئی کوڈ نہیں چاہیے — سائن اپ صفحے پر «🔄 نیا موبائل لیا ہے؟ پرانا اکاؤنٹ واپس لائیں» دبائیں، سب خود آ جائے گا۔</div>');
     } else if(S.owner){
       var full = MEM && MEM.length >= (S.devs || 2);
-      h += '<div class="cd"><h4>👑 یہ مین موبائل ہے — آن لائن ✅</h4><div class="t">🕌 ' + E(S.mname || '') + ' · 🆔 <b style="font-family:Arial">' + E(S.md) + '</b><br>آخری ہم آہنگی: <b>' + ago(S.last) + '</b>' + (S.err ? '<br><span class="bad">⚠️ ' + E(S.err) + '</span>' : ' <span class="ok">✓</span>') + '</div><button type="button" class="bt o" data-c="sy">🔄 ابھی ہم آہنگ کریں</button></div>';
+      h += '<div class="cd"><h4>👑 یہ مین موبائل ہے — آن لائن ✅</h4><div class="t">🕌 ' + E(S.mname || '') + ' · 🆔 <b style="font-family:Arial">' + E(mdNum(S.md)) + '</b><br>آخری ہم آہنگی: <b>' + ago(S.last) + '</b>' + (S.err ? '<br><span class="bad">⚠️ ' + E(S.err) + '</span>' : ' <span class="ok">✓</span>') + '</div><button type="button" class="bt o" data-c="sy">🔄 ابھی ہم آہنگ کریں</button></div>';
       if(full) h += '<div class="cd"><h4>✅ دونوں موبائل جڑ گئے</h4><div class="t">نیچے دوسرے موبائل کو «استاد» بنا کر جماعت دیں۔</div></div>';
       else h += '<div class="cd"><h4>📱 دوسرا موبائل جوڑیں — 2 قدم</h4><div class="t">1️⃣ <b>دوسرے موبائل</b> پر ایپ کھولیں ← «📱 دوسرا موبائل جوڑیں» ← «📱 دوسرا موبائل» ← نام لکھ کر «ID بنائیں»۔<br>2️⃣ وہاں جو <b>5 ہندسے</b> آئیں، یہاں لکھیں:</div>'
           + '<input id="jm39w" class="ltr" inputmode="numeric" maxlength="5" placeholder="مثلاً 48213" style="font:800 24px Arial;letter-spacing:4px;text-align:center"><div class="er" id="jm39we"></div>'
@@ -6448,7 +6450,7 @@ body.jm7v #jm7Print.ls .pg{width:285mm;min-height:198mm}
   setInterval(function(){ var el = $('jm39'); if(jw().code && el && el.style.display === 'block') jwPoll(); }, 4000);
   setInterval(jwPoll, 30000);
   function claimDlg(md){
-    var m = prompt('👑 مدرسے کی MD ID لکھیں:', md || ''); if(!m) return;
+    var m = prompt('👑 مدرسے کی ID (صرف نمبر) لکھیں:', mdNum(md)); if(!m) return;
     var k = prompt('👑 مالک کا خفیہ کوڈ (12 حروف) لکھیں:'); if(!k) return;
     if(!confirm('⚠️ اس موبائل کا موجودہ جامعہ ڈیٹا مدرسے کے آن لائن ڈیٹا سے بدل جائے گا (پہلے نقل محفوظ ہوگی)۔ جاری رکھیں؟')) return;
     dot('☁️ …'); claim(m, k).then(function(){ alert('✅ یہ موبائل اب مالک ہے — سارا ڈیٹا آ گیا'); open(); }).catch(function(e){ alert('⚠️ ' + (e.message || e)); });
@@ -7016,7 +7018,7 @@ body.jm7v #jm51nav{display:none!important}
       + '<div id="jm52bio"></div>'
       + '<button type="button" class="lk" data-a="forgot">پن بھول گئے؟ — تاریخ پیدائش سے نیا پن</button>'
       + '<div class="row3"><button type="button" class="ask72" data-a="ask">💬 سوال</button><button type="button" class="ask72 sh74" data-a="share">📲 شیئر</button><button type="button" class="ask72 mdtour-btn">🎬 ٹور</button></div>'
-      + '<div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD#235') + '</bdi>' + (window.mdPkgShort && mdPkgShort() ? ' · ' + esc(mdPkgShort()) : '') + '</div>' + (window.mdUpdBox ? mdUpdBox('line') : '')   /* MD2511WE098 (مالک کا حکم): تالے کے صفحے پر ورژن نمبر */
+      + '<div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD#236') + '</bdi>' + (window.mdPkgShort && mdPkgShort() ? ' · ' + esc(mdPkgShort()) : '') + '</div>' + (window.mdUpdBox ? mdUpdBox('line') : '')   /* MD2511WE098 (مالک کا حکم): تالے کے صفحے پر ورژن نمبر */
       + '</div>' + artBot();
   }
   function bioArea(){
@@ -7994,7 +7996,7 @@ sy += 62 + S.n * rh;
 })();
 </script>
 <script id="jma053">
-window.MD_NOTE = { v: 'MD#235', n: '📱 دوسرا موبائل جوڑنا آسان: ایک سوال «یہ کون سا موبائل ہے؟» اور 2 قدم؛ تالے پر «📱 یہ دوسرا موبائل ہے؟»؛ سیٹنگز کے بٹن چھوٹے' };
+window.MD_NOTE = { v: 'MD#236', n: '🆔 ID اب صرف نمبر (مثلاً 61006) — «MD» صرف اوپر لیبل میں؛ کاپی بھی صرف نمبر' };
 /* MD2411TU081 (مالک کا حکم — «کروم کا ڈیٹا اڑنے سے ایپ کا ڈیٹا کیوں اڑتا ہے»): براؤزر سے پکی جگہ (persist) — فون کی جگہ کم ہونے پر خودکار صفائی سے محفوظ؛ صارف خود «Clear data» کرے تو صرف ڈرائیو بیک اپ */
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(function(ok){ if(!ok) navigator.storage.persist(); }); } catch (e) {}
 (function(){
