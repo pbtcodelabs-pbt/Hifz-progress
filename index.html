@@ -196,7 +196,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
         return '<div style="display:flex;align-items:center;gap:8px;margin:3px 0;direction:rtl"><b style="width:44px;font-size:14px">' + k[1] + '</b><span style="flex:1;height:12px;background:#e5e7eb;border-radius:7px;overflow:hidden;direction:ltr;-webkit-print-color-adjust:exact;print-color-adjust:exact"><i style="display:block;height:100%;width:' + (n * 10) + '%;background:' + c + ';-webkit-print-color-adjust:exact;print-color-adjust:exact"></i></span><b style="width:44px;text-align:left;direction:ltr;font-family:Arial,sans-serif;color:' + (v == null ? '#64748b' : c) + '">' + (v == null ? '—' : n + '/10') + '</b></div>'; }).join('') + '</div>'; };
 
   /* ---- آخری اپڈیٹ ---- */
-  var VER = 'MD#234', K = 'md_upd_info', info = null;
+  var VER = 'MD#235', K = 'md_upd_info', info = null;
   try{ info = JSON.parse(localStorage.getItem(K) || 'null'); }catch(e){}
   if(!info || info.v !== VER){ info = { v: VER, t: Date.now(), p: (info && info.v) || '' }; try{ localStorage.setItem(K, JSON.stringify(info)); }catch(e){} }
   window.MD_VER = VER;
@@ -359,7 +359,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
       <img src="logo.png" alt="Madrasah Logo" class="home-logo" onerror="this.style.display='none'">
     </div>
     <div class="home-title" id="homeMadrasaName"></div>
-    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD#234</div>
+    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD#235</div>
     <div id="mdUpdHome"></div>
     <button type="button" class="mdtour-btn" onclick="mdTourOpen()">🎬 ٹیک اے ٹور — ویڈیو دیکھیں</button>
     <div id="tfWidgetHome" style="display:flex;justify-content:center;margin:8px 0 6px;"></div>
@@ -5435,7 +5435,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
   }, true);
 })();
 </script>
-<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD#234" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
+<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD#235" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
 <script>
 /* 🔐 PBT-DEVHUB (مالک کا حکم، 16 نومبر 2026): ہیلپ ڈیسک «🔐 سب ڈویلپر پینل» سے سیدھا یہاں کا ڈویلپر پینل (`?devpanel=1`)
    + ایک مشترکہ پاس ورڈ: ہیلپ ڈیسک اسی ویب سائٹ پر `pbt_devpass_v1` = SHA-256('PBTDEV|' + پاس ورڈ) رکھتا ہے — یہ پینل اسے بھی مانتا ہے (`pbtHubPwOk`)۔ */
@@ -6090,6 +6090,11 @@ body.jm7v #jm7Print.ls .pg{width:285mm;min-height:198mm}
 #jm39 .bt.r{background:#fff;color:#b91c1c;border:2px solid #fca5a5}
 #jm39 .rw{display:flex;gap:6px}
 #jm39 .rw .bt{flex:1}
+#jm39 .bt.pk{background:#fff;color:#065f46;border:2.5px solid #0f766e;padding:8px 4px;font-size:18px}
+#jm39 .bt.pk small{display:block;font-size:13px;opacity:.8}
+#jm39 .bt.pk.on{background:linear-gradient(135deg,#059669,#065f46);color:#fff}
+#jm39 details.mo{background:#f8fafc}
+#jm39 details.mo summary{cursor:pointer;font-size:15px;color:#475569}
 #jm39 .mb{border:1.5px solid #cbd5e1;border-radius:12px;padding:6px 8px;margin-top:6px}
 #jm39 .mb .n{font-size:16px}
 #jm39 .ch{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
@@ -6330,7 +6335,7 @@ body.jm7v #jm7Print.ls .pg{width:285mm;min-height:198mm}
         .then(function(){ return setDoc(S, 'madrasas/' + S.md + '/secret/owner', { key: okey }); })
         .then(function(){ return setDoc(S, 'madrasas/' + S.md + '/secret/join', { key: jkey }); })
         .then(function(){ S.on = true; S.owner = true; S.role = 'admin'; S.okey = okey; S.jkey = jkey; setSt(S); return sync(true); })
-        .then(function(){ open(); alert('✅ آن لائن چالو!\n\n👑 مالک کا خفیہ کوڈ: ' + okey + '\n\nیہ کوڈ کاغذ پر لکھ کر محفوظ جگہ رکھیں — موبائل بدلے یا گم ہو تو اسی سے نیا موبائل مالک بنے گا۔'); });
+        .then(function(){ open(); setTimeout(okeyUp, 1500); alert('✅ آن لائن چالو!\n\nاب دوسرے موبائل پر ID بنوا کر یہاں لکھیں۔'); });   /* MD#235: خفیہ کوڈ مالک کو نہیں دکھاتے — سرور پر خود محفوظ (okeyUp)؛ نیا موبائل «🔄 پرانا اکاؤنٹ واپس لائیں» سے خود لاتا ہے */
     }).catch(function(e){ var s = String(e && e.message || e);
       if(/ALREADY_EXISTS|409|PERMISSION/.test(s) || e.status === 409){ alert('یہ MD ID پہلے سے آن لائن ہے — اگر آپ ہی مالک ہیں تو «👑 میں مالک ہوں — خفیہ کوڈ» سے یہ موبائل جوڑیں'); claimDlg(m.id); }
       else alert('⚠️ آن لائن چالو نہیں ہو سکا — انٹرنیٹ دیکھ کر دوبارہ کوشش کریں (' + s + ')'); });
@@ -6374,41 +6379,51 @@ body.jm7v #jm7Print.ls .pg{width:285mm;min-height:198mm}
 
   /* ---------------- اسکرین ---------------- */
   var MEM = null, CL = null;
-  function open(){ var el = $('jm39'); el.style.display = 'block'; MEM = null; paintScr(); var S = st(); if(S && S.on && S.owner) loadMembers(); }
+  function open(md){ var el = $('jm39'), lk = $('lockScreen'); MODE = md === 'main' || md === 'second' ? md : null; el.style.zIndex = lk && getComputedStyle(lk).display !== 'none' ? '2147483400' : ''; el.style.display = 'block'; MEM = null; paintScr(); var S = st(); if(S && S.on && S.owner) loadMembers(); }
   function loadMembers(){ var S = st(); list(S, 'madrasas/' + S.md + '/members').then(function(L){ MEM = L; paintScr();
       if(L.length >= (S.devs || 2) && S.jkey){ var nk = rnd(8, '0123456789'); setDoc(S, 'madrasas/' + S.md + '/secret/join', { key: nk }).then(function(){ var S2 = st(); S2.jkey = ''; setSt(S2); paintScr(); }).catch(function(){}); } })
     .catch(function(e){ MEM = []; paintScr(); }); }
   function ago(t){ if(!t) return 'ابھی نہیں'; var m = Math.round((Date.now() - t) / 60e3); return m < 1 ? 'ابھی' : m < 60 ? m + ' منٹ پہلے' : Math.round(m / 60) + ' گھنٹے پہلے'; }
+  /* MD#235 (مالک کا حکم — «بٹنوں کی منڈی، بندہ کنفیوز»): ایک سوال «یہ کون سا موبائل ہے؟» → 2 گنتی والے قدم؛ پرانا کوڈ / خفیہ کوڈ صرف نیچے ایک «⚙️ مزید» میں */
+  var MODE = null;
+  function more(inner){ return '<details class="cd mo"><summary>⚙️ مزید (صرف ضرورت پر)</summary>' + inner + '</details>'; }
   function paintScr(){
     var el = $('jm39'); if(!el || el.style.display !== 'block') return;
-    var S = st(), h = '<div class="hd"><b>☁️ دو موبائل — آن لائن جوڑ</b><button type="button" data-c="x">✕</button></div><div class="wr">';
+    var S = st(), h = '<div class="hd"><b>📱 دوسرا موبائل جوڑیں</b><button type="button" data-c="x">✕</button></div><div class="wr">';
     if(!S || !S.on){
-      h += '<div class="cd"><h4>☁️ یہ کیا ہے؟</h4><div class="t">مین موبائل (منتظم) اور استاد کا موبائل <b>ایک ہی ڈیٹا</b> پر — استاد سبق / حاضری لکھے تو منتظم کے موبائل پر خود آ جائے۔ انٹرنیٹ نہ ہو تو بھی کام چلتا رہے؛ انٹرنیٹ آتے ہی خود پہنچ جائے۔<br>📱📱 صرف «دو موبائل» پیکج میں۔</div></div>'
-        + '<div class="cd"><h4>👑 یہ مین موبائل ہے (منتظم)</h4><button type="button" class="bt" data-c="en">☁️ آن لائن چالو کریں</button></div>'
-        + jwCard()
-        + '<div class="cd"><h4>📲 مالک کا نیا موبائل؟</h4><button type="button" class="bt o" data-c="cl">👑 میں مالک ہوں — خفیہ کوڈ سے</button></div>';
-    } else {
-      h += '<div class="cd"><h4>' + (S.owner ? '👑 مین موبائل (مالک)' : '📱 جڑا موبائل — ' + E(ROLE[S.role] || '')) + '</h4><div class="t">🕌 ' + E(S.mname || '') + ' · 🆔 <b style="font-family:Arial">' + E(S.md) + '</b><br>☁️ آخری ہم آہنگی: <b>' + ago(S.last) + '</b>' + (S.err ? '<br><span class="bad">⚠️ ' + E(S.err) + '</span>' : ' <span class="ok">✓</span>')
-        + (!S.owner && S.role === 'teacher' ? '<br>📚 آپ کی جماعتیں: ' + ((S.cls || []).length ? (S.cls || []).map(function(c){ var x = ((window.jmaMgmt && jmaMgmt.classes()) || []).find(function(q){ return q.id === c; }); return '<b>' + E(x ? x.name : c) + '</b>'; }).join('، ') : '<span class="bad">ابھی کوئی نہیں — مین موبائل سے جماعت دلوائیں</span>') : '') + '</div>'
-        + '<button type="button" class="bt" data-c="sy">🔄 ابھی ہم آہنگ کریں</button></div>';
-      if(S.owner){
-        h += '<div class="cd"><h4>🔗 استاد کا موبائل جوڑیں</h4><div class="t">قاری صاحب اپنے موبائل پر ایپ کھول کر «یہ استاد / دوسرا موبائل ہے» دبائیں — وہاں 5 ہندسوں کی <b>جوڑنے کی ID</b> بنے گی۔ وہ ID یہاں لکھیں:</div>'
+      var M = MODE || (jw().code ? 'second' : canEnable() ? 'main' : null), w9 = jw();
+      h += '<div class="cd"><div class="t" style="text-align:center">📱📱 دو موبائل پیکج میں دونوں موبائل <b>ایک ہی ریکارڈ</b> پر چلتے ہیں۔<br><b style="font-size:18px">یہ کون سا موبائل ہے؟</b></div><div class="rw">'
+        + '<button type="button" class="bt pk' + (M === 'main' ? ' on' : '') + '" data-c="mm">👑 مین موبائل<small>جس پر پیکج لگا ہے</small></button>'
+        + '<button type="button" class="bt pk' + (M === 'second' ? ' on' : '') + '" data-c="ms">📱 دوسرا موبائل<small>استاد / مہتمم کا</small></button></div></div>';
+      if(M === 'main') h += '<div class="cd"><h4>👑 مین موبائل</h4><div class="t">نیچے والا بٹن دبائیں — پھر اسی صفحے پر دوسرے موبائل کا نمبر لکھنے کا خانہ آ جائے گا۔</div><button type="button" class="bt" data-c="en">✅ جوڑنا شروع کریں</button></div>';
+      if(M === 'second') h += jwCard();
+      h += more('<div class="t">🔑 مہتمم صاحب نے پرانا لمبا کوڈ دیا ہو تو:</div><input id="jm39n2" placeholder="آپ کا نام" maxlength="40" value="' + E(w9.name || '') + '"><input id="jm39k" class="ltr" placeholder="MD12345-12345678" maxlength="20"><div class="er" id="jm39e2"></div><button type="button" class="bt b" data-c="jn">🔗 کوڈ سے جوڑیں</button>'
+        + '<div class="t" style="margin-top:10px">👑 مالک کا موبائل بدلا / گم ہوا؟ کوئی کوڈ نہیں چاہیے — سائن اپ صفحے پر «🔄 نیا موبائل لیا ہے؟ پرانا اکاؤنٹ واپس لائیں» دبائیں، سب خود آ جائے گا۔</div>');
+    } else if(S.owner){
+      var full = MEM && MEM.length >= (S.devs || 2);
+      h += '<div class="cd"><h4>👑 یہ مین موبائل ہے — آن لائن ✅</h4><div class="t">🕌 ' + E(S.mname || '') + ' · 🆔 <b style="font-family:Arial">' + E(S.md) + '</b><br>آخری ہم آہنگی: <b>' + ago(S.last) + '</b>' + (S.err ? '<br><span class="bad">⚠️ ' + E(S.err) + '</span>' : ' <span class="ok">✓</span>') + '</div><button type="button" class="bt o" data-c="sy">🔄 ابھی ہم آہنگ کریں</button></div>';
+      if(full) h += '<div class="cd"><h4>✅ دونوں موبائل جڑ گئے</h4><div class="t">نیچے دوسرے موبائل کو «استاد» بنا کر جماعت دیں۔</div></div>';
+      else h += '<div class="cd"><h4>📱 دوسرا موبائل جوڑیں — 2 قدم</h4><div class="t">1️⃣ <b>دوسرے موبائل</b> پر ایپ کھولیں ← «📱 دوسرا موبائل جوڑیں» ← «📱 دوسرا موبائل» ← نام لکھ کر «ID بنائیں»۔<br>2️⃣ وہاں جو <b>5 ہندسے</b> آئیں، یہاں لکھیں:</div>'
           + '<input id="jm39w" class="ltr" inputmode="numeric" maxlength="5" placeholder="مثلاً 48213" style="font:800 24px Arial;letter-spacing:4px;text-align:center"><div class="er" id="jm39we"></div>'
-          + (LK ? '<div class="t" style="background:#ecfdf5;border-radius:10px;padding:6px 8px">👳 <b>' + E(LK.name || 'بے نام') + '</b>' + (LK.mobile ? ' · <span style="font-family:Arial">' + E(LK.mobile) + '</span>' : '') + '<br>یہی قاری صاحب ہیں؟</div><button type="button" class="bt" data-c="wgo">✅ ہاں، اس موبائل کو مدرسے سے جوڑ دیں</button>' : '<button type="button" class="bt b" data-c="wlk">🔍 ID دیکھیں</button>')
-          + '</div><details class="cd"><summary style="cursor:pointer;font-weight:800">🔑 پرانا طریقہ — جوڑنے کا کوڈ</summary>' + (S.jkey ? '<div class="t">استاد کے موبائل میں ایپ کھول کر «☁️ دو موبائل» ← «👳 استاد کا موبائل» میں یہ کوڈ لکھیں:</div><div class="code">' + E(S.md + '-' + S.jkey) + '</div><div class="rw"><button type="button" class="bt o" data-c="cp">📋 کاپی</button><button type="button" class="bt o" data-c="wa">💬 واٹس ایپ</button></div>'
-          : '<div class="t">جوڑنے کا کوڈ بند ہے (موبائل پورے ہیں یا کوڈ استعمال ہو چکا)۔</div>') + '<button type="button" class="bt b" data-c="nk">🔑 نیا جوڑنے کا کوڈ بنائیں</button></details>';
-        h += '<div class="cd"><h4>📱 جڑے موبائل' + (MEM ? ' (' + MEM.length + ' / ' + (S.devs || 2) + ')' : '') + '</h4>';
-        if(!MEM) h += '<div class="t">⏳ …</div>';
-        else { CL = ((window.jmaMgmt && jmaMgmt.classes()) || []).filter(function(c){ return !c.del; });
-          h += MEM.map(function(x){ var mine = x._id === S.auth.uid;
-            return '<div class="mb"><div class="n">' + (mine ? '👑 ' : '📱 ') + E(x.name || 'بے نام') + ' — <b>' + E(ROLE[x.role] || x.role) + '</b>' + (mine ? ' (یہ موبائل)' : '') + '</div>'
-              + (mine ? '' : '<div class="ch">' + ['teacher', 'moh', 'fin'].map(function(r){ return '<button type="button" data-rl="' + E(x._id) + '" data-r="' + r + '" class="' + (x.role === r ? 'on' : '') + '">' + ROLE[r] + '</button>'; }).join('') + '</div>'
-                + (x.role === 'teacher' ? '<div class="t" style="font-size:13.5px">جماعتیں (ٹچ کریں):</div><div class="ch">' + (CL.length ? CL.map(function(c){ return '<button type="button" data-cs="' + E(x._id) + '" data-ci="' + E(c.id) + '" class="' + ((x.cls || []).indexOf(c.id) > -1 ? 'on' : '') + '">' + E(c.name) + '</button>'; }).join('') : '<span class="t">پہلے جماعت بنائیں</span>') + '</div>' : '')
-                + '<button type="button" class="bt r" data-rm="' + E(x._id) + '" style="padding:5px;font-size:15px">🚪 یہ موبائل الگ کریں</button>') + '</div>'; }).join(''); }
-        h += '</div><div class="cd"><h4>👑 مالک کا خفیہ کوڈ</h4><div class="t">موبائل بدلے / گم ہو تو نیا موبائل اسی کوڈ سے مالک بنتا ہے — کاغذ پر لکھ کر محفوظ رکھیں، کسی کو نہ دیں۔</div>'
-          + (S.showO ? '<div class="code o">' + E(S.okey || '—') + '</div>' : '') + '<button type="button" class="bt o" data-c="so">' + (S.showO ? '🙈 چھپائیں' : '👁️ دکھائیں') + '</button></div>';
-      } else h += '<div class="cd"><button type="button" class="bt r" data-c="lv">🚪 یہ موبائل مدرسے سے الگ کریں</button></div>';
+          + (LK ? '<div class="t" style="background:#ecfdf5;border-radius:10px;padding:6px 8px">👳 <b>' + E(LK.name || 'بے نام') + '</b>' + (LK.mobile ? ' · <span style="font-family:Arial">' + E(LK.mobile) + '</span>' : '') + '<br>یہی صاحب ہیں؟</div><button type="button" class="bt" data-c="wgo">✅ ہاں، جوڑ دیں</button>' : '<button type="button" class="bt b" data-c="wlk">➡️ آگے</button>') + '</div>';
+      h += '<div class="cd"><h4>📱 جڑے موبائل' + (MEM ? ' (' + MEM.length + ' / ' + (S.devs || 2) + ')' : '') + '</h4>';
+      if(!MEM) h += '<div class="t">⏳ …</div>';
+      else { CL = ((window.jmaMgmt && jmaMgmt.classes()) || []).filter(function(c){ return !c.del; });
+        h += MEM.map(function(x){ var mine = x._id === S.auth.uid;
+          return '<div class="mb"><div class="n">' + (mine ? '👑 ' : '📱 ') + E(x.name || 'بے نام') + ' — <b>' + E(ROLE[x.role] || x.role) + '</b>' + (mine ? ' (یہ موبائل)' : '') + '</div>'
+            + (mine ? '' : '<div class="ch">' + ['teacher', 'moh', 'fin'].map(function(r){ return '<button type="button" data-rl="' + E(x._id) + '" data-r="' + r + '" class="' + (x.role === r ? 'on' : '') + '">' + ROLE[r] + '</button>'; }).join('') + '</div>'
+              + (x.role === 'teacher' ? '<div class="t" style="font-size:13.5px">جماعتیں (ٹچ کریں):</div><div class="ch">' + (CL.length ? CL.map(function(c){ return '<button type="button" data-cs="' + E(x._id) + '" data-ci="' + E(c.id) + '" class="' + ((x.cls || []).indexOf(c.id) > -1 ? 'on' : '') + '">' + E(c.name) + '</button>'; }).join('') : '<span class="t">پہلے جماعت بنائیں</span>') + '</div>' : '')
+              + '<button type="button" class="bt r" data-rm="' + E(x._id) + '" style="padding:5px;font-size:15px">🚪 یہ موبائل الگ کریں</button>') + '</div>'; }).join(''); }
+      h += '</div>' + more('<div class="t">🔐 مالک کا کوڈ آپ کو سنبھالنا <b>نہیں</b> — ہمارے سرور پر خود محفوظ ہے۔ موبائل بدلے / گم ہو تو نئے موبائل پر سائن اپ صفحے کا «🔄 نیا موبائل لیا ہے؟ پرانا اکاؤنٹ واپس لائیں» — سب خود آ جائے گا۔</div>'
+          + '<div class="t" style="margin-top:10px">🔑 نیا طریقہ نہ چلے تو لمبا کوڈ:</div>' + (S.jkey ? '<div class="code">' + E(S.md + '-' + S.jkey) + '</div><div class="rw"><button type="button" class="bt o" data-c="cp">📋 کاپی</button><button type="button" class="bt o" data-c="wa">💬 واٹس ایپ</button></div>' : '')
+          + '<button type="button" class="bt o" data-c="nk">🔑 نیا لمبا کوڈ بنائیں</button>');
+    } else {
+      h += '<div class="cd"><h4>📱 یہ دوسرا موبائل ہے — مدرسے سے جڑا ✅</h4><div class="t">🕌 ' + E(S.mname || '') + ' · ' + E(ROLE[S.role] || '') + '<br>📦 پیکج مین موبائل سے چلتا ہے۔<br>آخری ہم آہنگی: <b>' + ago(S.last) + '</b>' + (S.err ? '<br><span class="bad">⚠️ ' + E(S.err) + '</span>' : ' <span class="ok">✓</span>')
+        + (S.role === 'teacher' ? '<br>📚 آپ کی جماعتیں: ' + ((S.cls || []).length ? (S.cls || []).map(function(c){ var x = ((window.jmaMgmt && jmaMgmt.classes()) || []).find(function(q){ return q.id === c; }); return '<b>' + E(x ? x.name : c) + '</b>'; }).join('، ') : '<span class="bad">ابھی کوئی نہیں — مین موبائل سے جماعت دلوائیں</span>') : '') + '</div>'
+        + '<button type="button" class="bt o" data-c="sy">🔄 ابھی ہم آہنگ کریں</button></div>'
+        + more('<button type="button" class="bt r" data-c="lv">🚪 یہ موبائل مدرسے سے الگ کریں</button>');
     }
+    if(el.style.zIndex) h += '<button type="button" class="bt o" data-c="x">↩️ واپس</button>';   /* تالے سے کھلا: نیچے والا «واپس» تالے کے پیچھے ہے */
     el.innerHTML = h + '</div>';
   }
   /* 🆔 MD0212WE158 (مالک کا حکم — سبزی منڈی کے ملازم جیسا): استاد کا موبائل 5 ہندسوں کی «جوڑنے کی ID» بناتا ہے (AIO worker /mdjoin)؛
@@ -6419,10 +6434,10 @@ body.jm7v #jm7Print.ls .pg{width:285mm;min-height:198mm}
   function jwSet(o){ try{ localStorage.setItem('mdjoin_v1', JSON.stringify(o)); }catch(e){} }
   function jpost(b){ return fetch(JWA, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b) }).then(function(r){ return r.json(); }); }
   function jwCard(){ var w = jw();
-    return '<div class="cd"><h4>👳 یہ استاد / دوسرا موبائل ہے</h4>'
-      + (w.code ? '<div class="t">یہ <b>جوڑنے کی ID</b> مہتمم صاحب کو بتائیں — وہ اپنے موبائل میں «☁️ دو موبائل» میں لکھیں گے، یہ موبائل <b>خود</b> جڑ جائے گا:</div><div class="code" style="font-size:38px;letter-spacing:8px">' + E(w.code) + '</div><div class="t" id="jm39ws">⏳ مہتمم صاحب کا انتظار… (انٹرنیٹ چالو رکھیں)</div><button type="button" class="bt o" data-c="wnew">🔄 نئی ID</button>'
-        : '<div class="t">اپنا نام لکھ کر «جوڑنے کی ID بنائیں» دبائیں — مہتمم صاحب وہ ID اپنے موبائل میں لکھیں گے اور یہ موبائل خود مدرسے سے جڑ جائے گا۔</div><input id="jm39n" placeholder="آپ کا نام (مثلاً قاری محمد حسن)" maxlength="40" value="' + E(w.name || '') + '"><div class="er" id="jm39e"></div><button type="button" class="bt b" data-c="wid">🆔 جوڑنے کی ID بنائیں</button>')
-      + '<details style="margin-top:8px"><summary style="cursor:pointer;font-size:14px">🔑 یا مہتمم صاحب کا دیا کوڈ ہاتھ سے لکھیں</summary><input id="jm39n2" placeholder="آپ کا نام" maxlength="40" value="' + E(w.name || '') + '"><input id="jm39k" class="ltr" placeholder="MD12345-12345678" maxlength="20"><div class="er" id="jm39e2"></div><button type="button" class="bt b" data-c="jn">🔗 مدرسے سے جوڑیں</button></details></div>'; }
+    return '<div class="cd"><h4>📱 دوسرا موبائل — 2 قدم</h4>'
+      + (w.code ? '<div class="t">✅ 1️⃣ ID بن گئی۔<br>2️⃣ یہ <b>5 ہندسے</b> مین موبائل پر لکھیں (مین موبائل: ⚙️ سیٹنگز ← «📱 دوسرا موبائل جوڑیں»):</div><div class="code" style="font-size:38px;letter-spacing:8px">' + E(w.code) + '</div><div class="t" id="jm39ws">⏳ مین موبائل کا انتظار… (انٹرنیٹ چالو رکھیں — یہ موبائل خود جڑ جائے گا)</div><button type="button" class="bt o" data-c="wnew">🔄 نئی ID</button>'
+        : '<div class="t">1️⃣ اپنا نام لکھ کر «ID بنائیں» دبائیں۔<br>2️⃣ جو 5 ہندسے آئیں وہ مین موبائل پر لکھے جائیں گے۔</div><input id="jm39n" placeholder="آپ کا نام (مثلاً قاری محمد حسن)" maxlength="40" value="' + E(w.name || '') + '"><div class="er" id="jm39e"></div><button type="button" class="bt b" data-c="wid">🆔 ID بنائیں</button>')
+      + '</div>'; }
   var jwBusy = false;
   function jwPoll(){ var w = jw(), S = st(); if(!w.code || jwBusy || (S && S.on) || navigator.onLine === false) return; jwBusy = true;
     jpost({ op: 'poll', code: w.code, dev: w.dev }).then(function(r){
@@ -6442,14 +6457,15 @@ body.jm7v #jm7Print.ls .pg{width:285mm;min-height:198mm}
     var el = $('jm39'); if(!el || !el.contains(e.target)) return;
     var b = e.target.closest('button'); if(!b) return; e.stopPropagation(); var d = b.dataset, S = st();
     if(d.c === 'x'){ el.style.display = 'none'; return; }
+    if(d.c === 'mm' || d.c === 'ms'){ MODE = d.c === 'mm' ? 'main' : 'second'; paintScr(); return; }
     if(d.c === 'en'){ if(confirm('یہ موبائل مین موبائل (مالک) بنے گا اور اس کا جامعہ ڈیٹا آن لائن جائے گا۔ جاری رکھیں؟')) enable(); return; }
     if(d.c === 'jn'){ var nm = (($('jm39n2') || $('jm39n')).value || '').trim(), kc = ($('jm39k').value || '').trim(), er = $('jm39e2') || $('jm39e');
       if(nm.length < 3){ er.textContent = 'اپنا نام لکھیں'; return; } if(!confirm('⚠️ اس موبائل کا موجودہ جامعہ ڈیٹا مدرسے کے ڈیٹا سے بدل جائے گا (پہلے نقل محفوظ ہوگی)۔ جاری رکھیں؟')) return;
-      b.disabled = true; b.textContent = '⏳ جڑ رہا ہے…'; join(kc, nm).then(function(){ alert('✅ مدرسے سے جڑ گیا — مین موبائل سے آپ کو جماعت ملتے ہی کام شروع کریں'); open(); }).catch(function(x){ er.textContent = '⚠️ ' + (x.message || x); b.disabled = false; b.textContent = '🔗 مدرسے سے جوڑیں'; }); return; }
+      b.disabled = true; b.textContent = '⏳ جڑ رہا ہے…'; join(kc, nm).then(function(){ alert('✅ مدرسے سے جڑ گیا — مین موبائل سے آپ کو جماعت ملتے ہی کام شروع کریں'); open(); }).catch(function(x){ er.textContent = '⚠️ ' + (x.message || x); b.disabled = false; b.textContent = '🔗 کوڈ سے جوڑیں'; }); return; }
     if(d.c === 'wid'){ var nm0 = (($('jm39n') || {}).value || '').trim(), er0 = $('jm39e'); if(nm0.length < 3){ er0.textContent = 'اپنا نام لکھیں'; return; }
       var w0 = jw(); w0.name = nm0; if(!w0.dev) w0.dev = 'J' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10); jwSet(w0);
-      b.disabled = true; b.textContent = '⏳ …'; jpost({ op: 'wait', dev: w0.dev, name: nm0 }).then(function(r){ if(r && r.ok && r.code){ var w1 = jw(); w1.code = r.code; jwSet(w1); paintScr(); } else { er0.textContent = '⚠️ ID نہیں بنی — دوبارہ دبائیں'; b.disabled = false; b.textContent = '🆔 جوڑنے کی ID بنائیں'; } })
-        .catch(function(){ er0.textContent = '📶 انٹرنیٹ چالو کر کے دوبارہ دبائیں'; b.disabled = false; b.textContent = '🆔 جوڑنے کی ID بنائیں'; }); return; }
+      b.disabled = true; b.textContent = '⏳ …'; jpost({ op: 'wait', dev: w0.dev, name: nm0 }).then(function(r){ if(r && r.ok && r.code){ var w1 = jw(); w1.code = r.code; jwSet(w1); paintScr(); } else { er0.textContent = '⚠️ ID نہیں بنی — دوبارہ دبائیں'; b.disabled = false; b.textContent = '🆔 ID بنائیں'; } })
+        .catch(function(){ er0.textContent = '📶 انٹرنیٹ چالو کر کے دوبارہ دبائیں'; b.disabled = false; b.textContent = '🆔 ID بنائیں'; }); return; }
     if(d.c === 'wnew'){ var w2 = jw(); if(w2.code) jpost({ op: 'done', code: w2.code, dev: w2.dev }).catch(function(){}); jwSet({ name: w2.name, dev: w2.dev }); paintScr(); return; }
     if(d.c === 'wlk'){ var c0 = (($('jm39w') || {}).value || '').replace(/[۰-۹]/g, function(x){ return '۰۱۲۳۴۵۶۷۸۹'.indexOf(x); }).replace(/\D/g, ''), e0 = $('jm39we');
       if(c0.length !== 5){ e0.textContent = '5 ہندسوں کی ID لکھیں'; return; } var m0 = mdInfo();
@@ -6461,12 +6477,12 @@ body.jm7v #jm7Print.ls .pg{width:285mm;min-height:198mm}
       kp.then(function(k){ return jpost({ op: 'give', code: LKC, md: S.md, dev: mdInfo().dev, kc: S.md + '-' + k, mname: S.mname || '' }); })
         .then(function(r){ if(!r || !r.ok) throw new Error(r && r.reason === 'owner' ? 'یہ کام صرف مہتمم (مین موبائل) کر سکتا ہے' : 'جوڑ نہیں سکا'); alert('✅ «' + (LK.name || '') + '» کو جوڑ دیا — ان کا موبائل ایک منٹ میں خود جڑ جائے گا۔ پھر نیچے «📱 جڑے موبائل» میں انہیں استاد بنا کر جماعت دیں۔'); LK = null; LKC = '';
           var t0 = Date.now(), iv = setInterval(function(){ loadMembers(); if(Date.now() - t0 > 90000) clearInterval(iv); }, 8000); paintScr(); })
-        .catch(function(x){ alert('⚠️ ' + (x.message || x)); b.disabled = false; b.textContent = '✅ ہاں، اس موبائل کو مدرسے سے جوڑ دیں'; }); return; }
+        .catch(function(x){ alert('⚠️ ' + (x.message || x)); b.disabled = false; b.textContent = '✅ ہاں، جوڑ دیں'; }); return; }
     if(d.c === 'cl'){ claimDlg(mdInfo().id); return; }
     if(d.c === 'sy'){ sync(true); return; }
     if(d.c === 'so'){ S.showO = !S.showO; setSt(S); paintScr(); return; }
     if(d.c === 'cp'){ var c = S.md + '-' + S.jkey; try{ navigator.clipboard.writeText(c).then(function(){ b.textContent = '✅ کاپی'; }); }catch(x){ prompt('کوڈ', c); } return; }
-    if(d.c === 'wa'){ window.open('https://wa.me/?text=' + encodeURIComponent('🕌 ' + (S.mname || '') + '\nمدرسہ سافٹ ویئر میں «☁️ دو موبائل» ← «👳 استاد کا موبائل» میں یہ کوڈ لکھیں:\n' + S.md + '-' + S.jkey), '_blank'); return; }
+    if(d.c === 'wa'){ window.open('https://wa.me/?text=' + encodeURIComponent('🕌 ' + (S.mname || '') + '\nمدرسہ سافٹ ویئر میں ⚙️ سیٹنگز ← «📱 دوسرا موبائل جوڑیں» ← «⚙️ مزید» میں یہ کوڈ لکھیں:\n' + S.md + '-' + S.jkey), '_blank'); return; }
     if(d.c === 'nk'){ if(MEM && MEM.length >= (S.devs || 2)){ alert('📱 موبائل پورے ہیں (' + MEM.length + ' / ' + (S.devs || 2) + ') — پہلے کوئی موبائل الگ کریں'); return; }
       var k = rnd(8, '0123456789'); setDoc(S, 'madrasas/' + S.md + '/secret/join', { key: k }).then(function(){ S.jkey = k; setSt(S); paintScr(); }).catch(function(x){ alert('⚠️ ' + x.message); }); return; }
     if(d.c === 'lv'){ if(!confirm('یہ موبائل مدرسے سے الگ کریں؟ (یہاں کا ڈیٹا ویسا رہے گا، آگے ہم آہنگی نہیں)')) return; del(S, 'madrasas/' + S.md + '/members/' + S.auth.uid).catch(function(){}).then(function(){ S.on = false; setSt(S); try{ var a = act(); if(a && a.staff){ a.expiry = 0; localStorage.setItem('jamia_act_v4', JSON.stringify(a)); } }catch(x){} open(); }); return; }
@@ -6487,10 +6503,10 @@ body.jm7v #jm7Print.ls .pg{width:285mm;min-height:198mm}
   function addTile(){
     var t = document.querySelector('#jmaDash .jm13-tiles'); if(t && !t.querySelector('.jm39t')){ var S = st();
       var b = document.createElement('button'); b.className = 'jm39t'; b.setAttribute('data-d39', '1'); b.style.background = 'linear-gradient(135deg,#2563eb,#1e3a8a)';
-      b.innerHTML = '<i>☁️</i>دو موبائل — آن لائن جوڑ' + (S && S.on ? ' ✓' : ''); t.appendChild(b); }
+      b.innerHTML = '<i>📱</i>دوسرا موبائل جوڑیں' + (S && S.on ? ' ✓' : ''); t.appendChild(b); }
     var su = $('md28su'); if(su && !su.querySelector('.jm39j')){ var bx = su.querySelector('.bx'); if(bx){ var j = document.createElement('button'); j.type = 'button'; j.className = 'jm39j';
       j.style.cssText = 'display:block;width:100%;margin-top:8px;border:2px solid #2563eb;background:#eff6ff;color:#1e3a8a;border-radius:12px;padding:8px;font:inherit;font-size:16px';
-      j.textContent = '🔗 یہ استاد / دوسرا موبائل ہے — مدرسے سے جوڑیں'; j.onclick = function(){ su.style.display = 'none'; open(); var w = setInterval(function(){ if($('jm39').style.display !== 'block'){ clearInterval(w); var S = st(); if(S && S.on){ su.remove(); try{ unlockApp(); }catch(x){} } else su.style.display = ''; } }, 500); }; bx.appendChild(j); } }
+      j.textContent = '📱 یہ دوسرا موبائل ہے — مین موبائل سے جوڑیں'; j.onclick = function(){ su.style.display = 'none'; open('second'); var w = setInterval(function(){ if($('jm39').style.display !== 'block'){ clearInterval(w); var S = st(); if(S && S.on){ su.remove(); try{ unlockApp(); }catch(x){} } else su.style.display = ''; } }, 500); }; bx.appendChild(j); } }
   }
   setInterval(function(){ addTile(); try{ var a = act(), hb = $('md28home'); if(hb) hb.style.display = a && a.staff ? 'none' : ''; }catch(e){} }, 700);
   document.addEventListener('click', function(e){ var b = e.target.closest && e.target.closest('#jmaDash [data-d39]'); if(!b) return; e.stopPropagation(); e.preventDefault(); open(); }, true);
@@ -6506,6 +6522,8 @@ body.jm7v #jm7Print.ls .pg{width:285mm;min-height:198mm}
 #lockScreen .lock-card{border-radius:22px;box-shadow:0 14px 40px rgba(0,0,0,.35)}
 #jm40ask{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:12px;border:0;border-radius:14px;padding:11px 8px;font-family:var(--font-nastaliq,serif);font-size:17px;color:#fff;background:linear-gradient(135deg,#0ea5e9,#1e3a8a);box-shadow:0 4px 12px rgba(30,58,138,.35);cursor:pointer}
 #jm40ask small{display:block;font-size:12.5px;opacity:.9}
+.jm40two{display:block;width:100%;margin-top:10px;border:2.5px solid #2563eb;border-radius:14px;padding:9px 8px;background:#eff6ff;color:#1e3a8a;font-family:var(--font-nastaliq,serif);font-size:18px}
+.jm40two small{display:block;font-size:13px;opacity:.85}
 </style>
 <script id="jma040">
 (function(){
@@ -6518,6 +6536,12 @@ body.jm7v #jm7Print.ls .pg{width:285mm;min-height:198mm}
       b.onclick = function(){ try{ var m = JSON.parse(localStorage.getItem('jamia_mdid_v1') || '{}'); openHelpDesk({ type: 'chat', phone: m.mob || '', name: m.per || '' }); }catch(e){ try{ openHelpDesk(); }catch(x){} } };
       lc.appendChild(b);
     }
+    /* MD#235 (مالک کا حکم — قاری صاحب کا دوسرا موبائل «ٹرائل ختم» پر اٹک گیا): تالے پر صاف بٹن «📱 یہ دوسرا موبائل ہے؟» */
+    if(!document.getElementById('jm40two') && window.jmaCloudOpen){ var b2 = document.createElement('button'); b2.type = 'button'; b2.id = 'jm40two'; b2.className = 'jm40two';
+      b2.innerHTML = '📱 یہ دوسرا موبائل ہے؟<small>مین موبائل پر پیکج لگا ہے — یہاں دبا کر جوڑیں</small>'; b2.onclick = function(){ jmaCloudOpen('second'); }; lc.appendChild(b2); }
+    var a2 = null; try{ a2 = JSON.parse(localStorage.getItem('jamia_act_v4') || 'null'); }catch(e){}
+    var m2 = document.getElementById('lockMsg'); if(m2 && a2 && a2.staff) m2.textContent = '📱 یہ دوسرا (جڑا) موبائل ہے — مین موبائل پر انٹرنیٹ چالو کر کے ایپ کھولیں، یہ خود کھل جائے گا';
+    var t2 = document.getElementById('jm40two'); if(t2) t2.style.display = a2 && a2.staff ? 'none' : '';
     var m = document.getElementById('lockMsg');   /* پرانا «ایکٹیویشن کوڈ حاصل کریں» کا پیغام */
     if(m && /ایکٹیویشن|کوڈ حاصل/.test(m.textContent)) m.textContent = '⛔ مفت ٹرائل ختم — «📦 پیکج دیکھیں» سے پیکج منگوائیں، منظوری پر ایپ خود کھل جائے گی';
   }
@@ -6992,7 +7016,7 @@ body.jm7v #jm51nav{display:none!important}
       + '<div id="jm52bio"></div>'
       + '<button type="button" class="lk" data-a="forgot">پن بھول گئے؟ — تاریخ پیدائش سے نیا پن</button>'
       + '<div class="row3"><button type="button" class="ask72" data-a="ask">💬 سوال</button><button type="button" class="ask72 sh74" data-a="share">📲 شیئر</button><button type="button" class="ask72 mdtour-btn">🎬 ٹور</button></div>'
-      + '<div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD#234') + '</bdi>' + (window.mdPkgShort && mdPkgShort() ? ' · ' + esc(mdPkgShort()) : '') + '</div>' + (window.mdUpdBox ? mdUpdBox('line') : '')   /* MD2511WE098 (مالک کا حکم): تالے کے صفحے پر ورژن نمبر */
+      + '<div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD#235') + '</bdi>' + (window.mdPkgShort && mdPkgShort() ? ' · ' + esc(mdPkgShort()) : '') + '</div>' + (window.mdUpdBox ? mdUpdBox('line') : '')   /* MD2511WE098 (مالک کا حکم): تالے کے صفحے پر ورژن نمبر */
       + '</div>' + artBot();
   }
   function bioArea(){
@@ -7970,7 +7994,7 @@ sy += 62 + S.n * rh;
 })();
 </script>
 <script id="jma053">
-window.MD_NOTE = { v: 'MD#234', n: '🔒 روزانہ اندراج: سبق / سبقی / منزل کے ہر خانے کے اوپر 🔒 بٹن — ایک ٹچ میں بند، بند خانے میں «🔓 کھولیں»؛ ☰ میں پوری جماعت کی بندش' };
+window.MD_NOTE = { v: 'MD#235', n: '📱 دوسرا موبائل جوڑنا آسان: ایک سوال «یہ کون سا موبائل ہے؟» اور 2 قدم؛ تالے پر «📱 یہ دوسرا موبائل ہے؟»؛ سیٹنگز کے بٹن چھوٹے' };
 /* MD2411TU081 (مالک کا حکم — «کروم کا ڈیٹا اڑنے سے ایپ کا ڈیٹا کیوں اڑتا ہے»): براؤزر سے پکی جگہ (persist) — فون کی جگہ کم ہونے پر خودکار صفائی سے محفوظ؛ صارف خود «Clear data» کرے تو صرف ڈرائیو بیک اپ */
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(function(ok){ if(!ok) navigator.storage.persist(); }); } catch (e) {}
 (function(){
@@ -8285,11 +8309,11 @@ try { if (navigator.storage && navigator.storage.persist) navigator.storage.pers
   function menu(){
     var o = $('jm62m'); if(o) o.remove(); o = document.createElement('div'); o.id = 'jm62m'; o.className = 'no-print';
     var act = {}; try{ act = JSON.parse(localStorage.getItem('jamia_act_v4') || '{}') || {}; }catch(e){}
-    var it = [['data-d="cfg"', '🕌', 'مدرسہ پروفائل — نام، سرپرست، مہتمم، قاری صاحب، تصویر'], ['data-k54="drive"', '📲', 'ریکارڈ بھیجیں / وصول کریں · ☁️ ڈرائیو بیک اپ'], ['data-d39="1"', '📱', 'دو موبائل — آن لائن جوڑ']];
-    if(!act.staff) it.push(['data-k54="pkg"', '📦', 'پیکج و سبسکرپشن']);
-    if(typeof jmaCan !== 'function' || jmaCan('classes')) it.splice(1, 0, ['data-k54="pic"', '🖼️', 'مدرسے کی تصویر — کیمرہ / سیلفی / گیلری (ہوم پر خود لگ جائے گی)']);   /* MD2511WE099 */
+    var it = [['data-d="cfg"', '🕌', 'مدرسہ پروفائل'], ['data-k54="drive"', '☁️', 'بیک اپ / ریکارڈ بھیجیں'], ['data-d39="1"', '📱', 'دوسرا موبائل جوڑیں']];   /* MD#235: چھوٹے نام */
+    if(!act.staff) it.push(['data-k54="pkg"', '📦', 'پیکج']);
+    if(typeof jmaCan !== 'function' || jmaCan('classes')) it.splice(1, 0, ['data-k54="pic"', '🖼️', 'مدرسے کی تصویر']);   /* MD2511WE099 */
     it.push(['data-k54="share"', '📲', 'ایپ شیئر کریں']);
-    it.push(['data-k54="lock"', '🔐', 'لاگ آؤٹ']); it.push(['data-k54="out"', '🚪', 'ایپ بند کریں (ایگزٹ)']);
+    it.push(['data-k54="lock"', '🔐', 'لاگ آؤٹ']); it.push(['data-k54="out"', '🚪', 'ایپ بند کریں']);
     o.innerHTML = '<div class="bx"><h3>⚙️ سیٹنگز</h3>' + it.map(function(x){ return '<button type="button" ' + x[0] + '><i>' + x[1] + '</i>' + x[2] + '</button>'; }).join('') + '<button type="button" class="x">✕ بند کریں</button></div>';
     document.body.appendChild(o);
     o.addEventListener('click', function(e){ var b = e.target.closest('button'); if(e.target === o || (b && b.classList.contains('x'))){ o.remove(); return; } if(!b) return;
