@@ -197,7 +197,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
         return '<div style="display:flex;align-items:center;gap:8px;margin:3px 0;direction:rtl"><b style="width:44px;font-size:14px">' + k[1] + '</b><span style="flex:1;height:12px;background:#e5e7eb;border-radius:7px;overflow:hidden;direction:ltr;-webkit-print-color-adjust:exact;print-color-adjust:exact"><i style="display:block;height:100%;width:' + (n * 10) + '%;background:' + c + ';-webkit-print-color-adjust:exact;print-color-adjust:exact"></i></span><b style="width:44px;text-align:left;direction:ltr;font-family:Arial,sans-serif;color:' + (v == null ? '#64748b' : c) + '">' + (v == null ? '—' : n + '/10') + '</b></div>'; }).join('') + '</div>'; };
 
   /* ---- آخری اپڈیٹ ---- */
-  var VER = 'MD#243', K = 'md_upd_info', info = null;
+  var VER = 'MD#245', K = 'md_upd_info', info = null;
   try{ info = JSON.parse(localStorage.getItem(K) || 'null'); }catch(e){}
   if(!info || info.v !== VER){ info = { v: VER, t: Date.now(), p: (info && info.v) || '' }; try{ localStorage.setItem(K, JSON.stringify(info)); }catch(e){} }
   window.MD_VER = VER;
@@ -360,7 +360,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
       <img src="logo.png" alt="Madrasah Logo" class="home-logo" onerror="this.style.display='none'">
     </div>
     <div class="home-title" id="homeMadrasaName"></div>
-    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD#243</div>
+    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD#245</div>
     <div id="mdUpdHome"></div>
     <button type="button" class="mdtour-btn" onclick="mdTourOpen()">🎬 ٹیک اے ٹور — ویڈیو دیکھیں</button>
     <div id="tfWidgetHome" style="display:flex;justify-content:center;margin:8px 0 6px;"></div>
@@ -5436,7 +5436,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
   }, true);
 })();
 </script>
-<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD#243" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
+<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD#245" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
 <script>
 /* 🔐 PBT-DEVHUB (مالک کا حکم، 16 نومبر 2026): ہیلپ ڈیسک «🔐 سب ڈویلپر پینل» سے سیدھا یہاں کا ڈویلپر پینل (`?devpanel=1`)
    + ایک مشترکہ پاس ورڈ: ہیلپ ڈیسک اسی ویب سائٹ پر `pbt_devpass_v1` = SHA-256('PBTDEV|' + پاس ورڈ) رکھتا ہے — یہ پینل اسے بھی مانتا ہے (`pbtHubPwOk`)۔ */
@@ -6195,7 +6195,7 @@ body.jm7v #jm7Print.ls .pg{width:285mm;min-height:198mm}
     /* MD0312TH167: والدین کے لنک (لنک + پن) دونوں موبائلوں پر — `akh` / `PAR:<sid>` */
     var PAR = J('jamia_mgmt_par_v1', {}) || {}; Object.keys(PAR).forEach(function(sid){ if(PAR[sid] && PAR[sid].tok) add('records', 'akh', 'PAR:' + sid, clsOf[sid], { tok: PAR[sid].tok, pin: PAR[sid].pin, at: PAR[sid].at || 0, mk: PAR[sid].mk || 0, off: PAR[sid].off ? 1 : 0 }); });
     (J('jamia_mgmt_ann_v1', []) || []).forEach(function(a){ if(a && a.id) add('records', 'ann', a.id, '', a); });
-    var C = J('jamia_mgmt_cfg_v1', null), SE = J('jamia_mgmt_ses_v1', null), KO = J('jamia_mgmt_koff_v1', null); if(C || SE || KO){ var cv = Object.assign({}, C || {}); if(SE) cv._ses = SE; if(KO) cv._koff = KO; add('records', 'cfg', 'main', '', cv); }   /* MD2611TH109: سبق / سبقی / منزل بند بھی */   /* MD2511WE104: نشستیں بند / چالو بھی دوسرے موبائل پر */
+    var C = J('jamia_mgmt_cfg_v1', null), SE = J('jamia_mgmt_ses_v1', null), KO = J('jamia_mgmt_koff_v1', null), NG = J('md_naga_v1', null); if(C || SE || KO || NG){ var cv = Object.assign({}, C || {}); if(SE) cv._ses = SE; if(KO) cv._koff = KO; if(NG && Object.keys(NG).length) cv._naga = NG;   /* MD#245: ناغہ بھی دوسرے موبائل پر */ add('records', 'cfg', 'main', '', cv); }   /* MD2611TH109: سبق / سبقی / منزل بند بھی */   /* MD2511WE104: نشستیں بند / چالو بھی دوسرے موبائل پر */
     var F = D.F || {}; add('fees', 'fee', 'plans', '', { plans: F.plans || {}, seq: F.seq || 0 });
     (F.rec || []).forEach(function(r){ if(r && r.id) add('fees', 'fee', r.id, '', r); });
     (F.exp || []).forEach(function(x){ if(x && x.id) add('fees', 'fexp', x.id, '', x); });
@@ -6218,7 +6218,7 @@ body.jm7v #jm7Print.ls .pg{width:285mm;min-height:198mm}
       else if(r.k === 'akh' && String(id).indexOf('PAR:') === 0){ PARX = PARX || J('jamia_mgmt_par_v1', {}) || {}; var ps = id.slice(4), pc = PARX[ps]; if(!pc || (+v.mk || 0) > (+pc.mk || 0) || (pc.tok === v.tok && !pc.pin)){ if(v.off){ delete PARX[ps]; } else PARX[ps] = Object.assign({}, pc && pc.tok === v.tok ? pc : {}, { tok: v.tok, pin: v.pin, mk: +v.mk || 0, at: pc && pc.tok === v.tok ? pc.at : 0 }); } }
       else if(r.k === 'akh'){ if(String(id).indexOf('RN:') === 0){ RN = RN || J('jamia_mgmt_rnote_v1', {}) || {}; RN[id.slice(3)] = v; } else { upsert(D.AK, 'id', v); touched.AK = 1; } }
       else if(r.k === 'ann'){ ANN = ANN || J('jamia_mgmt_ann_v1', []) || []; upsert(ANN, 'id', v); }
-      else if(r.k === 'cfg'){ if(v._ses && v._ses.hist){ SES = SES || J('jamia_mgmt_ses_v1', null) || { hist: [] }; var hm = {}; (SES.hist || []).concat(v._ses.hist).forEach(function(h){ if(h && h.from && (!hm[h.from] || (+h.t || 0) >= (+hm[h.from].t || 0))) hm[h.from] = h; }); SES = { hist: Object.keys(hm).sort().map(function(k){ return hm[k]; }) }; } if(v._koff && window.jmaKoffMerge){ try{ jmaKoffMerge(v._koff); }catch(e){} } v = Object.assign({}, v); delete v._ses; delete v._koff;
+      else if(r.k === 'cfg'){ if(v._ses && v._ses.hist){ SES = SES || J('jamia_mgmt_ses_v1', null) || { hist: [] }; var hm = {}; (SES.hist || []).concat(v._ses.hist).forEach(function(h){ if(h && h.from && (!hm[h.from] || (+h.t || 0) >= (+hm[h.from].t || 0))) hm[h.from] = h; }); SES = { hist: Object.keys(hm).sort().map(function(k){ return hm[k]; }) }; } if(v._koff && window.jmaKoffMerge){ try{ jmaKoffMerge(v._koff); }catch(e){} } if(v._naga && window.jmaNagaMerge){ try{ jmaNagaMerge(v._naga); }catch(e){} } v = Object.assign({}, v); delete v._ses; delete v._koff; delete v._naga;
         var _cur = J('jamia_mgmt_cfg_v1', null); if(!_cur || when(v) >= when(_cur)) CF = v; }
       else if(r.k === 'fee' && id === 'plans'){ D.F.plans = D.F.plans || {}; Object.keys(D.F.plans).forEach(function(k){ delete D.F.plans[k]; }); Object.assign(D.F.plans, v.plans || {}); D.F.seq = Math.max(+D.F.seq || 0, +v.seq || 0); touched.F = 1; }
       else if(r.k === 'fee'){ D.F.rec = D.F.rec || []; upsert(D.F.rec, 'id', v); D.F.seq = Math.max(+D.F.seq || 0, +v.no || 0); touched.F = 1; }
@@ -7094,7 +7094,7 @@ body.jm7v #jm51nav{display:none!important}
       + '<div id="jm52bio"></div>'
       + '<button type="button" class="lk" data-a="forgot">پن بھول گئے؟ — تاریخ پیدائش سے نیا پن</button>'
       + '<div class="row3"><button type="button" class="ask72" data-a="ask">💬 سوال</button><button type="button" class="ask72 sh74" data-a="share">📲 شیئر</button><button type="button" class="ask72 mdtour-btn">🎬 ٹور</button></div>'
-      + '<div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD#243') + '</bdi>' + (window.mdPkgShort && mdPkgShort() ? ' · ' + esc(mdPkgShort()) : '') + '</div>' + (window.mdUpdBox ? mdUpdBox('line') : '')   /* MD2511WE098 (مالک کا حکم): تالے کے صفحے پر ورژن نمبر */
+      + '<div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD#245') + '</bdi>' + (window.mdPkgShort && mdPkgShort() ? ' · ' + esc(mdPkgShort()) : '') + '</div>' + (window.mdUpdBox ? mdUpdBox('line') : '')   /* MD2511WE098 (مالک کا حکم): تالے کے صفحے پر ورژن نمبر */
       + '</div>' + artBot();
   }
   function bioArea(){
@@ -8072,7 +8072,7 @@ sy += 62 + S.n * rh;
 })();
 </script>
 <script id="jma053">
-window.MD_NOTE = { v: 'MD#243', n: '⏳ آن لائن چالو کرتے وقت «انتظار کریں — آپ کا آن لائن نظام چالو ہو رہا ہے»، پھر «✅ آن لائن چالو ہو گیا — اب دوسرا موبائل جوڑنے کے لیے یہ بٹن دبائیں»' };
+window.MD_NOTE = { v: 'MD#245', n: '🚫 سبق / سبقی / منزل کے خانوں میں «آج … کا ناغہ درج کریں» (اوکے پوچھ کر)، سرخ لکھائی «آج فلاں نے سبقی نہیں سنائی»؛ ناغہ دوسرے موبائل پر بھی ہم آہنگ' };
 /* MD2411TU081 (مالک کا حکم — «کروم کا ڈیٹا اڑنے سے ایپ کا ڈیٹا کیوں اڑتا ہے»): براؤزر سے پکی جگہ (persist) — فون کی جگہ کم ہونے پر خودکار صفائی سے محفوظ؛ صارف خود «Clear data» کرے تو صرف ڈرائیو بیک اپ */
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(function(ok){ if(!ok) navigator.storage.persist(); }); } catch (e) {}
 (function(){
@@ -9402,7 +9402,7 @@ body.jm7v #jm7Print{padding-bottom:110px!important}
   function state(sid){
     var x = att(sid, ses()), es = ents(sid), has = {}; es.forEach(function(e){ has[e.kind] = 1; });
     var abs = dayAbs(sid) || (x && x.st === 'a');
-    var off = {}; KN.forEach(function(k){ if(window.jmaKindOff && jmaKindOff(sid, k[0])) off[k[0]] = 1; });
+    var off = {}; KN.forEach(function(k){ if((window.jmaKindOff && jmaKindOff(sid, k[0])) || (window.jmaNagaOf && jmaNagaOf(sid, k[0]))) off[k[0]] = 1; });   /* MD#244 (#603): ناغہ بھی مکمل گنا جائے */
     try{ if(window.jmaStuCat && jmaStuCat(bySid(sid)) === 'n'){ off.sabqi = 1; off.manzil = 1; } }catch(e){}   /* MD0312TH162 (مالک کا حکم): ناظرہ میں صرف سبق */   /* MD2611TH109: بند = مکمل گنا جائے */
     return { att: x, abs: abs, has: has, off: off, done: !!(abs || ((has.sabaq || off.sabaq) && (has.sabqi || off.sabqi) && (has.manzil || off.manzil))) };   /* MD2611TH122: حاضری الگ صفحے پر — مکمل = سبق + سبقی + منزل */
   }
@@ -10934,7 +10934,25 @@ html body .pbtPw686:active{transform:scale(.92)}
   function off(sid, k){ return !!(window.jmaKindOff && jmaKindOff(sid, k)); }
   function todayEnts(sid){ var d = pk(); return EN().filter(function(e){ return !e.del && e.sid === sid && e.date === d; }); }
   function hasKind(sid, k){ return todayEnts(sid).some(function(e){ return e.kind === k; }); }
-  function doneOf(sid){ var s = bySid(sid); if(!s) return false; if(outOf(sid)) return false; if(C.re && C.re[sid]) return false;   /* MD0312TH163: دوبارہ کھولا ہوا (ترمیم کے لیے) */ return kinds(s).every(function(k){ return hasKind(sid, k) || off(sid, k); }); }
+  /* MD#244 (ہیلپ ڈیسک #603، مالک کا حکم): «آج سبق / سبقی / منزل کا ناغہ درج کریں» — بغیر اندراج کے ناغہ؛ خانے میں سرخ لکھائی «آج فلاں نے … نہیں سنائی»۔
+     کلید `md_naga_v1` = { 'sid|تاریخ|kind': {on, t, by} } — نئی کلید، پرانا ڈیٹا نہیں چھیڑا؛ اندراج محفوظ ہو جائے تو ناغہ خود ہٹ جاتا ہے۔ */
+  var NGK = 'md_naga_v1';
+  function ngLoad(){ try{ var d = JSON.parse(localStorage.getItem(NGK) || 'null'); if(d && typeof d === 'object') return d; }catch(e){} return {}; }
+  function ngKey(sid, k){ return sid + '|' + pk() + '|' + k; }
+  function isNg(sid, k){ var x = ngLoad()[ngKey(sid, k)]; return !!(x && x.on) && !hasKind(sid, k); }   /* on:0 = ہٹایا ہوا (دوسرے موبائل پر بھی ہٹے، اس لیے ریکارڈ رہتا ہے) */
+  function ngSet(sid, k, on){ var d = ngLoad(), key = ngKey(sid, k); if(!on && !d[key]) return true;
+    d[key] = { on: on ? 1 : 0, t: Date.now(), by: me().name };
+    try{ var lim = new Date(Date.now() - 45 * 864e5).toISOString().slice(0, 10); Object.keys(d).forEach(function(q){ var dt = q.split('|')[1] || ''; if(dt && dt < lim) delete d[q]; }); }catch(e){}   /* 45 دن سے پرانے ناغے صاف */
+    try{ localStorage.setItem(NGK, JSON.stringify(d)); }catch(e){ alert('❌ محفوظ نہیں ہو سکا'); return false; } return true; }
+  /* دوسرے موبائل سے آنے والے ناغے — نیا `t` جیتتا ہے (ہم آہنگی `cfg/main` کے اندر `_naga`) */
+  window.jmaNagaMerge = function(R){ if(!R || typeof R !== 'object') return; var d = ngLoad(), ch = false;
+    Object.keys(R).forEach(function(key){ var x = R[key], y = d[key]; if(!x || typeof x !== 'object' || (y && (+y.t || 0) >= (+x.t || 0))) return; d[key] = x; ch = true; });
+    if(ch){ try{ localStorage.setItem(NGK, JSON.stringify(d)); }catch(e){} } };
+  window.jmaNagaOf = function(sid, k){ try{ return isNg(sid, k); }catch(e){ return false; } };
+  function ngMsg(s, k){ return 'آج ' + E(s.n) + ' نے ' + KN[k] + (k === 'sabaq' ? ' نہیں سنایا' : ' نہیں سنائی'); }
+  function ngBtn(k){ return '<button type="button" class="ng603b" data-j2ng="' + k + '">🚫 آج ' + KN[k] + ' کا ناغہ درج کریں</button>'; }
+  function ngBox(s, k, isN){ return '<div class="ng603"><div class="m">' + ngMsg(s, k) + '</div><button type="button" class="o" data-j2ngopen="' + k + '">' + (isN ? '✏️ اندراج کریں' : '➕ اندراج کریں') + '</button><button type="button" class="u" data-j2ngx="' + k + '">↩ ناغہ ہٹائیں</button></div>'; }
+  function doneOf(sid){ var s = bySid(sid); if(!s) return false; if(outOf(sid)) return false; if(C.re && C.re[sid]) return false;   /* MD0312TH163: دوبارہ کھولا ہوا (ترمیم کے لیے) */ return kinds(s).every(function(k){ return hasKind(sid, k) || off(sid, k) || isNg(sid, k); }); }
   function absNow(sid){ if(outOf(sid)) return true; var a = attOf(sid, curSes()); return !!(a && a.st === 'a'); }
   function T10(p){ return window.jmaT10 ? jmaT10(p) : Math.round(p / 10); }
   function C10(n){ return window.jmaC10 ? jmaC10(n) : (n >= 9 ? '#16a34a' : n >= 6 ? '#eab308' : '#dc2626'); }
@@ -10980,6 +10998,7 @@ html body .pbtPw686:active{transform:scale(.92)}
     var M = AT(), ak = sid + '|' + date; if(M[ak] && M[ak].day === 'absent' && !M[ak].full){ M[ak].day = 'present'; M[ak].fixedBy = u.name; M[ak].fixedAt = t; M[ak].upd = t; jma019.saveAT(); }
     try{ if(window.jmaAudit) jmaAudit('روزانہ اندراج', sid, s.n, KN[k] + ' · ' + date); }catch(x){}
     delete C.dr[sid + '|' + k]; if(C.re && C.re[sid]) delete C.re[sid];
+    try{ ngSet(sid, k, false); }catch(x){}   /* MD#244: اندراج ہو گیا تو ناغہ ہٹا */
     toast('✓ ' + s.n + ' — ' + KN[k] + ' محفوظ');
     var fin = doneOf(sid);
     try{ document.dispatchEvent(new Event('jma-changed')); }catch(x){}
@@ -11000,12 +11019,14 @@ html body .pbtPw686:active{transform:scale(.92)}
     var h = '<div class="col' + (d.pao.length === 4 ? ' full' : '') + (C.flash === k ? ' flash' : '') + '" data-j2c="' + k + '"><div class="ch" data-j2lk="' + k + '"><b>' + KN[k] + '</b><button type="button" class="lkb" data-j2lkb="' + k + '" aria-label="بند کریں">🔒</button></div>';   /* MD0312TH180: خانے کے عنوان پر نمبر نہیں — نمبر صرف اوپر کی پٹیوں میں */
     if(!isN){   /* MD#212 (مالک کا حکم): کالم چھوٹا — خالی ہو تو «اندراج کریں» + ➕ (سب کچھ پاپ اپ میں)؛ محفوظ ہو تو خلاصہ + سننے والے کی تصویر / نام / رول */
       if(L) return h + sumHTML(s, k, es, L) + lockHTML(s, k) + '</div>';
-      return h + '<div class="e212"><p>اندراج کریں</p><button type="button" class="pl212" data-j2pp="' + k + '">+</button></div>' + lockHTML(s, k) + '</div>';
+      if(isNg(sid, k) && !off(sid, k)) return h + ngBox(s, k, false) + lockHTML(s, k) + '</div>';   /* MD#244 (#603): ناغہ — سرخ ڈبہ */
+      return h + '<div class="e212"><p>اندراج کریں</p><button type="button" class="pl212" data-j2pp="' + k + '">+</button>' + (off(sid, k) || absNow(sid) ? '' : ngBtn(k)) + '</div>' + lockHTML(s, k) + '</div>';
     }
     if(L && C.open !== k){   /* MD0312TH168: صرف وہی کالم کھلے جو ✏️ / ➕ سے کھولا */
       return h + '<div class="dn0"><b>✓</b>' + KN[k] + ' محفوظ ہو گیا' + (es.length > 1 ? ' (' + N(es.length) + ')' : '') + '<div class="sm">' + E(qty(L)) + (L.mist ? ' · غلطی ' + N(L.mist) : '') + '<br>سنا: ' + E((L.lis && L.lis.name) || '—') + ' · ' + E(SES[L.ses] || '') + '</div>'
         + '<div class="bt"><button type="button" data-j2ed="' + E(L.id) + '">✏️ بدلیں</button><button type="button" data-j2new="' + k + '">➕ اور</button></div></div>' + lockHTML(s, k) + '</div>';
     }
+    if(!L && isN && C.open !== k && isNg(sid, k) && !off(sid, k)) return h + ngBox(s, k, true) + lockHTML(s, k) + '</div>';   /* MD#244 (#603): ناظرہ میں بھی ناغہ — سرخ ڈبہ */
     h += '<div class="cb">';
     if(isN){
       h += '<div class="src">' + [['q', 'قاعدہ'], ['t', '30واں پارہ'], ['p', 'قرآن پاک']].map(function(x){ return '<button type="button" data-j2src="' + x[0] + '" class="' + (d.src === x[0] ? 'on' : '') + '">' + x[1] + '</button>'; }).join('') + '</div>';
@@ -11029,6 +11050,7 @@ html body .pbtPw686:active{transform:scale(.92)}
     if(C.err[key]) h += '<div class="er">⚠️ ' + E(C.err[key]) + '</div>';
     h += '<button type="button" class="sv" data-j2sv="' + k + '">💾 ' + KN[k] + (d.edit ? ' — تبدیلی محفوظ کریں' : ' محفوظ کریں') + '</button>';
     if(L) h += '<button type="button" class="sv" style="background:#e2e8f0;color:#334155;border-bottom-color:#cbd5e1" data-j2close="1">✕ واپس</button>';
+    else if(!off(sid, k) && !absNow(sid)) h += ngBtn(k);   /* MD#244 (#603): ناظرہ کے خانے میں بھی «ناغہ درج کریں» */
     return h + '</div>' + lockHTML(s, k) + '</div>';
   }
   function lisCard(ls, k){
@@ -11289,6 +11311,17 @@ html body .pbtPw686:active{transform:scale(.92)}
     if((x = b.getAttribute('data-j2new'))){ var dn = C.dr[sid + '|' + x]; if(dn && dn.edit) delete C.dr[sid + '|' + x]; if(cat(s) !== 'n'){ delete C.dr[sid + '|' + x]; C.pp = x; C.ppSid = sid; C.ppSel = 0; C.ppQ = null; draw(); return; } C.open = x; draw(); return; }
     if(b.hasAttribute('data-j2close')){ if(C.open) delete C.dr[sid + '|' + C.open]; C.open = ''; C.dd = ''; draw(); return; }
     if(b.hasAttribute('data-j2ddx')){ C.dd = ''; draw(); return; }
+    /* MD#244 (ہیلپ ڈیسک #603): ناغہ درج کریں / ہٹائیں / اندراج کھولیں */
+    if(k && (b.hasAttribute('data-j2ng') || b.hasAttribute('data-j2ngx') || b.hasAttribute('data-j2ngopen'))){
+      if(b.hasAttribute('data-j2ngopen')){ if(cat(s) === 'n'){ C.open = k; } else { C.pp = k; C.ppSid = sid; C.ppSel = 0; C.ppQ = null; } draw(); return; }
+      var ngOn = b.hasAttribute('data-j2ng');
+      var doNg = function(){ if(!ngSet(sid, k, ngOn)) return;
+        if(ngOn){ if(C.open === k) C.open = ''; delete C.dr[sid + '|' + k]; }
+        toast(ngOn ? '🚫 ' + s.n + ' — ' + KN[k] + ' کا ناغہ درج' : '↩ ' + s.n + ' — ' + KN[k] + ' کا ناغہ ہٹا دیا');
+        try{ document.dispatchEvent(new Event('jma-changed')); }catch(y){}
+        draw(); if(ngOn && doneOf(sid)) setTimeout(function(){ fly(sid); }, 150); };
+      if(ngOn){ cf('<div class="q">🚫 ' + E(s.n) + ' کا ' + KN[k] + ' کا ناغہ لگائیں؟</div><div class="s">«اوکے» دبانے پر آج کا ' + KN[k] + ' ناغہ درج ہو جائے گا۔ بعد میں «↩ ناغہ ہٹائیں» سے واپس ہو سکتا ہے۔</div><div class="bb"><button type="button" class="y" style="background:#b91c1c">✓ اوکے، ناغہ لگائیں</button><button type="button" class="n0">نہیں</button></div>', function(){ doNg(); }); return; }
+      doNg(); return; }
     /* MD0612SU207: سپاروں کا پاپ اپ */
     if((x = b.getAttribute('data-j2pp'))){ C.pp = x; C.ppSid = sid; C.ppSel = 0; C.ppQ = null; draw(); return; }
     if(C.pp && b.closest('.pp207w')){ var pd = draft(sid, C.pp), pq = C.ppQ || (C.ppQ = { pao: [], lines: 0, ruku: 0 });
@@ -11351,6 +11384,7 @@ html body .pbtPw686:active{transform:scale(.92)}
       var ks = KK.map(function(k){ var x = es.filter(function(e){ return e.kind === k; }), L2 = x[x.length - 1];
         if(L2){ dn[k]++; return '<td><i class="k g" title="' + E(qty(L2)) + '">✓ ' + T10(sc(L2)) + '</i></td>'; }
         if(off(s.sid, k)) return '<td><i class="k l">🔒</i></td>';
+        if(isNg(s.sid, k)) return '<td><i class="k x" style="background:#fee2e2;color:#b91c1c;font-size:11px" title="ناغہ">ناغہ</i></td>';   /* MD#244 (#603) */
         if(o) return '<td><i class="k x">—</i></td>';
         pend++; return '<td><i class="k q" data-j2rq="' + E(s.sid) + '" data-k="' + k + '">؟</i></td>'; }).join('');
       return '<tr><td class="rl">' + E(RL(s)) + '</td><td class="nm" data-j2rq="' + E(s.sid) + '">' + E(s.n) + '</td>' + at + ks + '</tr>'; }).join('');
@@ -11777,6 +11811,16 @@ body:has(.pp207w) #jm66{display:none!important}
 #j162 .col .ch{border-radius:11px 11px 0 0}
 #j162 .ch .lkb{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;border:1.5px solid rgba(255,255,255,.85);background:rgba(255,255,255,.18);color:#fff;font-size:12px;line-height:1;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation}
 #j162 .lk .ulk{margin-top:8px;border:0;border-radius:99px;background:#16a34a;color:#fff;padding:6px 16px;font:400 15px/1.7 'Jameel Noori Nastaleeq',serif;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+</style>
+<style id="md244">
+/* MD#244 (ہیلپ ڈیسک #603، مالک کا حکم): ناغہ کا بٹن اور سرخ ڈبہ — «آج فلاں نے سبقی نہیں سنائی» */
+#j162 .ng603b{display:block;width:100%;box-sizing:border-box;margin:8px 0 2px;padding:3px 4px;border:1.5px solid #dc2626;background:#fff;color:#b91c1c;border-radius:12px;font:400 13px/1.7 'Jameel Noori Nastaleeq',serif;cursor:pointer;touch-action:manipulation}
+#j162 .col .cb .ng603b{margin:6px 0 0}
+#j162 .ng603{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px 5px;background:#fee2e2;border-radius:0 0 11px 11px}
+#j162 .ng603 .m{width:100%;color:#b91c1c;background:#fecaca;border:1.5px solid #dc2626;border-radius:10px;padding:6px 4px;text-align:center;font:400 16px/1.9 'Jameel Noori Nastaleeq',serif;word-break:break-word}
+#j162 .ng603 button{width:100%;box-sizing:border-box;border:0;border-radius:99px;padding:2px 4px;font:400 13px/1.7 'Jameel Noori Nastaleeq',serif;cursor:pointer;touch-action:manipulation}
+#j162 .ng603 .o{background:#15803d;color:#fff}
+#j162 .ng603 .u{background:#fff;color:#b91c1c;border:1.5px solid #dc2626}
 </style>
 <style id="md179">
 /* MD0312TH179 (مالک کا حکم): جب تینوں خانے محفوظ (چھوٹی حالت) ہوں تو سب برابر اونچائی؛ بٹن نیچے ایک سیدھ میں؛ نمبر کا ٹکڑا عنوان پر نہ چڑھے */
