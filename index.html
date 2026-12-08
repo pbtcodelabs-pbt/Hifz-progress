@@ -197,7 +197,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
         return '<div style="display:flex;align-items:center;gap:8px;margin:3px 0;direction:rtl"><b style="width:44px;font-size:14px">' + k[1] + '</b><span style="flex:1;height:12px;background:#e5e7eb;border-radius:7px;overflow:hidden;direction:ltr;-webkit-print-color-adjust:exact;print-color-adjust:exact"><i style="display:block;height:100%;width:' + (n * 10) + '%;background:' + c + ';-webkit-print-color-adjust:exact;print-color-adjust:exact"></i></span><b style="width:44px;text-align:left;direction:ltr;font-family:Arial,sans-serif;color:' + (v == null ? '#64748b' : c) + '">' + (v == null ? '—' : n + '/10') + '</b></div>'; }).join('') + '</div>'; };
 
   /* ---- آخری اپڈیٹ ---- */
-  var VER = 'MD#237', K = 'md_upd_info', info = null;
+  var VER = 'MD#238', K = 'md_upd_info', info = null;
   try{ info = JSON.parse(localStorage.getItem(K) || 'null'); }catch(e){}
   if(!info || info.v !== VER){ info = { v: VER, t: Date.now(), p: (info && info.v) || '' }; try{ localStorage.setItem(K, JSON.stringify(info)); }catch(e){} }
   window.MD_VER = VER;
@@ -360,7 +360,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
       <img src="logo.png" alt="Madrasah Logo" class="home-logo" onerror="this.style.display='none'">
     </div>
     <div class="home-title" id="homeMadrasaName"></div>
-    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD#237</div>
+    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD#238</div>
     <div id="mdUpdHome"></div>
     <button type="button" class="mdtour-btn" onclick="mdTourOpen()">🎬 ٹیک اے ٹور — ویڈیو دیکھیں</button>
     <div id="tfWidgetHome" style="display:flex;justify-content:center;margin:8px 0 6px;"></div>
@@ -5436,7 +5436,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
   }, true);
 })();
 </script>
-<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD#237" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
+<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD#238" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
 <script>
 /* 🔐 PBT-DEVHUB (مالک کا حکم، 16 نومبر 2026): ہیلپ ڈیسک «🔐 سب ڈویلپر پینل» سے سیدھا یہاں کا ڈویلپر پینل (`?devpanel=1`)
    + ایک مشترکہ پاس ورڈ: ہیلپ ڈیسک اسی ویب سائٹ پر `pbt_devpass_v1` = SHA-256('PBTDEV|' + پاس ورڈ) رکھتا ہے — یہ پینل اسے بھی مانتا ہے (`pbtHubPwOk`)۔ */
@@ -6095,6 +6095,10 @@ body.jm7v #jm7Print.ls .pg{width:285mm;min-height:198mm}
 #jm39 .bt.pk small{display:block;font-size:13px;opacity:.8}
 #jm39 .bt.pk.on{background:linear-gradient(135deg,#059669,#065f46);color:#fff}
 #jm39 details.mo{background:#f8fafc}
+#md238{display:flex;align-items:center;justify-content:space-between;gap:8px;box-sizing:border-box;width:calc(100% - 6%);margin:6px 3% 0;padding:6px 12px;border-radius:12px;border:1.5px solid #93c5fd;background:#eff6ff;color:#1e3a8a;font:inherit;font-size:15px;direction:rtl;cursor:pointer}
+#md238 .go{font-size:13px;opacity:.85;white-space:nowrap}
+#md238.y{border-color:#86efac;background:#f0fdf4;color:#065f46}
+#md238.w{border-color:#fca5a5;background:#fef2f2;color:#991b1b}
 #jm39 details.mo summary{cursor:pointer;font-size:15px;color:#475569}
 #jm39 .mb{border:1.5px solid #cbd5e1;border-radius:12px;padding:6px 8px;margin-top:6px}
 #jm39 .mb .n{font-size:16px}
@@ -6308,7 +6312,7 @@ body.jm7v #jm7Print.ls .pg{width:285mm;min-height:198mm}
   /* تبدیلی کے 3 سیکنڈ بعد بھیجیں؛ ہر 2 منٹ (سامنے ہو تو) لیں */
   var tmr = null;
   try{ var _set = Storage.prototype.setItem; Storage.prototype.setItem = function(k, v){ var r = _set.apply(this, arguments); try{ if(this === localStorage && !applying && /^jamia_mgmt_/.test(k) && st() && st().on){ clearTimeout(tmr); tmr = setTimeout(sync, 3000); } }catch(e){} return r; }; }catch(e){}
-  setInterval(function(){ if(document.visibilityState === 'visible') sync(); }, 120e3);
+  setInterval(function(){ var S9 = st(); if(S9 && S9.on && document.visibilityState === 'visible') sync(); }, 30e3);   /* MD#238 (مالک کا حکم — «ہم آہنگی میں دیر نہ ہو»): 2 منٹ → 30 سیکنڈ */
   document.addEventListener('visibilitychange', function(){ if(document.visibilityState === 'visible') setTimeout(sync, 1500); });
   window.addEventListener('online', function(){ setTimeout(sync, 1500); });
   setTimeout(sync, 4000);
@@ -6510,7 +6514,17 @@ body.jm7v #jm7Print.ls .pg{width:285mm;min-height:198mm}
       j.style.cssText = 'display:block;width:100%;margin-top:8px;border:2px solid #2563eb;background:#eff6ff;color:#1e3a8a;border-radius:12px;padding:8px;font:inherit;font-size:16px';
       j.textContent = '📱 یہ دوسرا موبائل ہے — مین موبائل سے جوڑیں'; j.onclick = function(){ su.style.display = 'none'; open('second'); var w = setInterval(function(){ if($('jm39').style.display !== 'block'){ clearInterval(w); var S = st(); if(S && S.on){ su.remove(); try{ unlockApp(); }catch(x){} } else su.style.display = ''; } }, 500); }; bx.appendChild(j); } }
   }
-  setInterval(function(){ addTile(); try{ var a = act(), hb = $('md28home'); if(hb) hb.style.display = a && a.staff ? 'none' : ''; }catch(e){} }, 700);
+  /* MD#238 (مالک کا حکم — «موبائل جوڑنے کا نظام سیٹنگز کے ڈھیر سے الگ، اپنی جگہ»): ہوم پر پیکج کی پٹی کے نیچے الگ پٹی — حالت + دبائیں = جوڑنے کا صفحہ */
+  function homeBar(){ var d = $('jmaDash'); if(!d || d.style.display !== 'block') return; var x = d.querySelector('.x62'); if(!x) return;
+    var b = $('md238'), S = st(), h, cls;
+    if(!S || !S.on){ h = '<span>📱 دوسرا موبائل جوڑیں</span><span class="go">›</span>'; cls = 'n'; }
+    else { var bad = S.err || !S.last || Date.now() - S.last > 10 * 60e3; cls = bad ? 'w' : 'y';
+      h = '<span>' + (S.owner ? '📱 دوسرا موبائل — آن لائن جوڑ' : '📱 مین موبائل سے جڑا') + ' ' + (bad ? '⚠️' : '✅') + '</span><span class="go">' + (bad ? 'ہم آہنگی رکی — دبائیں' : 'ہم آہنگ: ' + ago(S.last)) + '</span>'; }
+    if(!b || !x.contains(b)){ if(b) b.remove(); b = document.createElement('button'); b.type = 'button'; b.id = 'md238';
+      b.onclick = function(){ var S2 = st(); if(S2 && S2.on) sync(true); open(); };
+      var pk = x.querySelector('.sb131'), dt = x.querySelector('.dt62'), at = pk || dt; if(!at) return; at.parentNode.insertBefore(b, at.nextSibling); }
+    if(b.innerHTML !== h) b.innerHTML = h; b.className = cls; }
+  setInterval(function(){ addTile(); try{ homeBar(); }catch(e){} try{ var a = act(), hb = $('md28home'); if(hb) hb.style.display = a && a.staff ? 'none' : ''; }catch(e){} }, 700);
   document.addEventListener('click', function(e){ var b = e.target.closest && e.target.closest('#jmaDash [data-d39]'); if(!b) return; e.stopPropagation(); e.preventDefault(); open(); }, true);
 })();
 </script>
@@ -7018,7 +7032,7 @@ body.jm7v #jm51nav{display:none!important}
       + '<div id="jm52bio"></div>'
       + '<button type="button" class="lk" data-a="forgot">پن بھول گئے؟ — تاریخ پیدائش سے نیا پن</button>'
       + '<div class="row3"><button type="button" class="ask72" data-a="ask">💬 سوال</button><button type="button" class="ask72 sh74" data-a="share">📲 شیئر</button><button type="button" class="ask72 mdtour-btn">🎬 ٹور</button></div>'
-      + '<div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD#237') + '</bdi>' + (window.mdPkgShort && mdPkgShort() ? ' · ' + esc(mdPkgShort()) : '') + '</div>' + (window.mdUpdBox ? mdUpdBox('line') : '')   /* MD2511WE098 (مالک کا حکم): تالے کے صفحے پر ورژن نمبر */
+      + '<div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD#238') + '</bdi>' + (window.mdPkgShort && mdPkgShort() ? ' · ' + esc(mdPkgShort()) : '') + '</div>' + (window.mdUpdBox ? mdUpdBox('line') : '')   /* MD2511WE098 (مالک کا حکم): تالے کے صفحے پر ورژن نمبر */
       + '</div>' + artBot();
   }
   function bioArea(){
@@ -7996,7 +8010,7 @@ sy += 62 + S.n * rh;
 })();
 </script>
 <script id="jma053">
-window.MD_NOTE = { v: 'MD#237', n: '🔗 دوسرا موبائل: «ID» کی جگہ «جوڑنے کا نمبر» — موبائل کی ID سے الگ، صاف ہدایت' };
+window.MD_NOTE = { v: 'MD#238', n: '📱 موبائل جوڑنا اب ہوم پر اپنی الگ پٹی میں (سیٹنگز سے ہٹا) — جڑا ہے یا نہیں، آخری ہم آہنگی؛ ہم آہنگی ہر 30 سیکنڈ' };
 /* MD2411TU081 (مالک کا حکم — «کروم کا ڈیٹا اڑنے سے ایپ کا ڈیٹا کیوں اڑتا ہے»): براؤزر سے پکی جگہ (persist) — فون کی جگہ کم ہونے پر خودکار صفائی سے محفوظ؛ صارف خود «Clear data» کرے تو صرف ڈرائیو بیک اپ */
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(function(ok){ if(!ok) navigator.storage.persist(); }); } catch (e) {}
 (function(){
@@ -8311,7 +8325,7 @@ try { if (navigator.storage && navigator.storage.persist) navigator.storage.pers
   function menu(){
     var o = $('jm62m'); if(o) o.remove(); o = document.createElement('div'); o.id = 'jm62m'; o.className = 'no-print';
     var act = {}; try{ act = JSON.parse(localStorage.getItem('jamia_act_v4') || '{}') || {}; }catch(e){}
-    var it = [['data-d="cfg"', '🕌', 'مدرسہ پروفائل'], ['data-k54="drive"', '☁️', 'بیک اپ / ریکارڈ بھیجیں'], ['data-d39="1"', '📱', 'دوسرا موبائل جوڑیں']];   /* MD#235: چھوٹے نام */
+    var it = [['data-d="cfg"', '🕌', 'مدرسہ پروفائل'], ['data-k54="drive"', '☁️', 'بیک اپ / ریکارڈ بھیجیں'], ];   /* MD#235: چھوٹے نام؛ MD#238: موبائل جوڑنا سیٹنگز میں نہیں — ہوم پر اپنی الگ پٹی #md238 */
     if(!act.staff) it.push(['data-k54="pkg"', '📦', 'پیکج']);
     if(typeof jmaCan !== 'function' || jmaCan('classes')) it.splice(1, 0, ['data-k54="pic"', '🖼️', 'مدرسے کی تصویر']);   /* MD2511WE099 */
     it.push(['data-k54="share"', '📲', 'ایپ شیئر کریں']);
