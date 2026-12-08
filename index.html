@@ -197,7 +197,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
         return '<div style="display:flex;align-items:center;gap:8px;margin:3px 0;direction:rtl"><b style="width:44px;font-size:14px">' + k[1] + '</b><span style="flex:1;height:12px;background:#e5e7eb;border-radius:7px;overflow:hidden;direction:ltr;-webkit-print-color-adjust:exact;print-color-adjust:exact"><i style="display:block;height:100%;width:' + (n * 10) + '%;background:' + c + ';-webkit-print-color-adjust:exact;print-color-adjust:exact"></i></span><b style="width:44px;text-align:left;direction:ltr;font-family:Arial,sans-serif;color:' + (v == null ? '#64748b' : c) + '">' + (v == null ? '—' : n + '/10') + '</b></div>'; }).join('') + '</div>'; };
 
   /* ---- آخری اپڈیٹ ---- */
-  var VER = 'MD#240', K = 'md_upd_info', info = null;
+  var VER = 'MD#241', K = 'md_upd_info', info = null;
   try{ info = JSON.parse(localStorage.getItem(K) || 'null'); }catch(e){}
   if(!info || info.v !== VER){ info = { v: VER, t: Date.now(), p: (info && info.v) || '' }; try{ localStorage.setItem(K, JSON.stringify(info)); }catch(e){} }
   window.MD_VER = VER;
@@ -360,7 +360,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
       <img src="logo.png" alt="Madrasah Logo" class="home-logo" onerror="this.style.display='none'">
     </div>
     <div class="home-title" id="homeMadrasaName"></div>
-    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD#240</div>
+    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD#241</div>
     <div id="mdUpdHome"></div>
     <button type="button" class="mdtour-btn" onclick="mdTourOpen()">🎬 ٹیک اے ٹور — ویڈیو دیکھیں</button>
     <div id="tfWidgetHome" style="display:flex;justify-content:center;margin:8px 0 6px;"></div>
@@ -5436,7 +5436,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
   }, true);
 })();
 </script>
-<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD#240" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
+<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD#241" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
 <script>
 /* 🔐 PBT-DEVHUB (مالک کا حکم، 16 نومبر 2026): ہیلپ ڈیسک «🔐 سب ڈویلپر پینل» سے سیدھا یہاں کا ڈویلپر پینل (`?devpanel=1`)
    + ایک مشترکہ پاس ورڈ: ہیلپ ڈیسک اسی ویب سائٹ پر `pbt_devpass_v1` = SHA-256('PBTDEV|' + پاس ورڈ) رکھتا ہے — یہ پینل اسے بھی مانتا ہے (`pbtHubPwOk`)۔ */
@@ -6408,6 +6408,10 @@ body.jm7v #jm7Print.ls .pg{width:285mm;min-height:198mm}
     if(!S || !S.on){   /* MD#240 (مالک کا حکم): سوال «کون سا موبائل؟» ختم — پیکج والا موبائل = سیدھا خالی ID کا خانہ؛ باقی = اپنی ID (بھیجیں / بتائیں)، دوسرے موبائل پر کوئی بٹن دبانا ضروری نہیں */
       var mi0 = mdInfo(), myId = mi0.id ? mdNum(mi0.id) : '';
       if(MODE !== 'second' && canEnable()) h += idBox() + (myId ? '<div class="t" style="text-align:center;font-size:13.5px;color:#64748b">یہ موبائل خود کسی سے جوڑنا ہے؟ اس کی ID: <b style="font-family:Arial">' + E(myId) + '</b> <button type="button" class="bt b" data-c="wsh" style="display:inline-block;width:auto;padding:2px 10px;font-size:13px;margin:0">💬 بھیجیں</button></div>' : '');
+      else if(myId && (function(){ var a1 = act(); return a1 && a1.md && !a1.staff; })())   /* MD#241 (مالک کا حکم): اپنا ایک موبائل والا پیکج = مین موبائل — بڑا پیکج لینے کا پیغام + «📦 پیکج دیکھیں» */
+        h += '<div class="cd" style="border:2px solid #f59e0b;background:#fffbeb"><div class="t" style="text-align:center;font-size:17px;line-height:1.9">📦 آپ کا پیکج <b>ایک موبائل</b> والا ہے۔<br>دوسرا موبائل جوڑنے کے لیے <b>«دو موبائل» والا پیکج</b> لیں۔</div>'
+          + '<button type="button" class="bt" data-c="pk" style="background:linear-gradient(135deg,#f59e0b,#b45309)">📦 پیکج دیکھیں</button></div>'
+          + '<div class="t" style="text-align:center;font-size:13.5px;color:#64748b">یہ موبائل خود کسی سے جوڑنا ہے؟ اس کی ID: <b style="font-family:Arial">' + E(myId) + '</b> <button type="button" class="bt b" data-c="wsh" style="display:inline-block;width:auto;padding:2px 10px;font-size:13px;margin:0">💬 بھیجیں</button></div>';
       else if(myId) h += '<div class="cd"><div class="t" style="text-align:center">آپ کی ID — مہتمم صاحب کو بھیجیں یا زبانی بتائیں:</div><div class="code" style="font-size:40px;letter-spacing:8px">' + E(myId) + '</div>'
           + '<button type="button" class="bt" data-c="wsh">💬 واٹس ایپ پر بھیجیں</button><div class="t" id="jm39ws" style="text-align:center">⏳ مہتمم صاحب اپنے موبائل پر یہ ID لکھیں گے — یہ موبائل خود جڑ جائے گا، یہاں کچھ اور نہیں دبانا</div></div>';
       else h += jwCard();
@@ -6493,6 +6497,7 @@ body.jm7v #jm7Print.ls .pg{width:285mm;min-height:198mm}
     var el = $('jm39'); if(!el || !el.contains(e.target)) return;
     var b = e.target.closest('button'); if(!b) return; e.stopPropagation(); var d = b.dataset, S = st();
     if(d.c === 'x'){ el.style.display = 'none'; return; }
+    if(d.c === 'pk'){ el.style.display = 'none'; try{ if(window.mdPkgOpen) mdPkgOpen(); }catch(x){} return; }
     if(d.c === 'mm' || d.c === 'ms'){ MODE = d.c === 'mm' ? 'main' : 'second'; paintScr(); return; }
     if(d.c === 'en'){ if(confirm('یہ موبائل مین موبائل (مالک) بنے گا اور اس کا جامعہ ڈیٹا آن لائن جائے گا۔ جاری رکھیں؟')) enable(); return; }
     if(d.c === 'jn'){ var nm = (($('jm39n2') || $('jm39n')).value || '').trim(), kc = ($('jm39k').value || '').trim(), er = $('jm39e2') || $('jm39e');
@@ -6506,7 +6511,7 @@ body.jm7v #jm7Print.ls .pg{width:285mm;min-height:198mm}
     if(d.c === 'wlk'){ var c0 = (($('jm39w') || {}).value || '').replace(/[۰-۹]/g, function(x){ return '۰۱۲۳۴۵۶۷۸۹'.indexOf(x); }).replace(/\D/g, ''), e0 = $('jm39we');
       if(c0.length !== 5){ e0.textContent = 'قاری صاحب کی 5 ہندسوں کی ID لکھیں'; return; } var m0 = mdInfo();
       if(m0.id && c0 === mdNum(m0.id)){ e0.textContent = 'یہ اسی موبائل کی اپنی ID ہے — دوسرے موبائل کی ID لکھیں'; return; }
-      if(!(S && S.on) && (!m0.id || !canEnable())){ e0.textContent = '📦 دوسرا موبائل جوڑنا «دو موبائل» پیکج میں ہے — 📦 پیکج سے منگوائیں'; return; }
+      if(!(S && S.on) && (!m0.id || !canEnable())){ e0.textContent = '📦 دوسرا موبائل جوڑنے کے لیے «دو موبائل» والا پیکج لیں'; paintScr(); return; }
       b.disabled = true; b.textContent = '⏳ …';
       (S && S.on ? Promise.resolve() : enable(true)).then(function(){ S = st(); return jpost({ op: 'look', code: c0, md: S.md, dev: m0.dev }); }).then(function(r){ if(r && r.ok){ LK = r; LKC = r.code || c0; paintScr(); var i = $('jm39w'); if(i) i.value = c0; } else { e0.textContent = r && r.reason === 'owner' ? '⚠️ یہ کام صرف مہتمم (مین موبائل) کر سکتا ہے' : '⚠️ یہ ID نہیں ملی — قاری صاحب اپنے موبائل پر ایپ ایک بار انٹرنیٹ کے ساتھ کھولیں (تازہ ورژن)، ایک منٹ بعد یہاں دوبارہ «آگے»'; b.disabled = false; b.textContent = '➡️ آگے'; } })
         .catch(function(x){ e0.textContent = x && x.message && !/fetch|network/i.test(x.message) ? '⚠️ ' + x.message : '📶 انٹرنیٹ نہیں'; if(x && /ALREADY_EXISTS|409|PERMISSION/.test(String(x.message || x))) e0.textContent = '⚠️ یہ مدرسہ پہلے کسی اور موبائل سے آن لائن ہو چکا ہے — ہیلپ ڈیسک پر بتائیں'; b.disabled = false; b.textContent = '➡️ آگے'; }); return; }
@@ -7065,7 +7070,7 @@ body.jm7v #jm51nav{display:none!important}
       + '<div id="jm52bio"></div>'
       + '<button type="button" class="lk" data-a="forgot">پن بھول گئے؟ — تاریخ پیدائش سے نیا پن</button>'
       + '<div class="row3"><button type="button" class="ask72" data-a="ask">💬 سوال</button><button type="button" class="ask72 sh74" data-a="share">📲 شیئر</button><button type="button" class="ask72 mdtour-btn">🎬 ٹور</button></div>'
-      + '<div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD#240') + '</bdi>' + (window.mdPkgShort && mdPkgShort() ? ' · ' + esc(mdPkgShort()) : '') + '</div>' + (window.mdUpdBox ? mdUpdBox('line') : '')   /* MD2511WE098 (مالک کا حکم): تالے کے صفحے پر ورژن نمبر */
+      + '<div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD#241') + '</bdi>' + (window.mdPkgShort && mdPkgShort() ? ' · ' + esc(mdPkgShort()) : '') + '</div>' + (window.mdUpdBox ? mdUpdBox('line') : '')   /* MD2511WE098 (مالک کا حکم): تالے کے صفحے پر ورژن نمبر */
       + '</div>' + artBot();
   }
   function bioArea(){
@@ -8043,7 +8048,7 @@ sy += 62 + S.n * rh;
 })();
 </script>
 <script id="jma053">
-window.MD_NOTE = { v: 'MD#240', n: '📱 دوسرا موبائل: مہتمم صاحب صرف قاری صاحب کی ID لکھیں — قاری صاحب کا موبائل خود جڑ جاتا ہے، اطلاع میں نام، مدرسہ اور سبسکرپشن کے دن' };
+window.MD_NOTE = { v: 'MD#241', n: '📦 ایک موبائل والے پیکج پر «دوسرا موبائل جوڑیں» میں صاف پیغام: «دو موبائل» والا پیکج لیں + «📦 پیکج دیکھیں» بٹن' };
 /* MD2411TU081 (مالک کا حکم — «کروم کا ڈیٹا اڑنے سے ایپ کا ڈیٹا کیوں اڑتا ہے»): براؤزر سے پکی جگہ (persist) — فون کی جگہ کم ہونے پر خودکار صفائی سے محفوظ؛ صارف خود «Clear data» کرے تو صرف ڈرائیو بیک اپ */
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(function(ok){ if(!ok) navigator.storage.persist(); }); } catch (e) {}
 (function(){
