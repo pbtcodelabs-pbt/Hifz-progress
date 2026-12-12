@@ -197,7 +197,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
         return '<div style="display:flex;align-items:center;gap:8px;margin:3px 0;direction:rtl"><b style="width:44px;font-size:14px">' + k[1] + '</b><span style="flex:1;height:12px;background:#e5e7eb;border-radius:7px;overflow:hidden;direction:ltr;-webkit-print-color-adjust:exact;print-color-adjust:exact"><i style="display:block;height:100%;width:' + (n * 10) + '%;background:' + c + ';-webkit-print-color-adjust:exact;print-color-adjust:exact"></i></span><b style="width:44px;text-align:left;direction:ltr;font-family:Arial,sans-serif;color:' + (v == null ? '#64748b' : c) + '">' + (v == null ? '—' : n + '/10') + '</b></div>'; }).join('') + '</div>'; };
 
   /* ---- آخری اپڈیٹ ---- */
-  var VER = 'MD#249', K = 'md_upd_info', info = null;
+  var VER = 'MD#250', K = 'md_upd_info', info = null;
   try{ info = JSON.parse(localStorage.getItem(K) || 'null'); }catch(e){}
   if(!info || info.v !== VER){ info = { v: VER, t: Date.now(), p: (info && info.v) || '' }; try{ localStorage.setItem(K, JSON.stringify(info)); }catch(e){} }
   window.MD_VER = VER;
@@ -360,7 +360,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
       <img src="logo.png" alt="Madrasah Logo" class="home-logo" onerror="this.style.display='none'">
     </div>
     <div class="home-title" id="homeMadrasaName"></div>
-    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD#249</div>
+    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD#250</div>
     <div id="mdUpdHome"></div>
     <button type="button" class="mdtour-btn" onclick="mdTourOpen()">🎬 ٹیک اے ٹور — ویڈیو دیکھیں</button>
     <div id="tfWidgetHome" style="display:flex;justify-content:center;margin:8px 0 6px;"></div>
@@ -2677,7 +2677,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
   function relList(cur){ var l = REL_BASE.concat(relCustom()); if(cur && l.indexOf(cur) < 0) l.push(cur); return l; }
   function relOpts(cur){ return relList(cur).concat([['__new', '➕ نیا رشتہ لکھیں…']]); }
   function relSel(cur){ return '<select class="jm2-in" data-f="rel" data-prev="' + E(cur) + '">' + relOpts(cur).map(function(o){ var v = Array.isArray(o) ? o[0] : o, t = Array.isArray(o) ? o[1] : o; return '<option value="' + E(v) + '"' + (String(cur) === String(v) ? ' selected' : '') + '>' + E(t) + '</option>'; }).join('') + '</select>'; }
-  var STATUS = ['حفظ جاری', 'حفظ مکمل', 'سابقہ حفظ', 'گردان', 'ناظرہ', 'نورانی قاعدہ', 'فارغ — حفظ مکمل کر کے', 'مدرسہ چھوڑ گیا', 'خارج'];
+  var STATUS = ['حفظ جاری', 'حفظ مکمل', 'سابقہ حفظ', 'گردان', 'ناظرہ', 'نورانی قاعدہ', 'فارغ — حفظ مکمل کر کے', 'فارغ — ناظرہ مکمل کر کے', 'فارغ — گردان مکمل کر کے', 'مدرسہ چھوڑ گیا', 'خارج'];
   /* MD2511WE092: فارغ / چھوڑ گیا / خارج = جماعت سے باہر؛ اس کا رول نمبر خالی ہو کر نئے داخلے کو ملتا ہے، باقی سب کے رول پکے */
   window.jmaGone = function(s){ return !!s && /فارغ|خارج|چھوڑ/.test(s.status || ''); };
   /* MD2811SA130 (ہیلپ ڈیسک #454): طلبہ کی تین کیٹگریاں — گردان / حفظ / ناظرہ (طالب علم پر `cat`: g / h / n)۔
@@ -5460,7 +5460,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
   }, true);
 })();
 </script>
-<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD#249" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
+<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD#250" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
 <script>
 /* 🔐 PBT-DEVHUB (مالک کا حکم، 16 نومبر 2026): ہیلپ ڈیسک «🔐 سب ڈویلپر پینل» سے سیدھا یہاں کا ڈویلپر پینل (`?devpanel=1`)
    + ایک مشترکہ پاس ورڈ: ہیلپ ڈیسک اسی ویب سائٹ پر `pbt_devpass_v1` = SHA-256('PBTDEV|' + پاس ورڈ) رکھتا ہے — یہ پینل اسے بھی مانتا ہے (`pbtHubPwOk`)۔ */
@@ -7118,7 +7118,7 @@ body.jm7v #jm51nav{display:none!important}
       + '<div id="jm52bio"></div>'
       + '<button type="button" class="lk" data-a="forgot">پن بھول گئے؟ — تاریخ پیدائش سے نیا پن</button>'
       + '<div class="row3"><button type="button" class="ask72" data-a="ask">💬 سوال</button><button type="button" class="ask72 sh74" data-a="share">📲 شیئر</button><button type="button" class="ask72 mdtour-btn">🎬 ٹور</button></div>'
-      + '<div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD#249') + '</bdi>' + (window.mdPkgShort && mdPkgShort() ? ' · ' + esc(mdPkgShort()) : '') + '</div>' + (window.mdUpdBox ? mdUpdBox('line') : '')   /* MD2511WE098 (مالک کا حکم): تالے کے صفحے پر ورژن نمبر */
+      + '<div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD#250') + '</bdi>' + (window.mdPkgShort && mdPkgShort() ? ' · ' + esc(mdPkgShort()) : '') + '</div>' + (window.mdUpdBox ? mdUpdBox('line') : '')   /* MD2511WE098 (مالک کا حکم): تالے کے صفحے پر ورژن نمبر */
       + '</div>' + artBot();
   }
   function bioArea(){
@@ -8096,7 +8096,7 @@ sy += 62 + S.n * rh;
 })();
 </script>
 <script id="jma053">
-window.MD_NOTE = { v: 'MD#249', n: '🗓️ ہوم پر «مدرسے کی چھٹی کا اندراج» کیپسول + کئی دن کی چھٹی (سے / تک، دن کا نام) + چھٹیوں کا فلٹر؛ 🏖️ پورے مدرسے کی چھٹی (جمعہ / اتوار / کوئی دن) + نورانی قاعدہ میں تختی کے ساتھ «آدھی / ایک لائن / ایک لفظ»' };
+window.MD_NOTE = { v: 'MD#250', n: '🎓 ہوم پر نیا «فارغ التحصیل طلبہ» ٹیب — حفظ / ناظرہ / گردان مکمل کرنے والے طالب علم کو فارغ کریں (فہرستوں سے نکل جاتا ہے، ریکارڈ محفوظ)؛ 📜 «شہادۃ القرآن الکریم» سند خود تیار: مدرسے کا نام، مہتمم، سرپرست، استاد اور طالب علم کا نام ریکارڈ سے — واٹس ایپ / تصویر / پرنٹ' };
 /* MD2411TU081 (مالک کا حکم — «کروم کا ڈیٹا اڑنے سے ایپ کا ڈیٹا کیوں اڑتا ہے»): براؤزر سے پکی جگہ (persist) — فون کی جگہ کم ہونے پر خودکار صفائی سے محفوظ؛ صارف خود «Clear data» کرے تو صرف ڈرائیو بیک اپ */
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(function(ok){ if(!ok) navigator.storage.persist(); }); } catch (e) {}
 (function(){
@@ -8399,6 +8399,7 @@ try { if (navigator.storage && navigator.storage.persist) navigator.storage.pers
       /* MD0112TU156 (ہیلپ ڈیسک #519، عبدالحفیظ): ہوم پر دو بٹن واپس — «➕ نیا طالب علم شامل کریں» (طلبہ والے «نیا داخلہ» فارم میں) اور «➕ نئی جماعت شامل کریں» */
       + '<div class="r129 a154"><button type="button" class="g155" data-d="addstu"><span>➕ نیا طالب علم شامل کریں</span></button>' + ((typeof jmaCan !== 'function' || jmaCan('classes')) ? '<button type="button" class="g155" data-d="addcls"><span>➕ نئی جماعت شامل کریں</span></button>' : '') + '</div>'
       + '<div class="r129"><button type="button" data-k54="srep"><i>' + IC.stu + '</i><span>طالب علم کی رپورٹس</span></button><button type="button" data-k54="crep"><i>' + IC.mad + '</i><span>جماعت کی رپورٹس</span></button></div>'
+      + '<div class="r129"><button type="button" class="mdg" data-k54="grad"><i>🎓</i><span>فارغ التحصیل طلبہ' + (window.mdGradCount && mdGradCount() ? ' (<bdi>' + mdGradCount() + '</bdi>)' : '') + '</span></button></div>'   /* MD#250: فارغ التحصیل ٹیب + سند */
       + (bkOk ? '' : '<button type="button" class="bk62" data-k54="drive">☁️ ' + (on ? 'آج کا بیک اپ ابھی نہیں ہوا — دبائیں' : 'ڈرائیو بیک اپ جوڑیں — ریکارڈ محفوظ رکھیں') + '</button>')
       + '<button type="button" class="lo102" data-k54="out" aria-label="لاگ آؤٹ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><path d="M6.6 6.8a8 8 0 1 0 10.8 0" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>لاگ آؤٹ</span></button>'   /* MD2511WE103 (مالک کا حکم): لاگ آؤٹ اوپر تصویر کے کونے سے نیچے خالی جگہ میں */
       + '<nav class="nv62">'
@@ -8488,6 +8489,7 @@ try { if (navigator.storage && navigator.storage.persist) navigator.storage.pers
     else if(k === 'out'){ if(window.jmaAskExit) jmaAskExit(); }
     else if(k === 'lock'){ if(window.jmaAskLogout) jmaAskLogout(); }
     else if(k === 'pkg'){ try{ if(window.mdPkgOpen) mdPkgOpen(); }catch(x){} }
+    else if(k === 'grad'){ if(window.mdGradOpen) mdGradOpen(); }
     else if(k === 'drive'){ if(window.jmaDriveOpen) jmaDriveOpen(); }
     else if(k === 'pic'){ if(window.jmaHomePhoto) jmaHomePhoto(); }
     else if(k === 'menu'){ menu(); }
@@ -12092,4 +12094,373 @@ body:has(.pp207w) #jm66{display:none!important}
 })();
 </script>
 
+<script id="md_grad250">
+/* 🎓 MD#250 (مالک کا حکم): «فارغ التحصیل» ٹیب + «شہادۃ القرآن الکریم» سند
+   • ہوم پر «🎓 فارغ التحصیل طلبہ» بٹن → فہرست (حفظ / ناظرہ / گردان کے فلٹر)
+   • «➕ فارغ کریں» → جماعت کے فعال طلبہ میں سے چن کر؛ فارغ ہوتے ہی بچہ ناظرہ / حفظ / گردان کی فہرست سے نکل جاتا ہے، رول نمبر خالی ہو جاتا ہے، ریکارڈ محفوظ رہتا ہے
+   • ہر فارغ طالب علم کی سند: مدرسے کا نام، مہتمم، سرپرست، استاد، طالب علم کا نام / ولدیت سب ایپ کے ریکارڈ سے خود بھرتا ہے
+   • سند کینوس پر بنتی ہے (نستعلیق کے جوڑ درست، آف لائن بھی): واٹس ایپ / تصویر محفوظ / پرنٹ */
+(function(){
+  'use strict';
+  if(window.mdGradOpen) return;
+  var W = 2000, H = 1414;
+  var NAS = "'Jameel Noori Nastaleeq','Noto Nastaliq Urdu','Noto Naskh Arabic',serif";
+  var KAS = "'Jameel Noori Nastaleeq Kasheeda','Jameel Noori Nastaleeq','Noto Nastaliq Urdu',serif";
+  var THU = "'DecoType Thuluth','Jameel Noori Nastaleeq Kasheeda','Jameel Noori Nastaleeq','Noto Naskh Arabic',serif";
+  var TYPES = {
+    h: { n: 'حفظ', full: 'حفظِ قرآن مجید', ar: 'حفظ', phrase: 'حفظِ قرآن مجید', c: '#16a34a', ic: '📖' },
+    n: { n: 'ناظرہ', full: 'ناظرہ قرآن مجید', ar: 'قرأ', phrase: 'ناظرہ قرآن مجید', c: '#0284c7', ic: '📕' },
+    g: { n: 'گردان', full: 'گردانِ قرآن مجید', ar: 'ختم', phrase: 'قرآن مجید کی گردان (دَور)', c: '#7c3aed', ic: '🔄' }
+  };
+  var MN = ['جنوری', 'فروری', 'مارچ', 'اپریل', 'مئی', 'جون', 'جولائی', 'اگست', 'ستمبر', 'اکتوبر', 'نومبر', 'دسمبر'];
+  function $(i){ return document.getElementById(i); }
+  function E(t){ return String(t == null ? '' : t).replace(/[&<>"']/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function stu(){ try{ return (window.jmaMgmt && jmaMgmt.students()) || []; }catch(e){ return []; } }
+  function clsList(){ try{ return (window.jmaMgmt && jmaMgmt.classes()) || []; }catch(e){ return []; } }
+  function clsOf(id){ return clsList().find(function(c){ return c.id === id; }) || {}; }
+  function okCls(id){ return typeof window.jmaAllowedClass === 'function' ? jmaAllowedClass(id) : true; }
+  function canEdit(){ return typeof window.jmaCan === 'function' ? jmaCan('classes') : true; }
+  function today(){ if(window.jmaPkDate) return jmaPkDate(); var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function fmtD(s){ var p = String(s || '').split('-'); return p.length === 3 ? (+p[2]) + ' ' + MN[+p[1] - 1] + ' ' + p[0] : (s || ''); }
+  function fmtS(s){ var p = String(s || '').split('-'); return p.length === 3 ? (+p[2]) + '/' + (+p[1]) + '/' + p[0] : (s || '—'); }
+  function cfg(){ try{ return window.jmaCfg ? jmaCfg() : {}; }catch(e){ return {}; } }
+  function madName(){ try{ return (window.jmaMadName && jmaMadName()) || cfg().name || 'مدرسہ'; }catch(e){ return 'مدرسہ'; } }
+  function isGrad(s){ return !!s && !s.del && s.n && /فارغ/.test(s.status || ''); }
+  function typeOf(s){
+    if(s.gradType && TYPES[s.gradType]) return s.gradType;
+    var t = s.status || ''; if(/ناظرہ/.test(t)) return 'n'; if(/گردان/.test(t)) return 'g'; if(/حفظ/.test(t)) return 'h';
+    return (window.jmaStuCat ? jmaStuCat(s) : 'h');
+  }
+  function female(s){ return /طالبہ|بچی|لڑکی|female/i.test(s.gender || ''); }
+  function nowId(){ try{ return localStorage.getItem('jamia_dev_v1') || ''; }catch(e){ return ''; } }
+  function toast(t){ try{ if(window.jmaToast) jmaToast(t); else alert(t); }catch(e){} }
+  function photoBg(p){ return p ? 'background-image:url(' + JSON.stringify(String(p)).slice(1, -1).replace(/"/g, '%22') + ')' : ''; }
+
+  /* ───────────────────────── سند کا نقشہ (Canvas) ───────────────────────── */
+  function star(c, x, y, r, n, ir){ c.beginPath(); for(var i = 0; i < n * 2; i++){ var a = Math.PI * i / n - Math.PI / 2, rr = i % 2 ? ir : r; c.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } c.closePath(); }
+  function rosette(c, x, y, R, cols){
+    c.save(); c.translate(x, y);
+    for(var k = 0; k < 12; k++){ c.save(); c.rotate(Math.PI * 2 * k / 12); c.fillStyle = cols[k % 2]; c.beginPath(); c.ellipse(0, -R * 0.62, R * 0.2, R * 0.38, 0, 0, Math.PI * 2); c.fill(); c.lineWidth = 2; c.strokeStyle = 'rgba(80,30,0,.55)'; c.stroke(); c.restore(); }
+    c.fillStyle = cols[2]; star(c, 0, 0, R * 0.5, 8, R * 0.26); c.fill(); c.lineWidth = 2; c.strokeStyle = '#6b2b00'; c.stroke();
+    c.fillStyle = cols[3]; c.beginPath(); c.arc(0, 0, R * 0.16, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.restore();
+  }
+  function motif(c, x, y, s, i){   /* بارڈر کی پٹی کا ایک نقش: ہشت پہلو ستارہ + کلی */
+    var P = ['#1b6e8c', '#c0392b', '#2e8b57', '#6a2c91'];
+    c.save(); c.translate(x, y);
+    c.fillStyle = '#fff8e1'; star(c, 0, 0, s * 0.5, 8, s * 0.3); c.fill(); c.lineWidth = 2; c.strokeStyle = '#7a4a00'; c.stroke();
+    c.fillStyle = P[i % 4]; star(c, 0, 0, s * 0.33, 8, s * 0.17); c.fill();
+    c.fillStyle = '#f7d774'; c.beginPath(); c.arc(0, 0, s * 0.09, 0, Math.PI * 2); c.fill();
+    c.restore();
+  }
+  function border(c){
+    var g = c.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#eab35a'); g.addColorStop(.5, '#f6cf7a'); g.addColorStop(1, '#e3a64c');
+    c.fillStyle = g; c.fillRect(0, 0, W, H);
+    var B = 118, st = 59, i, n;
+    /* پٹی کے نقش */
+    c.save(); c.beginPath(); c.rect(0, 0, W, H); c.rect(B, B, W - 2 * B, H - 2 * B); c.clip('evenodd');
+    c.strokeStyle = 'rgba(122,74,0,.35)'; c.lineWidth = 2;
+    for(i = 0; i * st < W + st; i++){ c.beginPath(); c.arc(i * st + st / 2, 0, st * .5, 0, Math.PI); c.stroke(); c.beginPath(); c.arc(i * st + st / 2, H, st * .5, Math.PI, 0); c.stroke(); }
+    for(i = 0; i * st < H + st; i++){ c.beginPath(); c.arc(0, i * st + st / 2, st * .5, -Math.PI / 2, Math.PI / 2); c.stroke(); c.beginPath(); c.arc(W, i * st + st / 2, st * .5, Math.PI / 2, Math.PI * 1.5); c.stroke(); }
+    n = Math.round((W - 2 * B) / st);
+    for(i = 0; i < n; i++){ var x = B + (i + .5) * (W - 2 * B) / n; motif(c, x, B / 2, 50, i); motif(c, x, H - B / 2, 50, i); }
+    n = Math.round((H - 2 * B) / st);
+    for(i = 0; i < n; i++){ var y = B + (i + .5) * (H - 2 * B) / n; motif(c, B / 2, y, 50, i); motif(c, W - B / 2, y, 50, i); }
+    c.restore();
+    /* اندر کی لکیریں */
+    c.lineWidth = 6; c.strokeStyle = '#7a4a00'; c.strokeRect(B, B, W - 2 * B, H - 2 * B);
+    c.lineWidth = 14; c.strokeStyle = '#b3126b'; c.strokeRect(B + 16, B + 16, W - 2 * B - 32, H - 2 * B - 32);
+    c.lineWidth = 3; c.strokeStyle = '#fff6d6'; c.strokeRect(B + 28, B + 28, W - 2 * B - 56, H - 2 * B - 56);
+    c.lineWidth = 2; c.strokeStyle = '#c9a227'; c.strokeRect(B + 40, B + 40, W - 2 * B - 80, H - 2 * B - 80);
+    /* کونے */
+    [[B + 8, B + 8], [W - B - 8, B + 8], [B + 8, H - B - 8], [W - B - 8, H - B - 8]].forEach(function(p){ rosette(c, p[0], p[1], 62, ['#c0392b', '#1b6e8c', '#f7d774', '#b3126b']); });
+  }
+  function paper(c){
+    var B = 118 + 34; var g = c.createLinearGradient(0, B, 0, H - B); g.addColorStop(0, '#fffde8'); g.addColorStop(.5, '#fffbd9'); g.addColorStop(1, '#fff6c2');
+    c.fillStyle = g; c.fillRect(B, B, W - 2 * B, H - 2 * B);
+    /* ہلکا اسلامی جال */
+    c.save(); c.beginPath(); c.rect(B, B, W - 2 * B, H - 2 * B); c.clip(); c.globalAlpha = .07; c.strokeStyle = '#8a6a00'; c.lineWidth = 2;
+    for(var y = B; y < H - B; y += 90) for(var x = B; x < W - B; x += 90){ star(c, x + 45, y + 45, 34, 8, 20); c.stroke(); }
+    c.restore();
+  }
+  function crescent(c, x, y, R){
+    c.save(); c.translate(x, y);
+    var g = c.createLinearGradient(-R, -R, R, R); g.addColorStop(0, '#fff2b0'); g.addColorStop(.5, '#d4a017'); g.addColorStop(1, '#8a5a00');
+    c.fillStyle = g; c.beginPath(); c.arc(0, 0, R, 0, Math.PI * 2); c.arc(R * .32, -R * .1, R * .82, 0, Math.PI * 2, true); c.fill('evenodd'); c.lineWidth = 3; c.strokeStyle = '#7a4a00'; c.stroke();
+    c.fillStyle = '#f7d774'; star(c, R * .55, -R * .45, R * .16, 5, R * .07); c.fill();
+    /* کعبہ + گنبد */
+    c.fillStyle = '#1a1a1a'; c.fillRect(-R * .35, R * .12, R * .5, R * .42); c.fillStyle = '#d4a017'; c.fillRect(-R * .35, R * .22, R * .5, R * .07);
+    c.fillStyle = '#2e8b57'; c.beginPath(); c.arc(R * .45, R * .2, R * .17, Math.PI, 0); c.fill(); c.fillRect(R * .28, R * .2, R * .34, R * .34); c.fillStyle = '#fff'; c.fillRect(R * .4, R * .32, R * .1, R * .22);
+    /* لالٹینیں */
+    c.strokeStyle = '#a97800'; c.lineWidth = 2; [[-R * .4, R * .62], [-R * .12, R * .78], [R * .18, R * .7]].forEach(function(p){ c.beginPath(); c.moveTo(p[0], p[1] - R * .2); c.lineTo(p[0], p[1]); c.stroke(); c.fillStyle = '#e0a030'; c.beginPath(); c.ellipse(p[0], p[1] + 8, 9, 13, 0, 0, Math.PI * 2); c.fill(); });
+    c.restore();
+  }
+  function setFont(c, px, fam, wt){ c.font = (wt || '400') + ' ' + px + 'px ' + fam; }
+  function fit(c, text, maxW, px, minPx, fam, wt){ setFont(c, px, fam, wt); while(c.measureText(text).width > maxW && px > minPx){ px -= 2; setFont(c, px, fam, wt); } return px; }
+  function wrap(c, text, maxW){
+    var words = String(text).split(/\s+/).filter(Boolean), lines = [], cur = '';
+    words.forEach(function(w){ var t = cur ? cur + ' ' + w : w; if(c.measureText(t).width > maxW && cur){ lines.push(cur); cur = w; } else cur = t; });
+    if(cur) lines.push(cur); return lines;
+  }
+  function para(c, text, xR, xL, y, px, fam, color, lh, align){   /* دائیں سے بائیں جملے؛ واپس: اگلی y */
+    setFont(c, px, fam); c.fillStyle = color; c.direction = 'rtl';
+    var lines = wrap(c, text, xR - xL);
+    lines.forEach(function(l, i){
+      var last = i === lines.length - 1;
+      if(align === 'center'){ c.textAlign = 'center'; c.fillText(l, (xR + xL) / 2, y + i * lh); }
+      else { c.textAlign = 'right'; c.fillText(l, xR, y + i * lh); }
+    });
+    return y + lines.length * lh;
+  }
+  function dotted(c, x1, x2, y, col){ c.save(); c.strokeStyle = col || '#6b5a2a'; c.lineWidth = 2.5; c.setLineDash([2, 7]); c.lineCap = 'round'; c.beginPath(); c.moveTo(x1, y); c.lineTo(x2, y); c.stroke(); c.restore(); }
+  function nameRow(c, label, value, xR, xL, y, labPx, valPx){
+    c.direction = 'rtl'; c.textAlign = 'right'; setFont(c, labPx, NAS); c.fillStyle = '#3a2c0a'; c.fillText(label, xR, y);
+    var lw = c.measureText(label).width, a = xR - lw - 26;
+    dotted(c, a, xL, y + 16);
+    var px = fit(c, value, a - xL - 20, valPx, 30, KAS); c.fillStyle = '#12306b'; c.textAlign = 'center'; c.fillText(value, (a + xL) / 2, y - 2);
+    c.lineWidth = 0;
+  }
+  function ribbon(c, cx, y, w, h, text){
+    c.save();
+    /* ہلکی لکیر دونوں طرف */
+    c.strokeStyle = '#8a6a00'; c.lineWidth = 3; c.beginPath(); c.moveTo(cx - w / 2 - 330, y); c.lineTo(cx - w / 2 + 10, y); c.moveTo(cx + w / 2 - 10, y); c.lineTo(cx + w / 2 + 330, y); c.stroke();
+    var g = c.createLinearGradient(0, y - h / 2, 0, y + h / 2); g.addColorStop(0, '#ffffff'); g.addColorStop(.5, '#fdf6dc'); g.addColorStop(1, '#e9dcae');
+    c.beginPath(); c.roundRect ? c.roundRect(cx - w / 2, y - h / 2, w, h, 16) : c.rect(cx - w / 2, y - h / 2, w, h);
+    c.fillStyle = g; c.fill(); c.lineWidth = 5; c.strokeStyle = '#a97800'; c.stroke(); c.lineWidth = 2; c.strokeStyle = '#d9b44a'; c.strokeRect(cx - w / 2 + 10, y - h / 2 + 8, w - 20, h - 16);
+    [cx - w / 2, cx + w / 2].forEach(function(x){ rosette(c, x, y, 44, ['#2e8b57', '#c0392b', '#f7d774', '#7a1d1d']); });
+    var px = fit(c, text, w - 120, 76, 34, KAS); c.direction = 'rtl'; c.textAlign = 'center'; c.fillStyle = '#0b4a2a'; c.fillText(text, cx, y + px * .16 + 12);
+    c.restore();
+  }
+
+  /* مواد تیار: طالب علم کے ریکارڈ سے */
+  function info(s){
+    var T = typeOf(s), f = female(s), cf = cfg(), cl = clsOf(s.classId);
+    var gd = s.gradDate || s.left || today(), yr = String(gd).slice(0, 4);
+    return {
+      s: s, T: T, f: f, mad: madName(), name: s.n || '', father: s.w || s.grd || '', date: gd, year: yr,
+      moh: cf.moh || '', sar: cf.sar || '', teacher: s.tName || cl.incharge || cf.teacher || '', full: cf.full || ''
+    };
+  }
+  function paraFit(c, text, xR, xL, y, maxY, pxMax, pxMin, color){   /* جگہ کے مطابق خود چھوٹا ہوتا ہے */
+    var px = pxMax, lh;
+    for(;;){ setFont(c, px, NAS); lh = Math.round(px * 1.62); var n = wrap(c, text, xR - xL).length; if(y + n * lh <= maxY || px <= pxMin) break; px -= 1; }
+    return para(c, text, xR, xL, y, px, NAS, color, lh);
+  }
+  function draw(canvas, d){
+    canvas.width = W; canvas.height = H; var c = canvas.getContext('2d'), T = TYPES[d.T];
+    c.clearRect(0, 0, W, H); border(c); paper(c);
+    c.textBaseline = 'alphabetic';
+    var xR = 1810, xL = 190;
+    /* ─ اوپر ─ */
+    crescent(c, 290, 290, 118);
+    c.direction = 'rtl'; c.textAlign = 'center';
+    setFont(c, 38, NAS); c.fillStyle = '#6b4a00'; c.fillText('بسم اللہ الرحمن الرحیم', 820, 210);
+    var TT = 'شهادة القرآن الكريم';
+    fit(c, TT, 640, 124, 70, THU);
+    c.lineJoin = 'round'; c.lineWidth = 10; c.strokeStyle = '#e8c35a'; c.strokeText(TT, 820, 330);
+    var gt = c.createLinearGradient(0, 250, 0, 340); gt.addColorStop(0, '#d11a22'); gt.addColorStop(1, '#7e0a10'); c.fillStyle = gt; c.fillText(TT, 820, 330);
+    setFont(c, 42, NAS); c.fillStyle = '#7e0a10'; c.fillText('(' + T.full + ')', 820, 395);
+    c.textAlign = 'right'; setFont(c, 44, NAS, '700'); c.fillStyle = '#12306b'; c.fillText('خيركم من تعلم القرآن وعلمه ، (الحديث)', xR, 250);
+    para(c, 'تم میں سے بہترین وہ ہے جو خود قرآن کریم سیکھے اور دوسروں کو سکھائے', xR, xR - 600, 312, 33, NAS, '#7a1d1d', 54);
+    /* ─ مدرسے کا نام ─ */
+    ribbon(c, 1000, 480, 900, 104, d.mad);
+    /* ─ حمد ─ */
+    var HM = 'الحمد لله رب العالمين والصلاة والسلام على سيد المرسلين محمد وآله وصحبه أجمعين';
+    c.textAlign = 'center'; fit(c, HM, 1560, 44, 28, NAS, '700'); c.fillStyle = '#1b1b1b'; c.fillText(HM, 1000, 590);
+    /* ─ درمیانی آرائشی خانہ ─ */
+    var top = 650, bot = 1110;
+    c.save(); c.lineWidth = 4; c.strokeStyle = '#b3126b'; c.beginPath(); c.roundRect ? c.roundRect(978, top, 44, bot - top, 22) : c.rect(978, top, 44, bot - top); c.stroke(); c.lineWidth = 2; c.strokeStyle = '#d4a017'; c.beginPath(); c.roundRect ? c.roundRect(986, top + 8, 28, bot - top - 16, 14) : c.rect(986, top + 8, 28, bot - top - 16); c.stroke();
+    rosette(c, 1000, top, 28, ['#c0392b', '#1b6e8c', '#f7d774', '#b3126b']); rosette(c, 1000, bot, 28, ['#c0392b', '#1b6e8c', '#f7d774', '#b3126b']); c.restore();
+    /* ─ عربی کالم (دائیں) ─ */
+    var ax1 = xR, ax2 = 1050, y = top + 30;
+    c.direction = 'rtl'; c.textAlign = 'right';
+    y = para(c, 'تشهد مدرسة ' + d.mad + ' بأن', ax1, ax2, y + 4, 36, NAS, '#1b1b1b', 56);
+    nameRow(c, d.f ? 'الأخت' : 'الأخ', d.name, ax1, ax2, y + 14, 36, 58); y += 66;
+    nameRow(c, d.f ? 'بنت' : 'بن', d.father, ax1, ax2, y + 14, 36, 54); y += 66;
+    var verb = d.T === 'h' ? 'حفظ' : d.T === 'n' ? 'قرأ' : 'أتم دور';
+    var obj = d.T === 'g' ? 'القرآن الكريم حفظاً كاملاً' : 'القرآن الكريم كاملاً';
+    var ar = 'قد ' + verb + ' ' + obj + ' وتم ذلك في سنة ' + d.year + 'م. وبناءً على ' + (d.f ? 'طلبها أعطيناها' : 'طلبه أعطيناه') + ' هذه الشهادة ونوصي' + (d.f ? 'ها' : 'ه') + ' أن ' + (d.f ? 'تحرم' : 'يحرم') + ' حرامه ' + (d.f ? 'وتحلل' : 'ويحلل') + ' حلاله، ونسأل الله عز وجل أن ' + (d.f ? 'تداوم' : 'يداوم') + ' على تلاوة القرآن الكريم آناء الليل وأطراف النهار وأن ' + (d.f ? 'تعمل' : 'يعمل') + ' بمقتضاه، والله ولي التوفيق.';
+    paraFit(c, ar, ax1, ax2, y + 12, bot + 20, 36, 22, '#1b1b1b');
+    /* ─ اردو کالم (بائیں) ─ */
+    var ux1 = 950, ux2 = xL; y = top + 30;
+    y = para(c, 'مدرسہ ' + d.mad + ' کی طرف سے تصدیق کی جاتی ہے کہ', ux1, ux2, y + 4, 34, NAS, '#1b1b1b', 56);
+    nameRow(c, d.f ? 'محترمہ' : 'محترم', d.name, ux1, ux2, y + 14, 36, 58); y += 66;
+    nameRow(c, 'ولدیت', d.father, ux1, ux2, y + 14, 36, 54); y += 66;
+    var ur = 'نے بحیثیت ' + (d.f ? 'طالبہ' : 'طالب علم') + ' مدرسہ ہذا میں ' + T.phrase + ' مکمل ' + 'کیا۔ اس بنا پر مدرسہ ہذا کی جانب سے ان کو سند دی گئی ہے۔ ہم اللہ تبارک و تعالیٰ سے دعا گو ہیں کہ اللہ تبارک و تعالیٰ ان کو قرآن کریم کی خدمت کرنے کی توفیق عطا فرمائیں۔ آمین';
+    paraFit(c, ur, ux1, ux2, y + 12, bot + 20, 34, 22, '#1b1b1b');
+    /* ─ نیچے: تاریخ اور دستخط ─ */
+    var sy = 1196;
+    c.direction = 'rtl';
+    function sig(cx, w, label, nm, isDate){
+      c.textAlign = 'center';
+      if(isDate){ var px0 = fit(c, nm, w, 38, 24, NAS, '700'); c.fillStyle = '#12306b'; c.fillText(nm, cx, sy - 52); }
+      dotted(c, cx - w / 2, cx + w / 2, sy - 40, '#3a2c0a');
+      setFont(c, 32, NAS); c.fillStyle = '#3a2c0a'; c.fillText(label, cx, sy + 2);
+      if(nm && !isDate){ fit(c, nm, w + 30, 32, 20, NAS); c.fillStyle = '#12306b'; c.fillText(nm, cx, sy + 44); }
+    }
+    sig(1650, 330, 'تاریخِ اجراء', fmtD(d.date), true);
+    sig(1260, 330, 'دستخط مہتمم / مہر', d.moh);
+    sig(870, 330, 'دستخط سرپرست', d.sar);
+    sig(480, 330, 'توقيع الأستاذ — دستخط استاد', d.teacher);
+  }
+  var fontsReady = null;
+  function loadFonts(){
+    if(fontsReady) return fontsReady;
+    var f = ['400 40px "Jameel Noori Nastaleeq"', '400 40px "Jameel Noori Nastaleeq Kasheeda"', '400 40px "DecoType Thuluth"', '700 40px "Jameel Noori Nastaleeq"'];
+    try{ fontsReady = Promise.all(f.map(function(x){ return document.fonts.load(x, 'شهادة القرآن الكريم ابتث'); })).catch(function(){}); }catch(e){ fontsReady = Promise.resolve(); }
+    return fontsReady;
+  }
+  window.mdSanadDraw = function(canvas, s){ return loadFonts().then(function(){ draw(canvas, info(s)); return canvas; }); };
+
+  /* ───────────────────────── انٹرفیس ───────────────────────── */
+  var CSS = '#mdGrad,#mdSanad{position:fixed;inset:0;z-index:2147482500;background:#eef3ee;display:none;overflow-y:auto;direction:rtl;font-family:var(--nastaliq,"Jameel Noori Nastaleeq"),serif;-webkit-overflow-scrolling:touch}'
+    + '#mdGrad .top,#mdSanad .top{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,#065f46,#0f766e);color:#fff;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 8px}'
+    + '#mdGrad .top b,#mdSanad .top b{flex:1;font-family:"Jameel Noori Nastaleeq Kasheeda",var(--nastaliq),serif;font-size:23px;font-weight:400;line-height:1.9}'
+    + '#mdGrad .top button,#mdSanad .top button{border:0;background:#fff;color:#065f46;border-radius:12px;font:800 18px Arial,sans-serif;padding:4px 14px;cursor:pointer}'
+    + '#mdGrad .wr{max-width:640px;margin:0 auto;padding:10px 12px 60px}'
+    + '#mdGrad .chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}#mdGrad .chips button{border:1.5px solid #065f46;background:#fff;color:#065f46;border-radius:999px;padding:3px 14px;font:inherit;font-size:16px;line-height:1.8;cursor:pointer}#mdGrad .chips button.on{background:#065f46;color:#fff}'
+    + '#mdGrad .srch{width:100%;box-sizing:border-box;border:1.5px solid #cbd5e1;border-radius:12px;padding:8px 10px;font:inherit;font-size:16px;margin:4px 0 8px;background:#fff}'
+    + '#mdGrad .add{display:block;width:100%;border:0;border-radius:14px;padding:11px;background:linear-gradient(135deg,#f59e0b,#b45309);color:#fff;font:inherit;font-size:19px;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.18);margin:6px 0}'
+    + '#mdGrad .cd{background:#fff;border-radius:16px;padding:10px;margin:0 0 10px;box-shadow:0 1px 6px rgba(15,23,42,.1);border-right:6px solid var(--c,#16a34a)}'
+    + '#mdGrad .cd .hd{display:flex;gap:10px;align-items:center}#mdGrad .ph{width:58px;height:58px;border-radius:12px;background:#e2e8f0 center/cover no-repeat;flex:none;border:2px solid #fff;box-shadow:0 0 0 2px var(--c,#16a34a)}'
+    + '#mdGrad .cd b{display:block;font-size:20px;line-height:1.8;color:#0f172a}#mdGrad .cd small{display:block;font-size:14px;line-height:1.8;color:#475569}'
+    + '#mdGrad .tg{display:inline-block;background:var(--c,#16a34a);color:#fff;border-radius:999px;padding:0 10px;font-size:14px;line-height:1.7}'
+    + '#mdGrad .rw{display:flex;gap:6px;margin-top:8px}#mdGrad .rw button{flex:1;border:0;border-radius:12px;padding:8px 4px;font:inherit;font-size:16px;line-height:1.6;cursor:pointer;background:linear-gradient(135deg,#059669,#065f46);color:#fff}#mdGrad .rw button.o{background:#fff;color:#b45309;border:1.5px solid #b45309}'
+    + '#mdGrad .em{text-align:center;color:#64748b;padding:26px 8px;font-size:16px;line-height:2}'
+    + '#mdGrad .note{background:#ecfdf5;border:1px solid #a7f3d0;border-radius:12px;padding:8px 10px;font-size:14px;line-height:2;color:#065f46;margin:6px 0}'
+    + '#mdGradPk{position:fixed;inset:0;z-index:2147482600;background:rgba(2,44,34,.75);display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:14px 10px;direction:rtl}'
+    + '#mdGradPk .bx{background:#fff;border-radius:20px;max-width:460px;width:100%;margin:auto;padding:14px;box-shadow:0 14px 44px rgba(0,0,0,.45);font-family:var(--nastaliq,"Jameel Noori Nastaleeq"),serif}'
+    + '#mdGradPk h3{margin:0 0 6px;font-family:"Jameel Noori Nastaleeq Kasheeda",var(--nastaliq),serif;font-weight:400;font-size:23px;color:#065f46;line-height:1.9}'
+    + '#mdGradPk .li{max-height:46vh;overflow-y:auto;border:1px solid #e2e8f0;border-radius:12px}#mdGradPk .li button{display:flex;width:100%;align-items:center;gap:8px;border:0;border-bottom:1px solid #f1f5f9;background:#fff;padding:7px 10px;font:inherit;font-size:17px;line-height:1.8;text-align:right;cursor:pointer}#mdGradPk .li button small{color:#64748b;font-size:13px;margin-right:auto}'
+    + '#mdGradPk .ty{display:flex;gap:6px;margin:6px 0}#mdGradPk .ty button{flex:1;border:2px solid var(--c);background:#fff;color:var(--c);border-radius:12px;padding:6px 2px;font:inherit;font-size:17px;line-height:1.7;cursor:pointer}#mdGradPk .ty button.on{background:var(--c);color:#fff}'
+    + '#mdGradPk label{display:block;font-size:15px;color:#334155;margin:8px 0 2px}#mdGradPk input[type=date],#mdGradPk input[type=text]{width:100%;box-sizing:border-box;border:1.5px solid #cbd5e1;border-radius:12px;padding:8px 10px;font:inherit;font-size:16px;background:#fff}'
+    + '#mdGradPk .nv{display:flex;gap:8px;margin-top:10px}#mdGradPk .nv button{flex:1;border:0;border-radius:12px;padding:10px;font:inherit;font-size:18px;cursor:pointer;background:linear-gradient(135deg,#059669,#065f46);color:#fff}#mdGradPk .nv button.o{background:#fff;color:#065f46;border:1.5px solid #065f46}'
+    + '#mdSanad{background:#0f172a}#mdSanad .wr{padding:10px 8px 40px;max-width:1100px;margin:0 auto}'
+    + '#mdSanad .cv{width:100%;overflow:auto;border-radius:10px;background:#fff;box-shadow:0 6px 24px rgba(0,0,0,.5)}#mdSanad canvas{display:block;width:100%;height:auto}#mdSanad .cv.z canvas{width:230%}'
+    + '#mdSanad .bar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}#mdSanad .bar button{border:0;border-radius:14px;padding:11px 4px;font:inherit;font-size:18px;line-height:1.6;cursor:pointer;color:#fff;background:linear-gradient(135deg,#059669,#065f46)}#mdSanad .bar button.w{background:linear-gradient(135deg,#25d366,#128c3e)}#mdSanad .bar button.p{background:linear-gradient(135deg,#475569,#1e293b)}#mdSanad .bar button.z{background:linear-gradient(135deg,#d97706,#92400e)}'
+    + '#mdSanad .hint{color:#cbd5e1;font-size:14px;line-height:2;text-align:center;margin-top:8px}'
+    + '#jmaDash .x62 .r129 button.mdg{background:linear-gradient(180deg,#fff7d6,#f3d77a);border-color:#fff}';
+  var st = document.createElement('style'); st.id = 'mdGradCss'; st.textContent = CSS; document.head.appendChild(st);
+
+  var V = { f: 'all', q: '' }, curSid = '';
+
+  function ensure(){
+    if($('mdGrad')) return;
+    var a = document.createElement('div'); a.id = 'mdGrad'; a.className = 'no-print'; a.setAttribute('dir', 'rtl'); document.body.appendChild(a);
+    var b = document.createElement('div'); b.id = 'mdSanad'; b.className = 'no-print'; b.setAttribute('dir', 'rtl'); document.body.appendChild(b);
+    var p = document.createElement('div'); p.id = 'mdGradPk'; p.className = 'no-print'; document.body.appendChild(p);
+    a.addEventListener('click', onGrad); b.addEventListener('click', onSanad); p.addEventListener('click', onPick);
+    a.addEventListener('input', function(e){ if(e.target.id === 'mdGq'){ V.q = e.target.value; var pos = e.target.selectionStart; list(); var q = $('mdGq'); if(q){ q.focus(); try{ q.setSelectionRange(pos, pos); }catch(x){} } } });
+  }
+  function grads(){ return stu().filter(function(s){ return isGrad(s) && okCls(s.classId); }); }
+  function counts(L){ var o = { all: L.length, h: 0, n: 0, g: 0 }; L.forEach(function(s){ o[typeOf(s)]++; }); return o; }
+  window.mdGradCount = function(){ try{ return grads().length; }catch(e){ return 0; } };
+
+  function shell(){
+    var L = grads(), C = counts(L);
+    $('mdGrad').innerHTML = '<div class="top"><b>🎓 فارغ التحصیل طلبہ</b><button data-a="x">✕</button></div><div class="wr">'
+      + (canEdit() ? '<button class="add" data-a="new">➕ طالب علم کو فارغ التحصیل کریں</button>' : '<div class="note">فارغ کرنا صرف منتظم / مہتمم کا اختیار ہے؛ سند آپ یہاں سے بنا سکتے ہیں۔</div>')
+      + '<div class="chips">' + [['all', 'سب'], ['h', 'حفظ'], ['n', 'ناظرہ'], ['g', 'گردان']].map(function(x){ return '<button data-f="' + x[0] + '" class="' + (V.f === x[0] ? 'on' : '') + '">' + x[1] + ' (' + C[x[0]] + ')</button>'; }).join('') + '</div>'
+      + '<input class="srch" id="mdGq" placeholder="🔍 نام یا ولدیت سے تلاش" value="' + E(V.q) + '"><div id="mdGl"></div></div>';
+    list();
+  }
+  function list(){
+    var L = grads().filter(function(s){ return (V.f === 'all' || typeOf(s) === V.f) && (!V.q || (s.n + ' ' + (s.w || '')).indexOf(V.q) > -1); })
+      .sort(function(a, b){ return String(b.gradDate || b.left || '').localeCompare(String(a.gradDate || a.left || '')); });
+    $('mdGl').innerHTML = L.length ? L.map(function(s){ var T = TYPES[typeOf(s)];
+      return '<div class="cd" style="--c:' + T.c + '"><div class="hd"><span class="ph" style="' + photoBg(s.photo) + '"></span><div><b>' + E(s.n) + (s.w ? ' <small style="display:inline">ولد ' + E(s.w) + '</small>' : '') + '</b><span class="tg">' + T.ic + ' ' + T.n + ' مکمل</span><small>فراغت: <bdi>' + E(fmtS(s.gradDate || s.left)) + '</bdi>' + (s.oldRoll ? ' · پرانا رول: <bdi>' + E((window.JMA_CATL ? (JMA_CATL[typeOf(s)] || '') : '') + s.oldRoll) + '</bdi>' : '') + (clsOf(s.classId).name ? ' · ' + E(clsOf(s.classId).name) : '') + '</small></div></div>'
+        + '<div class="rw"><button data-a="sanad" data-s="' + E(s.sid) + '">📜 سند بنائیں</button>' + (canEdit() ? '<button class="o" data-a="back" data-s="' + E(s.sid) + '">↩️ واپس لائیں</button>' : '') + '</div></div>'; }).join('')
+      : '<div class="em">ابھی کوئی فارغ التحصیل طالب علم نہیں' + (V.q || V.f !== 'all' ? ' (اس فلٹر میں)' : '') + '<br>اوپر «➕ طالب علم کو فارغ التحصیل کریں» دبائیں</div>';
+  }
+  window.mdGradOpen = function(){ ensure(); $('mdGrad').style.display = 'block'; $('mdGrad').scrollTop = 0; shell(); };
+  function close(){ var g = $('mdGrad'); if(g) g.style.display = 'none'; try{ var D = $('jmaDash'); if(D && D.style.display === 'block' && window.jmaDashOpen){ var y = D.scrollTop; jmaDashOpen(); D.scrollTop = y; } }catch(e){} }
+  function onGrad(e){
+    var b = e.target.closest('[data-a],[data-f]'); if(!b) return;
+    if(b.dataset.f){ V.f = b.dataset.f; shell(); return; }
+    var a = b.dataset.a;
+    if(a === 'x') close();
+    else if(a === 'new') pickOpen();
+    else if(a === 'sanad') sanadOpen(b.dataset.s);
+    else if(a === 'back') backStu(b.dataset.s);
+  }
+
+  /* فارغ کرنے کا انتخاب */
+  var P = { sid: '', type: 'h', q: '' };
+  function pickOpen(){ if(!canEdit()){ alert('🔒 فارغ کرنا صرف منتظم / مہتمم کا اختیار ہے'); return; } P = { sid: '', type: 'h', q: '' }; $('mdGradPk').style.display = 'flex'; pickDraw(); }
+  function active(){ return stu().filter(function(s){ return s && !s.del && s.n && !(window.jmaGone && jmaGone(s)) && okCls(s.classId); }); }
+  function pickDraw(){
+    var el = $('mdGradPk'), s = P.sid && stu().find(function(x){ return x.sid === P.sid; });
+    if(!s){
+      var L = active().filter(function(x){ return !P.q || (x.n + ' ' + (x.w || '')).indexOf(P.q) > -1; }).sort(function(a, b){ var ca = window.jmaStuCat ? jmaStuCat(a) : 'h', cb = window.jmaStuCat ? jmaStuCat(b) : 'h'; return ca.localeCompare(cb) || (parseInt(a.roll, 10) || 1e9) - (parseInt(b.roll, 10) || 1e9); });
+      el.innerHTML = '<div class="bx"><h3>🎓 کسے فارغ کرنا ہے؟</h3><input type="text" id="mdGpq" placeholder="🔍 نام سے تلاش" value="' + E(P.q) + '">'
+        + '<div class="li" style="margin-top:8px">' + (L.length ? L.map(function(x){ var k = window.jmaStuCat ? jmaStuCat(x) : 'h'; return '<button data-p="' + E(x.sid) + '"><b>' + E(x.n) + '</b><small>' + E(x.w ? 'ولد ' + x.w : '') + ' · ' + TYPES[k].n + (window.jmaRL && jmaRL(x) ? ' · ' + E(jmaRL(x)) : '') + '</small></button>'; }).join('') : '<div class="em" style="padding:14px">کوئی فعال طالب علم نہیں ملا</div>') + '</div>'
+        + '<div class="nv"><button class="o" data-p="">✕ واپس</button></div></div>';
+      var q = $('mdGpq'); if(q){ q.oninput = function(){ P.q = q.value; var pos = q.selectionStart; pickDraw(); var q2 = $('mdGpq'); if(q2){ q2.focus(); try{ q2.setSelectionRange(pos, pos); }catch(x){} } }; }
+      return;
+    }
+    var cur = window.jmaStuCat ? jmaStuCat(s) : 'h'; if(!P.type) P.type = cur;
+    el.innerHTML = '<div class="bx"><h3>🎓 ' + E(s.n) + ' کو فارغ کریں</h3>'
+      + '<div style="font-size:15px;color:#475569;line-height:1.9">ولدیت: <b>' + E(s.w || '—') + '</b> · اب تک: ' + TYPES[cur].n + '</div>'
+      + '<label>کیا مکمل کیا؟ (سند اسی کی بنے گی)</label><div class="ty">' + ['h', 'n', 'g'].map(function(k){ return '<button style="--c:' + TYPES[k].c + '" data-t="' + k + '" class="' + (P.type === k ? 'on' : '') + '">' + TYPES[k].ic + ' ' + TYPES[k].n + '</button>'; }).join('') + '</div>'
+      + '<label>فراغت کی تاریخ</label><input type="date" id="mdGpd" value="' + E(P.date || today()) + '" style="font-family:Arial;direction:ltr;text-align:right">'
+      + '<div class="note" style="margin-top:10px">فارغ کرنے پر یہ بچہ ناظرہ / حفظ / گردان کی حاضری اور روزانہ اندراج سے نکل جائے گا اور اس کا رول نمبر خالی ہو جائے گا۔ سارا ریکارڈ محفوظ رہے گا — «↩️ واپس لائیں» سے کبھی بھی واپس آ سکتا ہے۔</div>'
+      + '<div class="nv"><button class="o" data-p="">✕ واپس</button><button data-ok="1">✅ فارغ کریں</button></div></div>';
+  }
+  function onPick(e){
+    var t = e.target.closest('[data-p],[data-t],[data-ok]'); if(!t){ if(e.target === $('mdGradPk')) $('mdGradPk').style.display = 'none'; return; }
+    if(t.hasAttribute('data-ok')){ var d = $('mdGpd'); P.date = d && d.value ? d.value : today(); doGrad(P.sid, P.type, P.date); return; }
+    if(t.dataset.t){ var dd = $('mdGpd'); if(dd && dd.value) P.date = dd.value; P.type = t.dataset.t; pickDraw(); return; }
+    if(t.dataset.p === ''){ if(P.sid){ P.sid = ''; pickDraw(); } else $('mdGradPk').style.display = 'none'; return; }
+    P.sid = t.dataset.p; var s = stu().find(function(x){ return x.sid === P.sid; }); P.type = s && window.jmaStuCat ? jmaStuCat(s) : 'h'; P.date = today(); pickDraw();
+  }
+  function persist(){ try{ if(window.jmaMgmt && jmaMgmt.save) return jmaMgmt.save() !== false; }catch(e){} return false; }
+  function doGrad(sid, type, date){
+    var s = stu().find(function(x){ return x.sid === sid; }); if(!s) return;
+    var T = TYPES[type], cur = window.jmaStuCat ? jmaStuCat(s) : 'h', t = Date.now();
+    var snap = JSON.stringify({ status: s.status, cat: s.cat, roll: s.roll, oldRoll: s.oldRoll, left: s.left, gradType: s.gradType, gradDate: s.gradDate });
+    s.prevStatus = s.status; s.prevCat = s.cat || ''; s.prevRoll = String(s.roll || '');
+    s.oldRoll = s.roll ? String(s.roll) : (s.oldRoll || ''); s.roll = '';
+    s.cat = type; s.gradType = type; s.gradDate = date; s.left = date;
+    s.status = 'فارغ — ' + T.n + ' مکمل کر کے';
+    s.upd = t; s.dev = nowId();
+    if(!persist()){ var o = JSON.parse(snap); Object.keys(o).forEach(function(k){ s[k] = o[k]; }); return; }
+    try{ jmaAudit('فارغ التحصیل', s.sid, s.n, T.n + ' مکمل'); }catch(e){}
+    $('mdGradPk').style.display = 'none'; V.f = 'all'; V.q = ''; shell(); toast('🎓 ' + s.n + ' فارغ التحصیل ہو گیا');
+    if(confirm('✅ ' + s.n + ' فارغ التحصیل ہو گیا۔\n\nابھی اس کی سند بنائیں؟')) sanadOpen(s.sid);
+  }
+  function backStu(sid){
+    var s = stu().find(function(x){ return x.sid === sid; }); if(!s) return;
+    if(!confirm('«' + s.n + '» کو دوبارہ فعال طلبہ میں واپس لائیں؟\n(اسے پہلا خالی رول نمبر ملے گا)')) return;
+    var cat = s.prevCat || s.cat || (typeOf(s)), ns = s.prevStatus && !/فارغ/.test(s.prevStatus) ? s.prevStatus : (cat === 'n' ? 'ناظرہ' : cat === 'g' ? 'گردان' : 'حفظ جاری');
+    s.status = ns; s.cat = cat; s.gradType = ''; s.gradDate = ''; s.left = '';
+    try{ s.roll = String(window.jmaFreeRoll ? jmaFreeRoll(s.classId, s.sid, cat) : (s.prevRoll || '')); }catch(e){ s.roll = s.prevRoll || ''; }
+    s.upd = Date.now(); s.dev = nowId(); persist();
+    try{ jmaAudit('فارغ التحصیل سے واپس', s.sid, s.n); }catch(e){}
+    shell(); toast('↩️ ' + s.n + ' واپس فعال ہو گیا');
+  }
+
+  /* سند کا صفحہ */
+  function sanadOpen(sid){
+    var s = stu().find(function(x){ return x.sid === sid; }); if(!s) return; curSid = sid;
+    $('mdSanad').style.display = 'block'; $('mdSanad').scrollTop = 0;
+    $('mdSanad').innerHTML = '<div class="top"><b>📜 سند — ' + E(s.n) + '</b><button data-a="x">✕</button></div><div class="wr"><div class="cv" id="mdSv"><canvas id="mdSc"></canvas></div>'
+      + '<div class="bar"><button class="w" data-a="wa">💬 واٹس ایپ / شیئر</button><button data-a="png">💾 تصویر محفوظ کریں</button><button class="p" data-a="pr">🖨️ پرنٹ / PDF</button><button class="z" data-a="zoom">🔍 بڑا کر کے دیکھیں</button></div>'
+      + '<div class="hint">مدرسے کا نام، مہتمم، سرپرست، استاد اور طالب علم کا نام خود ریکارڈ سے آیا ہے۔ مہتمم / سرپرست کا نام بدلنا ہو تو «مدرسہ پروفائل» میں بدلیں۔</div></div>';
+    mdSanadDraw($('mdSc'), s);
+  }
+  function blob(cb){ var c = $('mdSc'); if(c.toBlob) c.toBlob(cb, 'image/png'); else { var u = c.toDataURL('image/png'), b = atob(u.split(',')[1]), a = new Uint8Array(b.length); for(var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); cb(new Blob([a], { type: 'image/png' })); } }
+  function fname(){ var s = stu().find(function(x){ return x.sid === curSid; }) || {}; return 'سند-' + String(s.n || 'طالب علم').replace(/[\\\/:*?"<>|\s]+/g, '-') + '.png'; }
+  function onSanad(e){
+    var b = e.target.closest('[data-a]'); if(!b) return; var a = b.dataset.a;
+    if(a === 'x'){ $('mdSanad').style.display = 'none'; return; }
+    if(a === 'zoom'){ var v = $('mdSv'); v.classList.toggle('z'); b.textContent = v.classList.contains('z') ? '🔍 چھوٹا کریں' : '🔍 بڑا کر کے دیکھیں'; return; }
+    if(a === 'png'){ blob(function(bl){ var u = URL.createObjectURL(bl), l = document.createElement('a'); l.href = u; l.download = fname(); document.body.appendChild(l); l.click(); l.remove(); setTimeout(function(){ URL.revokeObjectURL(u); }, 4000); toast('💾 سند تصویر میں محفوظ ہو گئی'); }); return; }
+    if(a === 'wa'){ blob(function(bl){ var f; try{ f = new File([bl], fname(), { type: 'image/png' }); }catch(x){}
+      if(f && navigator.canShare && navigator.canShare({ files: [f] })){ navigator.share({ files: [f], title: 'سند' }).catch(function(){}); }
+      else { alert('اس موبائل میں سیدھا شیئر نہیں — تصویر محفوظ ہو رہی ہے، پھر واٹس ایپ میں بھیج دیں'); onSanad({ target: { closest: function(){ return { dataset: { a: 'png' } }; } } }); } }); return; }
+    if(a === 'pr'){ var u2 = $('mdSc').toDataURL('image/png'); if(window.jmaPrintNow) jmaPrintNow('<div style="text-align:center"><img src="' + u2 + '" style="width:100%;max-height:190mm;object-fit:contain"></div>', 'landscape', 'سند'); else window.print(); return; }
+  }
+})();
+
+</script>
 </body></html>
