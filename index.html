@@ -197,7 +197,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
         return '<div style="display:flex;align-items:center;gap:8px;margin:3px 0;direction:rtl"><b style="width:44px;font-size:14px">' + k[1] + '</b><span style="flex:1;height:12px;background:#e5e7eb;border-radius:7px;overflow:hidden;direction:ltr;-webkit-print-color-adjust:exact;print-color-adjust:exact"><i style="display:block;height:100%;width:' + (n * 10) + '%;background:' + c + ';-webkit-print-color-adjust:exact;print-color-adjust:exact"></i></span><b style="width:44px;text-align:left;direction:ltr;font-family:Arial,sans-serif;color:' + (v == null ? '#64748b' : c) + '">' + (v == null ? '—' : n + '/10') + '</b></div>'; }).join('') + '</div>'; };
 
   /* ---- آخری اپڈیٹ ---- */
-  var VER = 'MD#248', K = 'md_upd_info', info = null;
+  var VER = 'MD#049', K = 'md_upd_info', info = null;
   try{ info = JSON.parse(localStorage.getItem(K) || 'null'); }catch(e){}
   if(!info || info.v !== VER){ info = { v: VER, t: Date.now(), p: (info && info.v) || '' }; try{ localStorage.setItem(K, JSON.stringify(info)); }catch(e){} }
   window.MD_VER = VER;
@@ -360,7 +360,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
       <img src="logo.png" alt="Madrasah Logo" class="home-logo" onerror="this.style.display='none'">
     </div>
     <div class="home-title" id="homeMadrasaName"></div>
-    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD#248</div>
+    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD#049</div>
     <div id="mdUpdHome"></div>
     <button type="button" class="mdtour-btn" onclick="mdTourOpen()">🎬 ٹیک اے ٹور — ویڈیو دیکھیں</button>
     <div id="tfWidgetHome" style="display:flex;justify-content:center;margin:8px 0 6px;"></div>
@@ -5460,7 +5460,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
   }, true);
 })();
 </script>
-<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD#248" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
+<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD#049" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
 <script>
 /* 🔐 PBT-DEVHUB (مالک کا حکم، 16 نومبر 2026): ہیلپ ڈیسک «🔐 سب ڈویلپر پینل» سے سیدھا یہاں کا ڈویلپر پینل (`?devpanel=1`)
    + ایک مشترکہ پاس ورڈ: ہیلپ ڈیسک اسی ویب سائٹ پر `pbt_devpass_v1` = SHA-256('PBTDEV|' + پاس ورڈ) رکھتا ہے — یہ پینل اسے بھی مانتا ہے (`pbtHubPwOk`)۔ */
@@ -7118,7 +7118,7 @@ body.jm7v #jm51nav{display:none!important}
       + '<div id="jm52bio"></div>'
       + '<button type="button" class="lk" data-a="forgot">پن بھول گئے؟ — تاریخ پیدائش سے نیا پن</button>'
       + '<div class="row3"><button type="button" class="ask72" data-a="ask">💬 سوال</button><button type="button" class="ask72 sh74" data-a="share">📲 شیئر</button><button type="button" class="ask72 mdtour-btn">🎬 ٹور</button></div>'
-      + '<div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD#248') + '</bdi>' + (window.mdPkgShort && mdPkgShort() ? ' · ' + esc(mdPkgShort()) : '') + '</div>' + (window.mdUpdBox ? mdUpdBox('line') : '')   /* MD2511WE098 (مالک کا حکم): تالے کے صفحے پر ورژن نمبر */
+      + '<div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD#049') + '</bdi>' + (window.mdPkgShort && mdPkgShort() ? ' · ' + esc(mdPkgShort()) : '') + '</div>' + (window.mdUpdBox ? mdUpdBox('line') : '')   /* MD2511WE098 (مالک کا حکم): تالے کے صفحے پر ورژن نمبر */
       + '</div>' + artBot();
   }
   function bioArea(){
@@ -8096,7 +8096,7 @@ sy += 62 + S.n * rh;
 })();
 </script>
 <script id="jma053">
-window.MD_NOTE = { v: 'MD#248', n: '🏖️ پورے مدرسے کی چھٹی (جمعہ / اتوار / کوئی دن) + نورانی قاعدہ میں تختی کے ساتھ «آدھی / ایک لائن / ایک لفظ»' };
+window.MD_NOTE = { v: 'MD#049', n: '🗓️ ہوم پر «مدرسے کی چھٹی کا اندراج» کیپسول + کئی دن کی چھٹی (سے / تک، دن کا نام) + چھٹیوں کا فلٹر؛ 🏖️ پورے مدرسے کی چھٹی (جمعہ / اتوار / کوئی دن) + نورانی قاعدہ میں تختی کے ساتھ «آدھی / ایک لائن / ایک لفظ»' };
 /* MD2411TU081 (مالک کا حکم — «کروم کا ڈیٹا اڑنے سے ایپ کا ڈیٹا کیوں اڑتا ہے»): براؤزر سے پکی جگہ (persist) — فون کی جگہ کم ہونے پر خودکار صفائی سے محفوظ؛ صارف خود «Clear data» کرے تو صرف ڈرائیو بیک اپ */
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(function(ok){ if(!ok) navigator.storage.persist(); }); } catch (e) {}
 (function(){
@@ -8394,6 +8394,7 @@ try { if (navigator.storage && navigator.storage.persist) navigator.storage.pers
       + (window.mdPkgStripHTML ? mdPkgStripHTML() : '')   /* MD2611TH125: پکی پٹی — پیکج / ختم ہونے کی تاریخ / باقی دن */
       /* MD2811SA130 (ہیلپ ڈیسک #454): ہوم پر سب سے پہلے تین کیٹگریاں — گردان / حفظ / ناظرہ (کونے میں طلبہ کی گنتی)؛ دبائیں تو «روزانہ کا اندراج» اور «حاضری»۔ حاضری کا الگ بڑا خانہ ختم */
       + '<div class="tot142"><span>👥 کل طلبہ کرام</span><b>' + ((CC.g || 0) + (CC.h || 0) + (CC.n || 0)) + '</b><small>گردان ' + (CC.g || 0) + ' · حفظ ' + (CC.h || 0) + ' · ناظرہ ' + (CC.n || 0) + '</small></div>'   /* MD2911SU142 (مالک کا حکم): تینوں شعبوں کا جوڑ ایک کیپسول میں */
+      + (function(){ var hr = ''; try{ hr = window.mdHolOf && window.jmaPkDate ? mdHolOf(jmaPkDate()) : ''; }catch(x){} return '<div class="hol248wrap"><button type="button" class="hol248cap" data-mdhol="1">🏖️ مدرسے کی چھٹی کا اندراج کریں' + (hr ? '<small>آج چھٹی ہے — ' + hr + '</small>' : '') + '</button></div>'; })()   /* MD#248: پورے مدرسے کی چھٹی کا کیپسول */
       + '<div class="g129">' + ctile('g', 'گردان', CI.g) + ctile('h', 'حفظ', CI.h) + ctile('n', 'ناظرہ', CI.n) + '</div>'
       /* MD0112TU156 (ہیلپ ڈیسک #519، عبدالحفیظ): ہوم پر دو بٹن واپس — «➕ نیا طالب علم شامل کریں» (طلبہ والے «نیا داخلہ» فارم میں) اور «➕ نئی جماعت شامل کریں» */
       + '<div class="r129 a154"><button type="button" class="g155" data-d="addstu"><span>➕ نیا طالب علم شامل کریں</span></button>' + ((typeof jmaCan !== 'function' || jmaCan('classes')) ? '<button type="button" class="g155" data-d="addcls"><span>➕ نئی جماعت شامل کریں</span></button>' : '') + '</div>'
@@ -11936,6 +11937,12 @@ body:has(.pp207w) #jm66{display:none!important}
 .nzp248{margin-top:6px;direction:rtl}
 .nzp248 .o button{font-size:13.5px;padding:3px 1px}
 /* MD#248 (#666): چھٹی */
+.hol248wrap{text-align:center;margin:8px 0 2px}
+.hol248cap{display:inline-flex;flex-direction:column;align-items:center;border:2px solid #fcd34d;background:linear-gradient(180deg,#f59e0b,#b45309);color:#fff;border-radius:999px;padding:2px 18px;font-family:inherit;font-size:16px;line-height:1.7;box-shadow:0 2px 6px rgba(0,0,0,.2);cursor:pointer;direction:rtl}
+.hol248cap small{font-size:12.5px;color:#fef3c7;line-height:1.5}
+#md248h .wd{flex:0 0 auto;min-width:54px;text-align:center;background:#ecfdf5;color:#065f46;border-radius:8px;padding:0 6px;font-size:15px}
+#md248h .li.g{align-items:flex-start}#md248h .li.g small{display:block;color:#b45309;font-size:13.5px;line-height:1.6}
+#md248h .li .dn{background:#fef3c7;color:#92400e;border-radius:8px;padding:0 6px;font-size:13px;white-space:nowrap}
 .mdhol248{border:2px dashed #d97706;background:#fffbeb;color:#92400e;border-radius:12px;padding:10px 8px;margin:6px 0;text-align:center;font-size:16px;line-height:1.8;direction:rtl}
 .mdhol248 small{display:block;font-size:13px;color:#b45309}
 #md248h{position:fixed;inset:0;z-index:2147483000;background:rgba(15,23,42,.55);display:flex;align-items:flex-end;justify-content:center;direction:rtl}
@@ -12008,14 +12015,32 @@ body:has(.pp207w) #jm66{display:none!important}
   function openDlg(){
     var old = $('md248h'); if(old) old.remove();
     var td = today(), o0 = load(), days = wkDays(td, o0).slice(), root = document.createElement('div'); root.id = 'md248h';
+    var fF = addDays(td, -30), fT = addDays(td, 60);
+    function wdn(d){ return d ? DN[dow(d)] : ''; }
+    function nDays(a, b){ return Math.round((new Date(b) - new Date(a)) / 864e5) + 1; }
+    function rRow(a, b, why, rm){
+      var one = a === b, txt = one ? '<b>' + wdn(a) + '</b> <span class="n">' + fmtD(a) + '</span>' : '<b>' + wdn(a) + '</b> <span class="n">' + fmtD(a) + '</span> سے <b>' + wdn(b) + '</b> <span class="n">' + fmtD(b) + '</span> تک';
+      return '<div class="li g"><span>' + txt + (why ? '<small>' + E(why) + '</small>' : '') + '</span><span style="display:flex;gap:6px;align-items:center">' + (one ? '' : '<span class="dn">' + nDays(a, b) + ' دن</span>') + (rm ? '<button type="button" data-rmr="' + a + '|' + b + '">ہٹائیں</button>' : '') + '</span></div>';
+    }
+    function groups(a, b){
+      var o = load(), out = [], cur = null, n = 0;
+      for(var d = a; d <= b && n < 400; d = addDays(d, 1), n++){
+        var r = holOf(d, o);
+        if(r && cur && cur.r === r && addDays(cur.to, 1) === d) cur.to = d;
+        else if(r){ cur = { from: d, to: d, r: r }; out.push(cur); }
+        else cur = null;
+      }
+      return out;
+    }
     function logRows(){
-      var o = load(), rows = [];
-      for(var i = 0; i < 30; i++){ var d = addDays(td, -i), r = holOf(d, o); if(r) rows.push('<div class="li"><span><span class="n">' + fmtD(d) + '</span> ' + DN[dow(d)] + '</span><span>' + E(r) + '</span></div>'); }
-      return rows.length ? rows.join('') : '<div class="li"><span>پچھلے 30 دن میں کوئی چھٹی نہیں</span></div>';
+      if(!fF || !fT || fT < fF) return '<div class="li"><span>تاریخیں درست چنیں</span></div>';
+      var g = groups(fF, fT), tot = 0; g.forEach(function(x){ tot += nDays(x.from, x.to); });
+      return g.length ? '<div class="nt2">کل ' + tot + ' دن کی چھٹی</div>' + g.map(function(x){ return rRow(x.from, x.to, x.r, false); }).join('') : '<div class="li"><span>اس مدت میں کوئی چھٹی نہیں</span></div>';
     }
     function upRows(){
-      var o = load(), ks = Object.keys(o.dates).filter(function(k){ return k >= td && o.dates[k] && o.dates[k].st === 'h'; }).sort();
-      return ks.length ? ks.map(function(k){ return '<div class="li"><span><span class="n">' + fmtD(k) + '</span> ' + DN[dow(k)] + (o.dates[k].note ? ' — ' + E(o.dates[k].note) : '') + '</span><button type="button" data-rm="' + k + '">ہٹائیں</button></div>'; }).join('') : '<div class="li"><span>کوئی خاص دن کی چھٹی درج نہیں</span></div>';
+      var o = load(), ks = Object.keys(o.dates).filter(function(k){ return k >= td && o.dates[k] && o.dates[k].st === 'h'; }).sort(), out = [], cur = null;
+      ks.forEach(function(k){ var nt = o.dates[k].note || ''; if(cur && cur.nt === nt && addDays(cur.to, 1) === k) cur.to = k; else { cur = { from: k, to: k, nt: nt }; out.push(cur); } });
+      return out.length ? out.map(function(x){ return rRow(x.from, x.to, x.nt, true); }).join('') : '<div class="li"><span>کوئی خاص دنوں کی چھٹی درج نہیں</span></div>';
     }
     function draw(){
       var r = holOf(td), o = load();
@@ -12025,10 +12050,17 @@ body:has(.pp207w) #jm66{display:none!important}
         + '<div class="sc">ہفتہ وار چھٹی (ہر ہفتے اسی دن)</div><div class="wk">' + DN.map(function(n, i){ return '<button type="button" data-w="' + i + '" class="' + (days.indexOf(i) > -1 ? 'on' : '') + '">' + n + '</button>'; }).join('') + '</div>'
         + '<div class="dt"><span>کب سے؟</span><input type="date" id="md248d" min="' + td + '" value="' + td + '"></div>'
         + '<button type="button" class="go" data-sw="1">✅ ہفتہ وار چھٹی محفوظ کریں</button>'
-        + '<div class="sc">کسی خاص دن کی چھٹی (عید، بارش وغیرہ)</div><div class="dt"><span>تاریخ</span><input type="date" id="md248s" min="' + td + '" value="' + td + '"></div><input class="nt" id="md248n" placeholder="وجہ (اختیاری)" maxlength="60">'
-        + '<button type="button" class="go" data-sd="1">🏖️ اس دن چھٹی لگائیں</button>'
+        + '<div class="sc">چھٹی کا اندراج — ایک دن یا کئی دن (عید، بارش وغیرہ)</div>'
+        + '<div class="dt"><span>سے</span><input type="date" id="md248s" min="' + td + '" value="' + td + '"><span class="wd" id="md248sw">' + wdn(td) + '</span></div>'
+        + '<div class="dt"><span>تک</span><input type="date" id="md248e" min="' + td + '" value="' + td + '"><span class="wd" id="md248ew">' + wdn(td) + '</span></div>'
+        + '<input class="nt" id="md248n" placeholder="وجہ (مثلاً عید کی چھٹیاں)" maxlength="60">'
+        + '<button type="button" class="go" data-sd="1">🏖️ ان دنوں کی چھٹی لگائیں</button>'
+        + '<div class="nt2">ایک ہی دن کی چھٹی ہو تو «تک» میں وہی تاریخ رہنے دیں۔ زیادہ سے زیادہ 90 دن ایک بار میں۔</div>'
         + '<div class="sc">آنے والی خاص چھٹیاں</div>' + upRows()
-        + '<div class="sc">📒 پچھلے 30 دن کی چھٹیوں کا ریکارڈ (خود بخود)</div>' + logRows()
+        + '<div class="sc">🔎 چھٹیوں کا ریکارڈ — فلٹر</div>'
+        + '<div class="dt"><span>سے</span><input type="date" id="md248f" value="' + fF + '"><span class="wd" id="md248fw">' + wdn(fF) + '</span></div>'
+        + '<div class="dt"><span>تک</span><input type="date" id="md248t" value="' + fT + '"><span class="wd" id="md248tw">' + wdn(fT) + '</span></div>'
+        + '<div id="md248L">' + logRows() + '</div>'
         + '<div class="nt2">چھٹی کے دن پورے مدرسے کے کسی بچے کا اندراج، حاضری، غیر حاضری یا ناغہ درج نہیں ہوتا، اور وہ دن کسی کی غیر حاضری میں نہیں گنا جاتا۔ پرانا ریکارڈ ویسا ہی رہتا ہے۔ ہفتہ وار چھٹی «کب سے» والی تاریخ (آج یا بعد) سے لگتی ہے۔</div>'
         + '</div></div>';
     }
@@ -12041,10 +12073,17 @@ body:has(.pp207w) #jm66{display:none!important}
         o.hist = o.hist.filter(function(h){ return h.from !== from; }); o.hist.push({ from: from, days: days.slice(), t: t0, by: me() });
         o.hist.sort(function(a, c){ return a.from < c.from ? -1 : 1; });
         if(!save(o)) return; alert(days.length ? '✅ ہفتہ وار چھٹی محفوظ: ' + days.map(function(x){ return DN[x]; }).join('، ') + ' — ' + fmtD(from) + ' سے' : '✅ ہفتہ وار چھٹی ختم کر دی گئی — ' + fmtD(from) + ' سے'); draw(); return; }
-      if(d.sd){ var ds = ($('md248s') || {}).value || td; if(ds < td) ds = td; var o2 = load(); o2.dates[ds] = { st: 'h', note: (($('md248n') || {}).value || '').trim(), t: Date.now(), by: me() }; if(!save(o2)) return; draw(); return; }
+      if(d.sd){ var a1 = ($('md248s') || {}).value || td, z1 = ($('md248e') || {}).value || a1, nt1 = (($('md248n') || {}).value || '').trim(); if(a1 < td) a1 = td; if(z1 < a1) z1 = a1; var cn = nDays(a1, z1); if(cn > 90){ alert('❌ ایک بار میں زیادہ سے زیادہ 90 دن کی چھٹی لگ سکتی ہے'); return; } var o2 = load(), t1 = Date.now(); for(var k = 0; k < cn; k++) o2.dates[addDays(a1, k)] = { st: 'h', note: nt1, t: t1, by: me() }; if(!save(o2)) return; draw(); alert('✅ چھٹی لگ گئی: ' + wdn(a1) + ' ' + fmtD(a1) + (cn > 1 ? ' سے ' + wdn(z1) + ' ' + fmtD(z1) + ' تک (' + cn + ' دن)' : '')); return; }
       if(d.today){ var o3 = load(); o3.dates[td] = { st: 'h', note: '', t: Date.now(), by: me() }; if(!save(o3)) return; draw(); return; }
       if(d.open){ if(!confirm('آج مدرسہ کھلا ہے؟ آج کی چھٹی ہٹا کر اندراج / حاضری چالو کریں؟')) return; var o4 = load(); o4.dates[td] = { st: 'o', note: '', t: Date.now(), by: me() }; if(!save(o4)) return; draw(); return; }
+      if(d.rmr){ var pr = d.rmr.split('|'), o6 = load(), t2 = Date.now(); for(var q = pr[0], g2 = 0; q <= pr[1] && g2 < 400; q = addDays(q, 1), g2++) o6.dates[q] = { st: 'n', note: '', t: t2, by: me() }; if(!save(o6)) return; draw(); return; }
       if(d.rm){ var o5 = load(); o5.dates[d.rm] = { st: 'n', note: '', t: Date.now(), by: me() }; if(!save(o5)) return; draw(); return; }
+    });
+    root.addEventListener('change', function(e){
+      var el = e.target, id = el && el.id; if(!id || id.indexOf('md248') !== 0) return;
+      var lb = $(id + 'w'); if(lb) lb.textContent = wdn(el.value);
+      if(id === 'md248s'){ var en = $('md248e'); if(en){ en.min = el.value; if(!en.value || en.value < el.value){ en.value = el.value; var ew = $('md248ew'); if(ew) ew.textContent = wdn(en.value); } } }
+      if(id === 'md248f' || id === 'md248t'){ fF = ($('md248f') || {}).value; fT = ($('md248t') || {}).value; var L = $('md248L'); if(L) L.innerHTML = logRows(); }
     });
     document.body.appendChild(root);
   }
