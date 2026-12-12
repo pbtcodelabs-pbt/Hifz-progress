@@ -197,12 +197,12 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
         return '<div style="display:flex;align-items:center;gap:8px;margin:3px 0;direction:rtl"><b style="width:44px;font-size:14px">' + k[1] + '</b><span style="flex:1;height:12px;background:#e5e7eb;border-radius:7px;overflow:hidden;direction:ltr;-webkit-print-color-adjust:exact;print-color-adjust:exact"><i style="display:block;height:100%;width:' + (n * 10) + '%;background:' + c + ';-webkit-print-color-adjust:exact;print-color-adjust:exact"></i></span><b style="width:44px;text-align:left;direction:ltr;font-family:Arial,sans-serif;color:' + (v == null ? '#64748b' : c) + '">' + (v == null ? '—' : n + '/10') + '</b></div>'; }).join('') + '</div>'; };
 
   /* ---- آخری اپڈیٹ ---- */
-  var VER = 'MD#251', K = 'md_upd_info', info = null;
+  var VER = 'MD#252', K = 'md_upd_info', info = null;
   try{ info = JSON.parse(localStorage.getItem(K) || 'null'); }catch(e){}
   if(!info || info.v !== VER){ info = { v: VER, t: Date.now(), p: (info && info.v) || '' }; try{ localStorage.setItem(K, JSON.stringify(info)); }catch(e){} }
   window.MD_VER = VER;
   window.mdFitLock = function(){ var o = document.getElementById('jm52'); if(!o || o.style.display === 'none') return;
-    var run = function(){ var k = [].slice.call(o.children); k.forEach(function(c){ c.style.zoom = ''; }); var h = 0; k.forEach(function(c){ h += c.getBoundingClientRect().height; }); var H = o.clientHeight;
+    var run = function(){ if(o.querySelector('.l251')) return; var k = [].slice.call(o.children); k.forEach(function(c){ c.style.zoom = ''; }); var h = 0; k.forEach(function(c){ h += c.getBoundingClientRect().height; }); var H = o.clientHeight;
       if(h > H + 1){ var z = Math.max(.5, H / h * .985); k.forEach(function(c){ c.style.zoom = z; }); } };
     run(); setTimeout(run, 250); setTimeout(run, 900); [].forEach.call(o.querySelectorAll('img'), function(i){ if(!i.complete) i.addEventListener('load', run); }); };
   window.addEventListener('resize', function(){ try{ mdFitLock(); }catch(e){} });
@@ -360,7 +360,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
       <img src="logo.png" alt="Madrasah Logo" class="home-logo" onerror="this.style.display='none'">
     </div>
     <div class="home-title" id="homeMadrasaName"></div>
-    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD#251</div>
+    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD#252</div>
     <div id="mdUpdHome"></div>
     <button type="button" class="mdtour-btn" onclick="mdTourOpen()">🎬 ٹیک اے ٹور — ویڈیو دیکھیں</button>
     <div id="tfWidgetHome" style="display:flex;justify-content:center;margin:8px 0 6px;"></div>
@@ -5460,7 +5460,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
   }, true);
 })();
 </script>
-<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD#251" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
+<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD#252" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
 <script>
 /* 🔐 PBT-DEVHUB (مالک کا حکم، 16 نومبر 2026): ہیلپ ڈیسک «🔐 سب ڈویلپر پینل» سے سیدھا یہاں کا ڈویلپر پینل (`?devpanel=1`)
    + ایک مشترکہ پاس ورڈ: ہیلپ ڈیسک اسی ویب سائٹ پر `pbt_devpass_v1` = SHA-256('PBTDEV|' + پاس ورڈ) رکھتا ہے — یہ پینل اسے بھی مانتا ہے (`pbtHubPwOk`)۔ */
@@ -7024,6 +7024,44 @@ body.jm7v #jm51nav{display:none!important}
 #jm52 .ask72.sh74{border-color:#15803d;background:linear-gradient(180deg,#f0fdf4,#dcfce7);color:#14532d}
 #jm52 .ask72{display:block;margin:6px auto 0;border:2px solid #1d4ed8;background:linear-gradient(180deg,#eff6ff,#dbeafe);color:#1e3a8a;border-radius:999px;padding:0 18px;font:400 17px/2 'Jameel Noori Nastaleeq',var(--nastaliq),serif;box-shadow:0 2px 6px rgba(0,0,0,.15)}
 </style>
+<style id="jma251css">
+/* MD#252: نیا تالے کا صفحہ */
+#jm52 .l251{position:relative;flex:1 0 auto;width:100%;max-width:520px;margin:0 auto;height:100%;min-height:100%;display:flex;flex-direction:column;background:linear-gradient(180deg,#0a7a14 0%,#0a7a14 8%,#087311 50%,#066a0f 100%);overflow:hidden;box-sizing:border-box;font-family:'Jameel Noori Nastaleeq Kasheeda',var(--nastaliq),'Jameel Noori Nastaleeq',serif;direction:rtl}
+#jm52 .l251-hero{position:relative;flex:0 0 35%;min-height:150px;overflow:hidden;background:linear-gradient(180deg,#2c8fe3 0%,#76c0f3 55%,#c8eaff 100%)}
+#jm52 .l251-sky{position:absolute;inset:0;background:
+radial-gradient(ellipse 58px 20px at 14% 34%,#fff 62%,transparent 66%),radial-gradient(ellipse 44px 18px at 24% 28%,#fff 62%,transparent 66%),radial-gradient(ellipse 52px 18px at 8% 52%,#fff 60%,transparent 66%),
+radial-gradient(ellipse 58px 20px at 86% 30%,#fff 62%,transparent 66%),radial-gradient(ellipse 46px 18px at 76% 24%,#fff 62%,transparent 66%),radial-gradient(ellipse 54px 18px at 92% 52%,#fff 60%,transparent 66%),
+radial-gradient(ellipse 50px 16px at 70% 60%,#fff 58%,transparent 66%),radial-gradient(ellipse 50px 16px at 30% 62%,#fff 58%,transparent 66%)}
+#jm52 .l251-lf{position:absolute;top:0;width:25%;max-width:120px;height:auto;z-index:1}
+#jm52 .l251-lfl{left:0}#jm52 .l251-lfr{right:0;transform:scaleX(-1)}
+#jm52 .l251-arch{position:absolute;left:0;bottom:0;width:100%;height:95%;display:block;z-index:2}
+#jm52 .l251-clk{position:absolute;z-index:3;top:8%;left:50%;transform:translateX(-50%);width:min(47vw,27vh,215px);aspect-ratio:1/1;filter:drop-shadow(0 4px 7px rgba(0,0,0,.45))}
+#jm52 .l251-clk svg{width:100%;height:100%;display:block}
+#jm52 .l251-body{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:space-evenly;align-items:stretch;padding:4px 6%;gap:6px;text-align:center}
+#jm52 .l251-name{background:linear-gradient(180deg,#fffdf0,#fbf0cb);border:3px solid #e8bd1c;border-radius:30px/34px;box-shadow:0 0 0 2px #fff6c4 inset,0 3px 8px rgba(0,0,0,.3);color:#0b6a1a;line-height:1.6;padding:2px 14px;min-height:clamp(50px,8vh,74px);white-space:nowrap;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center}
+#jm52 .l251-pin{display:flex;align-items:center;gap:8px;direction:ltr;background:linear-gradient(180deg,#fffdf0,#fbf0cb);border:3px solid #e8bd1c;border-radius:999px;box-shadow:0 3px 8px rgba(0,0,0,.3);height:clamp(48px,7.2vh,66px);padding:0 14px;margin:0;cursor:text}
+#jm52 .l251-ic{display:flex;align-items:center;padding-right:10px;border-right:2px solid #3a3a2a;height:60%}
+#jm52 .l251-pin input{flex:1;min-width:0;border:0;background:transparent;outline:none;text-align:center;direction:rtl;font:800 24px Arial,sans-serif;letter-spacing:8px;color:#0b4d1a;padding:0}
+#jm52 .l251-pin input::placeholder{font:400 clamp(20px,3.2vh,27px) 'Jameel Noori Nastaleeq Kasheeda',var(--nastaliq),serif;letter-spacing:0;color:#0b6a1a}
+#jm52 .l251-eye{border:0;background:none;padding:0;display:flex;align-items:center;cursor:pointer}
+#jm52 .l251 .er{min-height:18px;color:#fff;text-shadow:0 1px 3px #000;font:700 14px/1.5 var(--nastaliq),serif;margin:-2px 0}
+#jm52 .l251-go{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;box-sizing:border-box;height:clamp(50px,7.4vh,68px);border:3px solid #f2cf1d;border-radius:999px;background:linear-gradient(180deg,#25b52a,#0c8a13 50%,#087510);color:#fff;font-family:'Jameel Noori Nastaleeq Kasheeda',var(--nastaliq),serif;box-shadow:0 4px 10px rgba(0,0,0,.4),inset 0 2px 0 rgba(255,255,255,.35);cursor:pointer;padding:0 14px;-webkit-tap-highlight-color:transparent}
+#jm52 .l251-go:active{filter:brightness(.9);transform:translateY(1px)}
+#jm52 .l251-go .l251-t{font-size:clamp(23px,3.6vh,31px);line-height:1.6;text-shadow:0 2px 3px rgba(0,0,0,.35)}
+#jm52 .l251-arr{display:flex;align-items:center;justify-content:center;width:clamp(40px,6vh,52px);height:clamp(40px,6vh,52px);border-radius:50%;background:#fff;box-shadow:0 0 14px 3px rgba(255,255,160,.7);order:2}
+#jm52 .l251-go:not(.l251-fp):not(.l251-hd) .l251-t{order:1}
+#jm52 .l251-fp{direction:ltr;justify-content:space-between;padding:0 20px 0 16px}#jm52 .l251-fp .l251-ico{order:1;display:flex;border-right:2px solid #f2cf1d;padding-right:14px}#jm52 .l251-fp .l251-t{order:2;margin-left:auto;margin-right:auto}
+#jm52 .l251-hd{width:78%;margin:0 auto;height:clamp(44px,6.4vh,58px);direction:ltr;justify-content:center;gap:14px}
+#jm52 .l251-hd .l251-ico{display:flex;order:1;border-right:2px solid #f2cf1d;padding-right:12px}#jm52 .l251-hd .l251-t{order:2}
+#jm52 .l251-ico svg{width:clamp(30px,4.8vh,44px);height:auto}
+#jm52 .l251-fg{border:0;background:none;color:#fff;opacity:.85;font:400 15px/1.4 var(--nastaliq),serif;text-decoration:underline;text-shadow:0 1px 2px #000;align-self:center;padding:0;cursor:pointer}
+#jm52 .l251-foot{flex:0 0 auto;position:relative;background:linear-gradient(180deg,rgba(255,235,59,0) 0%,rgba(250,230,60,.75) 85%,#f6e54a 100%)}
+#jm52 .l251-sk{display:block;width:100%;height:clamp(34px,6vh,58px)}
+#jm52 .l251-ver{background:#044d0b;border-top:3px solid #e8bd1c;padding:3px 6px 5px;text-align:center}
+#jm52 .l251-ver .vlk97{margin:0;font-size:16px;color:#fde68a}
+#jm52 .l251-ver .mdupd{margin:0!important}
+</style>
+
 <div id="jm52" class="no-print"></div>
 <script id="jma052">
 (function(){
@@ -7081,7 +7119,7 @@ body.jm7v #jm51nav{display:none!important}
   function draw(){
     var o = $('jm52'), h = '<div class="bx">', keep = ['jm52d', 'jm52m', 'jm52y'].map(function(i){ var e = $(i); return e ? e.value : ''; });
     if(M.st === 'lock'){
-      o.innerHTML = lockArt(); o.style.display = 'flex'; bioArea(); try{ mdFitLock(); }catch(e){} var pi = $('jm54pin'); if(pi && !M.noFocus) setTimeout(function(){ try{ pi.focus(); }catch(e){} }, 120); return;
+      o.innerHTML = lockArt(); o.style.display = 'flex'; bioArea(); tickClock(); try{ mdFitLock(); }catch(e){} var pi = $('jm54pin'); if(pi && !M.noFocus) setTimeout(function(){ try{ pi.focus(); }catch(e){} }, 120); return;
     } else if(M.st === 'new1' || M.st === 'new2' || M.st === 'reset1' || M.st === 'reset2'){
       var two = /2$/.test(M.st);
       h += '<h3>🔐 ' + (/^new/.test(M.st) ? 'ایپ کا تالا بنائیں' : 'نیا پن بنائیں') + '</h3><div class="sub">' + (two ? 'وہی 4 ہندسے <b>دوبارہ</b> لکھیں' : 'استاد / قاری صاحب اپنا <b>4 ہندسوں کا پن</b> چنیں — طلبہ ریکارڈ نہ بدل سکیں') + '</div>' + dots() + '<div class="er">' + M.err + '</div>' + pad();
@@ -7103,29 +7141,47 @@ body.jm7v #jm51nav{display:none!important}
   function esc(t){ return String(t == null ? '' : t).replace(/[&<>"']/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function artTop(){ var dp = dateParts(); return '<div class="top"><img src="ui/lock-top.jpg" alt=""><div class="dt"><span class="ic"><svg viewBox="0 0 24 24" width="26" height="26"><rect x="2.5" y="4" width="19" height="17.5" rx="3" fill="#fff" stroke="#0b6b23" stroke-width="2"/><rect x="2.5" y="4" width="19" height="5" rx="2" fill="#0b6b23"/><path d="M7 2.5v4M17 2.5v4" stroke="#0b6b23" stroke-width="2" stroke-linecap="round"/><g fill="#0b6b23"><rect x="6" y="11.5" width="3" height="2.5"/><rect x="10.5" y="11.5" width="3" height="2.5"/><rect x="15" y="11.5" width="3" height="2.5"/><rect x="6" y="16" width="3" height="2.5"/><rect x="10.5" y="16" width="3" height="2.5"/><rect x="15" y="16" width="3" height="2.5"/></g></svg></span><span>' + dp.w + '<br><b>' + dp.d + '</b> ' + dp.m + '<br><b>' + dp.y + '</b></span></div></div>'; }
   function artBot(){ return '<div class="bot"><img src="ui/lock-bot.jpg" alt=""><button type="button" class="hdb" data-a="help" aria-label="ہیلپ ڈیسک"></button></div>'; }
+  /* MD#252 (مالک کا حکم): نیا سادہ تالے کا صفحہ — لائیو گھڑی، مدرسے کا نام، پاس ورڈ، داخل ہوں، فنگر پرنٹ، ہیلپ ڈیسک، اور ورژن / اپڈیٹ */
+  function clockAngles(){ var d = new Date(), s = d.getSeconds(), m = d.getMinutes() + s / 60, h = (d.getHours() % 12) + m / 60; return { h: h * 30, m: m * 6, s: s * 6 }; }
+  function clockSvg(){
+    var a = clockAngles(), tk = '', nm = '', i, j, rad, r1, q;
+    for(i = 0; i < 60; i++){ var big = i % 5 === 0; r1 = big ? 83 : 88; rad = i * 6 * Math.PI / 180;
+      tk += '<line x1="' + (100 + Math.sin(rad) * r1).toFixed(1) + '" y1="' + (100 - Math.cos(rad) * r1).toFixed(1) + '" x2="' + (100 + Math.sin(rad) * 93).toFixed(1) + '" y2="' + (100 - Math.cos(rad) * 93).toFixed(1) + '" stroke="#111" stroke-width="' + (big ? 2.8 : 1) + '"/>'; }
+    for(j = 1; j <= 12; j++){ q = j * 30 * Math.PI / 180;
+      nm += '<text x="' + (100 + Math.sin(q) * 68).toFixed(1) + '" y="' + (100 - Math.cos(q) * 68 + 7.5).toFixed(1) + '" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="22" fill="#111">' + j + '</text>'; }
+    return '<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="l251cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f9d94c"/><stop offset=".5" stop-color="#b9761c"/><stop offset="1" stop-color="#f3c93a"/></linearGradient></defs>'
+      + '<circle cx="100" cy="100" r="99" fill="url(#l251cg)"/><circle cx="100" cy="100" r="93.5" fill="#fff"/>' + tk + nm
+      + '<g id="l251h" transform="rotate(' + a.h.toFixed(1) + ' 100 100)"><line x1="100" y1="110" x2="100" y2="54" stroke="#111" stroke-width="6.5" stroke-linecap="round"/></g>'
+      + '<g id="l251m" transform="rotate(' + a.m.toFixed(1) + ' 100 100)"><line x1="100" y1="112" x2="100" y2="28" stroke="#111" stroke-width="4.4" stroke-linecap="round"/></g>'
+      + '<g id="l251s" transform="rotate(' + a.s + ' 100 100)"><line x1="100" y1="124" x2="100" y2="22" stroke="#e11d1d" stroke-width="2"/></g>'
+      + '<circle cx="100" cy="100" r="5" fill="#e11d1d"/><circle cx="100" cy="100" r="1.8" fill="#7f1010"/></svg>';
+  }
+  function tickClock(){ var h = $('l251h'); if(!h) return; var a = clockAngles(), m = $('l251m'), s = $('l251s');
+    h.setAttribute('transform', 'rotate(' + a.h.toFixed(1) + ' 100 100)'); if(m) m.setAttribute('transform', 'rotate(' + a.m.toFixed(1) + ' 100 100)'); if(s) s.setAttribute('transform', 'rotate(' + a.s + ' 100 100)'); }
+  setInterval(tickClock, 1000);
+  var L251_LEAF_L = '<svg class="l251-lf l251-lfl" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="l251lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7ee04a"/><stop offset="1" stop-color="#128a16"/></linearGradient></defs><g fill="url(#l251lg)" stroke="#0b6a10" stroke-width="1.2"><path d="M0 0 C40 4 62 30 58 56 C34 52 6 34 0 0z"/><path d="M0 22 C30 26 50 52 44 80 C20 74 2 54 0 22z" transform="translate(0 6)"/><path d="M30 0 C62 6 84 26 84 50 C58 50 34 30 30 0z"/><path d="M0 70 C22 72 38 92 34 116 C14 110 2 94 0 70z"/></g></svg>', L251_LEAF_R = '<svg class="l251-lf l251-lfr" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="l251lg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7ee04a"/><stop offset="1" stop-color="#128a16"/></linearGradient></defs><g fill="url(#l251lg2)" stroke="#0b6a10" stroke-width="1.2"><path d="M0 0 C40 4 62 30 58 56 C34 52 6 34 0 0z"/><path d="M0 22 C30 26 50 52 44 80 C20 74 2 54 0 22z" transform="translate(0 6)"/><path d="M30 0 C62 6 84 26 84 50 C58 50 34 30 30 0z"/><path d="M0 70 C22 72 38 92 34 116 C14 110 2 94 0 70z"/></g></svg>', L251_ARCH = '<svg class="l251-arch" viewBox="0 0 400 300" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="l251ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#15a321"/><stop offset="1" stop-color="#0a7a14"/></linearGradient></defs><path d="M-4 304 L-4 178 C-4 152 30 150 40 126 C50 102 80 100 92 80 C104 60 136 58 152 42 C166 28 190 24 200 6 C210 24 234 28 248 42 C264 58 296 60 308 80 C320 100 350 102 360 126 C370 150 404 152 404 178 L404 330 Z" fill="url(#l251ag)" stroke="#f2c516" stroke-width="7" vector-effect="non-scaling-stroke" stroke-linejoin="round"/><path d="M8 330 L8 180 C8 158 38 156 49 132 C60 108 88 106 101 86 C113 66 142 64 159 48 C172 35 193 30 200 16 C207 30 228 35 241 48 C258 64 287 66 299 86 C312 106 340 108 351 132 C362 156 392 158 392 180 L392 330" fill="none" stroke="#ffe27a" stroke-opacity="0" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>', L251_SKY = '<svg class="l251-sk" viewBox="0 0 400 64" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="l251sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e6a12"/><stop offset="1" stop-color="#0a4f0e"/></linearGradient></defs><g fill="url(#l251sg)"><rect x="0" y="52" width="400" height="12"/><rect x="14" y="18" width="5" height="34"/><rect x="12" y="25" width="9" height="3"/><path d="M12 18 l4.5 -11 l4.5 11z"/><rect x="62" y="12" width="5" height="40"/><rect x="60" y="19" width="9" height="3"/><path d="M60 12 l4.5 -11 l4.5 11z"/><rect x="132" y="16" width="5" height="36"/><rect x="130" y="23" width="9" height="3"/><path d="M130 16 l4.5 -11 l4.5 11z"/><rect x="268" y="16" width="5" height="36"/><rect x="266" y="23" width="9" height="3"/><path d="M266 16 l4.5 -11 l4.5 11z"/><rect x="338" y="12" width="5" height="40"/><rect x="336" y="19" width="9" height="3"/><path d="M336 12 l4.5 -11 l4.5 11z"/><rect x="384" y="20" width="5" height="32"/><rect x="382" y="27" width="9" height="3"/><path d="M382 20 l4.5 -11 l4.5 11z"/><path d="M25 43.4 a13 13.65 0 0 1 26 0z"/><rect x="21" y="43.4" width="34" height="8.6"/><rect x="37" y="21.75" width="2" height="9"/><path d="M81 42.6 a17 17.85 0 0 1 34 0z"/><rect x="77" y="42.6" width="42" height="9.4"/><rect x="97" y="16.75" width="2" height="9"/><path d="M174 40.8 a26 27.3 0 0 1 52 0z"/><rect x="170" y="40.8" width="60" height="11.2"/><rect x="199" y="5.5" width="2" height="9"/><path d="M283 42.6 a17 17.85 0 0 1 34 0z"/><rect x="279" y="42.6" width="42" height="9.4"/><rect x="299" y="16.75" width="2" height="9"/><path d="M350 43.6 a12 12.600000000000001 0 0 1 24 0z"/><rect x="346" y="43.6" width="32" height="8.4"/><rect x="361" y="23.0" width="2" height="9"/><rect x="0" y="40" width="10" height="12"/><rect x="20" y="43" width="12" height="9"/><rect x="78" y="42" width="10" height="10"/><rect x="116" y="40" width="12" height="12"/><rect x="154" y="42" width="14" height="10"/><rect x="168" y="38" width="10" height="14"/><rect x="226" y="40" width="14" height="12"/><rect x="244" y="42" width="12" height="10"/><rect x="316" y="40" width="10" height="12"/><rect x="398" y="40" width="2" height="12"/></g></svg>';
   function lockArt(){
-    var c = window.jmaCfg ? jmaCfg() : {}, mad = window.jmaMadName ? jmaMadName() : (c.name || 'مدرسہ');
-    var cls = []; try{ cls = ((window.jmaMgmt && jmaMgmt.classes()) || []).filter(function(x){ return !x.del; }); }catch(e){}
-    var who = '', sub = ''; if(cls.length === 1 && cls[0].incharge){ who = cls[0].incharge; sub = '(استاد کی کلاس)'; } else if(c.moh){ who = c.moh; sub = '(مہتمم)'; }
-    var n = 0; try{ n = ((window.jmaMgmt && jmaMgmt.students()) || []).filter(function(x){ return !x.del && !/فارغ|خارج|چھوڑ/.test(x.status || ''); }).length; }catch(e){}
-    return artTop() + '<div class="mid">'
-      + '<div class="p1">' + esc(mad) + (c.addr ? ' <small>' + esc(c.addr) + '</small>' : '') + '</div>'
-      + (who ? '<div class="p2">' + esc(who) + '<small>' + sub + '</small></div>' : '')
-      + '<div class="p3"><span class="ppl"><svg viewBox="0 0 48 30" width="44" height="28"><g fill="#16a34a"><circle cx="24" cy="8" r="6.5"/><path d="M12 30c0-8 5-12 12-12s12 4 12 12z"/><circle cx="9" cy="11" r="5"/><path d="M0 30c0-6 4-9 9-9 3 0 5 1 6 2-2 2-3 4-3 7z"/><circle cx="39" cy="11" r="5"/><path d="M48 30c0-6-4-9-9-9-3 0-5 1-6 2 2 2 3 4 3 7z"/></g></svg></span><span>کل طلبہ: <b>' + n + '</b></span></div>'
-      + '<label class="p4"><span class="lk4">🔒</span><input id="jm54pin" type="text" name="mdpin-x" style="-webkit-text-security:disc;text-security:disc" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" placeholder="پن نمبر درج کریں"><span class="kb">⌨️</span></label>'
+    var c = window.jmaCfg ? jmaCfg() : {}, mad = String(window.jmaMadName ? jmaMadName() : (c.name || 'مدرسہ'));
+    var vw = Math.min(window.innerWidth || 360, 520), fs = Math.max(16, Math.min(30, Math.floor((vw * .88 - 34) / (Math.max(mad.length, 8) * .56))));
+    return '<div class="l251">'
+      + '<div class="l251-hero"><div class="l251-sky"></div>' + L251_LEAF_L + L251_LEAF_R + L251_ARCH + '<div class="l251-clk">' + clockSvg() + '</div></div>'
+      + '<div class="l251-body">'
+      + '<div class="l251-name" style="font-size:' + fs + 'px">' + esc(mad) + '</div>'
+      + '<label class="l251-pin"><span class="l251-ic"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M7 10V7.5a5 5 0 0 1 10 0V10" fill="none" stroke="#0b7a1c" stroke-width="2.6" stroke-linecap="round"/><rect x="4" y="10" width="16" height="12" rx="3" fill="#0b7a1c"/><circle cx="12" cy="15.3" r="1.9" fill="#fff"/><rect x="11.2" y="16" width="1.6" height="3.4" rx=".6" fill="#fff"/></svg></span><input id="jm54pin" type="text" name="mdpin-x" style="-webkit-text-security:disc;text-security:disc" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" placeholder="پاس ورڈ درج کریں"><button type="button" class="l251-eye" data-a="eye" aria-label="پاس ورڈ دکھائیں / چھپائیں"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z" fill="#6b6b6b"/><circle cx="12" cy="12" r="4" fill="#fffbea"/><circle cx="12" cy="12" r="2.2" fill="#6b6b6b"/><path d="M3.5 3.5l17 17" stroke="#fffbea" stroke-width="4" stroke-linecap="round"/><path d="M3.5 3.5l17 17" stroke="#6b6b6b" stroke-width="2" stroke-linecap="round"/></svg></button></label>'
       + '<div class="er">' + M.err + '</div>'
-      + '<button type="button" class="go5" data-a="enter"><span>➜</span> داخل ہوں</button>'
-      + '<div id="jm52bio"></div>'
-      + '<button type="button" class="lk" data-a="forgot">پن بھول گئے؟ — تاریخ پیدائش سے نیا پن</button>'
-      + '<div class="row3"><button type="button" class="ask72" data-a="ask">💬 سوال</button><button type="button" class="ask72 sh74" data-a="share">📲 شیئر</button><button type="button" class="ask72 mdtour-btn">🎬 ٹور</button></div>'
-      + '<div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD#251') + '</bdi>' + (window.mdPkgShort && mdPkgShort() ? ' · ' + esc(mdPkgShort()) : '') + '</div>' + (window.mdUpdBox ? mdUpdBox('line') : '')   /* MD2511WE098 (مالک کا حکم): تالے کے صفحے پر ورژن نمبر */
-      + '</div>' + artBot();
+      + '<button type="button" class="l251-go" data-a="enter"><span class="l251-t">داخل ہوں</span><span class="l251-arr"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M4 12h15M13 5.5 19.5 12 13 18.5" fill="none" stroke="#0b8a1c" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>'
+      + '<div id="jm52bio"><button type="button" class="l251-go l251-fp" data-a="bioon"><span class="l251-ico"><svg viewBox="0 0 48 48" width="44" height="44"><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M5 14V8a3 3 0 0 1 3-3h6M34 5h6a3 3 0 0 1 3 3v6M43 34v6a3 3 0 0 1-3 3h-6M14 43H8a3 3 0 0 1-3-3v-6" stroke-width="2.2"/><path d="M14 21a10 10 0 0 1 20 0v3"/><path d="M10 27c0-1 0-2 0-4"/><path d="M18 36c-1-3-1-6-1-9a7 7 0 0 1 14 0c0 3 .6 6 2 9"/><path d="M24 20c-2.5 0-4 2-4 4.5 0 4.5.6 8 2.5 11.5"/><path d="M24 26c0 4 1 7 3 10"/><path d="M14 33c-.8-2.5-1-5-1-7.5"/></g></svg></span><span class="l251-t">فنگر پرنٹ سے لاگ ان</span></button></div>'
+      + '<button type="button" class="l251-go l251-hd" data-a="help"><span class="l251-ico"><svg viewBox="0 0 48 48" width="44" height="44"><g fill="#fff"><path d="M8 26a16 16 0 0 1 32 0" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/><rect x="4" y="24" width="8" height="13" rx="3.5"/><rect x="36" y="24" width="8" height="13" rx="3.5"/><circle cx="24" cy="25" r="9.5"/><path d="M8 47c1-8 7-11 16-11s15 3 16 11z"/></g><g fill="#0b7a1c"><circle cx="20.6" cy="23.5" r="1.3"/><circle cx="27.4" cy="23.5" r="1.3"/></g><path d="M20.5 28.2q3.5 3 7 0" fill="none" stroke="#0b7a1c" stroke-width="1.5" stroke-linecap="round"/><path d="M36 36c0 4-4 5-9 5.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><rect x="21" y="39.5" width="7" height="4" rx="2" fill="#fff"/></svg></span><span class="l251-t">ہیلپ ڈیسک</span></button>'
+      + '<button type="button" class="l251-fg" data-a="forgot">پاس ورڈ بھول گئے؟</button>'
+      + '</div>'
+      + '<div class="l251-foot">' + L251_SKY + '<div class="l251-ver"><div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD#252') + '</bdi></div>' + (window.mdUpdBox ? mdUpdBox('line') : '') + '</div></div>'
+      + '</div>';
   }
   function bioArea(){
     var a = $('jm52bio'); if(!a) return;
-    bioSupported().then(function(ok){ if(!ok || !$('jm52bio')) return;
-      if(bioCred()) a.innerHTML = localStorage.getItem(FK) ? '<button type="button" class="bio" data-a="relink">👆 فنگر پرنٹ دوبارہ جوڑیں — ایک ٹچ</button>' : '<button type="button" class="bio" data-a="bio">👆 فنگر پرنٹ سے کھولیں</button>';
-      else a.innerHTML = '<button type="button" class="bio o" data-a="bioon">👆 فنگر پرنٹ آن کریں</button>';
+    bioSupported().then(function(ok){ var b = $('jm52bio') && $('jm52bio').querySelector('button'); if(!b) return;
+      if(!ok){ b.setAttribute('data-a', 'biouns'); return; }
+      b.setAttribute('data-a', bioCred() ? (localStorage.getItem(FK) ? 'relink' : 'bio') : 'bioon');
     });
   }
   function show(st){ M.st = st; M.pin = ''; M.err = ''; draw(); }
@@ -7161,6 +7217,8 @@ body.jm7v #jm51nav{display:none!important}
     if(a === 'help'){ try{ openHelpDesk(); }catch(e){} return; }   /* ہیلپ ڈیسک = مسائل */
     if(a === 'share'){ if(window.jmaShareApp) jmaShareApp(); return; }
     if(a === 'bio'){ bioLogin(); return; }
+    if(a === 'eye'){ var pe = $('jm54pin'); if(pe){ var sh = pe.getAttribute('data-sh') === '1'; pe.setAttribute('data-sh', sh ? '0' : '1'); pe.style.webkitTextSecurity = sh ? 'disc' : 'none'; pe.style.textSecurity = sh ? 'disc' : 'none'; try{ pe.focus(); }catch(e){} } return; }
+    if(a === 'biouns'){ M.err = '👆 اس فون پر فنگر پرنٹ دستیاب نہیں — پاس ورڈ لکھیں'; draw(); return; }
     if(a === 'relink'){ bioRelink(); return; }
     if(a === 'bioon'){ M.err = 'پہلے پن لکھ کر کھولیں — پھر فنگر پرنٹ آن ہوگا'; draw(); return; }
     if(a === 'bioyes'){ bioEnable().then(function(){ $('jm52').style.display = 'none'; if(window.jmaToast) jmaToast('✅ فنگر پرنٹ آن — اگلی بار ٹچ سے کھلے گی'); }).catch(function(e){ M.err = '❌ فنگر پرنٹ آن نہیں ہوا' + (e && e.name === 'NotAllowedError' ? ' (منسوخ)' : ''); draw(); }); return; }
@@ -8096,7 +8154,7 @@ sy += 62 + S.n * rh;
 })();
 </script>
 <script id="jma053">
-window.MD_NOTE = { v: 'MD#251', n: '🎓 ہوم پر نیا «فارغ التحصیل طلبہ» ٹیب — حفظ / ناظرہ / گردان مکمل کرنے والے طالب علم کو فارغ کریں (فہرستوں سے نکل جاتا ہے، ریکارڈ محفوظ)؛ 📜 «شہادۃ القرآن الکریم» سند خود تیار: مدرسے کا نام، مہتمم، سرپرست، استاد اور طالب علم کا نام ریکارڈ سے — واٹس ایپ / تصویر / پرنٹ' };
+window.MD_NOTE = { v: 'MD#252', n: '🎓 ہوم پر نیا «فارغ التحصیل طلبہ» ٹیب — حفظ / ناظرہ / گردان مکمل کرنے والے طالب علم کو فارغ کریں (فہرستوں سے نکل جاتا ہے، ریکارڈ محفوظ)؛ 📜 «شہادۃ القرآن الکریم» سند خود تیار: مدرسے کا نام، مہتمم، سرپرست، استاد اور طالب علم کا نام ریکارڈ سے — واٹس ایپ / تصویر / پرنٹ' };
 /* MD2411TU081 (مالک کا حکم — «کروم کا ڈیٹا اڑنے سے ایپ کا ڈیٹا کیوں اڑتا ہے»): براؤزر سے پکی جگہ (persist) — فون کی جگہ کم ہونے پر خودکار صفائی سے محفوظ؛ صارف خود «Clear data» کرے تو صرف ڈرائیو بیک اپ */
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(function(ok){ if(!ok) navigator.storage.persist(); }); } catch (e) {}
 (function(){
@@ -8399,7 +8457,7 @@ try { if (navigator.storage && navigator.storage.persist) navigator.storage.pers
       /* MD0112TU156 (ہیلپ ڈیسک #519، عبدالحفیظ): ہوم پر دو بٹن واپس — «➕ نیا طالب علم شامل کریں» (طلبہ والے «نیا داخلہ» فارم میں) اور «➕ نئی جماعت شامل کریں» */
       + '<div class="r129 a154"><button type="button" class="g155" data-d="addstu"><span>➕ نیا طالب علم شامل کریں</span></button>' + ((typeof jmaCan !== 'function' || jmaCan('classes')) ? '<button type="button" class="g155" data-d="addcls"><span>➕ نئی جماعت شامل کریں</span></button>' : '') + '</div>'
       + '<div class="r129"><button type="button" data-k54="srep"><i>' + IC.stu + '</i><span>طالب علم کی رپورٹس</span></button><button type="button" data-k54="crep"><i>' + IC.mad + '</i><span>جماعت کی رپورٹس</span></button></div>'
-      + '<div class="r129"><button type="button" class="mdg" data-k54="grad"><i>🎓</i><span>فارغ التحصیل طلبہ' + (window.mdGradCount && mdGradCount() ? ' (<bdi>' + mdGradCount() + '</bdi>)' : '') + '</span></button></div>'   /* MD#251: فارغ التحصیل ٹیب + سند */
+      + '<div class="r129"><button type="button" class="mdg" data-k54="grad"><i>🎓</i><span>فارغ التحصیل طلبہ' + (window.mdGradCount && mdGradCount() ? ' (<bdi>' + mdGradCount() + '</bdi>)' : '') + '</span></button></div>'   /* MD#252: فارغ التحصیل ٹیب + سند */
       + (bkOk ? '' : '<button type="button" class="bk62" data-k54="drive">☁️ ' + (on ? 'آج کا بیک اپ ابھی نہیں ہوا — دبائیں' : 'ڈرائیو بیک اپ جوڑیں — ریکارڈ محفوظ رکھیں') + '</button>')
       + '<button type="button" class="lo102" data-k54="out" aria-label="لاگ آؤٹ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><path d="M6.6 6.8a8 8 0 1 0 10.8 0" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>لاگ آؤٹ</span></button>'   /* MD2511WE103 (مالک کا حکم): لاگ آؤٹ اوپر تصویر کے کونے سے نیچے خالی جگہ میں */
       + '<nav class="nv62">'
@@ -12094,8 +12152,8 @@ body:has(.pp207w) #jm66{display:none!important}
 })();
 </script>
 
-<script id="md_grad251">
-/* 🎓 MD#251 (مالک کا حکم): «فارغ التحصیل» ٹیب + «شہادۃ القرآن الکریم» سند
+<script id="md_grad252">
+/* 🎓 MD#252 (مالک کا حکم): «فارغ التحصیل» ٹیب + «شہادۃ القرآن الکریم» سند
    • ہوم پر «🎓 فارغ التحصیل طلبہ» بٹن → فہرست (حفظ / ناظرہ / گردان کے فلٹر)
    • «➕ فارغ کریں» → جماعت کے فعال طلبہ میں سے چن کر؛ فارغ ہوتے ہی بچہ ناظرہ / حفظ / گردان کی فہرست سے نکل جاتا ہے، رول نمبر خالی ہو جاتا ہے، ریکارڈ محفوظ رہتا ہے
    • ہر فارغ طالب علم کی سند: مدرسے کا نام، مہتمم، سرپرست، استاد، طالب علم کا نام / ولدیت سب ایپ کے ریکارڈ سے خود بھرتا ہے
