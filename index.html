@@ -197,7 +197,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
         return '<div style="display:flex;align-items:center;gap:8px;margin:3px 0;direction:rtl"><b style="width:44px;font-size:14px">' + k[1] + '</b><span style="flex:1;height:12px;background:#e5e7eb;border-radius:7px;overflow:hidden;direction:ltr;-webkit-print-color-adjust:exact;print-color-adjust:exact"><i style="display:block;height:100%;width:' + (n * 10) + '%;background:' + c + ';-webkit-print-color-adjust:exact;print-color-adjust:exact"></i></span><b style="width:44px;text-align:left;direction:ltr;font-family:Arial,sans-serif;color:' + (v == null ? '#64748b' : c) + '">' + (v == null ? '—' : n + '/10') + '</b></div>'; }).join('') + '</div>'; };
 
   /* ---- آخری اپڈیٹ ---- */
-  var VER = 'MD#252', K = 'md_upd_info', info = null;
+  var VER = 'MD#253', K = 'md_upd_info', info = null;
   try{ info = JSON.parse(localStorage.getItem(K) || 'null'); }catch(e){}
   if(!info || info.v !== VER){ info = { v: VER, t: Date.now(), p: (info && info.v) || '' }; try{ localStorage.setItem(K, JSON.stringify(info)); }catch(e){} }
   window.MD_VER = VER;
@@ -360,7 +360,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
       <img src="logo.png" alt="Madrasah Logo" class="home-logo" onerror="this.style.display='none'">
     </div>
     <div class="home-title" id="homeMadrasaName"></div>
-    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD#252</div>
+    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD#253</div>
     <div id="mdUpdHome"></div>
     <button type="button" class="mdtour-btn" onclick="mdTourOpen()">🎬 ٹیک اے ٹور — ویڈیو دیکھیں</button>
     <div id="tfWidgetHome" style="display:flex;justify-content:center;margin:8px 0 6px;"></div>
@@ -3369,7 +3369,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
     var h = '<div class="jm2-top jm41st">' + (s.photo ? '<img class="jm41av" src="' + E(s.photo) + '" alt="">' : '<span class="jm41av">👤</span>') + '<b><span>' + E(F._sname) + (s.roll ? ' <span class="jm41r">' + E(jmaRL(s)) + '</span>' : '') + '</span><small>' + (F._old ? '✏️ اندراج بدلیں' : '➕ روزانہ اندراج') + ' · ' + k[1] + '</small></b><button data-ex="1">✕</button></div><div class="jm2-wrap">';
     h += '<div class="jm3-kinds">' + KINDS.map(function(x){ return '<button data-k="' + x[0] + '" class="' + x[2] + (F.kind === x[0] ? ' on' : '') + '">' + x[1] + '</button>'; }).join('') + '</div>';
     h += '<div class="jm2-card"><label class="jm2-l">تاریخ</label><input type="date" class="jm2-in" id="jm3Date" value="' + E(F.date) + '" max="' + pkDate() + '" style="font-family:Arial"' + (canPast() ? '' : ' disabled') + '>' + (canPast() ? '' : '<div style="font-size:13px;color:#64748b;margin-top:3px">پرانے دن کا اندراج صرف منتظم / مہتمم</div>')
-      + '<label class="jm2-l">نشست ' + (window.jmaSesBtn ? jmaSesBtn() : '') + '</label><div class="jm3-ses">' + SES.map(function(n, i){ if(!(!window.jmaSesOn || jmaSesOn(F.date)[i]) && F.ses !== i) return ''; return '<button data-ses="' + i + '" class="' + (F.ses === i ? 'on' : '') + '">' + n + '</button>'; }).join('') + '</div></div>';
+      + '<label class="jm2-l">نشست ' + (window.jmaSesBtn ? jmaSesBtn(F.sid) : '') + '</label><div class="jm3-ses">' + SES.map(function(n, i){ if(!(!window.jmaSesOn || jmaSesOn(F.date, F.sid)[i]) && F.ses !== i) return ''; return '<button data-ses="' + i + '" class="' + (F.ses === i ? 'on' : '') + '">' + n + '</button>'; }).join('') + '</div></div>';
     if(naz) h += nazCard();
     if(!naz || F.src === 'p'){ h += '<div class="jm2-card"><h4>📖 پارہ <span style="font-size:14px;color:#64748b">(ایک یا زیادہ چنیں — ہر پارے کی مقدار الگ)</span></h4><div class="jm2-paras">' + Array.from({ length: 30 }, function(_, i){ var p = i + 1, on = F.items.some(function(it){ return it.para === p; }); return '<button type="button" data-para="' + p + '" class="' + (on ? 'f' : '') + '">' + p + '<small class="pn">' + jmaParaName(p) + '</small></button>'; }).join('') + '</div>';
     F.items.forEach(function(it){
@@ -3584,18 +3584,18 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
   window.jmaSesOf = function(sid, i){ return sesOf(sid, pk(), i); };
 
   /* ---------------- کارڈ اور پروفائل کے لیے ---------------- */
-  window.jmaAttDots = function(sid){ var d = pk(); return '<div class="jm5-dots" title="آج کی نشستیں">' + SES.map(function(_, i){ if(!(!window.jmaSesOn || jmaSesOn(d)[i])) return ''; var x = sesOf(sid, d, i); return '<i class="' + (x ? x.st : '') + '"></i>'; }).join('') + '</div>'; };
+  window.jmaAttDots = function(sid){ var d = pk(); return '<div class="jm5-dots" title="آج کی نشستیں">' + SES.map(function(_, i){ if(!(!window.jmaSesOn || jmaSesOn(d, sid)[i])) return ''; var x = sesOf(sid, d, i); return '<i class="' + (x ? x.st : '') + '"></i>'; }).join('') + '</div>'; };
   /* مہینے کا فیصد — صرف درج نشستوں سے (آدھی = نصف)؛ کچھ درج نہ ہو تو null */
   function monthStat(sid, ym){
     var A = AT(), p = 0, h = 0, a = 0, days = {};
     Object.keys(A).forEach(function(k){ var ix = k.indexOf('|'); if(k.slice(0, ix) !== sid) return; var d = k.slice(ix + 1); if(d.slice(0, 7) !== ym) return; var s = (A[k] || {}).s || {};
-      Object.keys(s).forEach(function(i){ var x = s[i]; if(!x || !(!window.jmaSesOn || jmaSesOn(d)[i])) return; days[d] = 1; if(x.st === 'p') p++; else if(x.st === 'h') h++; else if(x.st === 'a') a++; }); });
+      Object.keys(s).forEach(function(i){ var x = s[i]; if(!x || !(!window.jmaSesOn || jmaSesOn(d, sid)[i])) return; days[d] = 1; if(x.st === 'p') p++; else if(x.st === 'h') h++; else if(x.st === 'a') a++; }); });
     var n = p + h + a; return { p: p, h: h, a: a, n: n, days: Object.keys(days).length, pct: n ? Math.round((p + h * 0.5) * 100 / n) : null };
   }
   window.jmaMonthAtt = monthStat;
   window.jmaProAtt = function(s){
     var d = pk(), ym = d.slice(0, 7), m = monthStat(s.sid, ym);
-    var h = '<div class="jm2-card"><h4>🕌 حاضری — آج کی نشستیں</h4><div class="jm5-six">' + SES.map(function(n, i){ if(!(!window.jmaSesOn || jmaSesOn(d)[i])) return ''; var x = sesOf(s.sid, d, i); return '<div class="' + (x ? x.st : '') + '">' + n + '<br><b style="font-weight:400">' + (x ? ST[x.st] + (x.reason ? ' — ' + E(x.reason) : '') : '—') + '</b></div>'; }).join('') + '</div>';
+    var h = '<div class="jm2-card"><h4>🕌 حاضری — آج کی نشستیں</h4><div class="jm5-six">' + SES.map(function(n, i){ if(!(!window.jmaSesOn || jmaSesOn(d, s.sid)[i])) return ''; var x = sesOf(s.sid, d, i); return '<div class="' + (x ? x.st : '') + '">' + n + '<br><b style="font-weight:400">' + (x ? ST[x.st] + (x.reason ? ' — ' + E(x.reason) : '') : '—') + '</b></div>'; }).join('') + '</div>';
     h += '<div style="margin-top:8px;font-size:15px;line-height:1.9">📅 اس مہینے: ' + (m.n ? 'حاضر <span class="jm2-n">' + m.p + '</span> · آدھی <span class="jm2-n">' + m.h + '</span> · غیر حاضر <span class="jm2-n">' + m.a + '</span> نشستیں (<span class="jm2-n">' + m.days + '</span> دن) — حاضری <b class="jm2-n" style="color:#065f46">' + m.pct + '%</b>' : 'ابھی اس مہینے کی حاضری درج نہیں') + '</div>';
     if(m.n && m.n < 12) h += '<div style="font-size:13px;color:#64748b">⚠️ ابھی کم نشستیں درج ہیں — فیصد حتمی نہیں</div>';
     var reasons = []; var A = AT(); Object.keys(A).sort().reverse().forEach(function(k){ if(k.indexOf(s.sid + '|') !== 0) return; var dd = k.split('|')[1], r = A[k] || {};
@@ -3615,7 +3615,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
     var h = '<div class="jm2-top"><b>🕌 حاضری — ' + E(c.name || '') + '</b><button data-ax="1">✕</button></div><div class="jm2-wrap">';
     h += '<div class="jm41g"><b>حاضری کا طریقہ:</b> ① تاریخ اور <u>نشست</u> چنیں ② ہر طالب علم کے آگے ✅ حاضر / 🌗 آدھی / ❌ غیر حاضر دبائیں ③ ہر بٹن دباتے ہی خود محفوظ ④ آخر میں نیچے «باقی طلبہ حاضر»</div>';
     h += '<div class="jm2-card"><label class="jm2-l">تاریخ</label><input type="date" class="jm2-in" id="jm5Date" value="' + E(cur.date) + '" max="' + pk() + '" style="font-family:Arial"' + (canPast() ? '' : ' disabled') + '>'
-      + '<label class="jm2-l">نشست ' + (window.jmaSesBtn ? jmaSesBtn() : '') + '</label><div class="jm5-ses">' + SES.map(function(n, i){ if(!(!window.jmaSesOn || jmaSesOn(cur.date)[i]) && cur.ses !== i) return ''; var done = L.length && L.every(function(s){ return sesOf(s.sid, cur.date, i); }); return '<button data-as="' + i + '" class="' + (cur.ses === i ? 'on' : '') + '">' + n + (done ? '<i>✓</i>' : '') + '</button>'; }).join('') + '</div>'
+      + '<label class="jm2-l">نشست ' + (window.jmaSesBtn ? jmaSesBtn() : '') + '</label><div class="jm5-ses">' + SES.map(function(n, i){ if(!(!window.jmaSesOn || jmaSesAny(cur.date, list())[i]) && cur.ses !== i) return ''; var done = L.length && L.every(function(s){ return sesOf(s.sid, cur.date, i); }); return '<button data-as="' + i + '" class="' + (cur.ses === i ? 'on' : '') + '">' + n + (done ? '<i>✓</i>' : '') + '</button>'; }).join('') + '</div>'
       + '<div class="jm5-sum"><span>✅ حاضر <b class="jm2-n">' + cnt.p + '</b></span><span>🌗 آدھی <b class="jm2-n">' + cnt.h + '</b></span><span>❌ غیر حاضر <b class="jm2-n">' + cnt.a + '</b></span><span>⬜ باقی <b class="jm2-n">' + cnt.x + '</b></span></div>'
       + '</div>';
     if(cur.left) h += '<div class="jm51l">⏳ صرف وہ طلبہ جن کی «' + SES[cur.ses] + '» کی حاضری باقی ہے <button data-aleft="0">👁️ سب دکھائیں</button></div>';
@@ -4236,7 +4236,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
     h += '<h3>🕌 حاضری — ' + mName(ym) + '</h3>' + (D.att && D.att.n ? '<div>حاضر <b class="n">' + D.att.p + '</b> · آدھی <b class="n">' + D.att.h + '</b> · غیر حاضر <b class="n">' + D.att.a + '</b> نشستیں — حاضری <b class="n">' + D.att.pct + '%</b>' + (D.att.n < 12 ? ' (کم نشستیں درج — حتمی نہیں)' : '') + '</div>' : '<div>اس مہینے کی حاضری درج نہیں</div>');
     var attRows = dayKeys.filter(function(d){ var r = D.days[d]; return r && (r.s || r.day === 'absent'); });
     if(attRows.length) h += '<table><tr><th>تاریخ</th>' + SES.map(function(n){ return '<th>' + n + '</th>'; }).join('') + '<th>وجہ</th></tr>' + attRows.map(function(d){ var r = D.days[d], why = [];
-      return '<tr><td class="n">' + fmtD(d) + '</td>' + SES.map(function(_, i){ if(!(!window.jmaSesOn || jmaSesOn(d)[i])) return '<td style="color:#cbd5e1">بند</td>'; var x = r.s && r.s[i]; if(x && x.reason) why.push(x.reason); return '<td>' + (x ? SS[x.st] : (r.day === 'absent' ? 'غ' : '—')) + '</td>'; }).join('') + '<td>' + E(why.filter(function(v, i, a){ return a.indexOf(v) === i; }).join('، ') || (r.day === 'absent' && r.reason ? r.reason : '')) + '</td></tr>'; }).join('') + '</table><div style="font-size:12px">ح = حاضر · ½ = آدھی · غ = غیر حاضر · — = درج نہیں</div>';
+      return '<tr><td class="n">' + fmtD(d) + '</td>' + SES.map(function(_, i){ if(!(!window.jmaSesOn || jmaSesOn(d, sid)[i])) return '<td style="color:#cbd5e1">بند</td>'; var x = r.s && r.s[i]; if(x && x.reason) why.push(x.reason); return '<td>' + (x ? SS[x.st] : (r.day === 'absent' ? 'غ' : '—')) + '</td>'; }).join('') + '<td>' + E(why.filter(function(v, i, a){ return a.indexOf(v) === i; }).join('، ') || (r.day === 'absent' && r.reason ? r.reason : '')) + '</td></tr>'; }).join('') + '</table><div style="font-size:12px">ح = حاضر · ½ = آدھی · غ = غیر حاضر · — = درج نہیں</div>';
     h += '<h3>📖 سبق / سبقی / منزل — روزانہ تفصیل</h3>';
     if(D.EN.length){ var byDay = {}; D.EN.forEach(function(e){ (byDay[e.date] = byDay[e.date] || []).push(e); });
       h += '<table><tr><th>تاریخ</th><th>سبق</th><th>سبقی</th><th>منزل</th></tr>' + Object.keys(byDay).sort().map(function(d){ return '<tr><td class="n">' + fmtD(d) + '</td>' + ['sabaq', 'sabqi', 'manzil'].map(function(k){ var L = byDay[d].filter(function(e){ return e.kind === k; });
@@ -5460,7 +5460,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
   }, true);
 })();
 </script>
-<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD#252" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
+<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD#253" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
 <script>
 /* 🔐 PBT-DEVHUB (مالک کا حکم، 16 نومبر 2026): ہیلپ ڈیسک «🔐 سب ڈویلپر پینل» سے سیدھا یہاں کا ڈویلپر پینل (`?devpanel=1`)
    + ایک مشترکہ پاس ورڈ: ہیلپ ڈیسک اسی ویب سائٹ پر `pbt_devpass_v1` = SHA-256('PBTDEV|' + پاس ورڈ) رکھتا ہے — یہ پینل اسے بھی مانتا ہے (`pbtHubPwOk`)۔ */
@@ -5723,7 +5723,7 @@ body.jm7v #jm7Print.ls .pg{width:285mm;min-height:198mm}
     if(b > t) b = t; return { a: dStr(a), b: dStr(b), nm: nm }; }
   function attOf(sid, P){ var A = (window.jma019 && jma019.AT) ? jma019.AT() : {}, days = [], c = { p: 0, h: 0, a: 0 };
     Object.keys(A).forEach(function(k){ var ix = k.indexOf('|'); if(k.slice(0, ix) !== sid) return; var d = k.slice(ix + 1); if(d < P.a || d > P.b) return; var r = A[k] || {}, ss = r.s || {}, row = [], why = [];
-      for(var i = 0; i < 6; i++){ if(!(!window.jmaSesOn || jmaSesOn(d)[i])){ row.push('c'); continue; } var x = ss[i]; var st = x && x.st ? x.st : (r.day === 'absent' ? 'a' : ''); row.push(st); if(st) c[st]++; if(x && x.reason) why.push(x.reason); }
+      for(var i = 0; i < 6; i++){ if(!(!window.jmaSesOn || jmaSesOn(d, sid)[i])){ row.push('c'); continue; } var x = ss[i]; var st = x && x.st ? x.st : (r.day === 'absent' ? 'a' : ''); row.push(st); if(st) c[st]++; if(x && x.reason) why.push(x.reason); }
       if(r.reason) why.push(r.reason);
       var rr = row.filter(function(v){ return v && v !== 'c'; }); if(rr.length) days.push({ d: d, row: row, why: why.filter(function(v, i, s2){ return s2.indexOf(v) === i; }).join('، '), ab: rr.every(function(v){ return v === 'a'; }) }); });
     days.sort(function(x, y){ return x.d < y.d ? -1 : 1; }); var n = c.p + c.h + c.a;
@@ -5923,7 +5923,7 @@ body.jm7v #jm7Print.ls .pg{width:285mm;min-height:198mm}
   function dLbl(ds){ return '<span class="n">' + fmtD(ds) + '</span> ' + DAYN[dOf(ds).getDay()]; }
   /* حاضری: ہر دن کی 6 نشستیں */
   function attDay(sid, d){ var A = (window.jma019 && jma019.AT) ? jma019.AT() : {}, r = A[sid + '|' + d]; if(!r) return null; var ss = r.s || {}, row = [], why = [];
-    for(var i = 0; i < 6; i++){ if(!(!window.jmaSesOn || jmaSesOn(d)[i])){ row.push('c'); continue; } var x = ss[i]; var st = x && x.st ? x.st : (r.day === 'absent' ? 'a' : ''); row.push(st); if(x && x.reason) why.push(x.reason); }
+    for(var i = 0; i < 6; i++){ if(!(!window.jmaSesOn || jmaSesOn(d, sid)[i])){ row.push('c'); continue; } var x = ss[i]; var st = x && x.st ? x.st : (r.day === 'absent' ? 'a' : ''); row.push(st); if(x && x.reason) why.push(x.reason); }
     if(r.reason) why.push(r.reason); var rr = row.filter(function(v){ return v && v !== 'c'; }); if(!rr.length) return null;
     return { row: row, why: why.filter(function(v, i, s2){ return s2.indexOf(v) === i; }).join('، '), ab: rr.every(function(v){ return v === 'a'; }) }; }
   function atStr(row){ return row.filter(function(v){ return v !== 'c'; }).map(function(v){ return v === 'p' ? 'ح' : v === 'h' ? '½' : v === 'a' ? 'غ' : '·'; }).join(' '); }
@@ -6219,7 +6219,7 @@ body.jm7v #jm7Print.ls .pg{width:285mm;min-height:198mm}
     /* MD0312TH167: والدین کے لنک (لنک + پن) دونوں موبائلوں پر — `akh` / `PAR:<sid>` */
     var PAR = J('jamia_mgmt_par_v1', {}) || {}; Object.keys(PAR).forEach(function(sid){ if(PAR[sid] && PAR[sid].tok) add('records', 'akh', 'PAR:' + sid, clsOf[sid], { tok: PAR[sid].tok, pin: PAR[sid].pin, at: PAR[sid].at || 0, mk: PAR[sid].mk || 0, off: PAR[sid].off ? 1 : 0 }); });
     (J('jamia_mgmt_ann_v1', []) || []).forEach(function(a){ if(a && a.id) add('records', 'ann', a.id, '', a); });
-    var C = J('jamia_mgmt_cfg_v1', null), SE = J('jamia_mgmt_ses_v1', null), KO = J('jamia_mgmt_koff_v1', null), NG = J('md_naga_v1', null), HL = J('md_holiday_v1', null); if(C || SE || KO || NG || HL){ var cv = Object.assign({}, C || {}); if(SE) cv._ses = SE; if(KO) cv._koff = KO; if(NG && Object.keys(NG).length) cv._naga = NG; if(HL && ((HL.hist && HL.hist.length) || (HL.dates && Object.keys(HL.dates).length))) cv._hol = HL;   /* MD#248 (#666): چھٹیاں بھی دوسرے موبائل پر */   /* MD#245: ناغہ بھی دوسرے موبائل پر */ add('records', 'cfg', 'main', '', cv); }   /* MD2611TH109: سبق / سبقی / منزل بند بھی */   /* MD2511WE104: نشستیں بند / چالو بھی دوسرے موبائل پر */
+    var C = J('jamia_mgmt_cfg_v1', null), SE = J('jamia_mgmt_ses_v1', null), KO = J('jamia_mgmt_koff_v1', null), NG = J('md_naga_v1', null), HL = J('md_holiday_v1', null), S2 = J('jamia_mgmt_ses2_v1', null); if(S2 || C || SE || KO || NG || HL){ var cv = Object.assign({}, C || {}); if(SE) cv._ses = SE; if(S2) cv._ses2 = S2; if(KO) cv._koff = KO; if(NG && Object.keys(NG).length) cv._naga = NG; if(HL && ((HL.hist && HL.hist.length) || (HL.dates && Object.keys(HL.dates).length))) cv._hol = HL;   /* MD#248 (#666): چھٹیاں بھی دوسرے موبائل پر */   /* MD#245: ناغہ بھی دوسرے موبائل پر */ add('records', 'cfg', 'main', '', cv); }   /* MD2611TH109: سبق / سبقی / منزل بند بھی */   /* MD2511WE104: نشستیں بند / چالو بھی دوسرے موبائل پر */
     var F = D.F || {}; add('fees', 'fee', 'plans', '', { plans: F.plans || {}, seq: F.seq || 0 });
     (F.rec || []).forEach(function(r){ if(r && r.id) add('fees', 'fee', r.id, '', r); });
     (F.exp || []).forEach(function(x){ if(x && x.id) add('fees', 'fexp', x.id, '', x); });
@@ -6242,7 +6242,7 @@ body.jm7v #jm7Print.ls .pg{width:285mm;min-height:198mm}
       else if(r.k === 'akh' && String(id).indexOf('PAR:') === 0){ PARX = PARX || J('jamia_mgmt_par_v1', {}) || {}; var ps = id.slice(4), pc = PARX[ps]; if(!pc || (+v.mk || 0) > (+pc.mk || 0) || (pc.tok === v.tok && !pc.pin)){ if(v.off){ delete PARX[ps]; } else PARX[ps] = Object.assign({}, pc && pc.tok === v.tok ? pc : {}, { tok: v.tok, pin: v.pin, mk: +v.mk || 0, at: pc && pc.tok === v.tok ? pc.at : 0 }); } }
       else if(r.k === 'akh'){ if(String(id).indexOf('RN:') === 0){ RN = RN || J('jamia_mgmt_rnote_v1', {}) || {}; RN[id.slice(3)] = v; } else { upsert(D.AK, 'id', v); touched.AK = 1; } }
       else if(r.k === 'ann'){ ANN = ANN || J('jamia_mgmt_ann_v1', []) || []; upsert(ANN, 'id', v); }
-      else if(r.k === 'cfg'){ if(v._ses && v._ses.hist){ SES = SES || J('jamia_mgmt_ses_v1', null) || { hist: [] }; var hm = {}; (SES.hist || []).concat(v._ses.hist).forEach(function(h){ if(h && h.from && (!hm[h.from] || (+h.t || 0) >= (+hm[h.from].t || 0))) hm[h.from] = h; }); SES = { hist: Object.keys(hm).sort().map(function(k){ return hm[k]; }) }; } if(v._koff && window.jmaKoffMerge){ try{ jmaKoffMerge(v._koff); }catch(e){} } if(v._naga && window.jmaNagaMerge){ try{ jmaNagaMerge(v._naga); }catch(e){} } if(v._hol && window.mdHolMerge){ try{ mdHolMerge(v._hol); }catch(e){} } v = Object.assign({}, v); delete v._ses; delete v._koff; delete v._naga; delete v._hol;
+      else if(r.k === 'cfg'){ if(v._ses2 && window.jmaSesMerge){ try{ jmaSesMerge(v._ses2); }catch(e){} } if(v._ses && v._ses.hist){ SES = SES || J('jamia_mgmt_ses_v1', null) || { hist: [] }; var hm = {}; (SES.hist || []).concat(v._ses.hist).forEach(function(h){ if(h && h.from && (!hm[h.from] || (+h.t || 0) >= (+hm[h.from].t || 0))) hm[h.from] = h; }); SES = { hist: Object.keys(hm).sort().map(function(k){ return hm[k]; }) }; } if(v._koff && window.jmaKoffMerge){ try{ jmaKoffMerge(v._koff); }catch(e){} } if(v._naga && window.jmaNagaMerge){ try{ jmaNagaMerge(v._naga); }catch(e){} } if(v._hol && window.mdHolMerge){ try{ mdHolMerge(v._hol); }catch(e){} } v = Object.assign({}, v); delete v._ses; delete v._ses2; delete v._koff; delete v._naga; delete v._hol;
         var _cur = J('jamia_mgmt_cfg_v1', null); if(!_cur || when(v) >= when(_cur)) CF = v; }
       else if(r.k === 'fee' && id === 'plans'){ D.F.plans = D.F.plans || {}; Object.keys(D.F.plans).forEach(function(k){ delete D.F.plans[k]; }); Object.assign(D.F.plans, v.plans || {}); D.F.seq = Math.max(+D.F.seq || 0, +v.seq || 0); touched.F = 1; }
       else if(r.k === 'fee'){ D.F.rec = D.F.rec || []; upsert(D.F.rec, 'id', v); D.F.seq = Math.max(+D.F.seq || 0, +v.no || 0); touched.F = 1; }
@@ -7174,7 +7174,7 @@ radial-gradient(ellipse 50px 16px at 70% 60%,#fff 58%,transparent 66%),radial-gr
       + '<button type="button" class="l251-go l251-hd" data-a="help"><span class="l251-ico"><svg viewBox="0 0 48 48" width="44" height="44"><g fill="#fff"><path d="M8 26a16 16 0 0 1 32 0" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/><rect x="4" y="24" width="8" height="13" rx="3.5"/><rect x="36" y="24" width="8" height="13" rx="3.5"/><circle cx="24" cy="25" r="9.5"/><path d="M8 47c1-8 7-11 16-11s15 3 16 11z"/></g><g fill="#0b7a1c"><circle cx="20.6" cy="23.5" r="1.3"/><circle cx="27.4" cy="23.5" r="1.3"/></g><path d="M20.5 28.2q3.5 3 7 0" fill="none" stroke="#0b7a1c" stroke-width="1.5" stroke-linecap="round"/><path d="M36 36c0 4-4 5-9 5.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><rect x="21" y="39.5" width="7" height="4" rx="2" fill="#fff"/></svg></span><span class="l251-t">ہیلپ ڈیسک</span></button>'
       + '<button type="button" class="l251-fg" data-a="forgot">پاس ورڈ بھول گئے؟</button>'
       + '</div>'
-      + '<div class="l251-foot">' + L251_SKY + '<div class="l251-ver"><div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD#252') + '</bdi></div>' + (window.mdUpdBox ? mdUpdBox('line') : '') + '</div></div>'
+      + '<div class="l251-foot">' + L251_SKY + '<div class="l251-ver"><div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD#253') + '</bdi></div>' + (window.mdUpdBox ? mdUpdBox('line') : '') + '</div></div>'
       + '</div>';
   }
   function bioArea(){
@@ -7320,32 +7320,62 @@ radial-gradient(ellipse 50px 16px at 70% 60%,#fff 58%,transparent 66%),radial-gr
   function $(id){ return document.getElementById(id); }
   function today(){ return window.jmaPkDate ? jmaPkDate() : new Date().toISOString().slice(0, 10); }
   function load(){ try{ var o = JSON.parse(localStorage.getItem(K) || 'null'); return o && Array.isArray(o.hist) ? o : { hist: [] }; }catch(e){ return { hist: [] }; } }
-  window.jmaSesOn = function(d){ d = d || today(); var H = load().hist.filter(function(h){ return h.from <= d; }).sort(function(a, b){ return a.from < b.from ? -1 : a.from > b.from ? 1 : (a.t || 0) - (b.t || 0); }), L = H[H.length - 1];
-    return L && Array.isArray(L.on) && L.on.length === 6 && L.on.some(Boolean) ? L.on.map(Boolean) : [true, true, true, true, true, true]; };
+  /* MD#253 (#679): نشستیں طالب علم / کیٹگری کے حساب سے — نئی کلید `jamia_mgmt_ses2_v1` = { m: { 's:sid' | 'c:h|n|g': [{from,on|null,by,t}] } }؛ پرانی کلید (پورا مدرسہ) ویسی ہی */
+  var K2 = 'jamia_mgmt_ses2_v1', ALL6 = [true, true, true, true, true, true];
+  function load2(){ try{ var o = JSON.parse(localStorage.getItem(K2) || 'null'); return o && o.m ? o : { m: {} }; }catch(e){ return { m: {} }; } }
+  function last(list, d){ var H = (list || []).filter(function(h){ return h.from <= d; }).sort(function(a, b){ return a.from < b.from ? -1 : a.from > b.from ? 1 : (a.t || 0) - (b.t || 0); }); return H[H.length - 1]; }
+  function okOn(L){ return !!(L && Array.isArray(L.on) && L.on.length === 6 && L.on.some(Boolean)); }
+  function all(d){ var L = last(load().hist, d); return okOn(L) ? L.on.map(Boolean) : ALL6.slice(); }
+  function stuOf(sid){ return ((window.jmaMgmt && jmaMgmt.students()) || []).find(function(x){ return x.sid === sid; }); }
+  function catOf(sid){ var x = stuOf(sid); return x && window.jmaStuCat ? jmaStuCat(x) : ''; }
+  function own(key, d){ var L = last(load2().m[key], d); return okOn(L) ? L.on.map(Boolean) : null; }
+  window.jmaSesOn = function(d, sid){ d = d || today(); var g = all(d); if(!sid) return g;
+    var o = own('s:' + sid, d) || own('c:' + catOf(sid), d); if(!o) return g;
+    var r = g.map(function(x, i){ return x && o[i]; }); return r.some(Boolean) ? r : g; };
+  window.jmaSesAny = function(d, list){ if(!list || !list.length) return jmaSesOn(d); var r = [false, false, false, false, false, false]; list.forEach(function(x){ jmaSesOn(d, x.sid).forEach(function(v, i){ if(v) r[i] = true; }); }); return r; };
+  /* key: '' = پورا مدرسہ، 's:sid'، 'c:h'؛ on = null → اوپر والی ترتیب پر واپس */
+  window.jmaSesSave = function(key, on, from){ from = from || today();
+    var k = key ? K2 : K, o = key ? load2() : load(), L = key ? (o.m[key] || []) : o.hist;
+    L = L.filter(function(h){ return h.from !== from && !(key && !on && h.from > from); });
+    L.push({ from: from, on: on ? on.map(function(x){ return x ? 1 : 0; }) : null, by: (typeof jmaUser === 'function' && jmaUser() ? jmaUser().name : 'استاد'), t: Date.now() });
+    if(key) o.m[key] = L; else o.hist = L;
+    try{ localStorage.setItem(k, JSON.stringify(o)); }catch(x){ alert('❌ محفوظ نہیں ہو سکا'); return false; }
+    try{ document.dispatchEvent(new Event('jma-changed')); }catch(x){} return true; };
+  window.jmaSesMerge = function(v){ if(!v || !v.m) return; var o = load2(), before = JSON.stringify(o);
+    Object.keys(v.m).forEach(function(key){ var hm = {}; (o.m[key] || []).concat(v.m[key] || []).forEach(function(h){ if(h && h.from && (!hm[h.from] || (+h.t || 0) >= (+hm[h.from].t || 0))) hm[h.from] = h; }); o.m[key] = Object.keys(hm).sort().map(function(f){ return hm[f]; }); });
+    if(JSON.stringify(o) !== before) localStorage.setItem(K2, JSON.stringify(o)); };
   window.jmaSesFix = function(g){ var on = jmaSesOn(); if(on[g]) return g; for(var i = g + 1; i < 6; i++) if(on[i]) return i; for(var j = g - 1; j >= 0; j--) if(on[j]) return j; return g; };
-  window.jmaSesBtn = function(){ return '<button type="button" class="jm90se" data-sesed="1">⚙️ نشستیں</button>'; };
-  function open(){
-    var old = $('jm91'); if(old) old.remove(); var on = jmaSesOn(today()).slice(), from = today();
+  window.jmaSesBtn = function(sid){ return '<button type="button" class="jm90se" data-sesed="1" data-sid="' + String(sid || '').replace(/"/g, '') + '">⚙️ نشستیں</button>'; };
+  function open(sid){
+    var old = $('jm91'); if(old) old.remove(); var from = today(), x = sid ? stuOf(sid) : null;
+    var opts = x ? [['s:' + sid, 'صرف ' + String(x.n || '').replace(/</g, '&lt;')]] : [['c:n', 'ناظرہ'], ['c:h', 'حفظ'], ['c:g', 'گردان'], ['', 'پورا مدرسہ']];
+    var key = opts[0][0], on;
+    function cur(){ var g = all(from); if(!key) return g; var o = own(key, from) || (x ? own('c:' + catOf(sid), from) : null) || ALL6; return o.map(function(v, i){ return v && g[i]; }); }
+    on = cur();
     var o = document.createElement('div'); o.id = 'jm91';
-    var draw = function(){ o.innerHTML = '<div class="bx"><div class="hd"><b>⚙️ نشستیں — کون سی پڑھائی ہوتی ہے؟</b><button type="button" data-x="1">✕</button></div><div class="in">'
-      + SES.map(function(n, i){ return '<div class="rw"><span>' + n + '</span><button type="button" data-t="' + i + '" class="' + (on[i] ? '' : 'off') + '">' + (on[i] ? '✔ چالو' : '⛔ بند') + '</button></div>'; }).join('')
+    var draw = function(){ var g = all(from); o.innerHTML = '<div class="bx"><div class="hd"><b>⚙️ نشستیں — کون سی پڑھائی ہوتی ہے؟</b><button type="button" data-x="1">✕</button></div><div class="in">'
+      + '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px">' + opts.map(function(p){ return '<button type="button" data-k="' + p[0] + '" style="font:inherit;border:2px solid #065f46;border-radius:999px;padding:4px 14px;background:' + (p[0] === key ? '#065f46;color:#fff' : '#fff;color:#065f46') + '">' + p[1] + '</button>'; }).join('') + '</div>'
+      + SES.map(function(n, i){ var shut = key && !g[i]; return '<div class="rw"><span>' + n + '</span><button type="button" data-t="' + i + '" class="' + (on[i] ? '' : 'off') + '">' + (shut ? '⛔ مدرسے میں بند' : on[i] ? '✔ چالو' : '⛔ بند') + '</button></div>'; }).join('')
       + '<div class="dt"><span>کب سے؟</span><input type="date" id="jm91d" value="' + from + '"></div>'
       + '<button type="button" class="go" data-s="1">✅ محفوظ کریں</button>'
-      + '<div class="nt">مثلاً گرمیوں میں «فجر سے پہلے» اور «عشاء کے بعد» بند کریں — بند نشست کی حاضری / اندراج کہیں نہیں آئے گا، نہ رپورٹ میں گنی جائے گی۔ سردیوں میں دوبارہ «چالو» کر دیں۔ پچھلی تاریخوں کا ریکارڈ ویسا ہی رہتا ہے۔</div></div></div>'; };
+      + (key && load2().m[key] ? '<button type="button" class="go" data-r="1" style="background:#64748b">↺ عام ترتیب پر واپس</button>' : '')
+      + '<div class="nt">' + (x ? 'یہاں بند کی ہوئی نشست صرف اسی طالب علم کی بند ہو گی، اور جب تک آپ خود نہ کھولیں بند رہے گی۔' : 'کیٹگری چنیں تو صرف اسی کے طلبہ پر اثر ہو گا۔ کسی ایک طالب علم کی نشست اس کی پروفائل سے بند کریں۔') + ' پچھلی تاریخوں کا ریکارڈ ویسا ہی رہتا ہے۔</div></div></div>'; };
     draw();
     o.addEventListener('click', function(e){ var t = e.target; if(t === o){ o.remove(); return; } var b = t.closest && t.closest('button'); if(!b) return; e.stopPropagation();
       if(b.dataset.x){ o.remove(); return; }
-      if(b.dataset.t != null){ var i = +b.dataset.t; on[i] = !on[i]; if(!on.some(Boolean)){ on[i] = true; alert('کم از کم ایک نشست چالو رہنی چاہیے'); } var dv = $('jm91d'); from = (dv && dv.value) || from; draw(); return; }
-      if(b.dataset.s){ var dv2 = $('jm91d'); from = (dv2 && dv2.value) || today(); var o2 = load(); o2.hist = o2.hist.filter(function(h){ return h.from !== from; });
-        o2.hist.push({ from: from, on: on.map(function(x){ return x ? 1 : 0; }), by: (typeof jmaUser === 'function' && jmaUser() ? jmaUser().name : 'استاد'), t: Date.now() });
-        try{ localStorage.setItem(K, JSON.stringify(o2)); }catch(x){ alert('❌ محفوظ نہیں ہو سکا'); return; }
+      if(b.dataset.k != null){ key = b.dataset.k; on = cur(); draw(); return; }
+      if(b.dataset.t != null){ var i = +b.dataset.t; if(key && !all(from)[i]){ alert('یہ نشست پورے مدرسے میں بند ہے'); return; } on[i] = !on[i]; if(!on.some(Boolean)){ on[i] = true; alert('کم از کم ایک نشست چالو رہنی چاہیے'); } var dv = $('jm91d'); from = (dv && dv.value) || from; draw(); return; }
+      if(b.dataset.s || b.dataset.r){ var dv2 = $('jm91d'); from = (dv2 && dv2.value) || today();
+        /* کیٹگری / طالب علم: مدرسے کی بند نشست کو اپنی ترتیب میں پکا بند نہ لکھیں */
+        var g = all(from), save = key ? on.map(function(v, i){ return v || !g[i]; }) : on;
+        if(!jmaSesSave(key, b.dataset.r ? null : save, from)) return;
         o.remove(); try{ if(window.jmaToast) jmaToast('✓ نشستیں محفوظ'); }catch(x){}
-        try{ document.dispatchEvent(new Event('jma-changed')); }catch(x){} try{ if(window.jmaProRedraw && $('jmaPro') && $('jmaPro').style.display === 'block') jmaProRedraw(); }catch(x){}
-        ['jmaEnt', 'jmaAtt'].forEach(function(id){ var c = $(id); if(c && c.style.display === 'block'){ var on2 = c.querySelector('[data-ses].on'); if(on2) on2.click(); } });
+        try{ if(window.jmaProRedraw && $('jmaPro') && $('jmaPro').style.display === 'block') jmaProRedraw(); }catch(x){}
+        ['jmaEnt', 'jmaAtt'].forEach(function(id){ var c = $(id); if(c && c.style.display === 'block'){ var on2 = c.querySelector('[data-ses].on, [data-s117].on'); if(on2) on2.click(); } });
       } }, true);
     document.body.appendChild(o);
   }
-  window.addEventListener('click', function(e){ var b = e.target && e.target.closest && e.target.closest('[data-sesed]'); if(!b) return; e.stopPropagation(); e.preventDefault(); open(); }, true);
+  window.addEventListener('click', function(e){ var b = e.target && e.target.closest && e.target.closest('[data-sesed]'); if(!b) return; e.stopPropagation(); e.preventDefault(); open(b.getAttribute('data-sid') || ''); }, true);
   window.jmaSesEdit = open;
 
   /* ———— (2) ضلع کی فہرست ———— */
@@ -7512,7 +7542,7 @@ radial-gradient(ellipse 50px 16px at 70% 60%,#fff 58%,transparent 66%),radial-gr
     /* MD0512SA195 (مالک کا حکم): والدین کو پورا ریکارڈ (پچھلے 2 سال تک) — صفحے پر تاریخ / مہینہ / سال / از–تک فلٹر؛ نیچے ENby = تاریخ وار اندراج */
     var from = dAdd(t, -729), days = [], ENby = {}; EN.forEach(function(e){ (ENby[e.date] = ENby[e.date] || []).push(e); });
     for(var d = t; d >= from; d = dAdd(d, -1)){
-      var r = AT[s.sid + '|' + d] || null, on = window.jmaSesOn ? jmaSesOn(d) : [1, 1, 1, 1, 1, 1], a = [];
+      var r = AT[s.sid + '|' + d] || null, on = window.jmaSesOn ? jmaSesOn(d, s.sid) : [1, 1, 1, 1, 1, 1], a = [];
       for(var i = 0; i < 6; i++){ if(!on[i]){ a.push('c'); continue; } var x = r && r.s && r.s[i]; a.push(x && x.st ? x.st : (r && r.day === 'absent' ? 'a' : '')); }
       var es = (ENby[d] || []).map(function(e){ return { k: e.kind, q: qty(e), at: 0, m: e.mist || 0, p: e.perf || '', l: e.lis ? (e.lis.name || '') + (e.lis.type === 'student' ? ' (طالب علم)' : '') : '' }; });
       if(es.length || a.some(function(v){ return v && v !== 'c'; })) days.push({ d: d, a: a, e: es, w: r && r.reason ? r.reason : '' });
@@ -7734,9 +7764,10 @@ details.jm88i>summary::-webkit-details-marker{display:none}
   function h4(c){ var h = c.querySelector(':scope > h4'); return h ? h.textContent.trim() : ''; }
   function attHTML(sid){
     if(selSes === null && window.jmaSesGuess) selSes = jmaSesGuess();
-    var cells = SES.map(function(n, i){ if(window.jmaSesOn && !jmaSesOn()[i]) return ''; var x = window.jmaSesOf ? jmaSesOf(sid, i) : null; return '<button type="button" data-j88s="' + i + '" class="' + (x ? x.st : '') + (i === selSes ? ' on' : '') + '">' + SH[i] + '<b>' + (x ? STT[x.st] + (x.reason === 'رخصت' ? ' ·رخصت' : '') : '—') + '</b></button>'; }).join('');
+    if(window.jmaSesOn && !jmaSesOn(null, sid)[selSes]) selSes = jmaSesOn(null, sid).indexOf(true);
+    var cells = SES.map(function(n, i){ if(window.jmaSesOn && !jmaSesOn(null, sid)[i]) return ''; var x = window.jmaSesOf ? jmaSesOf(sid, i) : null; return '<button type="button" data-j88s="' + i + '" class="' + (x ? x.st : '') + (i === selSes ? ' on' : '') + '">' + SH[i] + '<b>' + (x ? STT[x.st] + (x.reason === 'رخصت' ? ' ·رخصت' : '') : '—') + '</b></button>'; }).join('');
     return '<div class="jm88s" style="grid-template-columns:repeat(' + Math.max(1, (cells.match(/data-j88s/g) || []).length) + ',1fr)">' + cells + '</div><div class="jm88a"><button type="button" class="p" data-j88a="p">✔ حاضر</button><button type="button" class="h" data-j88a="h">🌗 آدھی</button><button type="button" class="a" data-j88a="a">✖ غیر حاضر</button><button type="button" class="l" data-j88a="l">🏠 رخصت</button></div>'
-      + '<div style="font-size:12.5px;color:#64748b;margin-top:4px">«' + SES[selSes] + '» کے لیے — نشست بدلنی ہو تو اوپر دبائیں ' + (window.jmaSesBtn ? jmaSesBtn() : '') + '</div>';
+      + '<div style="font-size:12.5px;color:#64748b;margin-top:4px">«' + SES[selSes] + '» کے لیے — نشست بدلنی ہو تو اوپر دبائیں ' + (window.jmaSesBtn ? jmaSesBtn(sidNow()) : '') + '</div>';
   }
   function fold(card, marker, label){   /* کارڈ کا کوئی لمبا حصہ تہہ میں — نوڈ وہی، صرف منتقل */
     var kids = Array.prototype.slice.call(card.childNodes), at = -1;
@@ -7794,7 +7825,7 @@ details.jm88i>summary::-webkit-details-marker{display:none}
       else if(k === 'rep' && window.jmaRepOpen) jmaRepOpen(s.sid);
       else if(k === 'more'){ var m = $('jm88more'); if(m){ m.open = true; moreOpen = true; try{ sessionStorage.setItem('jm88more', '1'); }catch(x){} m.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }
       return; }
-    b = tg.closest('[data-j88s]'); if(b){ e.stopPropagation(); selSes = +b.getAttribute('data-j88s'); el.querySelectorAll('[data-j88s]').forEach(function(x){ x.classList.toggle('on', x === b); }); var nt = b.closest('.jm88s').parentNode.querySelector('div[style*="64748b"]'); if(nt) nt.innerHTML = '«' + SES[selSes] + '» کے لیے — نشست بدلنی ہو تو اوپر دبائیں ' + (window.jmaSesBtn ? jmaSesBtn() : ''); return; }
+    b = tg.closest('[data-j88s]'); if(b){ e.stopPropagation(); selSes = +b.getAttribute('data-j88s'); el.querySelectorAll('[data-j88s]').forEach(function(x){ x.classList.toggle('on', x === b); }); var nt = b.closest('.jm88s').parentNode.querySelector('div[style*="64748b"]'); if(nt) nt.innerHTML = '«' + SES[selSes] + '» کے لیے — نشست بدلنی ہو تو اوپر دبائیں ' + (window.jmaSesBtn ? jmaSesBtn(sidNow()) : ''); return; }
     b = tg.closest('[data-j88a]'); if(b){ e.stopPropagation(); var s2 = stu(); if(!s2 || !window.jmaSetSesNow) return; var a = b.getAttribute('data-j88a'), y = el.scrollTop;
       jmaSetSesNow(s2.sid, selSes, a === 'l' ? 'a' : a, a === 'l' ? 'رخصت' : '');
       try{ if(window.jmaToast) jmaToast('✓ محفوظ — ' + SES[selSes]); }catch(x){}
@@ -8154,7 +8185,7 @@ sy += 62 + S.n * rh;
 })();
 </script>
 <script id="jma053">
-window.MD_NOTE = { v: 'MD#252', n: '🎓 ہوم پر نیا «فارغ التحصیل طلبہ» ٹیب — حفظ / ناظرہ / گردان مکمل کرنے والے طالب علم کو فارغ کریں (فہرستوں سے نکل جاتا ہے، ریکارڈ محفوظ)؛ 📜 «شہادۃ القرآن الکریم» سند خود تیار: مدرسے کا نام، مہتمم، سرپرست، استاد اور طالب علم کا نام ریکارڈ سے — واٹس ایپ / تصویر / پرنٹ' };
+window.MD_NOTE = { v: 'MD#253', n: '🕌 اب نشست صرف ایک طالب علم (پروفائل سے) یا صرف ناظرہ / حفظ / گردان کی بند کر سکتے ہیں' };
 /* MD2411TU081 (مالک کا حکم — «کروم کا ڈیٹا اڑنے سے ایپ کا ڈیٹا کیوں اڑتا ہے»): براؤزر سے پکی جگہ (persist) — فون کی جگہ کم ہونے پر خودکار صفائی سے محفوظ؛ صارف خود «Clear data» کرے تو صرف ڈرائیو بیک اپ */
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(function(ok){ if(!ok) navigator.storage.persist(); }); } catch (e) {}
 (function(){
@@ -9478,14 +9509,14 @@ body.jm7v #jm7Print{padding-bottom:110px!important}
   function stuAll(){ return (window.jmaMgmt && jmaMgmt.students()) || []; }
   function bySid(sid){ return stuAll().find(function(s){ return s && s.sid === sid; }) || null; }
   function bg(p){ return p ? 'background-image:url(' + JSON.stringify(String(p)).slice(1, -1).replace(/"/g, '%22') + ')' : ''; }
-  function sesOn(i){ return !window.jmaSesOn || jmaSesOn()[i]; }
-  function ses(){ if(selSes === null || !sesOn(selSes)){ selSes = window.jmaSesGuess ? jmaSesGuess() : 0; } if(!sesOn(selSes)){ for(var i = 0; i < 6; i++) if(sesOn(i)){ selSes = i; break; } } return selSes; }
+  function sesOn(i, sid){ return !window.jmaSesOn || jmaSesOn(null, sid || (typeof cur === 'string' ? cur : ''))[i]; }
+  function ses(sid){ if(sid) return sesOn(ses(), sid) ? ses() : jmaSesOn(null, sid).indexOf(true); if(selSes === null || !sesOn(selSes)){ selSes = window.jmaSesGuess ? jmaSesGuess() : 0; } if(!sesOn(selSes)){ for(var i = 0; i < 6; i++) if(sesOn(i)){ selSes = i; break; } } return selSes; }
   function att(sid, i){ return window.jmaSesOf ? jmaSesOf(sid, i) : null; }
   function ents(sid){ var d = pk(); return ((window.jma019 && jma019.EN()) || []).filter(function(e){ return !e.del && e.sid === sid && e.date === d; }); }
   function dayAbs(sid){ var A = (window.jma019 && jma019.AT()) || {}, r = A[sid + '|' + pk()]; return !!(r && r.day === 'absent'); }
   /* حالت: مکمل = اس نشست کی حاضری لگی + (غیر حاضر / رخصت ہو یا سبق، سبقی، منزل تینوں درج) */
   function state(sid){
-    var x = att(sid, ses()), es = ents(sid), has = {}; es.forEach(function(e){ has[e.kind] = 1; });
+    var x = att(sid, ses(sid)), es = ents(sid), has = {}; es.forEach(function(e){ has[e.kind] = 1; });
     var abs = dayAbs(sid) || (x && x.st === 'a');
     var off = {}; KN.forEach(function(k){ if((window.jmaKindOff && jmaKindOff(sid, k[0])) || (window.jmaNagaOf && jmaNagaOf(sid, k[0]))) off[k[0]] = 1; });   /* MD#244 (#603): ناغہ بھی مکمل گنا جائے */
     try{ if(window.jmaStuCat && jmaStuCat(bySid(sid)) === 'n'){ off.sabqi = 1; off.manzil = 1; } }catch(e){}   /* MD0312TH162 (مالک کا حکم): ناظرہ میں صرف سبق */   /* MD2611TH109: بند = مکمل گنا جائے */
@@ -9672,7 +9703,7 @@ body.jm7v #jm7Print{padding-bottom:110px!important}
   function A(){ return window.jma019 ? jma019.AT() : {}; }
   function me(){ var u = typeof jmaUser === 'function' ? jmaUser() : null; return u ? u.name : 'استاد'; }
   function dev(){ try{ return localStorage.getItem('jamia_dev_v1') || ''; }catch(e){ return ''; } }
-  function onS(){ var o = window.jmaSesOn ? jmaSesOn(pk()) : null; return [0, 1, 2, 3, 4, 5].filter(function(i){ return !o || o[i]; }); }
+  function onS(sid){ var o = window.jmaSesOn ? jmaSesOn(pk(), sid) : null; return [0, 1, 2, 3, 4, 5].filter(function(i){ return !o || o[i]; }); }
   window.JMA_FULL = { absent: 'غیر حاضر — پورا دن', leave: 'رخصت' };
   window.jmaOut = function(sid, date){ var r = A()[sid + '|' + (date || pk())]; return r && r.day === 'absent' && r.full ? r.full : ''; };
   window.jmaFullDay = function(sid, kind){
@@ -9680,7 +9711,7 @@ body.jm7v #jm7Print{padding-bottom:110px!important}
     if(window.mdHolBlock && mdHolBlock(pk())) return false;   /* MD#248 (#666) */
     var k = sid + '|' + pk(), M = A(), r = M[k] || (M[k] = {}), why = JMA_FULL[kind] || JMA_FULL.absent, t = Date.now();
     r.s = r.s || {};
-    onS().forEach(function(i){ r.s[i] = { st: 'a', reason: why, by: me(), t: t, full: 1 }; });
+    onS(sid).forEach(function(i){ r.s[i] = { st: 'a', reason: why, by: me(), t: t, full: 1 }; });
     r.day = 'absent'; r.full = kind === 'leave' ? 'leave' : 'absent'; r.reason = why; r.by = me(); r.t = t; r.upd = t; r.dev = dev();
     var ok = jma019.saveAT(); try{ document.dispatchEvent(new Event('jma-changed')); }catch(e){}
     try{ if(window.jmaAudit){ var st = (window.jmaMgmt && jmaMgmt.students() || []).find(function(x){ return x.sid === sid; }); jmaAudit('پورا دن ' + why, sid, st ? st.n : ''); } }catch(e){}
@@ -9730,7 +9761,8 @@ body.jm7v #jm7Print{padding-bottom:110px!important}
   function all(cid){ return ((window.jmaMgmt && jmaMgmt.students()) || []).filter(function(s){ return s && !s.del && s.n && s.classId === cid && !(window.jmaGone && jmaGone(s)) && (!window.jmaCatOk || jmaCatOk(s)); }); }
   function list(cid){ return all(cid).filter(function(s){ return !(window.jmaOut && jmaOut(s.sid)); })   /* MD2911SU147: پورا دن غیر حاضر / رخصت آج کی قطار سے باہر */   /* MD2811SA130: کیٹگری کھلی ہو تو صرف اسی کے طلبہ */
     .sort(function(a, b){ return (parseInt(a.roll, 10) || 1e9) - (parseInt(b.roll, 10) || 1e9) || String(a.n).localeCompare(String(b.n), 'ur'); }); }
-  function on(i){ return !window.jmaSesOn || jmaSesOn()[i]; }
+  function on(i){ return !window.jmaSesAny || jmaSesAny(null, all(C.cls))[i]; }
+  function inS(L, i){ return L.filter(function(s){ return !window.jmaSesOn || jmaSesOn(null, s.sid)[i]; }); }
   function st(sid, i){ var x = window.jmaSesOf ? jmaSesOf(sid, i) : null; return x ? x.st : ''; }
   function left(L, i){ return L.filter(function(s){ return !st(s.sid, i); }).length; }
   function urDate(){ try{ return window.jmaUrDate ? jmaUrDate(window.jmaPkDate ? jmaPkDate() : '') : ''; }catch(e){ return ''; } }
@@ -9739,17 +9771,16 @@ body.jm7v #jm7Print{padding-bottom:110px!important}
     el.className = 'no-print a117';
     if(!CL.length){ el.innerHTML = '<div class="tp"><b>🕌 حاضری</b><button type="button" data-x117="1">✕</button></div><div class="em">پہلے «روزانہ ریکارڈ» میں جماعت بنائیں اور طلبہ داخل کریں</div>'; return; }
     if(!C.cls || !CL.some(function(c){ return c.id === C.cls; })) C.cls = CL[0].id;
-    var L = list(C.cls);
     if(C.ses == null || !on(C.ses)){ C.ses = window.jmaSesGuess ? jmaSesGuess() : 0; if(!on(C.ses)) for(var i = 0; i < 6; i++) if(on(i)){ C.ses = i; break; } }
-    var si = C.ses, nP = 0, nA = 0, nH = 0;
+    var si = C.ses, LA = list(C.cls), L = inS(LA, si), nP = 0, nA = 0, nH = 0;
     L.forEach(function(s){ var x = st(s.sid, si); if(x === 'p') nP++; else if(x === 'a') nA++; else if(x === 'h') nH++; });
     var nL = L.length - nP - nA - nH;
     var h = '<div class="tp"><b>🕌 حاضری' + (window.jmaCatCur ? ' — ' + JMA_CATS[jmaCatCur].n : '') + '</b><button type="button" data-x117="1">✕</button></div><div class="wr">';
     if(CL.length > 1) h += '<div class="cl">' + CL.map(function(c){ return '<button type="button" data-c117="' + E(c.id) + '" class="' + (c.id === C.cls ? 'on' : '') + '">' + E(c.name) + '</button>'; }).join('') + '</div>';
     h += '<div class="dt">📅 آج · ' + E(urDate()) + '</div>';
-    h += '<div class="ss">' + SES.map(function(n, i){ if(!on(i)) return ''; var l = L.length ? left(L, i) : 0;
-      return '<button type="button" data-s117="' + i + '" class="' + (i === si ? 'on ' : '') + (L.length && !l ? 'dn' : '') + '">' + n + '<small>' + (!L.length ? '—' : l ? l + ' باقی' : '✓ مکمل') + '</small></button>'; }).join('') + '</div>';
-    if(!L.length){ el.innerHTML = h + '<div class="em">اس جماعت میں ابھی کوئی طالب علم نہیں</div></div>'; return; }
+    h += '<div class="ss">' + SES.map(function(n, i){ if(!on(i)) return ''; var Li = inS(LA, i), l = Li.length ? left(Li, i) : 0;
+      return '<button type="button" data-s117="' + i + '" class="' + (i === si ? 'on ' : '') + (Li.length && !l ? 'dn' : '') + '">' + n + '<small>' + (!Li.length ? '—' : l ? l + ' باقی' : '✓ مکمل') + '</small></button>'; }).join('') + '</div>';
+    if(!LA.length){ el.innerHTML = h + '<div class="em">اس جماعت میں ابھی کوئی طالب علم نہیں</div></div>'; return; }
     var ALL = all(C.cls), OA = ALL.filter(function(s){ return jmaOut(s.sid) === 'absent'; }), OL = ALL.filter(function(s){ return jmaOut(s.sid) === 'leave'; });   /* MD2911SU147: آج پورا دن باہر کی تعداد */
     h += '<div class="fd"><div class="fdw"><button type="button" data-fd117="absent" class="fa' + (C.mode === 'absent' ? ' on' : '') + '">⛔ مکمل غیر حاضر</button><button type="button" class="cn cna" data-pop117="absent" title="فہرست دیکھیں / واپس کریں">' + OA.length + '</button></div>'
       + '<div class="fdw"><button type="button" data-fd117="leave" class="fl' + (C.mode === 'leave' ? ' on' : '') + '">🏠 مکمل رخصت</button><button type="button" class="cn cnl" data-pop117="leave" title="فہرست دیکھیں / واپس کریں">' + OL.length + '</button></div></div>';
@@ -9758,7 +9789,7 @@ body.jm7v #jm7Print{padding-bottom:110px!important}
     h += '<div class="ct"><span>✅ حاضر <b>' + nP + '</b></span><span>❌ غیر حاضر <b style="color:#dc2626">' + nA + '</b></span><span>🌗 آدھی <b style="color:#d97706">' + nH + '</b></span><span>⬜ باقی <b>' + nL + '</b></span></div>';
     h += '<div class="gr">' + L.map(function(s){ var x = st(s.sid, si);
       return '<button type="button" class="t ' + x + '" data-t117="' + E(s.sid) + '"><span class="ph" style="' + bg(s.photo) + '">' + (s.photo ? '' : '👤') + '</span><span class="bd"><b>' + E(jmaRL(s) || '—') + '</b><span>' + E(s.n) + '</span></span><i>' + (x === 'p' ? '✔' : x === 'a' ? '✖' : x === 'h' ? '½' : '') + '</i></button>'; }).join('') + '</div></div>';
-    var nx = -1; if(!nL){ for(var k = 1; k <= 6; k++){ var j = (si + k) % 6; if(j !== si && on(j) && left(L, j)){ nx = j; break; } } }
+    var nx = -1; if(!nL){ for(var k = 1; k <= 6; k++){ var j = (si + k) % 6; if(j !== si && on(j) && left(inS(LA, j), j)){ nx = j; break; } } }
     h += '<div class="bb">' + (nL ? '<button type="button" data-all117="1">✅ باقی ' + nL + ' طلبہ حاضر — ' + SES[si] + '</button>'
       : nx > -1 ? '<button type="button" class="nx" data-s117="' + nx + '">🎉 «' + SES[si] + '» مکمل — اگلی نشست: ' + SES[nx] + ' ←</button>'
       : '<button type="button" data-x117="1">🎉 آج کی سب نشستوں کی حاضری مکمل — بند کریں</button>') + '</div>';
@@ -9789,7 +9820,7 @@ body.jm7v #jm7Print{padding-bottom:110px!important}
       setTimeout(draw, 760); return; }
     if(b.hasAttribute('data-t117')){ var sid = b.getAttribute('data-t117'), x = st(sid, C.ses), nx = x === '' ? 'a' : x === 'a' ? 'h' : x === 'h' ? '' : 'a';
       jmaSetSesMany([[sid, C.ses, nx, '']]); draw(); return; }
-    if(b.hasAttribute('data-all117')){ var L = list(C.cls).filter(function(s){ return !st(s.sid, C.ses); });
+    if(b.hasAttribute('data-all117')){ var L = inS(list(C.cls), C.ses).filter(function(s){ return !st(s.sid, C.ses); });
       jmaSetSesMany(L.map(function(s){ return [s.sid, C.ses, 'p', '']; })); try{ if(window.jmaToast) jmaToast('✅ ' + L.length + ' طلبہ حاضر — ' + SES[C.ses]); }catch(x){} draw(); return; }
   }, true);
 })();
@@ -11015,7 +11046,8 @@ html body .pbtPw686:active{transform:scale(.92)}
   function devId(){ var d = ''; try{ d = localStorage.getItem('jamia_dev_v1') || ''; if(!d){ d = 'D' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); localStorage.setItem('jamia_dev_v1', d); } }catch(e){} return d; }
   function pn(p){ try{ return (window.jmaParaName && jmaParaName(p)) || ''; }catch(e){ return ''; } }
   function toast(t){ try{ if(window.jmaToast) jmaToast(t); }catch(e){} }
-  function sesOnArr(){ return window.jmaSesOn ? jmaSesOn(pk()) : [true, true, true, true, true, true]; }
+  function curSid(){ return (C.cur && C.cur[curCat() || 'h']) || ''; }
+  function sesOnArr(){ return window.jmaSesOn ? jmaSesOn(pk(), curSid()) : [true, true, true, true, true, true]; }
   function curSes(){ var on = sesOnArr(); if(C.ses == null || !on[C.ses]){ C.ses = window.jmaSesGuess ? jmaSesGuess() : 0; if(!on[C.ses]){ for(var i = 0; i < 6; i++) if(on[i]){ C.ses = i; break; } } } return C.ses; }
   function attOf(sid, i){ return window.jmaSesOf ? jmaSesOf(sid, i) : null; }
   function outOf(sid){ return window.jmaOut ? jmaOut(sid) : ''; }
@@ -11324,15 +11356,13 @@ html body .pbtPw686:active{transform:scale(.92)}
   document.addEventListener('jma-changed', function(){ if(!C.re) return; Object.keys(C.re).forEach(function(sid){ if(sig(sid) !== C.re[sid]){ delete C.re[sid]; if(doneOf(sid)) setTimeout(function(){ fly(sid); }, 300); } }); });
   function cf(h, onYes){ var o = $('j162cf'); if(o) o.remove(); o = document.createElement('div'); o.id = 'j162cf'; o.innerHTML = '<div class="c">' + h + '</div>'; document.body.appendChild(o);
     o.addEventListener('click', function(ev){ var b = ev.target.closest('button'); if(ev.target === o || (b && b.classList.contains('n0'))){ o.remove(); return; } if(b && onYes){ var r = onYes(b); if(r !== false) o.remove(); } }); return o; }
-  function sesSave(on){ var K = 'jamia_mgmt_ses_v1', d = pk(), o; try{ o = JSON.parse(localStorage.getItem(K) || 'null'); }catch(e){} if(!o || !Array.isArray(o.hist)) o = { hist: [] };
-    o.hist = o.hist.filter(function(h){ return h.from !== d; }); o.hist.push({ from: d, on: on.map(function(x){ return x ? 1 : 0; }), by: me().name, t: Date.now() });
-    try{ localStorage.setItem(K, JSON.stringify(o)); }catch(e){ alert('❌ محفوظ نہیں ہو سکا'); return; } try{ document.dispatchEvent(new Event('jma-changed')); }catch(e){} }
+  function sesSave(on){ var d = pk(), g = jmaSesOn(d); jmaSesSave('s:' + curSid(), on.map(function(x, i){ return x || !g[i]; }), d); }
   function askHide(i){ var on = sesOnArr().slice(); if(on.filter(Boolean).length < 2){ toast('کم از کم ایک نشست چالو رہنی چاہیے'); return; }
-    cf('<div class="q">«' + SES[i] + '» کی نشست چھپا دیں؟</div><div class="s">آج سے یہ نشست روزانہ حاضری اور اندراج میں نظر نہیں آئے گی، نہ رپورٹ میں گنی جائے گی۔ بعد میں «↺ چھپی نشستیں بحال» سے واپس۔ پچھلا ریکارڈ ویسا ہی رہے گا۔</div><div class="bb"><button type="button" class="y">👁️ ہاں، چھپا دیں</button><button type="button" class="n0">نہیں</button></div>',
+    cf('<div class="q">«' + SES[i] + '» کی نشست چھپا دیں؟</div><div class="s">آج سے صرف اسی طالب علم کی یہ نشست روزانہ حاضری اور اندراج میں نظر نہیں آئے گی، نہ رپورٹ میں گنی جائے گی۔ بعد میں «↺ چھپی نشستیں بحال» سے واپس۔ پچھلا ریکارڈ ویسا ہی رہے گا۔</div><div class="bb"><button type="button" class="y">👁️ ہاں، چھپا دیں</button><button type="button" class="n0">نہیں</button></div>',
       function(){ on[i] = false; if(C.ses === i) C.ses = null; sesSave(on); toast('✓ «' + SES[i] + '» چھپ گئی'); }); }
   function openRestore(){ var on = sesOnArr().slice();
     cf('<div class="q">↺ چھپی نشستیں بحال کریں</div><div class="s">جو نشست واپس لانی ہو اسے دبائیں</div><div class="ls">' + SES.map(function(n, i){ return on[i] ? '' : '<button type="button" data-ri="' + i + '"><span>' + n + '</span><span>↺ بحال</span></button>'; }).join('') + '</div><div class="bb"><button type="button" class="n0">بند کریں</button></div>',
-      function(b){ var i = b.getAttribute('data-ri'); if(i == null) return; on[+i] = true; sesSave(on); toast('✓ «' + SES[+i] + '» بحال'); }); }
+      function(b){ var i = b.getAttribute('data-ri'); if(i == null) return; if(!jmaSesOn(pk())[+i]){ toast('یہ نشست پورے مدرسے میں بند ہے'); return; } on[+i] = true; sesSave(on); toast('✓ «' + SES[+i] + '» بحال'); }); }
   /* ☰ — جماعت بدلیں، پرانی تاریخ، پوری فہرست، امتحان / رول نمبر / بندش (اوپر کے بڑے ڈبوں کی جگہ) */
   function menu(){
     var st = $('jmaStu'), chips = st ? Array.prototype.slice.call(st.querySelectorAll('.jm2-chips [data-cl]')) : [], past = !!window.__jmaWD;
@@ -12070,7 +12100,7 @@ body:has(.pp207w) #jm66{display:none!important}
   };
   /* «⚙️ نشستیں» کے ساتھ «🏖️ چھٹی» کا بٹن (اندراج، جماعت کی حاضری، پروفائل — جہاں جہاں نشستیں کا بٹن ہے) */
   var _sb = window.jmaSesBtn;
-  window.jmaSesBtn = function(){ return (_sb ? _sb() : '') + '<button type="button" class="jm90se" data-mdhol="1">🏖️ چھٹی</button>'; };
+  window.jmaSesBtn = function(sid){ return (_sb ? _sb(sid) : '') + '<button type="button" class="jm90se" data-mdhol="1">🏖️ چھٹی</button>'; };
 
   function openDlg(){
     var old = $('md248h'); if(old) old.remove();
