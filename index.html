@@ -197,7 +197,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
         return '<div style="display:flex;align-items:center;gap:8px;margin:3px 0;direction:rtl"><b style="width:44px;font-size:14px">' + k[1] + '</b><span style="flex:1;height:12px;background:#e5e7eb;border-radius:7px;overflow:hidden;direction:ltr;-webkit-print-color-adjust:exact;print-color-adjust:exact"><i style="display:block;height:100%;width:' + (n * 10) + '%;background:' + c + ';-webkit-print-color-adjust:exact;print-color-adjust:exact"></i></span><b style="width:44px;text-align:left;direction:ltr;font-family:Arial,sans-serif;color:' + (v == null ? '#64748b' : c) + '">' + (v == null ? '—' : n + '/10') + '</b></div>'; }).join('') + '</div>'; };
 
   /* ---- آخری اپڈیٹ ---- */
-  var VER = 'MD#254', K = 'md_upd_info', info = null;
+  var VER = 'MD#255', K = 'md_upd_info', info = null;
   try{ info = JSON.parse(localStorage.getItem(K) || 'null'); }catch(e){}
   if(!info || info.v !== VER){ info = { v: VER, t: Date.now(), p: (info && info.v) || '' }; try{ localStorage.setItem(K, JSON.stringify(info)); }catch(e){} }
   window.MD_VER = VER;
@@ -360,7 +360,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
       <img src="logo.png" alt="Madrasah Logo" class="home-logo" onerror="this.style.display='none'">
     </div>
     <div class="home-title" id="homeMadrasaName"></div>
-    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD#254</div>
+    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD#255</div>
     <div id="mdUpdHome"></div>
     <button type="button" class="mdtour-btn" onclick="mdTourOpen()">🎬 ٹیک اے ٹور — ویڈیو دیکھیں</button>
     <div id="tfWidgetHome" style="display:flex;justify-content:center;margin:8px 0 6px;"></div>
@@ -5462,7 +5462,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
   }, true);
 })();
 </script>
-<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD#254" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
+<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD#255" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
 <script>
 /* 🔐 PBT-DEVHUB (مالک کا حکم، 16 نومبر 2026): ہیلپ ڈیسک «🔐 سب ڈویلپر پینل» سے سیدھا یہاں کا ڈویلپر پینل (`?devpanel=1`)
    + ایک مشترکہ پاس ورڈ: ہیلپ ڈیسک اسی ویب سائٹ پر `pbt_devpass_v1` = SHA-256('PBTDEV|' + پاس ورڈ) رکھتا ہے — یہ پینل اسے بھی مانتا ہے (`pbtHubPwOk`)۔ */
@@ -7176,7 +7176,7 @@ radial-gradient(ellipse 50px 16px at 70% 60%,#fff 58%,transparent 66%),radial-gr
       + '<button type="button" class="l251-go l251-hd" data-a="help"><span class="l251-ico"><svg viewBox="0 0 48 48" width="44" height="44"><g fill="#fff"><path d="M8 26a16 16 0 0 1 32 0" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/><rect x="4" y="24" width="8" height="13" rx="3.5"/><rect x="36" y="24" width="8" height="13" rx="3.5"/><circle cx="24" cy="25" r="9.5"/><path d="M8 47c1-8 7-11 16-11s15 3 16 11z"/></g><g fill="#0b7a1c"><circle cx="20.6" cy="23.5" r="1.3"/><circle cx="27.4" cy="23.5" r="1.3"/></g><path d="M20.5 28.2q3.5 3 7 0" fill="none" stroke="#0b7a1c" stroke-width="1.5" stroke-linecap="round"/><path d="M36 36c0 4-4 5-9 5.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><rect x="21" y="39.5" width="7" height="4" rx="2" fill="#fff"/></svg></span><span class="l251-t">ہیلپ ڈیسک</span></button>'
       + '<button type="button" class="l251-fg" data-a="forgot">پاس ورڈ بھول گئے؟</button>'
       + '</div>'
-      + '<div class="l251-foot">' + L251_SKY + '<div class="l251-ver"><div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD#253') + '</bdi></div>' + (window.mdUpdBox ? mdUpdBox('line') : '') + '</div></div>'
+      + '<div class="l251-foot">' + L251_SKY + '<div class="l251-ver"><div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD#255') + '</bdi></div>' + (window.mdUpdBox ? mdUpdBox('line') : '') + '</div></div>'
       + '</div>';
   }
   function bioArea(){
@@ -8194,7 +8194,7 @@ sy += 62 + S.n * rh;
 })();
 </script>
 <script id="jma053">
-window.MD_NOTE = { v: 'MD#254', n: '🕌 «⚙️ نشستیں» میں اب اوپر چنیں: صرف ایک طالب علم یا پوری کیٹگری / مدرسہ — اور صاف لکھا آتا ہے کہ کس کی محفوظ ہو رہی ہے' };
+window.MD_NOTE = { v: 'MD#255', n: '☁️📱 بیک اپ دو جگہ: ایک ٹچ میں گوگل ڈرائیو + فون کے Downloads میں فائل؛ ڈرائیو نہ جڑی ہو تو ہر گھنٹے نرم سبز کارڈ؛ شام 6 بجے کے بعد یاد دہانی؛ گول بٹن تیز سرخ چمکتا ہے' };
 /* MD2411TU081 (مالک کا حکم — «کروم کا ڈیٹا اڑنے سے ایپ کا ڈیٹا کیوں اڑتا ہے»): براؤزر سے پکی جگہ (persist) — فون کی جگہ کم ہونے پر خودکار صفائی سے محفوظ؛ صارف خود «Clear data» کرے تو صرف ڈرائیو بیک اپ */
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(function(ok){ if(!ok) navigator.storage.persist(); }); } catch (e) {}
 (function(){
@@ -12567,5 +12567,82 @@ body:has(.pp207w) #jm66{display:none!important}
   }
 })();
 
+</script>
+<style id="md255css">
+/* MD#255 (مالک کا حکم، ہیلپ ڈیسک #699): بیک اپ نہ ہو تو گول ڈرائیو بٹن تیز سرخ چمکے — پہلے ہلکی 3.6 سیکنڈ والی چمک */
+#jmaDash .x62 .dt62>#md222h.g233n{animation:md255beat 1.2s ease-in-out infinite}
+#jmaDash .x62 .dt62>#md222h.g233n::before{inset:-5px!important;box-shadow:0 0 12px 6px rgba(229,57,53,.9),0 0 0 3px rgba(229,57,53,.45)!important;animation:g233glow 1.2s ease-in-out infinite!important}
+@keyframes md255beat{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+#md255g{position:fixed;inset:0;z-index:2147481500;background:rgba(10,40,20,.72);display:flex;align-items:center;justify-content:center;padding:16px;direction:rtl}
+#md255g .bx{background:#fff;border-radius:20px;max-width:420px;width:100%;padding:18px 16px;text-align:center;border-top:7px solid #15803d;line-height:2;color:#14532d;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+#md255g b.t{display:block;font-size:22px}#md255g .m{font-size:16px;color:#1f2937}#md255g .g{font-size:15px;background:#ecfdf5;border-radius:12px;padding:6px 10px;margin:8px 0}
+#md255g button,#md255e button{border:0;border-radius:12px;font:inherit;font-weight:800;cursor:pointer}
+#md255g .go{width:100%;font-size:19px;padding:10px;background:#15803d;color:#fff}#md255g .lt{margin-top:8px;padding:4px 14px;background:#f1f5f9;color:#334155;font-size:15px}
+#md255e{position:fixed;left:10px;right:10px;bottom:12px;z-index:2147481400;background:#f0fdf4;border:2px solid #4ade80;color:#14532d;border-radius:16px;padding:8px 12px;direction:rtl;text-align:right;font-size:16px;line-height:1.9;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+#md255e .r{display:flex;gap:8px;margin-top:4px}#md255e .go{flex:1;background:#15803d;color:#fff;padding:6px}#md255e .lt{background:#fff;color:#14532d;border:1px solid #86efac;padding:6px 12px}
+</style>
+<script id="md255">
+/* 🛡️ MD#255 (مالک کا حکم، ہیلپ ڈیسک #699 — مکتبہ MA#180–182 جیسا؛ «اپنے سرور پر کسی کا ڈیٹا نہیں، ہر بندے کے موبائل میں دو جگہ»):
+   (1) جب تک گوگل ڈرائیو نہ جڑی ہو (`jmaDrive.connected()` نہیں) اور طلبہ ہوں — تالا / سائن اپ کے بعد پورے صفحے کا نرم سبز کارڈ «☁️ ابھی گوگل ڈرائیو جوڑیں»؛
+       «ایک گھنٹے بعد» = گھنٹے بعد پھر (`jamia_drivegate_v1`)۔ پرانی APK (گوگل سائن اِن نہیں) میں نہیں۔
+   (2) شام 6 کے بعد: آج ریکارڈ بدلا (`jamia_data_v4` / `jamia_mgmt_*` کی لمبائی، `jamia_everem_fp`) اور اس کے بعد ڈرائیو بیک اپ نہیں = نیچے «🌆 آج کا کام محفوظ کر لیں» (دن میں ایک بار)۔
+   (3) دونوں کا بٹن `mdBoth255` = بیک اپ شیٹ (`md222Open('backup')` — ڈرائیو) + دن میں ایک بار فون کے Downloads میں فائل (`buildBackupPayload`)؛ ہوم کا گول بٹن بھی یہی۔ */
+(function(){
+  'use strict';
+  function $(i){ return document.getElementById(i); }
+  function day(){ return new Date().toDateString(); }
+  function D(){ return window.jmaDrive; }
+  function oldApk(){ return /; wv\)/.test(navigator.userAgent) && !(window.PBTApp && PBTApp.gAuth); }
+  function cnt(){ try{ return ((window.jmaMgmt && jmaMgmt.students()) || []).filter(function(s){ return s && !s.del; }).length; }catch(e){ return 0; } }
+  function vis(e){ return !!(e && e.getClientRects().length && getComputedStyle(e).display !== 'none'); }
+  function ready(){ return !document.hidden && !vis($('lockScreen')) && !vis($('jm52')) && !vis($('jmtOffer')) && !$('md28su') && vis($('jmaDash')); }
+  /* کوئی اور پردہ (PIN / تالا وغیرہ) اوپر ہو تو کارڈ نہ دبے — اس بار ہٹا دیں، اگلی بار پھر */
+  function covered(o){ try{ var e = document.elementFromPoint(innerWidth / 2, innerHeight / 2); return !(e && o.contains(e)); }catch(x){ return false; } }
+  function fp(){ var n = 0; try{ for(var i = 0; i < localStorage.length; i++){ var k = localStorage.key(i); if(k === 'jamia_data_v4' || /^jamia_mgmt_/.test(k)) n += (localStorage.getItem(k) || '').length; } }catch(e){} return n; }
+  function workAt(){ var o = null, n = fp(), d = day(); try{ o = JSON.parse(localStorage.getItem('jamia_everem_fp') || 'null'); }catch(e){}
+    if(!o || o.d !== d){ o = { d: d, n: n, at: 0 }; } else if(o.n !== n){ o.n = n; o.at = Date.now(); }
+    try{ localStorage.setItem('jamia_everem_fp', JSON.stringify(o)); }catch(e){} return o.at; }
+  function phoneFile(){
+    try{ if(localStorage.getItem('jamia_phonefile_v1') === day() || typeof buildBackupPayload !== 'function') return; localStorage.setItem('jamia_phonefile_v1', day());
+      var pl = buildBackupPayload().payload, fn = window.mdBkName ? mdBkName() : 'BKMD.json';
+      var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([pl], { type: 'application/json' })); a.download = fn; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+    }catch(e){}
+  }
+  function both(){ try{ if(window.md222Open) md222Open('backup'); }catch(e){} setTimeout(phoneFile, 600); }
+  window.mdBoth255 = both;
+  function gate(){
+    try{
+      if($('md255g') || !ready() || !D() || D().connected() || oldApk() || cnt() === 0) return;
+      var g = +(localStorage.getItem('jamia_drivegate_v1') || 0); if(g && Date.now() - g < 3600e3) return;
+      var o = document.createElement('div'); o.id = 'md255g'; o.setAttribute('role', 'dialog');
+      o.innerHTML = '<div class="bx"><div style="font-size:44px;line-height:1.2">☁️</div><b class="t">اپنے مدرسے کا ریکارڈ محفوظ کر لیں</b>'
+        + '<div class="m">' + cnt() + ' طلبہ کا سارا ریکارڈ دو جگہ محفوظ ہونا چاہیے: ایک فائل آپ کے فون کے <b>Downloads</b> میں اور ایک نقل آپ کی اپنی <b>گوگل ڈرائیو</b> میں — تاکہ فون بدلنے یا خراب ہونے پر بھی سب واپس آ جائے۔</div>'
+        + '<div class="g">صرف ایک بار نیچے والا بٹن دبائیں، اپنا جی میل چنیں اور <b>Continue</b> دبائیں — پھر صبح، دوپہر، رات خود بیک اپ ہوگا۔</div>'
+        + '<button type="button" class="go" data-g="go">☁️ ابھی گوگل ڈرائیو جوڑیں</button><br><button type="button" class="lt" data-g="x">ایک گھنٹے بعد</button></div>';
+      o.addEventListener('click', function(e){ var t = e.target.closest('[data-g]'); if(!t) return; o.remove();
+        if(t.dataset.g === 'go') both(); else { try{ localStorage.setItem('jamia_drivegate_v1', String(Date.now())); }catch(x){} } });
+      document.body.appendChild(o); if(covered(o)) o.remove();
+    }catch(e){}
+  }
+  function eve(){
+    try{
+      var w = workAt();
+      if($('md255e') || $('md255g') || !ready() || new Date().getHours() < 18 || !w) return;
+      if(localStorage.getItem('jamia_everem_v1') === day()) return;
+      var L = D() ? Date.parse(D().last() || '') || 0 : 0; if(L >= w) return;
+      try{ localStorage.setItem('jamia_everem_v1', day()); }catch(x){}
+      var r = document.createElement('div'); r.id = 'md255e'; r.setAttribute('role', 'status');
+      r.innerHTML = '<b>🌆 آج آپ نے مدرسے کا کام کیا — ماشاءاللہ!</b><div style="font-size:15px">اپنے ریکارڈ کی حفاظت کے لیے آج کا کام گوگل ڈرائیو اور فون (Downloads) میں محفوظ کر لیں۔ یہ بہت ضروری ہے۔</div>'
+        + '<div class="r"><button type="button" class="go" data-e="go">☁️ ابھی محفوظ کریں</button><button type="button" class="lt" data-e="x">بعد میں</button></div>';
+      r.addEventListener('click', function(e){ var t = e.target.closest('[data-e]'); if(!t) return; r.remove(); if(t.dataset.e === 'go') both(); });
+      document.body.appendChild(r);
+    }catch(e){}
+  }
+  /* ہوم کا گول بٹن: شیٹ کے ساتھ دن میں ایک بار فون کی فائل بھی */
+  document.addEventListener('click', function(e){ if(e.target.closest && e.target.closest('#md222h')) setTimeout(phoneFile, 600); }, true);
+  function tick(){ gate(); setTimeout(eve, 1500); }
+  setTimeout(tick, 8000); setInterval(tick, 60 * 1000);
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden) setTimeout(tick, 2500); });
+})();
 </script>
 </body></html>
