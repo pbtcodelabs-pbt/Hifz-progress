@@ -197,7 +197,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
         return '<div style="display:flex;align-items:center;gap:8px;margin:3px 0;direction:rtl"><b style="width:44px;font-size:14px">' + k[1] + '</b><span style="flex:1;height:12px;background:#e5e7eb;border-radius:7px;overflow:hidden;direction:ltr;-webkit-print-color-adjust:exact;print-color-adjust:exact"><i style="display:block;height:100%;width:' + (n * 10) + '%;background:' + c + ';-webkit-print-color-adjust:exact;print-color-adjust:exact"></i></span><b style="width:44px;text-align:left;direction:ltr;font-family:Arial,sans-serif;color:' + (v == null ? '#64748b' : c) + '">' + (v == null ? '—' : n + '/10') + '</b></div>'; }).join('') + '</div>'; };
 
   /* ---- آخری اپڈیٹ ---- */
-  var VER = 'MD#253', K = 'md_upd_info', info = null;
+  var VER = 'MD#254', K = 'md_upd_info', info = null;
   try{ info = JSON.parse(localStorage.getItem(K) || 'null'); }catch(e){}
   if(!info || info.v !== VER){ info = { v: VER, t: Date.now(), p: (info && info.v) || '' }; try{ localStorage.setItem(K, JSON.stringify(info)); }catch(e){} }
   window.MD_VER = VER;
@@ -360,7 +360,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
       <img src="logo.png" alt="Madrasah Logo" class="home-logo" onerror="this.style.display='none'">
     </div>
     <div class="home-title" id="homeMadrasaName"></div>
-    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD#253</div>
+    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD#254</div>
     <div id="mdUpdHome"></div>
     <button type="button" class="mdtour-btn" onclick="mdTourOpen()">🎬 ٹیک اے ٹور — ویڈیو دیکھیں</button>
     <div id="tfWidgetHome" style="display:flex;justify-content:center;margin:8px 0 6px;"></div>
@@ -3199,7 +3199,9 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
   /* تاریخ ہمیشہ پاکستان کے وقت سے (فجر سے پہلے کا اندراج اسی دن کا) */
   function pkDate(t){ try{ return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Karachi', year: 'numeric', month: '2-digit', day: '2-digit' }).format(t ? new Date(t) : new Date()); }catch(e){ var d = t ? new Date(t) : new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); } }
   function pkHour(){ try{ return parseInt(new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Karachi', hour: '2-digit', hour12: false }).format(new Date()), 10); }catch(e){ return new Date().getHours(); } }
-  function guessSes(){ var h = pkHour(), g = h < 5 ? 0 : h < 8 ? 1 : h < 12 ? 2 : h < 17 ? 3 : h < 20 ? 4 : 5; return window.jmaSesFix ? jmaSesFix(g) : g; }
+  function guessSes(sid){ var h = pkHour(), g = h < 5 ? 0 : h < 8 ? 1 : h < 12 ? 2 : h < 17 ? 3 : h < 20 ? 4 : 5;
+    if(sid && window.jmaSesOn){ var on = jmaSesOn(null, sid); for(var i = 0; i < 6; i++){ if(on[(g + i) % 6]) return (g + i) % 6; } }
+    return window.jmaSesFix ? jmaSesFix(g) : g; }
   function fmtD(s){ var p = String(s || '').split('-'); return p.length === 3 ? (+p[2]) + '/' + (+p[1]) + '/' + p[0] : (s || '—'); }
   function me(){ var u = typeof jmaUser === 'function' ? jmaUser() : null; return u ? { id: u.id, name: u.name } : { id: '', name: 'استاد' }; }
   function canPast(){ return typeof jmaCan === 'function' ? jmaCan('classes') : true; }
@@ -3260,7 +3262,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
     var s = stu(sid); if(!s) return;
     if(!id && window.mdHolBlock && mdHolBlock(window.jmaWorkDate ? jmaWorkDate() : pkDate())) return;   /* MD#248 (#666): چھٹی کے دن نیا اندراج نہیں */
     if(id){ var e = EN.find(function(x){ return x.id === id; }); if(!e) return; F = JSON.parse(JSON.stringify(e)); F._old = true; }
-    else F = { id: '', sid: sid, kind: kind || 'sabaq', date: (window.jmaWorkDate ? jmaWorkDate() : pkDate()), ses: guessSes(), items: [], lis: { type: '', id: '', name: '' }, atkan: 0, mist: 0, perf: '', note: '' };
+    else F = { id: '', sid: sid, kind: kind || 'sabaq', date: (window.jmaWorkDate ? jmaWorkDate() : pkDate()), ses: guessSes(sid), items: [], lis: { type: '', id: '', name: '' }, atkan: 0, mist: 0, perf: '', note: '' };
     F._sname = s.n; if(isNaz(sid)){ if(!F.src) F.src = F._old ? 'p' : lastSrc(sid); } else F.src = ''; $('jmaEnt').style.display = 'block'; draw();
   }
   window.jmaEntOpen = openEnt;
@@ -5460,7 +5462,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
   }, true);
 })();
 </script>
-<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD#253" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
+<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD#254" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
 <script>
 /* 🔐 PBT-DEVHUB (مالک کا حکم، 16 نومبر 2026): ہیلپ ڈیسک «🔐 سب ڈویلپر پینل» سے سیدھا یہاں کا ڈویلپر پینل (`?devpanel=1`)
    + ایک مشترکہ پاس ورڈ: ہیلپ ڈیسک اسی ویب سائٹ پر `pbt_devpass_v1` = SHA-256('PBTDEV|' + پاس ورڈ) رکھتا ہے — یہ پینل اسے بھی مانتا ہے (`pbtHubPwOk`)۔ */
@@ -7348,18 +7350,24 @@ radial-gradient(ellipse 50px 16px at 70% 60%,#fff 58%,transparent 66%),radial-gr
   window.jmaSesBtn = function(sid){ return '<button type="button" class="jm90se" data-sesed="1" data-sid="' + String(sid || '').replace(/"/g, '') + '">⚙️ نشستیں</button>'; };
   function open(sid){
     var old = $('jm91'); if(old) old.remove(); var from = today(), x = sid ? stuOf(sid) : null;
-    var opts = x ? [['s:' + sid, 'صرف ' + String(x.n || '').replace(/</g, '&lt;')]] : [['c:n', 'ناظرہ'], ['c:h', 'حفظ'], ['c:g', 'گردان'], ['', 'پورا مدرسہ']];
+    var nm = x ? String(x.n || '').replace(/</g, '&lt;') : '', GRP = [['c:n', 'ناظرہ'], ['c:h', 'حفظ'], ['c:g', 'گردان'], ['', 'پورا مدرسہ']];
+    var opts = x ? [['s:' + sid, 'صرف ' + nm]].concat(GRP) : GRP;
+    var CN = { 'c:n': 'ناظرہ', 'c:h': 'حفظ', 'c:g': 'گردان' };
+    /* MD#254 (#697): صاف بتائیں کہ کس کی ترتیب محفوظ ہو گی */
+    function mode(){ if(key.indexOf('s:') === 0) return { c: '#1d4ed8', bg: '#eff6ff', t: '👤 صرف <b>' + nm + '</b> کی نشستیں بدلیں گی — باقی بچوں پر کوئی اثر نہیں' };
+      return { c: '#b45309', bg: '#fffbeb', t: '👥 <b>' + (key ? CN[key] + ' کے سب طلبہ' : 'پورے مدرسے') + '</b> کی نشستیں بدلیں گی — صرف ایک بچے کے لیے ' + (x ? 'اوپر «صرف ' + nm + '» دبائیں' : 'اس کی پروفائل کھولیں') }; }
     var key = opts[0][0], on;
-    function cur(){ var g = all(from); if(!key) return g; var o = own(key, from) || (x ? own('c:' + catOf(sid), from) : null) || ALL6; return o.map(function(v, i){ return v && g[i]; }); }
+    function cur(){ var g = all(from); if(!key) return g; var o = own(key, from) || (x && key.indexOf('s:') === 0 ? own('c:' + catOf(sid), from) : null) || ALL6; return o.map(function(v, i){ return v && g[i]; }); }
     on = cur();
     var o = document.createElement('div'); o.id = 'jm91';
     var draw = function(){ var g = all(from); o.innerHTML = '<div class="bx"><div class="hd"><b>⚙️ نشستیں — کون سی پڑھائی ہوتی ہے؟</b><button type="button" data-x="1">✕</button></div><div class="in">'
       + '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px">' + opts.map(function(p){ return '<button type="button" data-k="' + p[0] + '" style="font:inherit;border:2px solid #065f46;border-radius:999px;padding:4px 14px;background:' + (p[0] === key ? '#065f46;color:#fff' : '#fff;color:#065f46') + '">' + p[1] + '</button>'; }).join('') + '</div>'
+      + '<div style="border:2px solid ' + mode().c + ';background:' + mode().bg + ';color:' + mode().c + ';border-radius:12px;padding:4px 10px;margin-bottom:6px;font-size:16px;line-height:2">' + mode().t + '</div>'
       + SES.map(function(n, i){ var shut = key && !g[i]; return '<div class="rw"><span>' + n + '</span><button type="button" data-t="' + i + '" class="' + (on[i] ? '' : 'off') + '">' + (shut ? '⛔ مدرسے میں بند' : on[i] ? '✔ چالو' : '⛔ بند') + '</button></div>'; }).join('')
       + '<div class="dt"><span>کب سے؟</span><input type="date" id="jm91d" value="' + from + '"></div>'
       + '<button type="button" class="go" data-s="1">✅ محفوظ کریں</button>'
       + (key && load2().m[key] ? '<button type="button" class="go" data-r="1" style="background:#64748b">↺ عام ترتیب پر واپس</button>' : '')
-      + '<div class="nt">' + (x ? 'یہاں بند کی ہوئی نشست صرف اسی طالب علم کی بند ہو گی، اور جب تک آپ خود نہ کھولیں بند رہے گی۔' : 'کیٹگری چنیں تو صرف اسی کے طلبہ پر اثر ہو گا۔ کسی ایک طالب علم کی نشست اس کی پروفائل سے بند کریں۔') + ' پچھلی تاریخوں کا ریکارڈ ویسا ہی رہتا ہے۔</div></div></div>'; };
+      + '<div class="nt">' + (key.indexOf('s:') === 0 ? 'یہاں بند کی ہوئی نشست صرف اسی طالب علم کی بند ہو گی، اور جب تک آپ خود نہ کھولیں بند رہے گی۔' : 'کیٹگری چنیں تو صرف اسی کے طلبہ پر اثر ہو گا۔ کسی ایک طالب علم کی نشست اس کی پروفائل سے بند کریں۔') + ' پچھلی تاریخوں کا ریکارڈ ویسا ہی رہتا ہے۔</div></div></div>'; };
     draw();
     o.addEventListener('click', function(e){ var t = e.target; if(t === o){ o.remove(); return; } var b = t.closest && t.closest('button'); if(!b) return; e.stopPropagation();
       if(b.dataset.x){ o.remove(); return; }
@@ -7368,6 +7376,7 @@ radial-gradient(ellipse 50px 16px at 70% 60%,#fff 58%,transparent 66%),radial-gr
       if(b.dataset.s || b.dataset.r){ var dv2 = $('jm91d'); from = (dv2 && dv2.value) || today();
         /* کیٹگری / طالب علم: مدرسے کی بند نشست کو اپنی ترتیب میں پکا بند نہ لکھیں */
         var g = all(from), save = key ? on.map(function(v, i){ return v || !g[i]; }) : on;
+        if(x && key.indexOf('s:') !== 0 && !confirm('یہ تبدیلی صرف ' + nm + ' کی نہیں، ' + (key ? CN[key] + ' کے سب طلبہ' : 'پورے مدرسے') + ' کی ہو گی۔ محفوظ کریں؟')) return;
         if(!jmaSesSave(key, b.dataset.r ? null : save, from)) return;
         o.remove(); try{ if(window.jmaToast) jmaToast('✓ نشستیں محفوظ'); }catch(x){}
         try{ if(window.jmaProRedraw && $('jmaPro') && $('jmaPro').style.display === 'block') jmaProRedraw(); }catch(x){}
@@ -8185,7 +8194,7 @@ sy += 62 + S.n * rh;
 })();
 </script>
 <script id="jma053">
-window.MD_NOTE = { v: 'MD#253', n: '🕌 اب نشست صرف ایک طالب علم (پروفائل سے) یا صرف ناظرہ / حفظ / گردان کی بند کر سکتے ہیں' };
+window.MD_NOTE = { v: 'MD#254', n: '🕌 «⚙️ نشستیں» میں اب اوپر چنیں: صرف ایک طالب علم یا پوری کیٹگری / مدرسہ — اور صاف لکھا آتا ہے کہ کس کی محفوظ ہو رہی ہے' };
 /* MD2411TU081 (مالک کا حکم — «کروم کا ڈیٹا اڑنے سے ایپ کا ڈیٹا کیوں اڑتا ہے»): براؤزر سے پکی جگہ (persist) — فون کی جگہ کم ہونے پر خودکار صفائی سے محفوظ؛ صارف خود «Clear data» کرے تو صرف ڈرائیو بیک اپ */
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(function(ok){ if(!ok) navigator.storage.persist(); }); } catch (e) {}
 (function(){
