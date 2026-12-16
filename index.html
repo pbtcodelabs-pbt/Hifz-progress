@@ -197,7 +197,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
         return '<div style="display:flex;align-items:center;gap:8px;margin:3px 0;direction:rtl"><b style="width:44px;font-size:14px">' + k[1] + '</b><span style="flex:1;height:12px;background:#e5e7eb;border-radius:7px;overflow:hidden;direction:ltr;-webkit-print-color-adjust:exact;print-color-adjust:exact"><i style="display:block;height:100%;width:' + (n * 10) + '%;background:' + c + ';-webkit-print-color-adjust:exact;print-color-adjust:exact"></i></span><b style="width:44px;text-align:left;direction:ltr;font-family:Arial,sans-serif;color:' + (v == null ? '#64748b' : c) + '">' + (v == null ? '—' : n + '/10') + '</b></div>'; }).join('') + '</div>'; };
 
   /* ---- آخری اپڈیٹ ---- */
-  var VER = 'MD#255', K = 'md_upd_info', info = null;
+  var VER = 'MD#256', K = 'md_upd_info', info = null;
   try{ info = JSON.parse(localStorage.getItem(K) || 'null'); }catch(e){}
   if(!info || info.v !== VER){ info = { v: VER, t: Date.now(), p: (info && info.v) || '' }; try{ localStorage.setItem(K, JSON.stringify(info)); }catch(e){} }
   window.MD_VER = VER;
@@ -360,7 +360,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
       <img src="logo.png" alt="Madrasah Logo" class="home-logo" onerror="this.style.display='none'">
     </div>
     <div class="home-title" id="homeMadrasaName"></div>
-    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD#255</div>
+    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD#256</div>
     <div id="mdUpdHome"></div>
     <button type="button" class="mdtour-btn" onclick="mdTourOpen()">🎬 ٹیک اے ٹور — ویڈیو دیکھیں</button>
     <div id="tfWidgetHome" style="display:flex;justify-content:center;margin:8px 0 6px;"></div>
@@ -5462,7 +5462,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
   }, true);
 })();
 </script>
-<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD#255" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
+<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD#256" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
 <script>
 /* 🔐 PBT-DEVHUB (مالک کا حکم، 16 نومبر 2026): ہیلپ ڈیسک «🔐 سب ڈویلپر پینل» سے سیدھا یہاں کا ڈویلپر پینل (`?devpanel=1`)
    + ایک مشترکہ پاس ورڈ: ہیلپ ڈیسک اسی ویب سائٹ پر `pbt_devpass_v1` = SHA-256('PBTDEV|' + پاس ورڈ) رکھتا ہے — یہ پینل اسے بھی مانتا ہے (`pbtHubPwOk`)۔ */
@@ -7176,7 +7176,7 @@ radial-gradient(ellipse 50px 16px at 70% 60%,#fff 58%,transparent 66%),radial-gr
       + '<button type="button" class="l251-go l251-hd" data-a="help"><span class="l251-ico"><svg viewBox="0 0 48 48" width="44" height="44"><g fill="#fff"><path d="M8 26a16 16 0 0 1 32 0" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/><rect x="4" y="24" width="8" height="13" rx="3.5"/><rect x="36" y="24" width="8" height="13" rx="3.5"/><circle cx="24" cy="25" r="9.5"/><path d="M8 47c1-8 7-11 16-11s15 3 16 11z"/></g><g fill="#0b7a1c"><circle cx="20.6" cy="23.5" r="1.3"/><circle cx="27.4" cy="23.5" r="1.3"/></g><path d="M20.5 28.2q3.5 3 7 0" fill="none" stroke="#0b7a1c" stroke-width="1.5" stroke-linecap="round"/><path d="M36 36c0 4-4 5-9 5.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><rect x="21" y="39.5" width="7" height="4" rx="2" fill="#fff"/></svg></span><span class="l251-t">ہیلپ ڈیسک</span></button>'
       + '<button type="button" class="l251-fg" data-a="forgot">پاس ورڈ بھول گئے؟</button>'
       + '</div>'
-      + '<div class="l251-foot">' + L251_SKY + '<div class="l251-ver"><div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD#255') + '</bdi></div>' + (window.mdUpdBox ? mdUpdBox('line') : '') + '</div></div>'
+      + '<div class="l251-foot">' + L251_SKY + '<div class="l251-ver"><div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD#256') + '</bdi></div>' + (window.mdUpdBox ? mdUpdBox('line') : '') + '</div></div>'
       + '</div>';
   }
   function bioArea(){
@@ -8194,7 +8194,7 @@ sy += 62 + S.n * rh;
 })();
 </script>
 <script id="jma053">
-window.MD_NOTE = { v: 'MD#255', n: '☁️📱 بیک اپ دو جگہ: ایک ٹچ میں گوگل ڈرائیو + فون کے Downloads میں فائل؛ ڈرائیو نہ جڑی ہو تو ہر گھنٹے نرم سبز کارڈ؛ شام 6 بجے کے بعد یاد دہانی؛ گول بٹن تیز سرخ چمکتا ہے' };
+window.MD_NOTE = { v: 'MD#256', n: '✅ آج کا بیک اپ ہو چکا ہو تو ڈرائیو نشان / بیک اپ بٹن دبانے پر پہلے پوچھتا ہے «دوبارہ لیں؟» — ہاں = پورا بیک اپ پراگرس اور آخر میں خلاصہ کے ساتھ' };
 /* MD2411TU081 (مالک کا حکم — «کروم کا ڈیٹا اڑنے سے ایپ کا ڈیٹا کیوں اڑتا ہے»): براؤزر سے پکی جگہ (persist) — فون کی جگہ کم ہونے پر خودکار صفائی سے محفوظ؛ صارف خود «Clear data» کرے تو صرف ڈرائیو بیک اپ */
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(function(ok){ if(!ok) navigator.storage.persist(); }); } catch (e) {}
 (function(){
@@ -9154,8 +9154,11 @@ try { if (navigator.storage && navigator.storage.persist) navigator.storage.pers
   window.md222P = function(p, t){ if($('md222s') && $('md222s').classList.contains('on')) P(p, t); };
   function btns(on){ el().querySelectorAll('.bt').forEach(function(b){ b.disabled = !on; }); }
   window.md222Open = function(act){ draw(); el().classList.add('on'); if(apk) return; if(act === 'backup') setTimeout(doBackup, 200); else if(act === 'restore') setTimeout(doList, 200); };
-  function doBackup(){
-    if(busy || !D()) return; busy = true; btns(false); var o = el(); o.querySelector('.rs').style.display = 'none'; o.querySelector('.ok').style.display = 'none';
+  function doBackup(again){
+    if(busy || !D()) return;
+    /* MD#256 (مالک کا حکم): آج کا بیک اپ ہو چکا ہو تو ہر بار پہلے پوچھیں «دوبارہ لیں؟» — ٹھیک = پھر پورا بیک اپ (پراگرس + آخر میں فولڈر / فائل) */
+    var i0 = D().info(); if(!again && i0.lastDay && i0.lastDay === i0.today){ var o0 = document.getElementById('md222s'); if(o0) o0.classList.remove('on'); pbtAskAgain('✅ آج کا گوگل ڈرائیو بیک اپ مکمل ہے' + (i0.last ? ' (' + new Date(i0.last).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) + ' بجے)' : '') + '۔\n\nکیا آپ دوبارہ بیک اپ لینا چاہتے ہیں؟', function(){ if(o0) o0.classList.add('on'); doBackup(true); }); return; }
+    busy = true; btns(false); var o = el(); o.querySelector('.rs').style.display = 'none'; o.querySelector('.ok').style.display = 'none';
     P(3, 'شروع…');
     D().backup(true).then(function(n){
       busy = false; btns(true);
@@ -12582,6 +12585,16 @@ body:has(.pp207w) #jm66{display:none!important}
 #md255e .r{display:flex;gap:8px;margin-top:4px}#md255e .go{flex:1;background:#15803d;color:#fff;padding:6px}#md255e .lt{background:#fff;color:#14532d;border:1px solid #86efac;padding:6px 12px}
 </style>
 <script id="md255">
+window.pbtAskAgain = window.pbtAskAgain || function(msg, ok, en){   /* «آج کا بیک اپ مکمل ہے — دوبارہ لیں؟» ایپ کا اپنا ڈبہ (فون کا confirm نہیں — «ہاں» کا ٹچ گوگل کی کھڑکی کھلنے دیتا ہے) */
+  var o = document.createElement('div'); o.setAttribute('role', 'dialog');
+  o.style.cssText = 'position:fixed;inset:0;z-index:2147483600;background:rgba(10,40,20,.6);display:flex;align-items:center;justify-content:center;padding:16px;direction:' + (en ? 'ltr' : 'rtl');
+  o.innerHTML = '<div style="background:#fff;border-radius:18px;max-width:380px;width:100%;padding:16px;text-align:center;border-top:6px solid #15803d;line-height:1.9;color:#14532d;font-size:16px;box-shadow:0 10px 30px rgba(0,0,0,.35)"><div style="font-size:36px;line-height:1.2">✅</div><div data-m style="white-space:pre-line"></div>'
+    + '<div style="display:flex;gap:8px;margin-top:10px"><button type="button" data-a="y" style="flex:1;border:0;border-radius:12px;padding:10px;background:#15803d;color:#fff;font:inherit;font-weight:800;cursor:pointer">' + (en ? '☁️ Yes, back up again' : '☁️ ہاں، دوبارہ بیک اپ لیں') + '</button>'
+    + '<button type="button" data-a="n" style="border:1px solid #cbd5e1;border-radius:12px;padding:10px 14px;background:#f1f5f9;color:#334155;font:inherit;font-weight:700;cursor:pointer">' + (en ? 'No' : 'نہیں') + '</button></div></div>';
+  o.querySelector('[data-m]').textContent = msg;
+  o.addEventListener('click', function(e){ var b = e.target.closest('[data-a]'); if(!b && e.target !== o) return; o.remove(); if(b && b.dataset.a === 'y') ok(); });
+  document.body.appendChild(o);
+};
 /* 🛡️ MD#255 (مالک کا حکم، ہیلپ ڈیسک #699 — مکتبہ MA#180–182 جیسا؛ «اپنے سرور پر کسی کا ڈیٹا نہیں، ہر بندے کے موبائل میں دو جگہ»):
    (1) جب تک گوگل ڈرائیو نہ جڑی ہو (`jmaDrive.connected()` نہیں) اور طلبہ ہوں — تالا / سائن اپ کے بعد پورے صفحے کا نرم سبز کارڈ «☁️ ابھی گوگل ڈرائیو جوڑیں»؛
        «ایک گھنٹے بعد» = گھنٹے بعد پھر (`jamia_drivegate_v1`)۔ پرانی APK (گوگل سائن اِن نہیں) میں نہیں۔
