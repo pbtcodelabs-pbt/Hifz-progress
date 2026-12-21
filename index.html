@@ -197,7 +197,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
         return '<div style="display:flex;align-items:center;gap:8px;margin:3px 0;direction:rtl"><b style="width:44px;font-size:14px">' + k[1] + '</b><span style="flex:1;height:12px;background:#e5e7eb;border-radius:7px;overflow:hidden;direction:ltr;-webkit-print-color-adjust:exact;print-color-adjust:exact"><i style="display:block;height:100%;width:' + (n * 10) + '%;background:' + c + ';-webkit-print-color-adjust:exact;print-color-adjust:exact"></i></span><b style="width:44px;text-align:left;direction:ltr;font-family:Arial,sans-serif;color:' + (v == null ? '#64748b' : c) + '">' + (v == null ? '—' : n + '/10') + '</b></div>'; }).join('') + '</div>'; };
 
   /* ---- آخری اپڈیٹ ---- */
-  var VER = 'MD#256', K = 'md_upd_info', info = null;
+  var VER = 'MD#257', K = 'md_upd_info', info = null;
   try{ info = JSON.parse(localStorage.getItem(K) || 'null'); }catch(e){}
   if(!info || info.v !== VER){ info = { v: VER, t: Date.now(), p: (info && info.v) || '' }; try{ localStorage.setItem(K, JSON.stringify(info)); }catch(e){} }
   window.MD_VER = VER;
@@ -360,7 +360,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
       <img src="logo.png" alt="Madrasah Logo" class="home-logo" onerror="this.style.display='none'">
     </div>
     <div class="home-title" id="homeMadrasaName"></div>
-    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD#256</div>
+    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD#257</div>
     <div id="mdUpdHome"></div>
     <button type="button" class="mdtour-btn" onclick="mdTourOpen()">🎬 ٹیک اے ٹور — ویڈیو دیکھیں</button>
     <div id="tfWidgetHome" style="display:flex;justify-content:center;margin:8px 0 6px;"></div>
@@ -4912,6 +4912,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
       + '<label>👤 مہتمم / ذمہ دار کا نام</label><input id="md28p" maxlength="30" value="' + E(m.per || '') + '" placeholder="مثلاً مولانا محمد احمد">'
       + '<label>📱 موبائل نمبر</label><input id="md28n" class="ltr" inputmode="numeric" maxlength="13" value="' + E(m.mob || '') + '" placeholder="03001234567">'
       + '<label>📍 ضلع / شہر</label><input id="md28d" maxlength="25" value="' + E(m.dist || '') + '" placeholder="مثلاً لاہور">'
+      + (EDIT ? '' : '<label>🤝 دعوت کا کوڈ <small style="color:#64748b">(اگر کسی قاری صاحب نے دیا ہو — ورنہ خالی چھوڑیں)</small></label><input id="md257r" class="ltr" inputmode="numeric" maxlength="7" value="' + E((window.mdRefPending && mdRefPending()) || '') + '" placeholder="مثلاً 61006">')   /* 🤝 MD#257 ریفرل */
       + '<div class="er" id="md28e"></div><button type="button" class="go" id="md28go">' + (EDIT ? '💾 محفوظ کریں' : '✅ سائن اپ کریں') + '</button>' + (EDIT ? '<button type="button" class="go" id="md28cx" style="background:#e2e8f0;color:#334155;box-shadow:none;margin-top:8px">✕ بند کریں</button>' : '') + '</div>';
     document.body.appendChild(o);
     if(EDIT) $('md28cx').onclick = function(){ o.remove(); };
@@ -4931,7 +4932,9 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
           try{ var dsh2 = $('jmaDash'); if(dsh2 && dsh2.style.display === 'block' && window.jmaDashOpen) jmaDashOpen(); }catch(e){}
           o.remove(); paint(); try{ alert('✅ معلومات محفوظ ہو گئیں:\n' + nm2 + '\n' + mob); }catch(e){} });
         return; }
-      var m2 = me(); m2.mad = v('md28m'); m2.per = v('md28p'); m2.mob = mob; m2.dist = v('md28d'); m2.pend = 1; m2.sAt = m2.sAt || Date.now(); save(m2);
+      var m2 = me(); m2.mad = v('md28m'); m2.per = v('md28p'); m2.mob = mob; m2.dist = v('md28d'); m2.pend = 1; m2.sAt = m2.sAt || Date.now();
+      { var rc = en(v('md257r')).replace(/\D/g, ''); if(rc.length === 5){ m2.refc = rc; delete m2.refst; } }   /* 🤝 MD#257: ID بنتے ہی سرور پر (mdRefTick) */
+      save(m2);
       var b = $('md28go'); b.disabled = true; b.textContent = '⏳ ID بن رہی ہے…';
       if(navigator.onLine === false){ done(false); return; }
       var tm = setTimeout(function(){ done(false); }, 12000);
@@ -5153,7 +5156,8 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
       var a = pkgAct(); if(!a || $('md28ce')) return;
       var k = celKey(a), st = ''; try{ st = localStorage.getItem(CEL_K) || ''; }catch(e){}
       if(st === k) return;
-      if(!st && a.at && Date.now() - a.at > 6 * 3600e3){ try{ localStorage.setItem(CEL_K, k); }catch(e){} return; }   /* پرانا چلتا پیکج — اپ ڈیٹ پر اچانک مبارکباد نہیں */
+      if(!st && a.at && Date.now() - a.at > 6 * 3600e3){ try{ localStorage.setItem(CEL_K, k); }catch(e){} return; }
+      if(a.refAt && Date.now() - a.refAt < 30 * 864e5){ try{ localStorage.setItem(CEL_K, k); }catch(e){} try{ window.mdRefTick && mdRefTick(true); }catch(e){} return; }   /* 🤝 MD#257: دعوت کے دن — «پیکج چالو» والی مبارکباد نہیں، دعوت والا کارڈ */   /* پرانا چلتا پیکج — اپ ڈیٹ پر اچانک مبارکباد نہیں */
       if(shown('jm52') || shown('lockScreen') || shown('md28su') || shown('jmaLogin') || shown('md115w')) return;
       celebrate(a); try{ localStorage.setItem(CEL_K, k); }catch(e){}
     }catch(e){}
@@ -5182,7 +5186,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
         var exp = r.life ? Date.now() + 100 * 365 * 864e5 : +r.exp;
         if(!old || !old.md || Math.abs((old.expiry || 0) - exp) > 60e3 || !!old.life !== !!r.life){
           var a = { expiry: exp, uid: (function(){ try{ return _getUid(); }catch(e){ return ''; } })(), md: m.id, devices: r.devices || 1, life: !!r.life, at: (+r.pkgAt > 1e12 ? +r.pkgAt : Date.now()) };   /* MD0512SA205: نیا پیکج لگے تو «از» تاریخ نئی؛ پرانے پیکج کی شروع کی تاریخ نہ چلے */
-          a.pkg = (r.devices || 1) > 1 ? 'دو موبائل' : 'ایک موبائل';
+          a.pkg = (r.devices || 1) > 1 ? 'دو موبائل' : 'ایک موبائل'; if(+r.refAt > 0) a.refAt = +r.refAt;   /* 🤝 MD#257: دعوت کے انعام والے دن */
           try{ localStorage.setItem(ACT_K, JSON.stringify(a)); }catch(e){}
           var lockOn = ($('lockScreen') || {}).style && $('lockScreen').style.display === 'flex';
           if(lockOn){ try{ $('lockMsg').textContent = ''; unlockApp(); }catch(e){} }
@@ -5462,7 +5466,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
   }, true);
 })();
 </script>
-<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD#256" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
+<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD#257" defer></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
 <script>
 /* 🔐 PBT-DEVHUB (مالک کا حکم، 16 نومبر 2026): ہیلپ ڈیسک «🔐 سب ڈویلپر پینل» سے سیدھا یہاں کا ڈویلپر پینل (`?devpanel=1`)
    + ایک مشترکہ پاس ورڈ: ہیلپ ڈیسک اسی ویب سائٹ پر `pbt_devpass_v1` = SHA-256('PBTDEV|' + پاس ورڈ) رکھتا ہے — یہ پینل اسے بھی مانتا ہے (`pbtHubPwOk`)۔ */
@@ -7176,7 +7180,7 @@ radial-gradient(ellipse 50px 16px at 70% 60%,#fff 58%,transparent 66%),radial-gr
       + '<button type="button" class="l251-go l251-hd" data-a="help"><span class="l251-ico"><svg viewBox="0 0 48 48" width="44" height="44"><g fill="#fff"><path d="M8 26a16 16 0 0 1 32 0" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/><rect x="4" y="24" width="8" height="13" rx="3.5"/><rect x="36" y="24" width="8" height="13" rx="3.5"/><circle cx="24" cy="25" r="9.5"/><path d="M8 47c1-8 7-11 16-11s15 3 16 11z"/></g><g fill="#0b7a1c"><circle cx="20.6" cy="23.5" r="1.3"/><circle cx="27.4" cy="23.5" r="1.3"/></g><path d="M20.5 28.2q3.5 3 7 0" fill="none" stroke="#0b7a1c" stroke-width="1.5" stroke-linecap="round"/><path d="M36 36c0 4-4 5-9 5.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><rect x="21" y="39.5" width="7" height="4" rx="2" fill="#fff"/></svg></span><span class="l251-t">ہیلپ ڈیسک</span></button>'
       + '<button type="button" class="l251-fg" data-a="forgot">پاس ورڈ بھول گئے؟</button>'
       + '</div>'
-      + '<div class="l251-foot">' + L251_SKY + '<div class="l251-ver"><div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD#256') + '</bdi></div>' + (window.mdUpdBox ? mdUpdBox('line') : '') + '</div></div>'
+      + '<div class="l251-foot">' + L251_SKY + '<div class="l251-ver"><div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD#257') + '</bdi></div>' + (window.mdUpdBox ? mdUpdBox('line') : '') + '</div></div>'
       + '</div>';
   }
   function bioArea(){
@@ -8193,8 +8197,171 @@ sy += 62 + S.n * rh;
   }, true);
 })();
 </script>
+<!-- ============================================================
+     🤝 MD#257 — مدرسہ ریفرل (مالک کا حکم، ہیلپ ڈیسک #823)
+     • ہر قاری صاحب کا دعوتی کوڈ = اپنی MD ID کا نمبر (mdNum)؛ ہوم پر «🤝 دعوت دیں» پٹی `#md257h` → شیٹ `#md257`:
+       کوڈ، اصول، گنتی «آپ کی دعوت سے X مدرسے جڑے — Y دن کمائے»، اینڈرائیڈ شیئر بٹن (واٹس ایپ پیغام + ڈاؤن لوڈ لنک + کوڈ)
+     • نیا مدرسہ سائن اپ میں «🤝 دعوت کا کوڈ» (`#md257r`، لنک `?ref=` سے خود) → ID بنتے ہی سرور `/aioid op refset` (صرف پیکج سے پہلے)
+     • ہیلپ ڈیسک سے اس کا پہلا پیکج لگتے ہی سرور خود: نئے کو +7 دن (ایک مہینہ = 37 دن)، بلانے والے کو +15 دن (12 مہینے میں 90 تک) — مالک کا کوئی بٹن نہیں
+     • بلانے والے کی ایپ کھلتے ہی مبارکباد کارڈ `#md257c` (`op refme` → `pend`، دیکھ لیا تو `refseen`)
+     کلیدیں: `jamia_mdid_v1.refc / refst` (اپنا لکھا کوڈ)، `jamia_mdref_v1` (لنک والا کوڈ)، `jamia_mdrefme_v1` (گنتی)، `jamia_mdrefnew_v1` (نئے کو +7 کا کارڈ ایک بار)
+     ============================================================ -->
+<style id="md257css">
+#md257h{display:flex;align-items:center;justify-content:space-between;gap:8px;width:94%;margin:8px 3% 0;box-sizing:border-box;border:2px solid #d4af37;border-radius:14px;padding:6px 12px;background:linear-gradient(180deg,#fffbeb,#fef3c7);color:#78350f;font:400 clamp(14px,4vw,17px)/1.9 var(--nastaliq,'Jameel Noori Nastaleeq'),serif;direction:rtl;text-align:right;cursor:pointer}
+#md257h b{font:700 .95em Arial,sans-serif;direction:ltr;display:inline-block}
+#md257h .go{flex:0 0 auto;background:#b45309;color:#fff;border-radius:999px;padding:0 10px;font-size:.9em}
+#md257,#md257c{position:fixed;inset:0;z-index:2147483360;background:rgba(2,44,34,.82);display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:16px 12px;direction:rtl;font-family:var(--nastaliq,'Jameel Noori Nastaleeq'),serif}
+#md257 .bx,#md257c .bx{position:relative;background:#fff;border-radius:22px;max-width:420px;width:100%;margin:auto;padding:16px 14px;box-shadow:0 16px 44px rgba(0,0,0,.45);border:3px solid #d4af37;box-sizing:border-box}
+#md257 h3,#md257c h3{margin:0 0 4px;text-align:center;font-family:'Jameel Noori Nastaleeq Kasheeda','Jameel Noori Nastaleeq',serif;font-weight:400;font-size:25px;color:#065f46;line-height:1.8}
+#md257 .x{position:absolute;top:10px;left:10px;border:0;background:#e2e8f0;border-radius:50%;width:34px;height:34px;font:900 16px Arial;cursor:pointer}
+#md257 .cd{margin:8px 0;padding:8px;border:2px dashed #059669;border-radius:14px;background:#ecfdf5;text-align:center}
+#md257 .cd small{display:block;font-size:14px;color:#065f46}
+#md257 .cd b{display:block;font:900 34px/1.3 Arial,sans-serif;letter-spacing:4px;direction:ltr;color:#047857}
+#md257 .st{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+#md257 .st div{border-radius:14px;padding:6px;text-align:center;background:#f0f9ff;border:1.5px solid #7dd3fc;font-size:14px;color:#075985;line-height:1.8}
+#md257 .st div b{display:block;font:900 26px/1.2 Arial,sans-serif;color:#0369a1}
+#md257 .st div.g{background:#fefce8;border-color:#fcd34d;color:#854d0e}#md257 .st div.g b{color:#a16207}
+#md257 .ru{font-size:14.5px;line-height:2;color:#334155;background:#f8fafc;border-radius:12px;padding:6px 10px;margin:6px 0}
+#md257 .ln{font-size:13.5px;color:#64748b;text-align:center;line-height:1.9}
+#md257 .bt{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:8px;border:0;border-radius:14px;padding:9px;font:inherit;font-size:18px;line-height:1.6;color:#fff;cursor:pointer;box-sizing:border-box}
+#md257 .bt svg{width:24px;height:24px;flex:0 0 24px}
+#md257 .bt.sh{background:linear-gradient(180deg,#059669,#065f46);box-shadow:0 4px 0 #064e3b}
+#md257 .bt.wa{background:linear-gradient(180deg,#22c55e,#15803d);box-shadow:0 4px 0 #166534}
+#md257 .bt.cp{background:#fff;color:#065f46;border:1.5px solid #059669;font-size:16px;padding:6px}
+#md257 .rin{display:flex;gap:6px;margin-top:6px}#md257 .rin input{flex:1;min-width:0;border:1.5px solid #94a3b8;border-radius:12px;padding:6px 10px;font:700 18px Arial,sans-serif;direction:ltr;text-align:center}
+#md257 .rin button{border:0;border-radius:12px;background:#0369a1;color:#fff;font:inherit;font-size:16px;padding:4px 14px}
+#md257 .er{min-height:20px;font-size:14px;text-align:center;color:#b91c1c}#md257 .er.ok{color:#15803d}
+#md257c .bx{text-align:center;animation:md257p .7s ease-out both}
+#md257c .big{font-size:56px;line-height:1.2;display:inline-block;animation:md257b 1.2s ease-in-out infinite}
+#md257c .tx{font-size:18px;line-height:2.1;color:#1e293b;margin:6px 0}
+#md257c .tx b.n{color:#065f46}#md257c .dy{display:inline-block;background:#ecfdf5;border:2px solid #10b981;border-radius:14px;padding:2px 14px;font:900 22px Arial,sans-serif;color:#047857;direction:ltr}
+#md257c .go{display:block;width:100%;margin-top:10px;border:0;border-radius:999px;background:linear-gradient(180deg,#059669,#065f46);color:#fff;font:inherit;font-size:20px;padding:9px;line-height:1.7;cursor:pointer}
+@keyframes md257p{0%{transform:scale(.3);opacity:0}60%{transform:scale(1.08);opacity:1}100%{transform:scale(1)}}@keyframes md257b{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+</style>
+<script id="md257js">
+(function(){
+  'use strict';
+  var W = 'https://aio-pos-verify.pbtcodelabs.workers.dev', KL = 'jamia_mdref_v1', KM = 'jamia_mdrefme_v1', KN = 'jamia_mdrefnew_v1';
+  var APK = 'https://github.com/pbtcodelabs-pbt/Hifz-progress/releases/download/madrasa-apk/Madrasa.apk', WEB = 'https://pbtcodelabs-pbt.github.io/Hifz-progress/';
+  var SHARE_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4" stroke="currentColor" stroke-width="2" fill="none"/></svg>';
+  function $(i){ return document.getElementById(i); }
+  function E(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function jget(k){ try{ return JSON.parse(localStorage.getItem(k) || 'null'); }catch(e){ return null; } }
+  function jset(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+  function me(){ try{ return (window.mdIdMe && mdIdMe()) || {}; }catch(e){ return {}; } }
+  function saveMe(m){ try{ localStorage.setItem('jamia_mdid_v1', JSON.stringify(m)); }catch(e){} }
+  function act(){ return jget('jamia_act_v4') || {}; }
+  function num(id){ try{ return window.mdNum ? mdNum(id) : String(id || '').replace(/^MD/, ''); }catch(e){ return ''; } }
+  function dmy(t){ var d = new Date(t); return d.getDate() + '/' + (d.getMonth() + 1) + '/' + d.getFullYear(); }
+  function en(v){ return String(v || '').replace(/[۰-۹]/g, function(d){ return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d); }).replace(/[٠-٩]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); }); }
+  function post(body){ return fetch(W + '/aioid', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then(function(r){ return r.json(); }); }
+  function madN(){ try{ return (window.jmaMadName && jmaMadName()) || me().mad || ''; }catch(e){ return ''; } }
+  /* لنک ?ref=12345 سے آیا کوڈ (سائن اپ سے پہلے) */
+  try{ var q = /[?&]ref=(?:MD)?(\d{5})\b/i.exec(location.search); if(q) jset(KL, { c: q[1], at: Date.now() }); }catch(e){}
+  window.mdRefPending = function(){ var m = me(); if(m.refc) return m.refc; var l = jget(KL); return l && l.c && Date.now() - (l.at || 0) < 60 * 864e5 ? l.c : ''; };
+  var WHY = { bad_code: 'کوڈ 5 ہندسوں کا ہوتا ہے — دوبارہ دیکھ کر لکھیں', no_code: 'یہ دعوتی کوڈ نہیں ملا — قاری صاحب سے دوبارہ پوچھیں', self: 'اپنی ID یا اپنے موبائل کا کوڈ نہیں لکھ سکتے', late: 'پہلا پیکج لگ چکا — اب دعوت کا کوڈ نہیں لگ سکتا', none: 'پہلے آپ کی MD ID بننی ضروری ہے' };
+  var busy = false, lastMe = 0;
+  /* ID بنتے ہی لکھا کوڈ سرور پر؛ پھر گنتی / مبارکباد */
+  function tick(force){
+    var m = me(); if(!m.id || !m.dev || busy || navigator.onLine === false) return Promise.resolve();
+    if(m.refc && !m.refst){ busy = true;
+      return post({ op: 'refset', id: m.id, dev: m.dev, ref: m.refc }).then(function(r){ var m2 = me(); m2.refst = r && r.ok ? 'ok' : ((r && r.reason) || 'err'); if(r && r.ok) m2.refn = r.refName || ''; if(m2.refst !== 'err') saveMe(m2); else delete m2.refst;
+        try{ localStorage.removeItem(KL); }catch(e){}
+        if(r && !r.ok && WHY[r.reason]) toast('🤝 دعوت کا کوڈ: ' + WHY[r.reason]); else if(r && r.ok) toast('🤝 «' + (r.refName || '') + '» کی دعوت کا کوڈ لگ گیا — پہلا پیکج لینے پر 7 دن اضافی'); }, function(){}).then(function(){ busy = false; return refMe(true); }); }
+    return refMe(force);
+  }
+  function refMe(force){
+    var m = me(); if(!m.id || !m.dev || (act().staff)) return Promise.resolve();
+    if(!force && Date.now() - lastMe < 30 * 60e3) return Promise.resolve();
+    lastMe = Date.now(); busy = true;
+    return post({ op: 'refme', id: m.id, dev: m.dev }).then(function(r){ if(!r || !r.ok) return; r.t = Date.now(); jset(KM, r); paintHome(true); paintSheet();
+      if(r.pend && r.pend.length){ try{ window.mdIdCheck && mdIdCheck(true); }catch(e){} setTimeout(function(){ congrats(r.pend); }, 900); }
+      else if(r.mine && r.mine.st === 'ok' && r.mine.nd && !jget(KN)) setTimeout(newGift.bind(null, r.mine), 1500);
+    }, function(){}).then(function(){ busy = false; });
+  }
+  window.mdRefTick = tick;
+  function toast(t){ try{ if(window.jmaToast){ jmaToast(t); return; } }catch(e){} try{ alert(t); }catch(e){} }
+  function blocked(){ var ids = ['jm52', 'lockScreen', 'md28su', 'jmaLogin', 'md115w', 'md28ce', 'md28pk', 'md227m', 'jmtCard', 'jmtOffer', 'md255']; for(var i = 0; i < ids.length; i++){ var e = $(ids[i]); if(e && getComputedStyle(e).display !== 'none') return true; } return false; }
+  /* 🎉 بلانے والے کی مبارکباد */
+  function congrats(P){
+    if($('md257c')) return; if(blocked()){ setTimeout(function(){ congrats(P); }, 3000); return; }
+    var x = P[0], a = act(), exp = x.exp || (a.md && a.expiry) || 0, more = P.length - 1;
+    var o = document.createElement('div'); o.id = 'md257c';
+    o.innerHTML = '<div class="bx"><div class="big">🤝</div><h3>مبارک ہو!</h3><div class="tx"><b class="n">«' + E(x.name || 'ایک مدرسہ') + '»</b> نے آپ کی دعوت پر مدرسہ استعمال کرنا شروع کیا اور ' + (Date.now() - (x.at || 0) < 864e5 ? 'آج' : dmy(x.at)) + ' پہلا پیکج لیا —'
+      + '<br>ان کی محبت میں <span class="dy">+' + (x.days || 0) + '</span> دن آپ کی ID میں جوڑ دیے گئے۔' + (x.life ? '<br>♾️ آپ کا پیکج لائف ٹائم ہے' : exp ? '<br>📅 نئی ختم ہونے کی تاریخ: <b style="font-family:Arial">' + dmy(exp) + '</b>' : '')
+      + (more > 0 ? '<br><small style="color:#64748b">اور ' + more + ' مزید مدرسے بھی جڑے ✓</small>' : '') + '</div>'
+      + '<button type="button" class="go">✅ جزاک اللہ — شکریہ</button></div>';
+    document.body.appendChild(o);
+    o.querySelector('.go').onclick = function(){ o.remove(); var m = me(); post({ op: 'refseen', id: m.id, dev: m.dev, ids: P.map(function(y){ return y.id; }) }).then(function(){ refMe(true); }, function(){}); };
+  }
+  /* 🎁 نئے مدرسے کو +7 دن کی خبر (ایک بار) */
+  function newGift(mine){
+    if($('md257c') || jget(KN)) return; if(blocked()){ setTimeout(function(){ newGift(mine); }, 3000); return; }
+    jset(KN, { at: Date.now() }); var a = act();
+    var o = document.createElement('div'); o.id = 'md257c';
+    o.innerHTML = '<div class="bx"><div class="big">🎁</div><h3>دعوت کا تحفہ</h3><div class="tx">«' + E(mine.refName || 'قاری صاحب') + '» کی دعوت پر آپ کے پیکج میں <span class="dy">+' + (mine.nd || 7) + '</span> دن اضافی جوڑ دیے گئے'
+      + (a.md && a.expiry && !a.life ? '<br>📅 ختم ہونے کی تاریخ: <b style="font-family:Arial">' + dmy(a.expiry) + '</b>' : '') + '<br><small style="color:#64748b">اب آپ بھی دوسرے مدرسوں کو دعوت دیں — ہر مدرسے پر 15 دن مفت</small></div>'
+      + '<button type="button" class="go">✅ شکریہ</button></div>';
+    document.body.appendChild(o); o.querySelector('.go').onclick = function(){ o.remove(); };
+  }
+  /* 📨 شیئر کا پیغام */
+  function msg(){ var c = num(me().id), mn = madN();
+    return 'السلام علیکم و رحمۃ اللہ و برکاتہ\n\n🕌 *مدرسہ مینجمنٹ ایپ* — حفظ، ناظرہ اور گردان کا روزانہ ریکارڈ، حاضری، رپورٹیں اور والدین کا آن لائن لنک\n\n'
+      + '🤝 ' + (mn ? '«' + mn + '» کی طرف سے ' : '') + 'دعوت\n🎁 میرا دعوتی کوڈ: *' + c + '*\nسائن اپ میں «دعوت کا کوڈ» والے خانے میں یہ لکھیں — پہلا پیکج لینے پر آپ کو *7 دن اضافی* ملیں گے (ایک مہینہ = 37 دن)\n\n'
+      + '📲 ڈاؤن لوڈ (اینڈرائیڈ):\n' + APK + '\n\n🌐 ویب / کمپیوٹر:\n' + WEB + '?ref=' + c; }
+  function share(){ var t = msg(); try{ if(navigator.share){ navigator.share({ title: 'مدرسہ مینجمنٹ ایپ', text: t }).catch(function(){}); return; } }catch(e){} wa(); }
+  function wa(){ var u = 'https://wa.me/?text=' + encodeURIComponent(msg()); try{ if(window.PBTApp && PBTApp.openExternal){ PBTApp.openExternal(u); return; } }catch(e){} window.open(u, '_blank'); }
+  /* شیٹ */
+  function sheetHTML(){
+    var m = me(), r = jget(KM) || {}, a = act(), c = num(m.id), canCode = m.id && !(a.md && a.expiry > Date.now()) && !m.refst && !(r.mine);
+    return '<div class="bx"><button type="button" class="x" data-r="x">✕</button><h3>🤝 دعوت دیں</h3>'
+      + '<div class="ln">دوسرے مدرسوں کو یہ ایپ بتائیں — ہر نئے مدرسے پر آپ کو <b>15 دن مفت</b></div>'
+      + '<div class="cd"><small>🎁 آپ کا دعوتی کوڈ</small><b>' + E(c || '⏳') + '</b></div>'
+      + '<div class="st"><div><b>' + (r.joined || 0) + '</b>آپ کی دعوت سے مدرسے جڑے</div><div class="g"><b>' + (r.days || 0) + '</b>دن کمائے</div></div>'
+      + (r.wait ? '<div class="ln">⏳ ' + r.wait + ' مدرسے نے کوڈ لکھا — پہلا پیکج لیتے ہی آپ کے 15 دن خود جڑ جائیں گے</div>' : '')
+      + '<div class="ru">📌 طریقہ:<br>1) نیچے کا بٹن دبا کر واٹس ایپ پر پیغام بھیجیں (ڈاؤن لوڈ لنک + آپ کا کوڈ)<br>2) نیا مدرسہ سائن اپ میں آپ کا کوڈ لکھے<br>3) جیسے ہی ان کا پہلا پیکج لگے — آپ کی ID میں <b>+15 دن</b> خود، اور انہیں <b>+7 دن</b> تحفہ<br>'
+      + '<small style="color:#64748b">• 12 مہینے میں زیادہ سے زیادہ 90 دن (6 مدرسے)' + (r.cap ? ' — اس سال ابھی ' + (r.left == null ? 90 : r.left) + ' دن باقی' : '') + '<br>• اپنی ID / اپنا موبائل نمبر نہیں گنا جاتا · صرف نئے مدرسے کا پہلا پیکج</small></div>'
+      + '<button type="button" class="bt sh" data-r="sh">' + SHARE_SVG + ' دعوت شیئر کریں</button>'
+      + '<button type="button" class="bt wa" data-r="wa">💬 واٹس ایپ پر بھیجیں</button>'
+      + '<button type="button" class="bt cp" data-r="cp">📋 کوڈ کاپی کریں</button>'
+      + (canCode ? '<div class="ru" style="margin-top:10px">🎟️ آپ کو کسی قاری صاحب نے دعوت دی تھی؟ ان کا کوڈ لکھیں (پہلے پیکج سے پہلے):<div class="rin"><input id="md257i" inputmode="numeric" maxlength="7" placeholder="61006"><button type="button" data-r="set">لگائیں</button></div></div>' : '')
+      + (r.mine && r.mine.refName ? '<div class="ln">🤝 آپ «' + E(r.mine.refName) + '» کی دعوت سے آئے' + (r.mine.st === 'ok' ? ' — +' + (r.mine.nd || 7) + ' دن تحفہ ملا ✓' : '') + '</div>' : '')
+      + '<div class="er" id="md257e"></div></div>';
+  }
+  function paintSheet(){ var o = $('md257'); if(!o) return; var y = o.scrollTop; o.innerHTML = sheetHTML(); o.scrollTop = y; }
+  function open(){ var m = me(); if(!m.id){ toast('📶 پہلے آپ کی MD ID بننی ضروری ہے — انٹرنیٹ چالو کریں'); return; }
+    var o = $('md257'); if(!o){ o = document.createElement('div'); o.id = 'md257'; document.body.appendChild(o); } o.innerHTML = sheetHTML(); refMe(true); }
+  window.mdRefOpen = open;
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('#md257 [data-r]'), o = $('md257');
+    if(!b){ if(o && e.target === o) o.remove(); return; }
+    var k = b.getAttribute('data-r');
+    if(k === 'x') o.remove(); else if(k === 'sh') share(); else if(k === 'wa') wa();
+    else if(k === 'cp'){ var c = num(me().id); try{ navigator.clipboard.writeText(c).then(function(){ b.textContent = '✅ کوڈ کاپی ہو گیا'; }, function(){ prompt('دعوتی کوڈ', c); }); }catch(x){ prompt('دعوتی کوڈ', c); } }
+    else if(k === 'set'){ var v = en(($('md257i') || {}).value || '').replace(/\D/g, ''), er = $('md257e'); if(v.length !== 5){ er.className = 'er'; er.textContent = WHY.bad_code; return; }
+      var m = me(); b.disabled = true; b.textContent = '⏳';
+      post({ op: 'refset', id: m.id, dev: m.dev, ref: v }).then(function(r){ var m2 = me();
+        if(r && r.ok){ m2.refc = v; m2.refst = 'ok'; m2.refn = r.refName || ''; saveMe(m2); er.className = 'er ok'; er.textContent = '✅ «' + (r.refName || '') + '» کی دعوت لگ گئی — پہلا پیکج لینے پر 7 دن اضافی'; refMe(true); }
+        else { er.className = 'er'; er.textContent = (r && WHY[r.reason]) || '⚠️ نہیں لگا — دوبارہ کوشش کریں'; b.disabled = false; b.textContent = 'لگائیں'; } },
+        function(){ er.className = 'er'; er.textContent = '📶 انٹرنیٹ نہیں'; b.disabled = false; b.textContent = 'لگائیں'; }); }
+  });
+  /* 🏠 ہوم کی پٹی — پیکج / موبائل جوڑنے کی پٹی کے نیچے */
+  function paintHome(){
+    try{ var d = $('jmaDash'); if(!d || d.style.display !== 'block') return; var x = d.querySelector('.x62'); if(!x) return;
+      var m = me(), b = $('md257h'); if(!m.id || act().staff){ if(b) b.remove(); return; }
+      var r = jget(KM) || {}, h = '<span>🤝 دعوت دیں — ہر نئے مدرسے پر 15 دن مفت' + (r.joined ? ' · <b>' + r.joined + '</b> جڑے · <b>' + (r.days || 0) + '</b> دن' : '') + '</span><span class="go">›</span>';
+      if(!b || !x.contains(b)){ if(b) b.remove(); b = document.createElement('button'); b.type = 'button'; b.id = 'md257h'; b.onclick = open;
+        var at = $('md238') || x.querySelector('.sb131') || x.querySelector('.dt62'); if(!at || !x.contains(at)) return; at.parentNode.insertBefore(b, at.nextSibling); }
+      if(b.innerHTML !== h) b.innerHTML = h; }catch(e){}
+  }
+  setInterval(paintHome, 900);
+  setTimeout(function(){ tick(true); }, 6000);
+  setInterval(function(){ if(document.visibilityState === 'visible') tick(false); }, 5 * 60e3);
+  document.addEventListener('visibilitychange', function(){ if(document.visibilityState === 'visible') tick(false); });
+})();
+</script>
 <script id="jma053">
-window.MD_NOTE = { v: 'MD#256', n: '✅ آج کا بیک اپ ہو چکا ہو تو ڈرائیو نشان / بیک اپ بٹن دبانے پر پہلے پوچھتا ہے «دوبارہ لیں؟» — ہاں = پورا بیک اپ پراگرس اور آخر میں خلاصہ کے ساتھ' };
+window.MD_NOTE = { v: 'MD#257', n: '🤝 نیا: «دعوت دیں» — ہوم پر پٹی، اپنا دعوتی کوڈ (MD ID) واٹس ایپ پر بھیجیں؛ نیا مدرسہ سائن اپ میں کوڈ لکھے، اس کا پہلا پیکج لگتے ہی آپ کو +15 دن اور انہیں +7 دن خود (سال میں 90 دن تک)؛ دن جڑتے ہی مبارکباد کارڈ' };
 /* MD2411TU081 (مالک کا حکم — «کروم کا ڈیٹا اڑنے سے ایپ کا ڈیٹا کیوں اڑتا ہے»): براؤزر سے پکی جگہ (persist) — فون کی جگہ کم ہونے پر خودکار صفائی سے محفوظ؛ صارف خود «Clear data» کرے تو صرف ڈرائیو بیک اپ */
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(function(ok){ if(!ok) navigator.storage.persist(); }); } catch (e) {}
 (function(){
