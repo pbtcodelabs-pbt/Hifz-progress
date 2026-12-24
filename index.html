@@ -198,7 +198,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
         return '<div style="display:flex;align-items:center;gap:8px;margin:3px 0;direction:rtl"><b style="width:44px;font-size:14px">' + k[1] + '</b><span style="flex:1;height:12px;background:#e5e7eb;border-radius:7px;overflow:hidden;direction:ltr;-webkit-print-color-adjust:exact;print-color-adjust:exact"><i style="display:block;height:100%;width:' + (n * 10) + '%;background:' + c + ';-webkit-print-color-adjust:exact;print-color-adjust:exact"></i></span><b style="width:44px;text-align:left;direction:ltr;font-family:Arial,sans-serif;color:' + (v == null ? '#64748b' : c) + '">' + (v == null ? '—' : n + '/10') + '</b></div>'; }).join('') + '</div>'; };
 
   /* ---- آخری اپڈیٹ ---- */
-  var VER = 'MD#269', K = 'md_upd_info', info = null;
+  var VER = 'MD#270', K = 'md_upd_info', info = null;
   try{ info = JSON.parse(localStorage.getItem(K) || 'null'); }catch(e){}
   if(!info || info.v !== VER){ info = { v: VER, t: Date.now(), p: (info && info.v) || '' }; try{ localStorage.setItem(K, JSON.stringify(info)); }catch(e){} }
   window.MD_VER = VER;
@@ -361,7 +361,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
       <img src="logo.png" alt="Madrasah Logo" class="home-logo" onerror="this.style.display='none'">
     </div>
     <div class="home-title" id="homeMadrasaName"></div>
-    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD#269</div>
+    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD#270</div>
     <div id="mdUpdHome"></div>
     <button type="button" class="mdtour-btn" onclick="mdTourOpen()">🎬 ٹیک اے ٹور — ویڈیو دیکھیں</button>
     <div id="tfWidgetHome" style="display:flex;justify-content:center;margin:8px 0 6px;"></div>
@@ -2227,6 +2227,8 @@ async function mdDevSavePass(){
   function prune(){ return all('snap').then(function(a){ a.sort(function(x, y){ return y.at - x.at; }); var d = a.filter(function(x){ return x.kind === 'daily'; }), o = a.filter(function(x){ return x.kind !== 'daily'; }); var del = d.slice(14).concat(o.slice(10));
     return Promise.all(del.map(function(x){ return tx('snap', 'readwrite', function(s){ return s.delete(x.id); }); })); }); }
   window.jmaSnapshot = snapshot;
+  /* MD#270: جس فون پر پہلے ہی بحالی سے پرانا پن بیٹھ چکا — «بحالی سے پہلے» کی نقل میں اس فون کا اپنا (زیادہ نیا) تالا */
+  window.jmaPreLocks = function(at){ return all('snap').then(function(a){ return a.filter(function(x){ return x.kind === 'pre' && x.data; }).map(function(x){ try{ return JSON.parse(x.data.jamia_applock_v1 || 'null'); }catch(e){ return null; } }).filter(function(l){ return l && l.h && l.salt && !l.def && (l.at || 0) > (at || 0); }); }).catch(function(){ return []; }); };
   function autoSnap(){ snapshot('daily'); }
   setTimeout(autoSnap, 4000); setInterval(autoSnap, 10 * 60e3);
   document.addEventListener('visibilitychange', function(){ if(document.visibilityState === 'hidden') autoSnap(); });
@@ -2292,7 +2294,7 @@ async function mdDevSavePass(){
         var keepOwn = ['jamia_mdid_v1', 'jamia_act_v4', 'jamia_trial_v4', 'jamia_pkwarn_v1', 'jamia_dev_v1', 'jamia_uid_v4', 'jamia_applock_v1', 'jamia_pinlock_v1', 'jamia_mgmt_par_v1', 'jamia_users_v1', 'jamia_session_v1', 'jamia_last_backup_v1'];
         var mine = null; try{ mine = JSON.parse(localStorage.getItem('jamia_mdid_v1') || 'null'); }catch(e){}
         var other = !!(mine && mine.id) && (function(){ try{ var b = JSON.parse((ex || {})['jamia_mdid_v1'] || 'null'); return !b || b.id !== mine.id; }catch(e){ return true; } })();
-        try{ if(ex && typeof ex === 'object'){ for(var k in ex){ if(isMine(k) && ['jamia_data_v4', 'jamia_cfg_v4', 'jamia_classes_v1', 'jamia_current_class_v1'].indexOf(k) < 0 && !(other && keepOwn.indexOf(k) > -1)){ try{ localStorage.setItem(k, ex[k]); }catch(e){} } } } }catch(e){}
+        try{ if(ex && typeof ex === 'object'){ for(var k in ex){ if(isMine(k) && ['jamia_data_v4', 'jamia_cfg_v4', 'jamia_classes_v1', 'jamia_current_class_v1'].indexOf(k) < 0 && !(other && keepOwn.indexOf(k) > -1) && !(k === 'jamia_applock_v1' && localStorage.getItem(k))){   /* MD#270: ID ایک ہی ہو (نیا موبائل) تب بھی اس فون کا اپنا پن رہے — پہلے پرانے فون کا پن اس کی جگہ بیٹھ جاتا تھا */ try{ localStorage.setItem(k, ex[k]); }catch(e){} } } } }catch(e){}
         if(other) setTimeout(function(){ alert('✅ دوسرے موبائل کا سارا ریکارڈ (طلبہ، حاضری، سبق / سبقی / منزل، امتحان) اس موبائل پر آ گیا۔\n\n🔒 اس موبائل کی اپنی MD ID (' + mine.id + ')، پیکج اور تالا ویسے ہی رہے۔\n🔗 والدین کے لنک یہاں سے نئے بنائیں۔'); }, 600);
         try{ jmaAudit('فائل سے بحالی', '', '', src || ''); }catch(e){}
         window.__mdRestoreDone = true;
@@ -2307,10 +2309,10 @@ async function mdDevSavePass(){
       var r = a.find(function(x){ return x.id === id; }); if(!r) return;
       if(!confirm('یہ نقل واپس لائیں؟\n\n🕘 ' + fmtT(r.at) + '\n👥 ' + r.students + ' طلبہ\n\nموجودہ ڈیٹا کی نقل پہلے خود محفوظ ہو جائے گی۔')) return;
       snapshot('pre').then(function(){
-        var keep = {}; keep[SESS_K] = 1; keep[LOCK_K] = 1;
+        var keep = { jamia_applock_v1: 1 };   /* MD#270: نقل واپس لانے سے تالے کا پن نہیں بدلتا */
         var cur = Object.keys(collectAll());
-        cur.forEach(function(k){ if(!(k in r.data)) localStorage.removeItem(k); });
-        for(var k in r.data){ try{ localStorage.setItem(k, r.data[k]); }catch(e){} }
+        cur.forEach(function(k){ if(!(k in r.data) && !keep[k]) localStorage.removeItem(k); });
+        for(var k in r.data){ if(keep[k] && localStorage.getItem(k)) continue; try{ localStorage.setItem(k, r.data[k]); }catch(e){} }
         jmaAudit('خودکار نقل سے بحالی', '', '', fmtT(r.at));
         alert('✅ ڈیٹا واپس آ گیا — ایپ دوبارہ کھل رہی ہے'); location.reload();
       });
@@ -4820,7 +4822,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
 #md28su .mv227.dm259{background:linear-gradient(180deg,#f59e0b,#b45309);box-shadow:0 4px 0 #78350f}
 #md28su .in259{background:#fffbeb;border:2px solid #d4af37;border-radius:14px;padding:4px 10px;text-align:center;font-size:17px;line-height:2;color:#78350f}#md28su .in259 b{font-weight:400;color:#065f46}
 #md28su input.lk259{background:#e2e8f0;color:#334155;border-style:dashed}#md28su .nt259{font-size:13px;color:#64748b;line-height:1.8}
-#md28su .pn259{display:grid;grid-template-columns:1fr 1fr;gap:8px}#md28su .pn259 input{text-align:center;letter-spacing:6px;font-weight:700;-webkit-text-security:disc}
+
 #md28su textarea{width:100%;box-sizing:border-box;border:2px dashed #b45309;border-radius:14px;padding:8px 10px;font:inherit;font-size:15px;line-height:1.9;min-height:150px;background:#fffdf5}
 #md28su .w227{text-align:center;line-height:2;font-size:16px;color:#334155}
 #md28su .w227 .sp{display:inline-block;width:34px;height:34px;border:4px solid #bae6fd;border-top-color:#0369a1;border-radius:50%;animation:sp227 1s linear infinite;margin:6px}
@@ -4927,7 +4929,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
     var m = me(), o = document.createElement('div'); o.id = 'md28su'; var EDIT = !!m.id;   /* MD#225: پہلے بغیر var — strict میں «EDIT is not defined» اور سائن اپ نہیں بنتا تھا */   /* MD0512SA205: ID بن چکی ہو تو یہی فارم «معلومات بدلیں» بن جائے */
     var mad = m.mad || (function(){ var n = (window.jmaMadName && jmaMadName()) || ''; return n === 'جامعہ' ? '' : n; })();   /* MD2611TH114: «جامعہ» خود سے پہلے سے لکھا نہ آئے */
     if(P){ mad = P.mad; m = Object.assign({}, m, { per: P.per, mob: P.mob, dist: P.dist }); }
-    o.innerHTML = '<div class="bx">' + (P ? '<h3>📨 دعوتی میسج سے سائن اپ</h3><div class="in259">🤝 آپ کو <b>«' + E(P.by || ('MD' + P.ref)) + '»</b> نے دعوت دی ہے</div><div class="sub">معلومات دیکھ لیں — غلطی ہو تو درست کر لیں، پھر اپنا پن لکھیں</div>' : EDIT ? '<h3>✏️ میری معلومات درست کریں</h3><div class="sub">یہ نام اور نمبر آپ کی ID <b>' + E(mdNum(m.id)) + '</b> کے ساتھ ایڈمن کو نظر آتے ہیں — ID وہی رہے گی</div>'
+    o.innerHTML = '<div class="bx">' + (P ? '<h3>📨 دعوتی میسج سے سائن اپ</h3><div class="in259">🤝 آپ کو <b>«' + E(P.by || ('MD' + P.ref)) + '»</b> نے دعوت دی ہے</div><div class="sub">معلومات دیکھ لیں — غلطی ہو تو درست کر لیں</div>' : EDIT ? '<h3>✏️ میری معلومات درست کریں</h3><div class="sub">یہ نام اور نمبر آپ کی ID <b>' + E(mdNum(m.id)) + '</b> کے ساتھ ایڈمن کو نظر آتے ہیں — ID وہی رہے گی</div>'
         : '<h3>🕌 مدرسہ سافٹ ویئر — سائن اپ</h3>'
       + '<button type="button" class="mv227" id="md227b">🔄 نیا موبائل لیا ہے؟ پرانا اکاؤنٹ واپس لائیں<small>پہلے سے سائن اپ ہے تو نیا سائن اپ نہیں — نام، MD ID، پیکج اور ریکارڈ واپس</small></button>'
       + '<button type="button" class="mv227 dm259" id="md259b">📨 دعوتی میسج سے سائن اپ کریں<small>کسی قاری صاحب نے میسج بھیجا ہے؟ یہاں پیسٹ کریں — فارم خود بھر جائے گا</small></button>'
@@ -4939,7 +4941,6 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
       + '<label>📱 موبائل نمبر</label><input id="md28n" class="ltr" inputmode="numeric" maxlength="13" value="' + E(m.mob || '') + '" placeholder="03001234567">'
       + '<label>📍 ضلع / شہر</label><input id="md28d" maxlength="25" value="' + E(m.dist || '') + '" placeholder="مثلاً لاہور">'
       + (P ? '<label>🤝 دعوت دینے والے کی MD ID</label><input id="md257r" class="ltr lk259" readonly tabindex="-1" value="' + E(P.ref) + '"><div class="nt259">🔒 یہ نمبر بدلا نہیں جا سکتا</div>'
-        + '<div class="pn259"><div><label>🔐 نیا پن (4 ہندسے)</label><input id="md259p1" class="ltr" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="• • • •"></div><div><label>🔐 وہی پن دوبارہ</label><input id="md259p2" class="ltr" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="• • • •"></div></div><div class="nt259">اسی پن سے آپ کی ایپ کھلا کرے گی</div>'
         : EDIT ? '' : '<label>🤝 دعوت کا کوڈ <small style="color:#64748b">(اگر کسی قاری صاحب نے دیا ہو — ورنہ خالی چھوڑیں)</small></label><input id="md257r" class="ltr" inputmode="numeric" maxlength="7" value="' + E((window.mdRefPending && mdRefPending()) || '') + '" placeholder="مثلاً 61006">')   /* 🤝 MD#257 ریفرل */
       + '<div class="er" id="md28e"></div><button type="button" class="go" id="md28go">' + (EDIT ? '💾 محفوظ کریں' : '✅ سائن اپ کریں') + '</button>' + (EDIT ? '<button type="button" class="go" id="md28cx" style="background:#e2e8f0;color:#334155;box-shadow:none;margin-top:8px">✕ بند کریں</button>' : '') + '</div>';
     document.body.appendChild(o);
@@ -4953,10 +4954,6 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
       if(v('md28p').length < 3){ er.textContent = 'مہتمم / ذمہ دار کا نام لکھیں'; return; }
       if(!/^03\d{9}$/.test(mob)){ er.textContent = 'موبائل نمبر درست لکھیں (03001234567)'; return; }
       if(v('md28d').length < 2){ er.textContent = 'ضلع / شہر لکھیں'; return; }
-      if(P){ var p1 = en(v('md259p1')), p2 = en(v('md259p2'));
-        if(!/^\d{4}$/.test(p1)){ er.textContent = '4 ہندسوں کا پن لکھیں'; return; }
-        if(p1 !== p2){ er.textContent = 'دونوں پن ایک جیسے نہیں — دوبارہ لکھیں'; $('md259p2').value = ''; return; }
-        window.mdPinPre = p1; }   /* تالا (#jm52) یہی پن لے لیتا ہے، صرف تاریخ پیدائش پوچھتا ہے؛ پن کہیں محفوظ نہیں ہوتا */
       if(EDIT){   /* نام / نمبر بدلیں — ID، ڈیوائس اور پیکج جوں کے توں؛ سرور کو دوبارہ بھیجیں */
         var me2 = me(); me2.mad = v('md28m'); me2.per = v('md28p'); me2.mob = mob; me2.dist = v('md28d'); save(me2);
         var nm2 = (me2.mad + ' — ' + me2.per + (me2.dist ? ' (' + me2.dist + ')' : '')).slice(0, 60), gb = $('md28go'); gb.disabled = true; gb.textContent = '⏳ محفوظ ہو رہا ہے…';
@@ -5121,7 +5118,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
       + (id ? '<div style="font-size:16px;color:#334155;line-height:1.9">آپ کی MD ID</div><div style="font:900 32px Arial,sans-serif;color:#065f46;letter-spacing:2px;direction:ltr">' + E(mdNum(id)) + '</div>' : '<div style="font-size:16px;color:#92400e;line-height:1.9">📶 انٹرنیٹ نہیں — ID انٹرنیٹ آتے ہی خود بنے گی</div>')
       + '<div style="margin:8px 0;background:#ecfdf5;border-radius:12px;padding:6px;font-size:18px;color:#065f46;line-height:1.9">🎁 ' + TD + ' دن مفت — سب کچھ کھلا ہے</div>'
       + (by ? '<div style="margin:8px 0;background:#fffbeb;border:1.5px solid #d4af37;border-radius:12px;padding:4px;font-size:16px;color:#78350f;line-height:2">🤝 آپ «' + E(by) + '» کی دعوت پر تشریف لائے</div>' : '')
-      + '<div style="font-size:14px;color:#475569;line-height:1.9">اگلا قدم: ' + (window.mdPinPre ? 'اپنی تاریخ پیدائش چنیں (پن بھولنے پر کام آئے گی)' : 'ایپ کا تالا (4 ہندسوں کا پن) بنائیں') + '، پھر «طلبہ» میں پہلی جماعت</div>'
+      + '<div style="font-size:14px;color:#475569;line-height:1.9">ایپ کھولنے کا کوڈ <b style="font:800 18px Arial">1234</b> ہے (سیٹنگز سے بدل سکتے ہیں)، پھر «طلبہ» میں پہلی جماعت</div>'
       + '<button type="button" style="margin-top:10px;width:100%;border:0;border-radius:14px;padding:10px;background:linear-gradient(135deg,#16a34a,#065f46);color:#fff;font:inherit;font-size:20px;line-height:1.8;cursor:pointer">✅ شروع کریں</button></div>';
     o.querySelector('button').onclick = function(){ o.remove(); };
     document.body.appendChild(o);
@@ -5574,7 +5571,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
   }, true);
 })();
 </script>
-<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD#269" async></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
+<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD#270" async></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
 <script>
 /* 🔐 PBT-DEVHUB (مالک کا حکم، 16 نومبر 2026): ہیلپ ڈیسک «🔐 سب ڈویلپر پینل» سے سیدھا یہاں کا ڈویلپر پینل (`?devpanel=1`)
    + ایک مشترکہ پاس ورڈ: ہیلپ ڈیسک اسی ویب سائٹ پر `pbt_devpass_v1` = SHA-256('PBTDEV|' + پاس ورڈ) رکھتا ہے — یہ پینل اسے بھی مانتا ہے (`pbtHubPwOk`)۔ */
@@ -7184,9 +7181,9 @@ body.jm7v #jm51nav{display:none!important}
 })();
 </script>
 <!-- ============================================================
-     MD2311MO052 (مالک کا حکم): 🔐 ایپ کا تالا — 4 ہندسوں کا پن (بچے خود کھول کر ریکارڈ نہ بدلیں)؛ پہلی بار پن + استاد / قاری صاحب کی
-     تاریخ پیدائش؛ پن بھول جائیں تو تاریخ پیدائش لکھ کر نیا پن؛ 👆 فنگر پرنٹ (GG کھاتہ والا WebAuthn — فون کے اندر، residentKey discouraged)۔
-     کلید jamia_applock_v1 {salt, h, dh, at} (بیک اپ میں جاتی ہے — نئے فون پر وہی پن / تاریخ)؛ فنگر پرنٹ mdbio_v1 (صرف یہی فون، بیک اپ میں نہیں)۔
+     MD2311MO052 (مالک کا حکم): 🔐 ایپ کا تالا — 4 ہندسوں کا پن (بچے خود کھول کر ریکارڈ نہ بدلیں)؛ MD#270: پہلی بار پن نہیں بنواتے —
+     ڈیفالٹ 1234 (`def: 1`، تالے پر لکھا)؛ سیٹنگز سے پن بدلیں تو ساتھ تاریخ پیدائش (ایک بار)؛ پن بھول جائیں تو تاریخ پیدائش لکھ کر نیا پن؛ 👆 فنگر پرنٹ (GG کھاتہ والا WebAuthn — فون کے اندر، residentKey discouraged)۔
+     کلید jamia_applock_v1 {salt, h, dh, at} (بحالی سے اس فون کا اپنا تالا کبھی نہیں بدلتا)؛ فنگر پرنٹ mdbio_v1 (صرف یہی فون، بیک اپ میں نہیں)۔
      ایپ کھلنے پر، اور 2 منٹ سے زیادہ باہر رہ کر واپس آنے پر تالا؛ 5 غلط پن پر 30 سیکنڈ رکاوٹ۔ سائن اپ (#md28su) کے دوران نہیں۔
      ============================================================ -->
 <style id="jma052css">
@@ -7270,6 +7267,7 @@ radial-gradient(ellipse 50px 16px at 70% 60%,#fff 58%,transparent 66%),radial-gr
 #jm52 .l251-hd .l251-ico{display:flex;order:1;border-right:2px solid #f2cf1d;padding-right:12px}#jm52 .l251-hd .l251-t{order:2}
 #jm52 .l251-ico svg{width:clamp(30px,4.8vh,44px);height:auto}
 #jm52 .l251-fg{border:0;background:none;color:#fff;opacity:.85;font:400 15px/1.4 var(--nastaliq),serif;text-decoration:underline;text-shadow:0 1px 2px #000;align-self:center;padding:0;cursor:pointer}
+#jm52 .d270{background:#fffbeb;border:2px solid #e8bd1c;border-radius:16px;padding:2px 10px 4px;font:400 17px/1.9 'Jameel Noori Nastaleeq',var(--nastaliq),serif;color:#0b4d1a}#jm52 .d270 b{font:800 24px Arial,sans-serif;letter-spacing:3px;direction:ltr;color:#b91c1c}#jm52 .d270 small{display:block;font-size:14px;line-height:1.6;color:#5b4a14}
 #jm52 .l251-foot{flex:0 0 auto;position:relative;background:linear-gradient(180deg,rgba(255,235,59,0) 0%,rgba(250,230,60,.75) 85%,#f6e54a 100%)}
 #jm52 .l251-sk{display:block;width:100%;height:clamp(34px,6vh,58px)}
 #jm52 .l251-ver{background:#044d0b;border-top:3px solid #e8bd1c;padding:3px 6px 5px;text-align:center}
@@ -7335,11 +7333,11 @@ radial-gradient(ellipse 50px 16px at 70% 60%,#fff 58%,transparent 66%),radial-gr
     var o = $('jm52'), h = '<div class="bx">', keep = ['jm52d', 'jm52m', 'jm52y'].map(function(i){ var e = $(i); return e ? e.value : ''; });
     if(M.st === 'lock'){
       o.innerHTML = lockArt(); o.style.display = 'flex'; bioArea(); tickClock(); try{ mdFitLock(); }catch(e){} var pi = $('jm54pin'); if(pi && !M.noFocus) setTimeout(function(){ try{ pi.focus(); }catch(e){} }, 120); return;
-    } else if(M.st === 'new1' || M.st === 'new2' || M.st === 'reset1' || M.st === 'reset2'){
+    } else if(M.st === 'reset1' || M.st === 'reset2'){
       var two = /2$/.test(M.st);
-      h += '<h3>🔐 ' + (/^new/.test(M.st) ? 'ایپ کا تالا بنائیں' : 'نیا پن بنائیں') + '</h3><div class="sub">' + (two ? 'وہی 4 ہندسے <b>دوبارہ</b> لکھیں' : 'استاد / قاری صاحب اپنا <b>4 ہندسوں کا پن</b> چنیں — طلبہ ریکارڈ نہ بدل سکیں') + '</div>' + dots() + '<div class="er">' + M.err + '</div>' + pad();
+      h += '<h3>🔐 ' + 'نیا پن بنائیں' + '</h3><div class="sub">' + (two ? 'وہی 4 ہندسے <b>دوبارہ</b> لکھیں' : 'استاد / قاری صاحب اپنا <b>4 ہندسوں کا پن</b> چنیں — طلبہ ریکارڈ نہ بدل سکیں') + '</div>' + dots() + '<div class="er">' + M.err + '</div>' + pad();
     } else if(M.st === 'dob' || M.st === 'forgot'){
-      h += '<h3>🎂 ' + (M.st === 'dob' ? 'تاریخ پیدائش' : 'پن بھول گئے؟') + '</h3><div class="sub">' + (M.st === 'dob' ? 'استاد / قاری صاحب کی <b>تاریخ پیدائش</b> چنیں — پن بھولنے پر اسی سے نیا پن بنے گا (یاد رکھیں)' : 'وہی <b>تاریخ پیدائش</b> چنیں جو تالا بناتے وقت لکھی تھی') + '</div>'
+      h += '<h3>🎂 ' + (M.st === 'dob' ? 'تاریخ پیدائش' : 'پن بھول گئے؟') + '</h3><div class="sub">' + (M.st === 'dob' ? 'استاد / قاری صاحب کی <b>تاریخ پیدائش</b> چنیں — پن بھولنے پر اسی سے نیا پن بنے گا (یاد رکھیں)' : 'وہی <b>تاریخ پیدائش</b> چنیں جو پن بناتے وقت لکھی تھی') + '</div>'
         + '<label>تاریخ پیدائش</label>' + dobSel() + '<div class="er">' + M.err + '</div><button type="button" class="go" data-a="' + M.st + 'ok">✅ آگے</button>'
         + (M.st === 'forgot' ? '<button type="button" class="lk" data-a="back">← واپس پن پر</button><button type="button" class="lk hd" data-a="ask">تاریخ بھی یاد نہیں؟ — 💬 ہم سے پوچھیں</button>' : '');
     } else if(M.st === 'bioask'){
@@ -7376,6 +7374,7 @@ radial-gradient(ellipse 50px 16px at 70% 60%,#fff 58%,transparent 66%),radial-gr
   setInterval(tickClock, 1000);
   var L251_LEAF_L = '<svg class="l251-lf l251-lfl" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="l251lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7ee04a"/><stop offset="1" stop-color="#128a16"/></linearGradient></defs><g fill="url(#l251lg)" stroke="#0b6a10" stroke-width="1.2"><path d="M0 0 C40 4 62 30 58 56 C34 52 6 34 0 0z"/><path d="M0 22 C30 26 50 52 44 80 C20 74 2 54 0 22z" transform="translate(0 6)"/><path d="M30 0 C62 6 84 26 84 50 C58 50 34 30 30 0z"/><path d="M0 70 C22 72 38 92 34 116 C14 110 2 94 0 70z"/></g></svg>', L251_LEAF_R = '<svg class="l251-lf l251-lfr" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="l251lg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7ee04a"/><stop offset="1" stop-color="#128a16"/></linearGradient></defs><g fill="url(#l251lg2)" stroke="#0b6a10" stroke-width="1.2"><path d="M0 0 C40 4 62 30 58 56 C34 52 6 34 0 0z"/><path d="M0 22 C30 26 50 52 44 80 C20 74 2 54 0 22z" transform="translate(0 6)"/><path d="M30 0 C62 6 84 26 84 50 C58 50 34 30 30 0z"/><path d="M0 70 C22 72 38 92 34 116 C14 110 2 94 0 70z"/></g></svg>', L251_ARCH = '<svg class="l251-arch" viewBox="0 0 400 300" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="l251ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#15a321"/><stop offset="1" stop-color="#0a7a14"/></linearGradient></defs><path d="M-4 304 L-4 178 C-4 152 30 150 40 126 C50 102 80 100 92 80 C104 60 136 58 152 42 C166 28 190 24 200 6 C210 24 234 28 248 42 C264 58 296 60 308 80 C320 100 350 102 360 126 C370 150 404 152 404 178 L404 330 Z" fill="url(#l251ag)" stroke="#f2c516" stroke-width="7" vector-effect="non-scaling-stroke" stroke-linejoin="round"/><path d="M8 330 L8 180 C8 158 38 156 49 132 C60 108 88 106 101 86 C113 66 142 64 159 48 C172 35 193 30 200 16 C207 30 228 35 241 48 C258 64 287 66 299 86 C312 106 340 108 351 132 C362 156 392 158 392 180 L392 330" fill="none" stroke="#ffe27a" stroke-opacity="0" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>', L251_SKY = '<svg class="l251-sk" viewBox="0 0 400 64" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="l251sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e6a12"/><stop offset="1" stop-color="#0a4f0e"/></linearGradient></defs><g fill="url(#l251sg)"><rect x="0" y="52" width="400" height="12"/><rect x="14" y="18" width="5" height="34"/><rect x="12" y="25" width="9" height="3"/><path d="M12 18 l4.5 -11 l4.5 11z"/><rect x="62" y="12" width="5" height="40"/><rect x="60" y="19" width="9" height="3"/><path d="M60 12 l4.5 -11 l4.5 11z"/><rect x="132" y="16" width="5" height="36"/><rect x="130" y="23" width="9" height="3"/><path d="M130 16 l4.5 -11 l4.5 11z"/><rect x="268" y="16" width="5" height="36"/><rect x="266" y="23" width="9" height="3"/><path d="M266 16 l4.5 -11 l4.5 11z"/><rect x="338" y="12" width="5" height="40"/><rect x="336" y="19" width="9" height="3"/><path d="M336 12 l4.5 -11 l4.5 11z"/><rect x="384" y="20" width="5" height="32"/><rect x="382" y="27" width="9" height="3"/><path d="M382 20 l4.5 -11 l4.5 11z"/><path d="M25 43.4 a13 13.65 0 0 1 26 0z"/><rect x="21" y="43.4" width="34" height="8.6"/><rect x="37" y="21.75" width="2" height="9"/><path d="M81 42.6 a17 17.85 0 0 1 34 0z"/><rect x="77" y="42.6" width="42" height="9.4"/><rect x="97" y="16.75" width="2" height="9"/><path d="M174 40.8 a26 27.3 0 0 1 52 0z"/><rect x="170" y="40.8" width="60" height="11.2"/><rect x="199" y="5.5" width="2" height="9"/><path d="M283 42.6 a17 17.85 0 0 1 34 0z"/><rect x="279" y="42.6" width="42" height="9.4"/><rect x="299" y="16.75" width="2" height="9"/><path d="M350 43.6 a12 12.600000000000001 0 0 1 24 0z"/><rect x="346" y="43.6" width="32" height="8.4"/><rect x="361" y="23.0" width="2" height="9"/><rect x="0" y="40" width="10" height="12"/><rect x="20" y="43" width="12" height="9"/><rect x="78" y="42" width="10" height="10"/><rect x="116" y="40" width="12" height="12"/><rect x="154" y="42" width="14" height="10"/><rect x="168" y="38" width="10" height="14"/><rect x="226" y="40" width="14" height="12"/><rect x="244" y="42" width="12" height="10"/><rect x="316" y="40" width="10" height="12"/><rect x="398" y="40" width="2" height="12"/></g></svg>';
   function lockArt(){
+    var def = !!(L() || {}).def;
     var c = window.jmaCfg ? jmaCfg() : {}, mad = String(window.jmaMadName ? jmaMadName() : (c.name || 'مدرسہ'));
     var vw = Math.min(window.innerWidth || 360, 520), fs = Math.max(16, Math.min(30, Math.floor((vw * .88 - 34) / (Math.max(mad.length, 8) * .56))));
     return '<div class="l251">'
@@ -7384,12 +7383,13 @@ radial-gradient(ellipse 50px 16px at 70% 60%,#fff 58%,transparent 66%),radial-gr
       + '<div class="l251-name" style="font-size:' + fs + 'px">' + esc(mad) + '</div>'
       + '<label class="l251-pin"><span class="l251-ic"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M7 10V7.5a5 5 0 0 1 10 0V10" fill="none" stroke="#0b7a1c" stroke-width="2.6" stroke-linecap="round"/><rect x="4" y="10" width="16" height="12" rx="3" fill="#0b7a1c"/><circle cx="12" cy="15.3" r="1.9" fill="#fff"/><rect x="11.2" y="16" width="1.6" height="3.4" rx=".6" fill="#fff"/></svg></span><input id="jm54pin" type="text" name="mdpin-x" style="-webkit-text-security:disc;text-security:disc" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" placeholder="پاس ورڈ درج کریں"><button type="button" class="l251-eye" data-a="eye" aria-label="پاس ورڈ دکھائیں / چھپائیں"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z" fill="#6b6b6b"/><circle cx="12" cy="12" r="4" fill="#fffbea"/><circle cx="12" cy="12" r="2.2" fill="#6b6b6b"/><path d="M3.5 3.5l17 17" stroke="#fffbea" stroke-width="4" stroke-linecap="round"/><path d="M3.5 3.5l17 17" stroke="#6b6b6b" stroke-width="2" stroke-linecap="round"/></svg></button></label>'
       + '<div class="er">' + M.err + '</div>'
+      + (def ? '<div class="d270">پہلی دفعہ ایپ کھول رہے ہیں؟ یہ کوڈ لگائیں: <b>1234</b><small>بعد میں سیٹنگز ⚙️ سے اپنا کوڈ لگا لیں</small></div>' : '')
       + '<button type="button" class="l251-go" data-a="enter"><span class="l251-t">داخل ہوں</span><span class="l251-arr"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M4 12h15M13 5.5 19.5 12 13 18.5" fill="none" stroke="#0b8a1c" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>'
       + '<div id="jm52bio"><button type="button" class="l251-go l251-fp" data-a="bioon"><span class="l251-ico"><svg viewBox="0 0 48 48" width="44" height="44"><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M5 14V8a3 3 0 0 1 3-3h6M34 5h6a3 3 0 0 1 3 3v6M43 34v6a3 3 0 0 1-3 3h-6M14 43H8a3 3 0 0 1-3-3v-6" stroke-width="2.2"/><path d="M14 21a10 10 0 0 1 20 0v3"/><path d="M10 27c0-1 0-2 0-4"/><path d="M18 36c-1-3-1-6-1-9a7 7 0 0 1 14 0c0 3 .6 6 2 9"/><path d="M24 20c-2.5 0-4 2-4 4.5 0 4.5.6 8 2.5 11.5"/><path d="M24 26c0 4 1 7 3 10"/><path d="M14 33c-.8-2.5-1-5-1-7.5"/></g></svg></span><span class="l251-t">فنگر پرنٹ سے لاگ ان</span></button></div>'
       + '<button type="button" class="l251-go l251-hd" data-a="help"><span class="l251-ico"><svg viewBox="0 0 48 48" width="44" height="44"><g fill="#fff"><path d="M8 26a16 16 0 0 1 32 0" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/><rect x="4" y="24" width="8" height="13" rx="3.5"/><rect x="36" y="24" width="8" height="13" rx="3.5"/><circle cx="24" cy="25" r="9.5"/><path d="M8 47c1-8 7-11 16-11s15 3 16 11z"/></g><g fill="#0b7a1c"><circle cx="20.6" cy="23.5" r="1.3"/><circle cx="27.4" cy="23.5" r="1.3"/></g><path d="M20.5 28.2q3.5 3 7 0" fill="none" stroke="#0b7a1c" stroke-width="1.5" stroke-linecap="round"/><path d="M36 36c0 4-4 5-9 5.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><rect x="21" y="39.5" width="7" height="4" rx="2" fill="#fff"/></svg></span><span class="l251-t">ہیلپ ڈیسک</span></button>'
-      + '<button type="button" class="l251-fg" data-a="forgot">پاس ورڈ بھول گئے؟</button>'
+      + (def ? '' : '<button type="button" class="l251-fg" data-a="forgot">پاس ورڈ بھول گئے؟</button>')
       + '</div>'
-      + '<div class="l251-foot">' + L251_SKY + '<div class="l251-ver"><div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD#269') + '</bdi></div>' + (window.mdUpdBox ? mdUpdBox('line') : '') + '</div></div>'
+      + '<div class="l251-foot">' + L251_SKY + '<div class="l251-ver"><div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD#270') + '</bdi></div>' + (window.mdUpdBox ? mdUpdBox('line') : '') + '</div></div>'
       + '</div>';
   }
   function bioArea(){
@@ -7404,28 +7404,48 @@ radial-gradient(ellipse 50px 16px at 70% 60%,#fff 58%,transparent 66%),radial-gr
   window.jmaLockNow = function(){ try{ sessionStorage.removeItem(SS); }catch(e){} check(true); };
   function key(k){
     if(M.st === 'lock' && Date.now() < M.until){ M.err = '⏳ ' + Math.ceil((M.until - Date.now()) / 1000) + ' سیکنڈ بعد دوبارہ کوشش کریں'; draw(); return; }
-    if(k === 'b') M.pin = M.pin.slice(0, -1); else if(k === 'c') M.pin = ''; else if(M.pin.length < 4) M.pin += k;
-    M.err = ''; draw();
-    if(M.pin.length === 4) setTimeout(enter, 120);
+    if(k === 'b') M.pin = M.pin.slice(0, -1); else if(k === 'c') M.pin = ''; else if(M.pin.length < 4) M.pin += k; else return;
+    M.err = '';
+    /* MD#270: ہر ہندسے پر پورا صفحہ دوبارہ نہیں بنتا — تیز لکھنے پر بٹن بدل جانے سے ہندسہ رہ جاتا تھا */
+    var ds = $('jm52').querySelectorAll('.dots i'), er = $('jm52').querySelector('.er');
+    if(ds.length === 4){ for(var i = 0; i < 4; i++) ds[i].className = i < M.pin.length ? 'f' : ''; if(er) er.textContent = ''; } else draw();
+    if(M.pin.length === 4) enterSoon(120);
   }
+  var entT = 0;
+  function enterSoon(ms){ clearTimeout(entT); entT = setTimeout(enter, ms); }   /* ایک پن = ایک ہی جانچ (پہلے دو بار چل کر خالی پن «غلط» گنتا تھا) */
   function enter(){
-    var p = M.pin, l = L();
-    if(M.st === 'lock'){
-      hash(l.salt + '|' + p).then(function(h){ if(h === l.h){ M.fails = 0; done(); maybeBio(); return; }
-        M.fails++; M.pin = ''; if(M.fails >= 5){ M.until = Date.now() + 30000; M.fails = 0; M.err = '⏳ 5 بار غلط — 30 سیکنڈ رکیں'; } else M.err = '❌ پن غلط ہے (' + M.fails + '/5)'; draw(); });
-    } else if(M.st === 'new1' || M.st === 'reset1'){ M.p1 = p; show(M.st === 'new1' ? 'new2' : 'reset2'); }
-    else if(M.st === 'new2' || M.st === 'reset2'){
-      if(p !== M.p1){ M.p1 = ''; show(M.st === 'new2' ? 'new1' : 'reset1'); M.err = '❌ دونوں پن ایک جیسے نہیں — دوبارہ لکھیں'; draw(); return; }
-      if(M.st === 'new2'){ show('dob'); return; }
-      var x = L(), sl = salt(); hash(sl + '|' + p).then(function(h){ x.salt2 = null; x.h = h; x.salt = sl; x.at = Date.now(); W(K, x); try{ window.jmaAudit && jmaAudit('ایپ کا پن بدلا (تاریخ پیدائش سے)'); }catch(e){} done(); if(window.jmaToast) jmaToast('✅ نیا پن لگ گیا'); maybeBio(); });
+    clearTimeout(entT); var p = M.pin, l = L(); if(!/^\d{4}$/.test(p)) return;
+    if(M.st === 'lock'){ if(!l) return;
+      if(Date.now() < M.until){ M.pin = ''; M.err = '⏳ ' + Math.ceil((M.until - Date.now()) / 1000) + ' سیکنڈ بعد دوبارہ کوشش کریں'; draw(); return; }
+      M.pin = '';
+      hash(l.salt + '|' + p).then(function(h){ return h === l.h || ownLock(l, p); }).then(function(ok){ if(ok){ M.fails = 0; done(); maybeBio(); return; }
+        M.fails++; if(M.fails >= 5){ M.until = Date.now() + 30000; M.fails = 0; M.err = '⏳ 5 بار غلط — 30 سیکنڈ رکیں'; } else M.err = '❌ پن غلط ہے (' + M.fails + '/5)'; draw(); });
+    } else if(M.st === 'reset1'){ if(p === '1234'){ M.err = '1234 سب کو معلوم ہے — کوئی اور کوڈ چنیں'; M.pin = ''; draw(); return; } M.p1 = p; show('reset2'); }
+    else if(M.st === 'reset2'){
+      if(p !== M.p1){ M.p1 = ''; show('reset1'); M.err = '❌ دونوں پن ایک جیسے نہیں — دوبارہ لکھیں'; draw(); return; }
+      if((L() || {}).dh) savePin(''); else show('dob');
     }
+  }
+  /* نیا پن محفوظ؛ dob صرف پہلی بار (پن بھولنے پر کام آتی ہے) */
+  function savePin(dob){
+    var x = L() || {}, sl = salt(), p = M.p1; M.p1 = '';
+    Promise.all([hash(sl + '|' + p), dob ? hash('DOB|' + dob) : x.dh]).then(function(r){
+      if(!W(K, { salt: sl, h: r[0], dh: r[1], at: Date.now() })){ show('reset1'); M.err = '❌ فون میں جگہ کم ہے — پن محفوظ نہیں ہوا، پرانا کوڈ ہی چلے گا'; draw(); return; }
+      try{ window.jmaAudit && jmaAudit('ایپ کا پن بدلا'); }catch(e){} done(); if(window.jmaToast) jmaToast('✅ نیا پن لگ گیا'); maybeBio(); });
+  }
+  /* MD#270: بحالی نے اس فون کا اپنا پن بدل دیا تھا تو وہ خود واپس لگ جائے */
+  function ownLock(l, p){
+    return (window.jmaPreLocks ? jmaPreLocks(l.at) : Promise.resolve([])).then(function(a){
+      return Promise.all(a.map(function(x){ return hash(x.salt + '|' + p).then(function(h){ return h === x.h ? x : null; }); })); })
+      .then(function(a){ var x = a.filter(Boolean)[0]; if(x) W(K, x); return !!x; }).catch(function(){ return false; });
   }
   function maybeBio(){
     if(bioCred() || localStorage.getItem(NK)) return;
     bioSupported().then(function(ok){ if(ok){ M.st = 'bioask'; M.err = ''; draw(); } });
   }
+  function num(t){ return String(t || '').replace(/[۰-۹]/g, function(d){ return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d); }).replace(/[٠-٩]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); }).replace(/\D/g, '').slice(0, 4); }   /* اردو / عربی ہندسے بھی */
   function act(a){
-    if(a === 'enter'){ var pi = $('jm54pin'), v = pi ? pi.value.replace(/\D/g, '') : ''; if(v.length !== 4){ M.err = '4 ہندسوں کا پن لکھیں'; draw(); return; } M.pin = v; enter(); return; }
+    if(a === 'enter'){ var pi = $('jm54pin'), v = pi ? num(pi.value) : ''; if(v.length !== 4){ M.err = '4 ہندسوں کا پن لکھیں'; draw(); return; } M.pin = v; enter(); return; }
     if(a === 'forgot'){ show('forgot'); return; }
     if(a === 'back'){ show('lock'); return; }
     if(a === 'ask'){ try{ openHelpDesk({ type: 'chat' }); }catch(e){ try{ openHelpDesk(); }catch(x){} } return; }   /* MD2411TU072: سوال = چیٹ (تالے / لاگ اِن پر) */
@@ -7440,19 +7460,21 @@ radial-gradient(ellipse 50px 16px at 70% 60%,#fff 58%,transparent 66%),radial-gr
     if(a === 'biono'){ try{ localStorage.setItem(NK, '1'); }catch(e){} $('jm52').style.display = 'none'; return; }
     if(a === 'dobok' || a === 'forgotok'){
       var v = dobVal(); if(!v){ M.err = 'دن، مہینہ اور سال تینوں چنیں'; draw(); return; } if(v === 'bad'){ M.err = 'یہ تاریخ درست نہیں'; draw(); return; }
-      if(a === 'dobok'){ var sl = salt(); Promise.all([hash(sl + '|' + M.p1), hash('DOB|' + v)]).then(function(r){ W(K, { salt: sl, h: r[0], dh: r[1], at: Date.now() }); M.p1 = ''; try{ window.jmaAudit && jmaAudit('ایپ کا تالا بنایا'); }catch(e){} done(); if(window.jmaToast) jmaToast('✅ تالا لگ گیا — اگلی بار پن سے کھلے گی'); maybeBio(); }); return; }
+      if(a === 'dobok'){ savePin(v); return; }
       hash('DOB|' + v).then(function(h){ var l = L(); if(l && h === l.dh){ show('reset1'); } else { M.err = '❌ تاریخ پیدائش نہیں ملی'; draw(); } });
     }
   }
-  $('jm52').addEventListener('input', function(e){ var t = e.target; if(t.id !== 'jm54pin') return; t.value = t.value.replace(/\D/g, '').slice(0, 4); if(t.value.length === 4){ M.pin = t.value; setTimeout(enter, 80); } });
+  $('jm52').addEventListener('input', function(e){ var t = e.target; if(t.id !== 'jm54pin') return; var nv = num(t.value); if(t.value !== nv) t.value = nv; if(nv.length === 4){ M.pin = nv; enterSoon(80); } else clearTimeout(entT); });
   $('jm52').addEventListener('keydown', function(e){ if(e.target.id === 'jm54pin' && e.key === 'Enter') act('enter'); });
   $('jm52').addEventListener('click', function(e){ var b = e.target.closest('button'); if(!b) return; if(b.classList.contains('mdtour-btn')){ e.stopPropagation(); window.mdTourOpen(); return; } e.stopPropagation(); if(b.dataset.k != null) key(b.dataset.k); else if(b.dataset.a) act(b.dataset.a); }, true);
-  document.addEventListener('keydown', function(e){ if(e.target && e.target.tagName === 'INPUT') return; if(!vis($('jm52')) || !/^(lock|new1|new2|reset1|reset2)$/.test(M.st)) return; if(/^\d$/.test(e.key)) key(e.key); else if(e.key === 'Backspace') key('b'); });
+  document.addEventListener('keydown', function(e){ if(e.target && e.target.tagName === 'INPUT') return; if(!vis($('jm52')) || !/^(lock|reset1|reset2)$/.test(M.st)) return; if(/^\d$/.test(e.key)) key(e.key); else if(e.key === 'Backspace') key('b'); });
   /* ——— کب تالا ——— */
   function blocked(){ return vis($('md28su')) || vis($('jmaLogin')); }
+  var mkDef = false;
   function check(force){
-    if(blocked()) return; if(vis($('jm52')) && !(!L() && M.st === 'new1' && window.mdPinPre)) return;
-    if(!L()){ if(window.localStorage){ if(/^\d{4}$/.test(window.mdPinPre || '')){ M.p1 = window.mdPinPre; window.mdPinPre = ''; show('dob'); } else show('new1'); } return; }   /* MD#259: دعوتی میسج والے سائن اپ میں پن پہلے ہی دو بار لکھا جا چکا */
+    if(blocked()) return; if(vis($('jm52'))) return;
+    if(!L()){   /* MD#270 (مالک کا حکم): پہلی بار پن بنوانے کا نظام ختم — ڈیفالٹ کوڈ 1234 */
+      if(mkDef) return; mkDef = true; var sl = salt(); hash(sl + '|1234').then(function(h){ mkDef = false; if(!L() && W(K, { salt: sl, h: h, def: 1, at: Date.now() })) check(true); }); return; }
     var ok = false; try{ ok = sessionStorage.getItem(SS) === '1'; }catch(e){}
     if(force || !ok){ show('lock'); if(bioCred() && !localStorage.getItem(FK)) setTimeout(bioLogin, 400); }
   }
@@ -8681,7 +8703,7 @@ function msg(){ var c = num(me().id), mn = madN();
 })();
 </script>
 <script id="jma053">
-window.MD_NOTE = { v: 'MD#269', n: '🔁 موبائل پر کسی اور کی ID لگی ہو تو ایک بٹن: اپنا نمبر لکھیں، منظوری ہوتے ہی صحیح ID خود لگ جائے گی' };
+window.MD_NOTE = { v: 'MD#270', n: '🔐 نئے صارف کا کوڈ 1234 (تالے پر لکھا آتا ہے، سیٹنگز سے بدلیں)؛ بیک اپ واپس لانے سے آپ کا پن اب نہیں بدلے گا' };
 /* MD2411TU081 (مالک کا حکم — «کروم کا ڈیٹا اڑنے سے ایپ کا ڈیٹا کیوں اڑتا ہے»): براؤزر سے پکی جگہ (persist) — فون کی جگہ کم ہونے پر خودکار صفائی سے محفوظ؛ صارف خود «Clear data» کرے تو صرف ڈرائیو بیک اپ */
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(function(ok){ if(!ok) navigator.storage.persist(); }); } catch (e) {}
 (function(){
