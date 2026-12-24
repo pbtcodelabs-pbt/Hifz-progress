@@ -8437,6 +8437,7 @@ sy += 62 + S.n * rh;
 #md257h button{border:0;border-radius:14px;padding:3px 4px 5px;color:#fff;font:400 clamp(15px,4.4vw,19px)/1.8 var(--nastaliq,'Jameel Noori Nastaleeq'),serif;text-align:center;cursor:pointer;min-width:0}
 #md257h button small{display:block;font-size:.72em;line-height:1.7;opacity:.95}
 #md257h .a{background:linear-gradient(180deg,#059669,#065f46);box-shadow:0 3px 0 #064e3b}#md257h .b{background:linear-gradient(135deg,#ef4444,#b91c1c 60%,#7f1d1d);border:2px solid #fde047;box-shadow:0 3px 0 #7f1d1d}
+#md257h .id270{display:block;font-size:clamp(14px,4vw,17px);line-height:1.9;color:#fff;white-space:nowrap}#md257h .id270 b{font:900 1.25em Arial,sans-serif;letter-spacing:1px;color:#fde047;direction:ltr;unicode-bidi:isolate}
 #md257h .b small{background:#fde047;color:#7f1d1d;border-radius:999px;font-size:clamp(11.5px,3.55vw,14px);line-height:2;opacity:1;white-space:nowrap}
 #md257 .lk260{text-align:center;font-size:17px;line-height:2.1;color:#334155;margin:6px 0}#md257 .lk260 b{font-weight:400;color:#065f46;font-size:19px}
 #md257 .lkm{display:block;text-align:center;font-size:14.5px;line-height:1.9;color:#92400e;background:#fffbeb;border:1.5px dashed #d4af37;border-radius:12px;padding:2px 8px}#md257 .pv{user-select:none;-webkit-user-select:none}
@@ -8563,7 +8564,7 @@ o.innerHTML = '<div class="bx"><div class="cf">' + STARS() + '</div><div class="
 function msg(){ var c = num(me().id), mn = madN();
     return 'السلام علیکم و رحمۃ اللہ و برکاتہ\n\n🕌 *مدرسہ مینجمنٹ ایپ*\nحفظ، ناظرہ اور گردان کا روزانہ ریکارڈ، حاضری، رپورٹیں اور والدین کا آن لائن لنک — سب ایک ہی ایپ میں۔\n\n'
       + '🤝 ' + (mn ? '«' + mn + '» کی طرف سے ' : '') + 'آپ کو دعوت\n\n🎁 *یہ میرا دعوتی کوڈ ہے: ' + c + '*\nجب آپ پہلا پیکج لیں تو وہاں یہ کوڈ ضرور لکھ دیں۔ یہ میسج سنبھال کر رکھیں۔\n\n🆓 پہلے *' + TRIAL_DAYS + ' دن مفت* چلا کر دیکھیں۔\n🤝 پیکج لینے کے بعد آپ بھی *اپنے دوستوں کو دعوت دیں اور ان کے پہلے پیکج پر 30 دن مفت پائیں*۔\n\n'
-      + '📲 ڈاؤن لوڈ (اینڈرائیڈ):\n' + APK + '\n\n🌐 ویب / کمپیوٹر:\n' + WEB + '?ref=' + c + '\n\n☎️ خود سائن اپ مشکل لگے تو فکر نہ کریں۔ مجھے اسی واٹس ایپ پر یہ لکھ کر یا بول کر بھیج دیں: آپ کا نام، مدرسے کا نام، موبائل نمبر، ضلع۔ میں آپ کا فارم بھر کر بھیج دوں گا، آپ نے صرف اپنا پن لکھنا ہوگا۔\n\nجزاک اللہ خیراً'; }
+      + '📲 ڈاؤن لوڈ (اینڈرائیڈ):\n' + APK + '\n\n🌐 ویب / کمپیوٹر:\n' + WEB + '?ref=' + c + '\n\n☎️ خود سائن اپ مشکل لگے تو فکر نہ کریں۔ مجھے اسی واٹس ایپ پر یہ لکھ کر یا بول کر بھیج دیں: آپ کا نام، مدرسے کا نام، موبائل نمبر، ضلع۔ میں آپ کا فارم بھر کر بھیج دوں گا، آپ نے صرف وہ میسج ایپ میں پیسٹ کرنا ہوگا۔\n\nجزاک اللہ خیراً'; }
   function share(){ var t = msg(); try{ if(navigator.share){ navigator.share({ title: 'مدرسہ مینجمنٹ ایپ', text: t }).catch(function(){}); return; } }catch(e){} wa(); }
   function wa(){ var u = 'https://wa.me/?text=' + encodeURIComponent(msg()); try{ if(window.PBTApp && PBTApp.openExternal){ PBTApp.openExternal(u); return; } }catch(e){} window.open(u, '_blank'); }
   /* شیٹ */
@@ -8614,7 +8615,7 @@ function msg(){ var c = num(me().id), mn = madN();
   function invSum(x){ var t = en([x.mad, x.per, x.mob, x.dist, x.by, x.ref].join('|')).replace(/[\s*\u200e\u200f\u202a-\u202e\u2066-\u2069]+/g, ''), h = 7; for(var i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) % 999983; return String(100000 + h % 900000); }
   function byName(){ var m = me(); return one((m.per || '') + (madN() ? (m.per ? '، ' : '') + madN() : ''), 70); }
   function invMsg(x){
-    return '📨 *دعوتی میسج — مدرسہ مینجمنٹ ایپ*\n\nالسلام علیکم ' + x.per + ' صاحب!\nحفظ، ناظرہ اور گردان کا روزانہ ریکارڈ، حاضری، رپورٹیں اور والدین کا آن لائن لنک — سب ایک ہی ایپ میں۔ ' + TRIAL_DAYS + ' دن مفت چلا کر دیکھیں۔ پیکج لینے کے بعد آپ بھی اپنے دوستوں کو دعوت دیں اور ان کے پہلے پیکج پر 30 دن مفت پائیں۔\n\n'
+    return '📨 *دعوتی میسج — مدرسہ مینجمنٹ ایپ*\n\n🆔 *میری دعوتی ID: ' + num(me().id) + '*\n🤝 ' + byName() + '\n\nالسلام علیکم ' + x.per + ' صاحب!\nحفظ، ناظرہ اور گردان کا روزانہ ریکارڈ، حاضری، رپورٹیں اور والدین کا آن لائن لنک — سب ایک ہی ایپ میں۔ ' + TRIAL_DAYS + ' دن مفت چلا کر دیکھیں۔ پیکج لینے کے بعد آپ بھی اپنے دوستوں کو دعوت دیں اور ان کے پہلے پیکج پر 30 دن مفت پائیں۔\n\n'
       + '*سائن اپ کا آسان طریقہ:*\n1. ایپ لگائیں:\n' + APK + '\n(کمپیوٹر / ویب: ' + WEB + ')\n2. یہ پورا میسج کاپی کریں\n3. ایپ میں «دعوتی میسج سے سائن اپ کریں» دبا کر پیسٹ کریں\n\n'
       + '————————————\nمدرسہ: ' + x.mad + '\nذمہ دار: ' + x.per + '\nموبائل: ' + x.mob + '\nضلع: ' + x.dist + '\nدعوت دینے والے: ' + byName() + '\nدعوتی ID: ' + num(me().id) + '\nتصدیقی نمبر: ' + invSum({ mad: x.mad, per: x.per, mob: x.mob, dist: x.dist, by: byName(), ref: num(me().id) }) + '\n————————————\n🔒 اس میسج میں کچھ نہ بدلیں';
   }
@@ -8691,7 +8692,7 @@ function msg(){ var c = num(me().id), mn = madN();
   function paintHome(){
     try{ var d = $('jmaDash'); if(!d || d.style.display !== 'block') return; var x = d.querySelector('.x62'); if(!x) return;
       var m = me(), b = $('md257h'); if(!m.id || act().staff){ if(b) b.remove(); return; }
-      var ok = subOk(), h = '<button type="button" class="a" data-h="inv">🤝 دعوت دیں<small>صرف ایپ کا لنک بھیجیں</small></button><button type="button" class="b" data-h="msg">' + (ok ? '📨 ' : '🔒 ') + 'دعوتی میسج بنائیں<small>سبسکرپشن میں 30 دن مفت اضافہ</small></button>';
+      var ok = subOk(), h = '<button type="button" class="a" data-h="inv">🤝 دعوت دیں<small>صرف ایپ کا لنک بھیجیں</small></button><button type="button" class="b" data-h="msg">' + (ok ? '📨 ' : '🔒 ') + 'دعوتی میسج بنائیں<small>سبسکرپشن میں 30 دن مفت اضافہ</small><span class="id270">🆔 آپ کی ID: <b>' + E(num(m.id)) + '</b></span></button>';
       if(!b || !x.contains(b)){ if(b) b.remove(); b = document.createElement('div'); b.id = 'md257h'; b.onclick = function(e){ var q = e.target.closest('[data-h]'); if(!q) return; var ms = q.getAttribute('data-h') === 'msg'; open(ms && !subOk() ? 'lk' : ''); if(ms && subOk() && $('md257')){ INV = {}; invForm(); } };
         var at = $('md238') || x.querySelector('.sb131') || x.querySelector('.dt62'); if(!at || !x.contains(at)) return; at.parentNode.insertBefore(b, at.nextSibling); }
       if(b.innerHTML !== h) b.innerHTML = h; }catch(e){}
@@ -8703,7 +8704,7 @@ function msg(){ var c = num(me().id), mn = madN();
 })();
 </script>
 <script id="jma053">
-window.MD_NOTE = { v: 'MD#270', n: '🔐 نئے صارف کا کوڈ 1234 (تالے پر لکھا آتا ہے، سیٹنگز سے بدلیں)؛ بیک اپ واپس لانے سے آپ کا پن اب نہیں بدلے گا' };
+window.MD_NOTE = { v: 'MD#270', n: '🔐 نئے صارف کا کوڈ 1234، بیک اپ سے آپ کا پن نہیں بدلے گا؛ 🆔 آپ کی ID ہوم کے سرخ بٹن پر اور دعوتی میسج میں سب سے اوپر' };
 /* MD2411TU081 (مالک کا حکم — «کروم کا ڈیٹا اڑنے سے ایپ کا ڈیٹا کیوں اڑتا ہے»): براؤزر سے پکی جگہ (persist) — فون کی جگہ کم ہونے پر خودکار صفائی سے محفوظ؛ صارف خود «Clear data» کرے تو صرف ڈرائیو بیک اپ */
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(function(ok){ if(!ok) navigator.storage.persist(); }); } catch (e) {}
 (function(){
