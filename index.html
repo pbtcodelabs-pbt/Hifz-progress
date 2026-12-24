@@ -197,7 +197,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
         return '<div style="display:flex;align-items:center;gap:8px;margin:3px 0;direction:rtl"><b style="width:44px;font-size:14px">' + k[1] + '</b><span style="flex:1;height:12px;background:#e5e7eb;border-radius:7px;overflow:hidden;direction:ltr;-webkit-print-color-adjust:exact;print-color-adjust:exact"><i style="display:block;height:100%;width:' + (n * 10) + '%;background:' + c + ';-webkit-print-color-adjust:exact;print-color-adjust:exact"></i></span><b style="width:44px;text-align:left;direction:ltr;font-family:Arial,sans-serif;color:' + (v == null ? '#64748b' : c) + '">' + (v == null ? '—' : n + '/10') + '</b></div>'; }).join('') + '</div>'; };
 
   /* ---- آخری اپڈیٹ ---- */
-  var VER = 'MD#264', K = 'md_upd_info', info = null;
+  var VER = 'MD#265', K = 'md_upd_info', info = null;
   try{ info = JSON.parse(localStorage.getItem(K) || 'null'); }catch(e){}
   if(!info || info.v !== VER){ info = { v: VER, t: Date.now(), p: (info && info.v) || '' }; try{ localStorage.setItem(K, JSON.stringify(info)); }catch(e){} }
   window.MD_VER = VER;
@@ -360,7 +360,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
       <img src="logo.png" alt="Madrasah Logo" class="home-logo" onerror="this.style.display='none'">
     </div>
     <div class="home-title" id="homeMadrasaName"></div>
-    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD#264</div>
+    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD#265</div>
     <div id="mdUpdHome"></div>
     <button type="button" class="mdtour-btn" onclick="mdTourOpen()">🎬 ٹیک اے ٹور — ویڈیو دیکھیں</button>
     <div id="tfWidgetHome" style="display:flex;justify-content:center;margin:8px 0 6px;"></div>
@@ -4842,9 +4842,19 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
 .md28id .r{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:6px}
 .md28id .r button{border:1.5px solid #059669;background:#fff;color:#065f46;border-radius:10px;padding:4px 12px;font:inherit;font-size:14px;line-height:1.7}
 .md28id .r button.p{background:#059669;color:#fff}
-#md28pk .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
-#md28pk .grid.g3{grid-template-columns:repeat(3,1fr);gap:6px}
-#md28pk .grid.g3 .pk{padding-left:2px!important;padding-right:2px!important}
+#md28pk .bx{padding:0 0 14px!important;overflow:hidden}
+#md28pk h3{margin:0!important;background:linear-gradient(135deg,#059669,#065f46);color:#fff!important;padding:5px 50px 7px}
+#md28pk .in{padding:0 14px}
+#md28pk .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:18px}
+#md28pk .st65{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;border-radius:16px;padding:4px 12px;font-size:17px;line-height:2;background:#ecfdf5;color:#065f46;text-align:center}
+#md28pk .st65.tr{background:#e0f2fe;color:#075985}#md28pk .st65.bad{background:#fee2e2;color:#991b1b}
+#md28pk .st65 b{font:900 24px/1.5 Arial,sans-serif}#md28pk .st65 bdi{font:700 14px Arial,sans-serif}
+#md28pk .md28id{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;background:none;border:0;padding:0;margin:4px 0 0}
+#md28pk .md28id .v{font-size:19px;letter-spacing:2px}#md28pk .md28id .r{margin:0}
+#md28pk .md28id .r button{border:0;background:#f1f5f9;color:#334155;border-radius:999px;padding:2px 11px;font-size:13.5px}
+.inv65{display:block;width:100%;box-sizing:border-box;margin:14px 0 0;border:2.5px solid #fde047;border-radius:24px;padding:5px 10px 10px;background:linear-gradient(135deg,#ef4444,#b91c1c 60%,#7f1d1d);color:#fff;text-align:center;font:400 16px/1.95 var(--nastaliq,'Jameel Noori Nastaleeq'),serif;box-shadow:0 5px 16px rgba(185,28,28,.35);cursor:pointer;direction:rtl}
+.inv65 .a{display:block;font:400 clamp(17px,5.3vw,20px)/1.9 'Jameel Noori Nastaleeq Kasheeda','Jameel Noori Nastaleeq',serif;color:#fef08a;white-space:nowrap}
+.inv65 b{color:#fef08a}.inv65 .g{display:inline-block;background:#fde047;color:#7f1d1d;border-radius:999px;padding:0 20px;font-size:17px;line-height:1.9;margin-top:4px}
 #md28pk .pk{position:relative;border:2px solid #cbd5e1;border-radius:16px;padding:8px 6px 10px;text-align:center;background:linear-gradient(180deg,#fff,#f8fafc);box-shadow:0 3px 0 #cbd5e1;cursor:pointer;line-height:1.7}
 #md28pk .pk.on{border-color:#059669;box-shadow:0 3px 0 #059669;background:linear-gradient(180deg,#ecfdf5,#d1fae5)}
 #md28pk .pk .nm{font-size:15px;color:#0f172a}
@@ -4852,10 +4862,8 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
 #md28pk .pk .pr small{font-size:13px;font-weight:700;color:#475569}
 #md28pk .pk .du{font-size:14px;color:#334155}
 #md28pk .pk .tg{position:absolute;top:-10px;left:8px;background:#f59e0b;color:#fff;border-radius:999px;font-size:11.5px;padding:0 8px;line-height:1.8}
-#md28pk .hd2{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:15.5px;color:#065f46}
-#md28pk .hd2::after{content:'';flex:1;border-top:1.5px dashed #a7f3d0}
 #md28pk .nt{font-size:13px;color:#64748b;line-height:1.9;margin-top:4px;text-align:center}
-#md28pk .x{float:left;border:0;background:#e2e8f0;border-radius:50%;width:34px;height:34px;font:900 16px Arial}
+#md28pk .x{position:absolute;top:8px;left:10px;z-index:2;border:0;background:rgba(255,255,255,.92);border-radius:50%;width:34px;height:34px;font:900 16px Arial}
 #md28pk .sel{margin-top:10px;background:#f0fdf4;border:1.5px solid #86efac;border-radius:12px;padding:8px 10px;font-size:15px;line-height:1.9;display:none}
 #md28pk .sel.on{display:block}
 #md28ce .bx{text-align:center}
@@ -5059,21 +5067,30 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
     var l = trialLeft(); if(l == null) return '';
     return l > 0 ? '<div class="s tr">🎁 مفت ٹرائل — ' + l + ' دن باقی</div>' : '<div class="s bad">⛔ مفت ٹرائل ختم — پیکج لگوائیں، ایپ خود کھل جائے گی</div>';
   }
-  function idCard(withPkg){
+  /* MD#265: پیکج کے صفحے پر صرف ایک لائن حالت + چھوٹی ID (تالے والا بڑا کارڈ `idCard` ویسا) */
+  function pkHead(){
+    var m = me(), a = pkgAct(), l = trialLeft(), h = '';
+    if(a) h = a.life ? '<div class="st65">✅ لائف ٹائم پیکج چالو ہے</div>' : '<div class="st65">✅ <span><b>' + Math.ceil((a.expiry - Date.now()) / 864e5) + '</b> دن باقی · <bdi>' + dmy(a.expiry) + '</bdi> تک</span></div>';
+    else if(oldAct()) h = '<div class="st65">✅ سافٹ ویئر چالو ہے</div>';
+    else if(l != null) h = l > 0 ? '<div class="st65 tr">🎁 <span>مفت ٹرائل · <b>' + l + '</b> دن باقی</span></div>' : '<div class="st65 bad">⛔ وقت ختم ہو گیا — نیچے سے پیکج چنیں</div>';
+    if(m.id || m.pend) h += '<div class="md28id"><span class="t">آپ کی ID</span><span class="v">' + E(mdNum(m.id) || '⏳') + '</span><span class="r">' + (m.id ? '<button type="button" data-md28="cp">📋 کاپی</button><button type="button" data-md28="ed">✏️ معلومات</button>' : '') + '<button type="button" data-md28="rf">🔄 تازہ</button></span></div>';
+    return h;
+  }
+  function idCard(){
     var m = me(); if(!m.id && !m.pend) return '';
     return '<div class="md28id"><div class="t">🆔 آپ کی MD ID</div><div class="v">' + E(mdNum(m.id) || '⏳') + '</div>' + (m.id ? '' : '<div class="s">📶 انٹرنیٹ آتے ہی ID بنے گی</div>') + stHTML()
       + '<div class="s" style="font-size:13px">پیکج اسی ID پر لگتا ہے — یہ فون خود چالو ہو جاتا ہے، کوئی کوڈ نہیں</div>'
-      + '<div class="r">' + (withPkg ? '<button type="button" class="p" data-md28="pk">📦 پیکج دیکھیں</button>' : '') + (m.id ? '<button type="button" data-md28="cp">📋 کاپی</button><button type="button" data-md28="ed">✏️ معلومات بدلیں</button>' : '') + '<button type="button" data-md28="rf">🔄 تازہ کریں</button></div></div>';
+      + '<div class="r">' + ('<button type="button" class="p" data-md28="pk">📦 پیکج دیکھیں</button>') + (m.id ? '<button type="button" data-md28="cp">📋 کاپی</button><button type="button" data-md28="ed">✏️ معلومات بدلیں</button>' : '') + '<button type="button" data-md28="rf">🔄 تازہ کریں</button></div></div>';
   }
   function paint(){
     try{
       var lc = document.querySelector('#lockScreen .lock-card');
       if(lc){ var c = $('md28lock'); if(!c){ c = document.createElement('div'); c.id = 'md28lock'; var tb = $('trialBadge'); if(tb && tb.parentNode === lc) tb.insertAdjacentElement('afterend', c); else lc.insertBefore(c, lc.firstChild); }
-        var h = idCard(true); if(c.innerHTML !== h) c.innerHTML = h; }
+        var h = idCard(); if(c.innerHTML !== h) c.innerHTML = h; }
       var tbtn = $('trialBtn'); if(tbtn && (me().id || me().pend)) tbtn.style.display = 'none';   /* ٹرائل اب سائن اپ سے */
       var hb = document.querySelector('#homeScreen .home-btns');
       if(hb && !$('md28home')){ var b = document.createElement('button'); b.id = 'md28home'; b.className = 'home-btn home-btn-pkg'; b.textContent = '📦 پیکج و سبسکرپشن'; b.onclick = openPkg; hb.appendChild(b); }
-      var pk = $('md28pkid'); if(pk){ var h2 = idCard(false); if(pk.innerHTML !== h2) pk.innerHTML = h2; }
+      var pk = $('md28pkid'); if(pk){ var h2 = pkHead(); if(pk.innerHTML !== h2) pk.innerHTML = h2; }
     }catch(e){}
   }
   /* MD2611TH123 (مالک کا حکم): دوسرا فون پرانی ID پر بیٹھ جائے تو ڈیٹا مٹائے بغیر اس فون کی نئی ID — ID کے نمبر پر 7 بار دبائیں */
@@ -5097,7 +5114,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
     if(k === 'pk') openPkg();
     else if(k === 'ed') signup();
     else if(k === 'cp'){ var id = mdNum(me().id); try{ navigator.clipboard.writeText(id).then(function(){ b.textContent = '✅ کاپی'; }, function(){ prompt('MD ID', id); }); }catch(x){ prompt('MD ID', id); } }
-    else if(k === 'rf'){ b.disabled = true; b.textContent = '⏳'; last = 0; (me().id ? check(true) : reg()).then(function(){ b.disabled = false; b.textContent = '🔄 تازہ کریں'; paint(); }); }
+    else if(k === 'rf'){ b.disabled = true; b.textContent = '⏳'; last = 0; (me().id ? check(true) : reg()).then(function(){ b.disabled = false; b.textContent = b.closest('#md28pk') ? '🔄 تازہ' : '🔄 تازہ کریں'; paint(); }); }
   });
 
   /* ———— پیکج کا کارڈ ———— */
@@ -5105,32 +5122,32 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
     var o = $('md28pk'); if(o) o.remove();
     o = document.createElement('div'); o.id = 'md28pk';
     var tile = function(p){ return '<div class="pk" data-pk="' + p.id + '">' + (p.tag ? '<span class="tg">' + p.tag + '</span>' : '') + '<div class="nm">' + p.du + '</div><div class="pr">' + fm(p.pr) + '</div><div class="du">روپے</div></div>'; };
-    o.innerHTML = '<div class="bx"><button type="button" class="x" id="md28x">✕</button><h3>📦 پیکج و سبسکرپشن</h3><div id="md28pkid"></div>'
-      + '<div class="nt" style="font-size:16px;color:#065f46">ہر پیکج میں سب کچھ شامل:<br>📱📱 دو موبائل (مہتمم + استاد) · 👨‍👦 والدین کا آن لائن لنک</div>'
-      + '<div class="grid g3">' + PK.map(tile).join('') + '</div>'
-      + '<div class="nt">🤝 ایک اور مدرسہ جوڑیں، ایک مہینہ مفت پائیں</div>'
+    var stf = !!(jget(ACT_K) || {}).staff;
+    o.innerHTML = '<div class="bx" style="position:relative"><button type="button" class="x" id="md28x">✕</button><h3>📦 پیکج</h3><div class="in"><div id="md28pkid"></div>'
+      + '<div class="nt" style="font-size:15px;color:#065f46">ہر پیکج میں دو موبائل اور والدین کا لنک شامل ہے</div>'
+      + '<div class="grid">' + PK.map(tile).join('') + '</div>'
+      + (stf || !window.mdInvCard ? '' : mdInvCard())
       + '<div class="sel" id="md28sel"></div>'
-      + '<button type="button" class="go" id="md28req">✅ یہ پیکج منگوائیں</button>'
-      + '<div class="nt">پیکج منظور ہوتے ہی یہ فون خود چالو ہو جائے گا — کوئی کوڈ نہیں۔</div></div>';
+      + '<button type="button" class="go" id="md28req">پیکج چنیں، پھر یہ بٹن دبائیں</button>'
+      + '<div class="nt">رقم کی تصدیق ہوتے ہی یہ فون خود چالو ہو جائے گا</div></div></div>';
     document.body.appendChild(o); paint();
-    var sel = '';
+    var sel = '', goTx = function(){ var p = PK.filter(function(x){ return x.id === sel; })[0]; return '✅ ' + p.du + ' والا پیکج لیں — <bdi style="font:700 .95em Arial">' + fm(p.pr) + '</bdi> روپے'; };
     $('md28x').onclick = function(){ o.remove(); };
     o.addEventListener('click', function(e){ if(e.target === o) o.remove(); var t = e.target.closest && e.target.closest('[data-pk]'); if(!t) return;
       sel = t.getAttribute('data-pk'); o.querySelectorAll('.pk').forEach(function(x){ x.classList.toggle('on', x === t); });
-      var p = PK.filter(function(x){ return x.id === sel; })[0], s = $('md28sel'); s.classList.add('on');
-      s.innerHTML = '✔️ چنا ہوا: <b>' + p.du + '</b> · <b style="font-family:Arial">' + fm(p.pr) + '</b> روپے<br><small>نیچے «✅ یہ پیکج منگوائیں» دبائیں</small>'; });
+      $('md28sel').classList.remove('on'); $('md28req').disabled = false; $('md28req').innerHTML = goTx(); });
     /* MD2311MO034 (مالک کا حکم): پیکج کی درخواست ہیلپ ڈیسک میں نہیں — سیدھی سرور پر اسی MD ID کے ساتھ؛ ایڈمن پیسے وصول کر کے (دو تصدیقیں) منظور کرتا ہے، فون خود چالو */
     $('md28req').onclick = function(){
       var m = me(), s = $('md28sel'), b = $('md28req');
       if(!sel){ s.classList.add('on'); s.innerHTML = '☝️ پہلے اوپر سے ایک پیکج چنیں'; return; }
-      if(!m.id || !m.dev){ s.classList.add('on'); s.innerHTML = '📶 ابھی آپ کی MD ID نہیں بنی — انٹرنیٹ چالو کر کے «🔄 تازہ کریں» دبائیں'; return; }
+      if(!m.id || !m.dev){ s.classList.add('on'); s.innerHTML = '📶 ابھی آپ کی MD ID نہیں بنی — انٹرنیٹ چالو کر کے «🔄 تازہ» دبائیں'; return; }
       if(window.mdRefAsk && mdRefAsk(function(){ b.click(); })) return;   /* MD#260: پہلے پیکج سے پہلے ایک بار «کسی نے دعوت دی تھی؟» */
       var p = PK.filter(function(x){ return x.id === sel; })[0]; b.disabled = true; b.textContent = '⏳ بھیجا جا رہا ہے…';
       post('/aioid', { op: 'want', id: m.id, dev: m.dev, pkg: sel }).then(function(r){
         if(r && r.ok){ var m2 = me(); m2.want = { pkg: sel, at: Date.now() }; save(m2);
-          s.innerHTML = '✅ <b>آپ کا پیکج منظوری کے لیے ایڈمن کو بھیج دیا گیا ہے</b><br>📦 ' + p.du + ' · <b style="font-family:Arial">' + fm(p.pr) + '</b> روپے<br>رقم کی تصدیق کے بعد یہ فون خود چالو ہو جائے گا — کوئی کوڈ نہیں'; b.textContent = '✅ بھیج دیا گیا'; }
-        else { s.innerHTML = '⚠️ نہیں جا سکا — دوبارہ کوشش کریں'; b.disabled = false; b.textContent = '✅ یہ پیکج منگوائیں'; }
-      }).catch(function(){ s.innerHTML = '📶 انٹرنیٹ نہیں — انٹرنیٹ چالو کر کے دوبارہ دبائیں'; b.disabled = false; b.textContent = '✅ یہ پیکج منگوائیں'; });
+          s.classList.add('on'); s.innerHTML = '✅ <b>آپ کا پیکج منظوری کے لیے ایڈمن کو بھیج دیا گیا ہے</b><br>📦 ' + p.du + ' · <b style="font-family:Arial">' + fm(p.pr) + '</b> روپے<br>رقم کی تصدیق کے بعد یہ فون خود چالو ہو جائے گا — کوئی کوڈ نہیں'; b.textContent = '✅ بھیج دیا گیا'; }
+        else { s.classList.add('on'); s.innerHTML = '⚠️ نہیں جا سکا — دوبارہ کوشش کریں'; b.disabled = false; b.innerHTML = goTx(); }
+      }).catch(function(){ s.classList.add('on'); s.innerHTML = '📶 انٹرنیٹ نہیں — انٹرنیٹ چالو کر کے دوبارہ دبائیں'; b.disabled = false; b.innerHTML = goTx(); });
     };
   }
   window.mdPkgOpen = openPkg;
@@ -5484,7 +5501,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
   }, true);
 })();
 </script>
-<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD#264" async></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
+<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD#265" async></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
 <script>
 /* 🔐 PBT-DEVHUB (مالک کا حکم، 16 نومبر 2026): ہیلپ ڈیسک «🔐 سب ڈویلپر پینل» سے سیدھا یہاں کا ڈویلپر پینل (`?devpanel=1`)
    + ایک مشترکہ پاس ورڈ: ہیلپ ڈیسک اسی ویب سائٹ پر `pbt_devpass_v1` = SHA-256('PBTDEV|' + پاس ورڈ) رکھتا ہے — یہ پینل اسے بھی مانتا ہے (`pbtHubPwOk`)۔ */
@@ -6124,11 +6141,11 @@ body.jm7v #jm7Print.ls .pg{width:285mm;min-height:198mm}
      ============================================================ -->
 <style id="jma039css">
 #jm39{position:fixed;inset:0;z-index:2147481295;background:#f0fdf4;overflow-y:auto;direction:rtl;font-family:var(--font-nastaliq,'Jameel Noori Nastaleeq'),serif}
-#jm39 .hd{position:sticky;top:0;z-index:3;background:linear-gradient(135deg,#1e3a8a,#0f766e);color:#fff;padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px;display:flex;align-items:center;gap:8px}
-#jm39 .hd b{flex:1;font-size:19px;font-weight:400;font-family:var(--font-kasheeda,serif)}
+#jm39 .hd{position:sticky;top:0;z-index:3;background:linear-gradient(135deg,#059669,#065f46);color:#fff;padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px;display:flex;align-items:center;gap:8px}
+#jm39 .hd b{flex:1;font-size:22px;font-weight:400;font-family:var(--font-kasheeda,serif)}
 #jm39 .hd button{border:0;background:rgba(255,255,255,.18);color:#fff;border-radius:10px;width:38px;height:36px;font-size:18px}
 #jm39 .wr{max-width:600px;margin:0 auto;padding:10px 10px 40px}
-#jm39 .cd{background:#fff;border-radius:16px;padding:10px 12px;margin-bottom:10px;box-shadow:0 1px 6px rgba(0,0,0,.08)}
+#jm39 .cd{background:#fff;border-radius:20px;padding:12px 14px;margin-bottom:12px;box-shadow:0 1px 6px rgba(0,0,0,.08)}
 #jm39 .cd h4{margin:0 0 6px;font-size:17px;color:#065f46;font-weight:400;font-family:var(--font-kasheeda,serif)}
 #jm39 .t{font-size:15px;line-height:2;color:#334155}
 #jm39 .code{font:900 24px Arial;letter-spacing:2px;text-align:center;background:#eff6ff;border:2px dashed #2563eb;border-radius:12px;padding:8px;color:#1e3a8a;direction:ltr;margin:6px 0}
@@ -6142,7 +6159,6 @@ body.jm7v #jm7Print.ls .pg{width:285mm;min-height:198mm}
 #jm39 .bt.pk{background:#fff;color:#065f46;border:2.5px solid #0f766e;padding:8px 4px;font-size:18px}
 #jm39 .bt.pk small{display:block;font-size:13px;opacity:.8}
 #jm39 .bt.pk.on{background:linear-gradient(135deg,#059669,#065f46);color:#fff}
-#jm39 details.mo{background:#f8fafc}
 #md238{display:flex;align-items:center;justify-content:space-between;gap:8px;box-sizing:border-box;width:calc(100% - 6%);margin:6px 3% 0;padding:6px 12px;border-radius:12px;border:1.5px solid #93c5fd;background:#eff6ff;color:#1e3a8a;font:inherit;font-size:15px;direction:rtl;cursor:pointer}
 #md238 .go{font-size:13px;opacity:.85;white-space:nowrap}
 #md238>span:first-child{flex:1;text-align:right;line-height:1.6}
@@ -6152,9 +6168,11 @@ body.jm7v #jm7Print.ls .pg{width:285mm;min-height:198mm}
 @keyframes md243{to{transform:rotate(360deg)}}
 #md238.y{border-color:#86efac;background:#f0fdf4;color:#065f46}
 #md238.w{border-color:#fca5a5;background:#fef2f2;color:#991b1b}
-#jm39 details.mo summary{cursor:pointer;font-size:15px;color:#475569}
-#jm39 .mb{border:1.5px solid #cbd5e1;border-radius:12px;padding:6px 8px;margin-top:6px}
-#jm39 .mb .n{font-size:16px}
+#jm39 .mb{border-top:1.5px solid #e2e8f0;padding:7px 2px;margin-top:4px}
+#jm39 .mb .n{display:flex;align-items:center;gap:8px;font-size:17px;line-height:1.9}#jm39 .mb .n span{flex:1;min-width:0}#jm39 .mb .n small{display:block;font-size:14px;color:#64748b;line-height:1.7}
+#jm39 .mb .n button{border:0;background:#f1f5f9;color:#334155;border-radius:999px;padding:3px 12px;font:inherit;font-size:14px}
+#jm39 .s65{text-align:center;font-size:19px;line-height:2;color:#065f46}#jm39 .s65 small{display:block;font-size:14.5px;color:#64748b;line-height:1.8}#jm39 .s65.w{color:#991b1b}
+#jm39 .st6{display:flex;gap:8px;align-items:flex-start;font-size:16px;line-height:1.9;color:#334155}#jm39 .st6 i{flex:0 0 24px;height:24px;margin-top:4px;border-radius:50%;background:#059669;color:#fff;font:700 14px/24px Arial;text-align:center}
 #jm39 .ch{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
 #jm39 .ch button{border:1.5px solid #0f766e;background:#fff;color:#0f766e;border-radius:999px;padding:2px 10px;font:inherit;font-size:14px}
 #jm39 .ch button.on{background:#0f766e;color:#fff}
@@ -6163,7 +6181,8 @@ body.jm7v #jm7Print.ls .pg{width:285mm;min-height:198mm}
 #jm39 input.ltr{direction:ltr;text-align:center;font:800 20px Arial;letter-spacing:1px}
 #jm39 .er{color:#b91c1c;min-height:20px;font-size:14px;text-align:center}
 .jm39t{grid-column:1/-1}
-#jm39dot{position:fixed;left:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:2147480800;background:#0f172a;color:#fff;border-radius:999px;padding:2px 10px;font:12px Arial;opacity:.8;display:none;direction:rtl}
+#jm39dot{position:fixed;left:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:2147480800;background:#0f172a;color:#fff;border-radius:999px;padding:3px 14px;font:400 14.5px/1.9 var(--nastaliq,'Jameel Noori Nastaleeq'),serif;display:none;direction:rtl;box-shadow:0 3px 10px rgba(0,0,0,.25);pointer-events:none}
+#jm39dot.g{background:#15803d}#jm39dot.w{background:#b45309}
 </style>
 <div id="jm39" class="no-print" style="display:none"></div>
 <div id="jm39dot" class="no-print"></div>
@@ -6298,11 +6317,11 @@ body.jm7v #jm7Print.ls .pg{width:285mm;min-height:198mm}
   }
 
   /* ---------------- ہم آہنگی (MD#264 — مالک کا حکم، 24 دسمبر 2026: ریڈنگ کم، لکھائی فوراً) ----------------
-     • بھیجنا الگ: ریکارڈ بدلتے ہی (3 سیکنڈ) صرف وہی ریکارڈ — بھیجنے سے پہلے سرور پر صرف انہی کی تازہ نقل دیکھی جاتی ہے (دوسرے موبائل کا نیا کام نہ دبے)؛ نیٹ نہ ہو تو آتے ہی
+     • بھیجنا الگ: ریکارڈ بدلتے ہی (1.5 سیکنڈ) صرف وہی ریکارڈ — بھیجنے سے پہلے سرور پر صرف انہی کی تازہ نقل دیکھی جاتی ہے (دوسرے موبائل کا نیا کام نہ دبے)؛ نیٹ نہ ہو تو آتے ہی
      • لینا (پوری ریڈنگ): صرف پچھلی کو 1 گھنٹہ ہو چکا ہو — ایپ کھلنے پر، اور کھلی رہے تو ہر گھنٹے؛ ہر 30 سیکنڈ والی ریڈنگ دوبارہ نہ لگائیں (مفت حد 50,000 روزانہ)
      • جمعرات مغرب سے جمعہ مغرب تک خودکار ریڈنگ بند؛ «🔄 ابھی ملائیں»، نیا موبائل جوڑنا اور پیکج لگنا ہر وقت فوراً */
   var HOUR = 3600e3, busy = false, again = false, cur = null, curMode = 0, waiting = null, dirty = true, dirtyAt = 0, dueAt = 0, tryAt = 0, lightAt = 0, memAt = 0;
-  function dot(t){ var d = $('jm39dot'); if(!d) return; if(!t){ d.style.display = 'none'; return; } d.textContent = t; d.style.display = 'block'; clearTimeout(dot._t); dot._t = setTimeout(function(){ d.style.display = 'none'; }, 2500); }
+  function dot(t, c){ var d = $('jm39dot'); if(!d) return; d.textContent = t; d.className = 'no-print ' + (c || ''); d.style.display = 'block'; clearTimeout(dot._t); dot._t = setTimeout(function(){ d.style.display = 'none'; }, 3000); }
   /* مغرب (پاکستانی وقت، دن کے منٹ) — سورج کے حساب سے، ملک کے بیچ (ملتان) کا؛ انٹرنیٹ / لوکیشن نہیں چاہیے */
   function maghrib(p){
     var R = Math.PI / 180, n = Math.floor((Date.UTC(p.getUTCFullYear(), p.getUTCMonth(), p.getUTCDate()) - Date.UTC(p.getUTCFullYear(), 0, 0)) / 864e5), g = 2 * Math.PI / 365 * (n - 1 + 0.5);
@@ -6407,8 +6426,8 @@ body.jm7v #jm7Print.ls .pg{width:285mm;min-height:198mm}
     busy = true; curMode = mode; dirty = false;
     cur = (rd ? meta(S).then(function(){ return pull(S, 'records', H); }).then(function(n){ got = n; return boss(S) || S.role === 'fin' ? pull(S, 'fees', H) : 0; }) : peek(S, H, local, todo))
       .then(function(n){ got += n; return push(S, H); })
-      .then(function(n){ if(rd){ S.last = Date.now(); S.err = ''; } S.errW = ''; if(!dirty) dirtyAt = 0; keep(S); if(mode === 3 || got || n) dot('☁️ ✓ ' + (got ? '⬇' + got + ' ' : '') + (n ? '⬆' + n : '')); if(rd && S.owner) loadMembers(); paintScr(); return { got: got, sent: n }; })
-      .catch(function(e){ var m = String(e && e.message || e); if(rd) S.err = m; else S.errW = m; dirty = true; keep(S); if(S.removed) removedNow(S); else if(mode === 3) dot('⚠️ ' + m); paintScr(); })
+      .then(function(n){ if(rd){ S.last = Date.now(); S.err = ''; } S.errW = ''; if(!dirty) dirtyAt = 0; keep(S); if(n) dot('✅ سرور پر محفوظ ہو گیا', 'g'); else if(mode === 3 || got) dot('✅ ریکارڈ مل گیا', 'g'); if(rd && S.owner) loadMembers(); paintScr(); return { got: got, sent: n }; })
+      .catch(function(e){ var m = String(e && e.message || e); if(rd) S.err = m; else S.errW = m; dirty = true; keep(S); if(S.removed) removedNow(S); else if(mode === 3) dot('⚠️ ' + m, 'w'); else if(!rd) dot(SAFE, 'w'); paintScr(); })
       .then(function(r){ busy = false; curMode = 0; if(again){ again = false; setTimeout(function(){ run(1); }, 800); } return r; });
     return cur;
   }
@@ -6416,9 +6435,11 @@ body.jm7v #jm7Print.ls .pg{width:285mm;min-height:198mm}
   window.jmaCloudSync = sync;
   function removedNow(S){ S.on = false; setSt(S); alert('🚪 یہ موبائل مدرسے سے الگ کر دیا گیا ہے — آن لائن ہم آہنگی بند'); if(S.role !== 'admin') try{ var a = act(); if(a && a.staff){ a.expiry = 0; localStorage.setItem('jamia_act_v4', JSON.stringify(a)); initLock(); } }catch(e){} }
 
-  /* MD#264: بدلتے ہی (3 سیکنڈ) بھیجیں؛ پیکج / ٹرائل کی مدت بدلے تو مین موبائل فوراً پوری ریڈنگ (جڑے موبائل کو نئی مدت ملے) */
+  /* بدلتے ہی بھیجیں؛ پیکج / ٹرائل کی مدت بدلے تو مین موبائل فوراً پوری ریڈنگ (جڑے موبائل کو نئی مدت ملے) */
+  var SAFE = '📶 فون میں محفوظ — نیٹ آتے ہی سرور پر خود جائے گا';
+  /* MD#265 (مالک کا حکم — «استاد جو لگائے فوراً سرور پر»): ہر حاضری / سبق / سبقی / منزل 1.5 سیکنڈ میں سرور پر، ساتھ صاف نشان؛ گھنٹے کا وقفہ صرف دوسرے موبائل کا کام لانے کا ہے */
   var tmr = null, SENDK = /^(jamia_mgmt_|md_naga_v1$|md_holiday_v1$)/;
-  function mark(){ dirty = true; dirtyAt = dirtyAt || Date.now(); clearTimeout(tmr); tmr = setTimeout(function(){ run(1); }, 3000); }
+  function mark(){ dirty = true; dirtyAt = dirtyAt || Date.now(); clearTimeout(tmr); tmr = setTimeout(function(){ if(navigator.onLine === false) dot(SAFE, 'w'); run(1); }, 1500); }
   try{ var _set = Storage.prototype.setItem; Storage.prototype.setItem = function(k, v){
     var pk = this === localStorage && /^jamia_(act|trial)_v4$/.test(k), x0 = pk ? pkgExp() : 0, r = _set.apply(this, arguments);
     try{ if(this === localStorage && !applying && (pk || SENDK.test(k))){ var S = st(); if(S && S.on){ if(!pk) mark(); else if(S.owner && Math.abs(pkgExp() - x0) > 60e3) setTimeout(function(){ run(2); }, 1000); } } }catch(e){} return r; }; }catch(e){}
@@ -6517,16 +6538,17 @@ body.jm7v #jm7Print.ls .pg{width:285mm;min-height:198mm}
   function ago(t){ if(!t) return 'ابھی نہیں'; var m = Math.round((Date.now() - t) / 60e3); return m < 1 ? 'ابھی' : m < 60 ? m + ' منٹ پہلے' : m < 1440 ? Math.round(m / 60) + ' گھنٹے پہلے' : Math.round(m / 1440) + ' دن پہلے'; }
   /* MD#235 (مالک کا حکم — «بٹنوں کی منڈی، بندہ کنفیوز»): ایک سوال «یہ کون سا موبائل ہے؟» → 2 گنتی والے قدم؛ پرانا کوڈ / خفیہ کوڈ صرف نیچے ایک «⚙️ مزید» میں */
   var MODE = null;
-  function more(inner){ return '<details class="cd mo"><summary>⚙️ مزید (صرف ضرورت پر)</summary>' + inner + '</details>'; }
   function idBox(){   /* MD#240: صرف ایک خالی خانہ — قاری صاحب کی ID (واٹس ایپ سے آئی یا زبانی) */
-    return '<div class="cd"><div class="t" style="text-align:center">دوسرے موبائل (قاری صاحب) کی <b>ID</b> لکھیں:</div>'
+    return '<div class="cd"><h4>➕ دوسرا موبائل جوڑیں</h4><div class="st6"><i>1</i><span>دوسرے موبائل میں یہی ایپ لگا کر کھولیں</span></div><div class="st6"><i>2</i><span>اس موبائل کی ID یہاں لکھیں</span></div>'
       + '<input id="jm39w" class="ltr" inputmode="numeric" maxlength="7" placeholder="ID" style="font:800 26px Arial;letter-spacing:5px;text-align:center"><div class="er" id="jm39we"></div>'
       + (LK ? '<div class="t" style="background:#ecfdf5;border-radius:10px;padding:6px 8px">👳 <b>' + E(LK.name || 'بے نام') + '</b>' + (LK.mobile ? ' · <span style="font-family:Arial">' + E(LK.mobile) + '</span>' : '') + '<br>یہی صاحب ہیں؟</div><button type="button" class="bt" data-c="wgo">✅ ہاں، جوڑ دیں</button>' : '<button type="button" class="bt b" data-c="wlk">➡️ آگے</button>') + '</div>'; }
   var SYN = '';
-  function syncCard(){ return '<div class="cd"><button type="button" class="bt b" data-c="sy"' + (/^⏳/.test(SYN) ? ' disabled' : '') + '>' + (SYN || '🔄 ابھی ملائیں') + '</button><div class="t" style="text-align:center">آپ کا کام اسی وقت خود چلا جاتا ہے۔ دوسرے موبائل کا کام ہر گھنٹے خود آتا ہے (جمعرات مغرب سے جمعہ مغرب تک وقفہ) — فوراً چاہیے تو یہ بٹن دبائیں</div></div>'; }   /* MD#264 */
+  var OPM = '';   /* کس جڑے موبائل کی تفصیل کھلی ہے */
+  /* MD#265 (مالک کا حکم — «سادہ اور خوبصورت»): حالت + «ابھی ملائیں» ایک ہی کارڈ میں */
+  function syncCard(S, line){ var w = badNow(S); return '<div class="cd"><div class="s65' + (w ? ' w' : '') + '">' + (w ? '⚠️ رابطہ رکا ہوا ہے — انٹرنیٹ دیکھیں' : '✅ ' + line) + '<small>آخری بار ملے: ' + ago(S.last) + '</small></div><button type="button" class="bt" data-c="sy"' + (/^⏳/.test(SYN) ? ' disabled' : '') + '>' + (SYN || '🔄 ابھی ملائیں') + '</button><div class="t" style="text-align:center;font-size:14px;color:#64748b">آپ کا کام فوراً جاتا ہے، دوسرے موبائل کا ہر گھنٹے آتا ہے۔ جمعہ کو وقفہ</div></div>'; }
   function paintScr(){
     var el = $('jm39'); if(!el || el.style.display !== 'block') return;
-    var S = st(), h = '<div class="hd"><b>📱 دوسرا موبائل جوڑیں</b><button type="button" data-c="x">✕</button></div><div class="wr">';
+    var S = st(), h = '<div class="hd"><b>📱 دوسرا موبائل</b><button type="button" data-c="x">✕</button></div><div class="wr">';
     /* MD#239 (مالک کا حکم — «ڈبوں / بٹنوں کی منڈی ختم؛ قاری صاحب اپنی ID بھیجیں، مہتمم وہی لکھ کر جوڑیں»): ہر حالت میں صرف ضروری — لمبا کوڈ / خفیہ کوڈ / «مزید» نہیں؛ MD#264: صرف «🔄 ابھی ملائیں» */
     if(onBusy) h += '<div class="cd" style="border:2px solid #93c5fd;background:#eff6ff"><div class="t" style="text-align:center;font-size:17px;line-height:2;color:#1e3a8a"><span class="md243sp"></span><br>⏳ <b>انتظار کریں</b> — آپ کا آن لائن نظام چالو ہو رہا ہے…</div></div>';   /* MD#243 */
     else if(!S || !S.on){   /* MD#240 (مالک کا حکم): سوال «کون سا موبائل؟» ختم — پیکج والا موبائل = سیدھا خالی ID کا خانہ؛ باقی = اپنی ID (بھیجیں / بتائیں)، دوسرے موبائل پر کوئی بٹن دبانا ضروری نہیں */
@@ -6537,21 +6559,21 @@ body.jm7v #jm7Print.ls .pg{width:285mm;min-height:198mm}
       else h += jwCard();
     } else if(S.owner){
       var full = MEM && MEM.length >= (S.devs || 2);
-      h += syncCard() + (badNow(S) ? '<div class="cd" style="border:2px solid #fca5a5;background:#fef2f2"><div class="t" style="text-align:center;color:#991b1b">⚠️ ہم آہنگی رکی ہوئی ہے — انٹرنیٹ دیکھیں</div></div>'
-        : '<div class="cd" style="border:2px solid #86efac;background:#f0fdf4"><div class="t" style="text-align:center;color:#065f46;font-size:16.5px;line-height:1.9">✅ اس موبائل کا <b>آن لائن نظام ٹھیک ہے</b>' + (full ? '<br>دوسرا موبائل جڑا ہوا ہے · ہم آہنگ: ' + ago(S.last) : '<br>اب نیچے دوسرے موبائل کی ID لکھ کر «آگے» دبائیں') + '</div></div>');
+      h += syncCard(S, full ? 'دونوں موبائل جڑے ہوئے ہیں' : 'یہ موبائل آن لائن ہے');
       if(!full) h += idBox();
       h += '<div class="cd"><h4>📱 جڑے موبائل' + (MEM ? ' (' + MEM.length + ' / ' + (S.devs || 2) + ')' : '') + '</h4>';
       if(!MEM) h += '<div class="t">⏳ …</div>';
       else { CL = ((window.jmaMgmt && jmaMgmt.classes()) || []).filter(function(c){ return !c.del; });
         h += MEM.map(function(x){ var mine = x._id === S.auth.uid;
-          return '<div class="mb"><div class="n">' + (mine ? '👑 ' : '📱 ') + E(x.name || 'بے نام') + ' — <b>' + E(ROLE[x.role] || x.role) + '</b>' + (mine ? ' (یہ موبائل)' : '') + '</div>'
-            + (mine ? '' : '<div class="ch">' + ['teacher', 'moh', 'fin'].map(function(r){ return '<button type="button" data-rl="' + E(x._id) + '" data-r="' + r + '" class="' + (x.role === r ? 'on' : '') + '">' + ROLE[r] + '</button>'; }).join('') + '</div>'
-              + (x.role === 'teacher' ? '<div class="t" style="font-size:13.5px">جماعتیں (ٹچ کریں):</div><div class="ch">' + (CL.length ? CL.map(function(c){ return '<button type="button" data-cs="' + E(x._id) + '" data-ci="' + E(c.id) + '" class="' + ((x.cls || []).indexOf(c.id) > -1 ? 'on' : '') + '">' + E(c.name) + '</button>'; }).join('') : '<span class="t">پہلے جماعت بنائیں</span>') + '</div>' : '')
+          var op = !mine && OPM === x._id;
+          return '<div class="mb"><div class="n"><span>' + (mine ? '👑 ' : '📱 ') + E(x.name || 'بے نام') + '<small>' + E(ROLE[x.role] || x.role) + (mine ? ' · یہ موبائل' : '') + '</small></span>' + (mine ? '' : '<button type="button" data-op="' + E(x._id) + '">' + (op ? 'بند کریں' : '⚙️ تبدیلی') + '</button>') + '</div>'
+            + (!op ? '' : '<div class="t">یہ موبائل کس کا ہے؟</div><div class="ch">' + ['teacher', 'moh', 'fin'].map(function(r){ return '<button type="button" data-rl="' + E(x._id) + '" data-r="' + r + '" class="' + (x.role === r ? 'on' : '') + '">' + ROLE[r] + '</button>'; }).join('') + '</div>'
+              + (x.role === 'teacher' ? '<div class="t">ان کی جماعتیں:</div><div class="ch">' + (CL.length ? CL.map(function(c){ return '<button type="button" data-cs="' + E(x._id) + '" data-ci="' + E(c.id) + '" class="' + ((x.cls || []).indexOf(c.id) > -1 ? 'on' : '') + '">' + E(c.name) + '</button>'; }).join('') : '<span class="t">پہلے جماعت بنائیں</span>') + '</div>' : '')
               + '<button type="button" class="bt r" data-rm="' + E(x._id) + '" style="padding:5px;font-size:15px">🚪 یہ موبائل الگ کریں</button>') + '</div>'; }).join(''); }
       h += '</div>';
     } else {
-      h += '<div class="cd"><div class="t">📱 <b>مدرسے سے جڑا</b> ' + (badNow(S) ? '<span class="bad">⚠️ رکاوٹ — انٹرنیٹ دیکھیں</span>' : '<span class="ok">✅ ہم آہنگ: ' + ago(S.last) + '</span>')
-        + (S.role === 'teacher' ? '<br>📚 آپ کی جماعتیں: ' + ((S.cls || []).length ? (S.cls || []).map(function(c){ var x = ((window.jmaMgmt && jmaMgmt.classes()) || []).find(function(q){ return q.id === c; }); return '<b>' + E(x ? x.name : c) + '</b>'; }).join('، ') : '<span class="bad">ابھی کوئی نہیں — مین موبائل سے جماعت دلوائیں</span>') : '') + '</div></div>' + syncCard();
+      h += syncCard(S, 'مین موبائل سے جڑا ہوا ہے');
+      if(S.role === 'teacher') h += '<div class="cd"><h4>📚 آپ کی جماعتیں</h4><div class="t">' + ((S.cls || []).length ? (S.cls || []).map(function(c){ var x = ((window.jmaMgmt && jmaMgmt.classes()) || []).find(function(q){ return q.id === c; }); return '<b>' + E(x ? x.name : c) + '</b>'; }).join('، ') : '<span class="bad">ابھی کوئی نہیں — مین موبائل سے جماعت دلوائیں</span>') + '</div></div>';
     }
     if(el.style.zIndex) h += '<button type="button" class="bt o" data-c="x">↩️ واپس</button>';   /* تالے سے کھلا: نیچے والا «واپس» تالے کے پیچھے ہے */
     var wv0 = $('jm39w') ? $('jm39w').value : '', wf0 = document.activeElement && document.activeElement.id === 'jm39w';   /* MD#240: دوبارہ بننے پر لکھی ID نہ مٹے */
@@ -6652,6 +6674,7 @@ body.jm7v #jm7Print.ls .pg{width:285mm;min-height:198mm}
     if(d.c === 'nk'){ if(MEM && MEM.length >= (S.devs || 2)){ alert('📱 موبائل پورے ہیں (' + MEM.length + ' / ' + (S.devs || 2) + ') — پہلے کوئی موبائل الگ کریں'); return; }
       var k = rnd(8, '0123456789'); setDoc(S, 'madrasas/' + S.md + '/secret/join', { key: k }).then(function(){ S.jkey = k; setSt(S); paintScr(); }).catch(function(x){ alert('⚠️ ' + x.message); }); return; }
     if(d.c === 'lv'){ if(!confirm('یہ موبائل مدرسے سے الگ کریں؟ (یہاں کا ڈیٹا ویسا رہے گا، آگے ہم آہنگی نہیں)')) return; del(S, 'madrasas/' + S.md + '/members/' + S.auth.uid).catch(function(){}).then(function(){ S.on = false; setSt(S); try{ var a = act(); if(a && a.staff){ a.expiry = 0; localStorage.setItem('jamia_act_v4', JSON.stringify(a)); } }catch(x){} open(); }); return; }
+    if(d.op){ OPM = OPM === d.op ? '' : d.op; paintScr(); return; }
     if(d.rl){ patch(S, 'madrasas/' + S.md + '/members/' + d.rl, { role: d.r }).then(loadMembers).catch(function(x){ alert('⚠️ ' + x.message); }); return; }
     if(d.cs){ var x0 = (MEM || []).find(function(q){ return q._id === d.cs; }); if(!x0) return; var cl = (x0.cls || []).slice(), i = cl.indexOf(d.ci); if(i > -1) cl.splice(i, 1); else cl.push(d.ci);
       patch(S, 'madrasas/' + S.md + '/members/' + d.cs, { cls: cl }).then(loadMembers).catch(function(x){ alert('⚠️ ' + x.message); }); return; }
@@ -7262,7 +7285,7 @@ radial-gradient(ellipse 50px 16px at 70% 60%,#fff 58%,transparent 66%),radial-gr
       + '<button type="button" class="l251-go l251-hd" data-a="help"><span class="l251-ico"><svg viewBox="0 0 48 48" width="44" height="44"><g fill="#fff"><path d="M8 26a16 16 0 0 1 32 0" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/><rect x="4" y="24" width="8" height="13" rx="3.5"/><rect x="36" y="24" width="8" height="13" rx="3.5"/><circle cx="24" cy="25" r="9.5"/><path d="M8 47c1-8 7-11 16-11s15 3 16 11z"/></g><g fill="#0b7a1c"><circle cx="20.6" cy="23.5" r="1.3"/><circle cx="27.4" cy="23.5" r="1.3"/></g><path d="M20.5 28.2q3.5 3 7 0" fill="none" stroke="#0b7a1c" stroke-width="1.5" stroke-linecap="round"/><path d="M36 36c0 4-4 5-9 5.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><rect x="21" y="39.5" width="7" height="4" rx="2" fill="#fff"/></svg></span><span class="l251-t">ہیلپ ڈیسک</span></button>'
       + '<button type="button" class="l251-fg" data-a="forgot">پاس ورڈ بھول گئے؟</button>'
       + '</div>'
-      + '<div class="l251-foot">' + L251_SKY + '<div class="l251-ver"><div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD#264') + '</bdi></div>' + (window.mdUpdBox ? mdUpdBox('line') : '') + '</div></div>'
+      + '<div class="l251-foot">' + L251_SKY + '<div class="l251-ver"><div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD#265') + '</bdi></div>' + (window.mdUpdBox ? mdUpdBox('line') : '') + '</div></div>'
       + '</div>';
   }
   function bioArea(){
@@ -8287,14 +8310,17 @@ sy += 62 + S.n * rh;
 #md257h{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:94%;margin:8px 3% 0;box-sizing:border-box;direction:rtl}
 #md257h button{border:0;border-radius:14px;padding:3px 4px 5px;color:#fff;font:400 clamp(15px,4.4vw,19px)/1.8 var(--nastaliq,'Jameel Noori Nastaleeq'),serif;text-align:center;cursor:pointer;min-width:0}
 #md257h button small{display:block;font-size:.72em;line-height:1.7;opacity:.95}
-#md257h .a{background:linear-gradient(180deg,#059669,#065f46);box-shadow:0 3px 0 #064e3b}#md257h .b{background:linear-gradient(180deg,#d97706,#92400e);box-shadow:0 3px 0 #78350f}
-#md257h .lk{background:linear-gradient(180deg,#94a3b8,#64748b);box-shadow:0 3px 0 #475569}
+#md257h .a{background:linear-gradient(180deg,#059669,#065f46);box-shadow:0 3px 0 #064e3b}#md257h .b{background:linear-gradient(135deg,#ef4444,#b91c1c 60%,#7f1d1d);border:2px solid #fde047;box-shadow:0 3px 0 #7f1d1d}
+#md257h .b small{background:#fde047;color:#7f1d1d;border-radius:999px;font-size:clamp(11.5px,3.55vw,14px);line-height:2;opacity:1;white-space:nowrap}
 #md257 .lk260{text-align:center;font-size:17px;line-height:2.1;color:#334155;margin:6px 0}#md257 .lk260 b{font-weight:400;color:#065f46;font-size:19px}
 #md257 .lkm{display:block;text-align:center;font-size:14.5px;line-height:1.9;color:#92400e;background:#fffbeb;border:1.5px dashed #d4af37;border-radius:12px;padding:2px 8px}#md257 .pv{user-select:none;-webkit-user-select:none}
 #md257,#md257c{position:fixed;inset:0;z-index:2147483360;background:rgba(2,44,34,.82);display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:16px 12px;direction:rtl;font-family:var(--nastaliq,'Jameel Noori Nastaleeq'),serif}
 #md257 .bx,#md257c .bx{position:relative;background:#fff;border-radius:22px;max-width:420px;width:100%;margin:auto;padding:16px 14px;box-shadow:0 16px 44px rgba(0,0,0,.45);border:3px solid #d4af37;box-sizing:border-box}
+#md257 .bx{border:0;overflow:hidden}
 #md257 h3,#md257c h3{margin:0 0 4px;text-align:center;font-family:'Jameel Noori Nastaleeq Kasheeda','Jameel Noori Nastaleeq',serif;font-weight:400;font-size:25px;color:#065f46;line-height:1.8}
-#md257 .x{position:absolute;top:10px;left:10px;border:0;background:#e2e8f0;border-radius:50%;width:34px;height:34px;font:900 16px Arial;cursor:pointer}
+#md257 h3{margin:-16px -14px 12px;padding:5px 50px 7px;font-size:24px;line-height:1.7;color:#fff;background:linear-gradient(135deg,#059669,#065f46)}
+#md257 .x{position:absolute;top:8px;left:10px;z-index:2;border:0;background:rgba(255,255,255,.92);border-radius:50%;width:34px;height:34px;font:900 16px Arial;cursor:pointer}
+#md257 .inv65{margin:0;cursor:default}
 #md257 .cd{margin:10px 0 8px;padding:10px 8px 8px;border:2.5px dashed #059669;border-radius:16px;background:linear-gradient(180deg,#f0fdf4,#d1fae5);text-align:center}
 #md257 .cd small{display:block;font-size:15px;color:#065f46;line-height:1.8}
 #md257 .cd b{display:block;font:900 46px/1.25 Arial,sans-serif;letter-spacing:7px;direction:ltr;color:#047857;text-shadow:0 2px 0 rgba(255,255,255,.9)}
@@ -8315,8 +8341,6 @@ sy += 62 + S.n * rh;
 #md257 .bt.cp{background:#fff;color:#065f46;border:1.5px solid #059669;font-size:16px;padding:6px}
 #md257 .rin{display:flex;gap:6px;margin-top:6px}#md257 .rin input{flex:1;min-width:0;border:1.5px solid #94a3b8;border-radius:12px;padding:6px 10px;font:700 18px Arial,sans-serif;direction:ltr;text-align:center}
 #md257 .rin button{border:0;border-radius:12px;background:#0369a1;color:#fff;font:inherit;font-size:16px;padding:4px 14px}
-#md257 .dz{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:8px 0 4px;text-align:center}#md257 .dz>b{grid-column:1/-1;font-weight:400;font-size:16px;color:#78350f;line-height:1.9}
-#md257 .dz span{background:linear-gradient(180deg,#fffbeb,#fde68a);border:1.5px solid #d4af37;border-radius:14px;padding:4px 2px;font-size:14px;line-height:1.6;color:#78350f}#md257 .dz i{font:900 26px/1.2 Arial,sans-serif;color:#065f46;margin-left:4px}#md257 .dz small{display:block;font-size:13px}
 #md257 label{display:block;font-size:15px;color:#0f172a;margin:6px 0 2px}#md257 .f259{width:100%;box-sizing:border-box;border:1.5px solid #94a3b8;border-radius:12px;padding:8px 10px;font:inherit;font-size:17px;line-height:1.7}#md257 .f259.ltr{direction:ltr;text-align:right;font-family:Arial,sans-serif}
 #md257 .pv{white-space:pre-wrap;overflow-wrap:anywhere;background:#dcfce7;border:1px solid #86efac;border-radius:14px 4px 14px 14px;padding:8px 10px;font-size:14.5px;line-height:1.95;color:#14532d;max-height:44vh;overflow:auto;margin:6px 0}
 #md259a{position:fixed;inset:0;z-index:2147483360;background:rgba(2,44,34,.82);display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:16px 12px;direction:rtl;font-family:var(--nastaliq,'Jameel Noori Nastaleeq'),serif}
@@ -8399,9 +8423,9 @@ sy += 62 + S.n * rh;
     if($('md257c')) return; if(blocked()){ setTimeout(function(){ congrats(P); }, 3000); return; }
     var x = P[0], a = act(), exp = x.exp || (a.md && a.expiry) || 0, more = P.length - 1;
     var o = document.createElement('div'); o.id = 'md257c';
-o.innerHTML = '<div class="bx"><div class="cf">' + STARS() + '</div><div class="orn">✦ ❖ ✦</div><div class="big">🤝</div><h3>مبارک ہو!</h3><div class="tx"><b class="n">«' + E(x.name || 'ایک مدرسہ') + '»</b><br>نے آپ کی دعوت پر مدرسہ استعمال کرنا شروع کیا اور ' + (Date.now() - (x.at || 0) < 864e5 ? 'آج' : dmy(x.at)) + ' پہلا پیکج لیا —'
+o.innerHTML = '<div class="bx"><div class="cf">' + STARS() + '</div><div class="orn">✦ ❖ ✦</div><div class="big">🤝</div><h3>مبارک ہو!</h3><div class="tx"><b class="n">«' + E(x.name || 'آپ کے دوست') + '»</b><br>نے آپ کی دعوت پر یہ ایپ استعمال کرنا شروع کی اور ' + (Date.now() - (x.at || 0) < 864e5 ? 'آج' : dmy(x.at)) + ' پہلا پیکج لیا —'
       + '<br>ان کی محبت میں<br><span class="dy">+' + (x.days || 0) + '<u>دن</u></span><br>آپ کی ID میں جوڑ دیے گئے۔' + (x.life ? '<br>♾️ آپ کا پیکج لائف ٹائم ہے' : exp ? '<span class="dt">📅 نئی ختم ہونے کی تاریخ: <b style="font-family:Arial">' + dmy(exp) + '</b></span>' : '')
-      + (more > 0 ? '<br><small style="color:#64748b">اور ' + more + ' مزید مدرسے بھی جڑے ✓</small>' : '') + '</div>'
+      + (more > 0 ? '<br><small style="color:#64748b">اور ' + more + ' مزید دوست بھی آئے ✓</small>' : '') + '</div>'
       + '<button type="button" class="go">✅ جزاک اللہ — شکریہ</button></div>';
     document.body.appendChild(o);
     o.querySelector('.go').onclick = function(){ o.remove(); var m = me(); post({ op: 'refseen', id: m.id, dev: m.dev, ids: P.map(function(y){ return y.id; }) }).then(function(){ refMe(true); }, function(){}); };
@@ -8411,17 +8435,20 @@ o.innerHTML = '<div class="bx"><div class="cf">' + STARS() + '</div><div class="
   /* 📨 شیئر کا پیغام */
 function msg(){ var c = num(me().id), mn = madN();
     return 'السلام علیکم و رحمۃ اللہ و برکاتہ\n\n🕌 *مدرسہ مینجمنٹ ایپ*\nحفظ، ناظرہ اور گردان کا روزانہ ریکارڈ، حاضری، رپورٹیں اور والدین کا آن لائن لنک — سب ایک ہی ایپ میں۔\n\n'
-      + '🤝 ' + (mn ? '«' + mn + '» کی طرف سے ' : '') + 'آپ کو دعوت\n\n🎁 *یہ میرا دعوتی کوڈ ہے: ' + c + '*\nجب آپ پہلا پیکج لیں تو وہاں یہ کوڈ ضرور لکھ دیں۔ یہ میسج سنبھال کر رکھیں۔\n\n🆓 پہلے *' + TRIAL_DAYS + ' دن مفت* چلا کر دیکھیں۔\n🤝 پیکج لینے کے بعد آپ بھی *ایک اور مدرسہ جوڑیں اور ایک مہینہ مفت پائیں*۔\n\n'
+      + '🤝 ' + (mn ? '«' + mn + '» کی طرف سے ' : '') + 'آپ کو دعوت\n\n🎁 *یہ میرا دعوتی کوڈ ہے: ' + c + '*\nجب آپ پہلا پیکج لیں تو وہاں یہ کوڈ ضرور لکھ دیں۔ یہ میسج سنبھال کر رکھیں۔\n\n🆓 پہلے *' + TRIAL_DAYS + ' دن مفت* چلا کر دیکھیں۔\n🤝 پیکج لینے کے بعد آپ بھی *اپنے دوستوں کو دعوت دیں اور ان کے پہلے پیکج پر 30 دن مفت پائیں*۔\n\n'
       + '📲 ڈاؤن لوڈ (اینڈرائیڈ):\n' + APK + '\n\n🌐 ویب / کمپیوٹر:\n' + WEB + '?ref=' + c + '\n\n☎️ خود سائن اپ مشکل لگے تو فکر نہ کریں۔ مجھے اسی واٹس ایپ پر یہ لکھ کر یا بول کر بھیج دیں: آپ کا نام، مدرسے کا نام، موبائل نمبر، ضلع۔ میں آپ کا فارم بھر کر بھیج دوں گا، آپ نے صرف اپنا پن لکھنا ہوگا۔\n\nجزاک اللہ خیراً'; }
   function share(){ var t = msg(); try{ if(navigator.share){ navigator.share({ title: 'مدرسہ مینجمنٹ ایپ', text: t }).catch(function(){}); return; } }catch(e){} wa(); }
   function wa(){ var u = 'https://wa.me/?text=' + encodeURIComponent(msg()); try{ if(window.PBTApp && PBTApp.openExternal){ PBTApp.openExternal(u); return; } }catch(e){} window.open(u, '_blank'); }
   /* شیٹ */
+  /* MD#265 (مالک کا چنا ہوا جملہ): دعوت بندے کو ہے (قاری صاحب / استاد / دوست)، «مدرسہ جوڑیں» دوبارہ نہیں؛ 30 دن = سرور کا MD_REF */
+  function invTx(btn){ return '<span class="a">🎁 دوستوں کو دعوت دیں، 30 دن مفت پائیں!</span>اپنے قاری صاحبان، استادوں اور دوستوں کو یہ ایپ انسٹال کرنے کی دعوت دیں۔ ان کا پہلا پیکج لگتے ہی آپ کی موجودہ سبسکرپشن میں <b>30 دن کا مفت اضافہ</b> خود بخود ہو جائے گا' + (btn ? '<br><span class="g">🤝 دعوت بھیجیں</span>' : ''); }
+  window.mdInvCard = function(){ return '<button type="button" class="inv65" onclick="mdRefOpen()">' + invTx(1) + '</button>'; };
   function sheetHTML(){   /* MD#261 (مالک کا حکم — «بٹنوں کی منڈی نہیں»): صرف ایک بٹن + دن؛ گنتی / «کون کون آیا» «میرا اکاؤنٹ» میں، کوڈ لکھنے کا خانہ سائن اپ اور پہلے پیکج پر (`mdRefAsk`) */
     if(($('md257') || document.body).getAttribute('data-lk')) return '<div class="bx"><button type="button" class="x" data-r="x">✕</button><h3>🔒 ابھی بند ہے</h3><div class="lk260">«دعوتی میسج بنائیں» کا بٹن<br><b>آپ کا اپنا پیکج لگتے ہی خود کھل جائے گا</b><br>تب تک «دعوت دیں» سے ایپ کا لنک بھیج سکتے ہیں</div>'
       + '<button type="button" class="bt sh" data-r="pk">📦 پیکج دیکھیں</button></div>';
     return '<div class="bx"><button type="button" class="x" data-r="x">✕</button><h3>🤝 دعوت دیں</h3>'
-      + '<div class="dz"><b>🎁 ایک اور مدرسہ جوڑیں</b><span style="grid-column:1/-1"><i>1</i>مہینہ مفت پائیں<small>وہ آپ کا کوڈ لگا کر پہلا پیکج لیں، پیکج کوئی بھی ہو</small></span></div>'
-      + '<button type="button" class="bt sh" data-r="sh">' + SHARE_SVG + ' دعوت بھیجیں</button></div>';
+      + '<div class="inv65">' + invTx() + '</div>'
+      + '<button type="button" class="bt sh" data-r="sh">' + SHARE_SVG + ' دعوت بھیجیں</button><div class="ln">ایپ کا لنک اور آپ کا دعوتی کوڈ میسج میں خود لکھا ہوگا</div></div>';
   }
   function paintSheet(){ if($('md259a')) accPaint(); var o = $('md257'); if(!o || o.getAttribute('data-inv')) return; var y = o.scrollTop; o.innerHTML = sheetHTML(); o.scrollTop = y; }
   function open(lk){ lk = lk === 'lk'; var m = me(); if(!m.id){ toast('📶 پہلے آپ کی MD ID بننی ضروری ہے — انٹرنیٹ چالو کریں'); return; }
@@ -8435,8 +8462,8 @@ function msg(){ var c = num(me().id), mn = madN();
   function invForm(){
     var o = $('md257'); if(!o) return; o.setAttribute('data-inv', '1');
     var f = function(id, lb, v, mx, ph, ltr){ return '<label>' + lb + '</label><input id="' + id + '" class="f259' + (ltr ? ' ltr' : '') + '"' + (ltr ? ' inputmode="tel"' : '') + ' maxlength="' + mx + '" value="' + E(v || '') + '" placeholder="' + ph + '">'; };
-    o.innerHTML = '<div class="bx"><button type="button" class="x" data-r="x">✕</button><h3>📨 دعوتی میسج بنائیں</h3><div class="ln">جن کو دعوت دینی ہے <b>ان کی</b> معلومات لکھیں</div>'
-      + f('md259m', '🕌 ان کے مدرسے کا نام', INV.mad, 40, 'مثلاً جامعہ فاروقیہ') + f('md259p', '👤 مہتمم / ذمہ دار کا نام', INV.per, 30, 'مثلاً قاری محمد سلمان')
+    o.innerHTML = '<div class="bx"><button type="button" class="x" data-r="x">✕</button><h3>📨 دعوتی میسج بنائیں</h3><div class="ln" style="font-size:15.5px;color:#334155">جن کو دعوت دینی ہے <b>ان کی</b> معلومات لکھیں، میسج خود بن جائے گا</div>'
+      + f('md259m', '🕌 ان کے مدرسے کا نام', INV.mad, 40, 'مثلاً جامعہ فاروقیہ') + f('md259p', '👤 قاری صاحب / ذمہ دار کا نام', INV.per, 30, 'مثلاً قاری محمد سلمان')
       + f('md259n', '📱 ان کا موبائل نمبر', INV.mob, 16, '03001234567', 1) + f('md259d', '📍 ضلع / شہر', INV.dist, 25, 'مثلاً ملتان')
       + '<div class="er" id="md257e"></div><button type="button" class="bt sh" data-r="mk">✅ دعوتی میسج تیار کریں</button></div>';
     o.scrollTop = 0; if(window.jmaDistField) jmaDistField($('md259d'));
@@ -8460,7 +8487,7 @@ function msg(){ var c = num(me().id), mn = madN();
   function invSum(x){ var t = en([x.mad, x.per, x.mob, x.dist, x.by, x.ref].join('|')).replace(/[\s*\u200e\u200f\u202a-\u202e\u2066-\u2069]+/g, ''), h = 7; for(var i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) % 999983; return String(100000 + h % 900000); }
   function byName(){ var m = me(); return one((m.per || '') + (madN() ? (m.per ? '، ' : '') + madN() : ''), 70); }
   function invMsg(x){
-    return '📨 *دعوتی میسج — مدرسہ مینجمنٹ ایپ*\n\nالسلام علیکم ' + x.per + ' صاحب!\nحفظ، ناظرہ اور گردان کا روزانہ ریکارڈ، حاضری، رپورٹیں اور والدین کا آن لائن لنک — سب ایک ہی ایپ میں۔ ' + TRIAL_DAYS + ' دن مفت چلا کر دیکھیں۔ پیکج لینے کے بعد آپ بھی ایک اور مدرسہ جوڑیں اور ایک مہینہ مفت پائیں۔\n\n'
+    return '📨 *دعوتی میسج — مدرسہ مینجمنٹ ایپ*\n\nالسلام علیکم ' + x.per + ' صاحب!\nحفظ، ناظرہ اور گردان کا روزانہ ریکارڈ، حاضری، رپورٹیں اور والدین کا آن لائن لنک — سب ایک ہی ایپ میں۔ ' + TRIAL_DAYS + ' دن مفت چلا کر دیکھیں۔ پیکج لینے کے بعد آپ بھی اپنے دوستوں کو دعوت دیں اور ان کے پہلے پیکج پر 30 دن مفت پائیں۔\n\n'
       + '*سائن اپ کا آسان طریقہ:*\n1. ایپ لگائیں:\n' + APK + '\n(کمپیوٹر / ویب: ' + WEB + ')\n2. یہ پورا میسج کاپی کریں\n3. ایپ میں «دعوتی میسج سے سائن اپ کریں» دبا کر پیسٹ کریں\n\n'
       + '————————————\nمدرسہ: ' + x.mad + '\nذمہ دار: ' + x.per + '\nموبائل: ' + x.mob + '\nضلع: ' + x.dist + '\nدعوت دینے والے: ' + byName() + '\nدعوتی ID: ' + num(me().id) + '\nتصدیقی نمبر: ' + invSum({ mad: x.mad, per: x.per, mob: x.mob, dist: x.dist, by: byName(), ref: num(me().id) }) + '\n————————————\n🔒 اس میسج میں کچھ نہ بدلیں';
   }
@@ -8512,8 +8539,8 @@ function msg(){ var c = num(me().id), mn = madN();
       + (a.md && a.life ? '<br>♾️ لائف ٹائم پیکج' : a.md && a.expiry ? '<br>📅 پیکج ' + (a.expiry > Date.now() ? '' : 'ختم ہوا: ') + '<bdi>' + dmy(a.expiry) + '</bdi>' + (a.expiry > Date.now() ? ' تک' : '') : '') + '</div>'
       + (by ? '<div class="c y">🤝 آپ «' + E(by) + '» کی دعوت پر تشریف لائے' + (r.mine && r.mine.st === 'ok' && r.mine.nd ? ' — <bdi>' + r.mine.nd + '</bdi> دن تحفہ ملا ✓' : '') + '</div>' : '')
       + '<div class="hd">🤝 میری دعوت سے آنے والے' + (r.joined ? ' — کل <bdi>' + (r.days || 0) + '</bdi> دن ملے' : '') + '</div>'
-      + (L.length ? L.map(function(x){ return '<div class="rw"><div>' + E(x.name || 'مدرسہ') + '<small>🆔 <bdi>' + E(num(x.id)) + '</bdi> · ' + (x.st === 'ok' ? 'پہلا پیکج: <bdi>' + dmy(x.at) + '</bdi>' : 'سائن اپ کر لیا — ابھی پیکج نہیں لیا') + '</small></div>' + (x.st === 'ok' ? '<div class="d"><bdi>+' + (x.days || 0) + '</bdi> دن</div>' : '<div class="d w">⏳</div>') + '</div>'; }).join('')
-        : '<div class="c">' + (r.list ? 'ابھی کوئی نہیں — آپ کی دعوت سے کوئی مدرسہ پہلا پیکج لے تو یہاں نام اور آپ کے دن آ جائیں گے' : navigator.onLine === false ? '📶 انٹرنیٹ چالو کریں' : '⏳ فہرست آ رہی ہے…') + '</div>')
+      + (L.length ? L.map(function(x){ return '<div class="rw"><div>' + E(x.name || 'قاری صاحب') + '<small>🆔 <bdi>' + E(num(x.id)) + '</bdi> · ' + (x.st === 'ok' ? 'پہلا پیکج: <bdi>' + dmy(x.at) + '</bdi>' : 'سائن اپ کر لیا — ابھی پیکج نہیں لیا') + '</small></div>' + (x.st === 'ok' ? '<div class="d"><bdi>+' + (x.days || 0) + '</bdi> دن</div>' : '<div class="d w">⏳</div>') + '</div>'; }).join('')
+        : '<div class="c">' + (r.list ? 'ابھی کوئی نہیں — آپ کی دعوت سے کوئی دوست پہلا پیکج لے تو یہاں نام اور آپ کے دن آ جائیں گے' : navigator.onLine === false ? '📶 انٹرنیٹ چالو کریں' : '⏳ فہرست آ رہی ہے…') + '</div>')
       + (P.length ? '<div class="hd">📦 میرے پیکج</div>' + P.map(function(x, i){ return '<div class="rw"><div>' + E(x.nm || 'اضافی دن (+' + x.days + ')') + '<small>شروع: <bdi>' + dmy(x.at) + '</bdi>' + (x.life ? ' · ♾️' : x.exp ? ' · ختم: <bdi>' + dmy(x.exp) + '</bdi>' : '') + '</small></div>' + (i ? '' : '<div class="d">تازہ</div>') + '</div>'; }).join('') : '') + '</div>';
     o.scrollTop = y;
   }
@@ -8537,7 +8564,7 @@ function msg(){ var c = num(me().id), mn = madN();
   function paintHome(){
     try{ var d = $('jmaDash'); if(!d || d.style.display !== 'block') return; var x = d.querySelector('.x62'); if(!x) return;
       var m = me(), b = $('md257h'); if(!m.id || act().staff){ if(b) b.remove(); return; }
-      var ok = subOk(), h = '<button type="button" class="a" data-h="inv">🤝 دعوت دیں<small>صرف ایپ کا لنک بھیجیں</small></button><button type="button" class="b' + (ok ? '' : ' lk') + '" data-h="msg">' + (ok ? '📨 ' : '🔒 ') + 'دعوتی میسج بنائیں<small>ان کا فارم خود بھر جائے گا</small></button>';
+      var ok = subOk(), h = '<button type="button" class="a" data-h="inv">🤝 دعوت دیں<small>صرف ایپ کا لنک بھیجیں</small></button><button type="button" class="b" data-h="msg">' + (ok ? '📨 ' : '🔒 ') + 'دعوتی میسج بنائیں<small>سبسکرپشن میں 30 دن مفت اضافہ</small></button>';
       if(!b || !x.contains(b)){ if(b) b.remove(); b = document.createElement('div'); b.id = 'md257h'; b.onclick = function(e){ var q = e.target.closest('[data-h]'); if(!q) return; var ms = q.getAttribute('data-h') === 'msg'; open(ms && !subOk() ? 'lk' : ''); if(ms && subOk() && $('md257')){ INV = {}; invForm(); } };
         var at = $('md238') || x.querySelector('.sb131') || x.querySelector('.dt62'); if(!at || !x.contains(at)) return; at.parentNode.insertBefore(b, at.nextSibling); }
       if(b.innerHTML !== h) b.innerHTML = h; }catch(e){}
@@ -8549,7 +8576,7 @@ function msg(){ var c = num(me().id), mn = madN();
 })();
 </script>
 <script id="jma053">
-window.MD_NOTE = { v: 'MD#264', n: '☁️ آپ کا کام دوسرے موبائل کو اسی وقت خود جاتا ہے؛ دوسرے موبائل کا کام ہر گھنٹے خود آتا ہے، فوراً چاہیے تو نیا بٹن «🔄 ابھی ملائیں»' };
+window.MD_NOTE = { v: 'MD#265', n: '🎁 دوستوں کو دعوت دیں، ان کے پہلے پیکج پر 30 دن مفت پائیں۔ استاد کی لگائی حاضری اور سبق اسی وقت سرور پر، ساتھ «✅ سرور پر محفوظ ہو گیا» کا نشان۔ پیکج، دوسرا موبائل اور دعوت کے صفحے سادہ اور خوبصورت' };
 /* MD2411TU081 (مالک کا حکم — «کروم کا ڈیٹا اڑنے سے ایپ کا ڈیٹا کیوں اڑتا ہے»): براؤزر سے پکی جگہ (persist) — فون کی جگہ کم ہونے پر خودکار صفائی سے محفوظ؛ صارف خود «Clear data» کرے تو صرف ڈرائیو بیک اپ */
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(function(ok){ if(!ok) navigator.storage.persist(); }); } catch (e) {}
 (function(){
