@@ -198,7 +198,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
         return '<div style="display:flex;align-items:center;gap:8px;margin:3px 0;direction:rtl"><b style="width:44px;font-size:14px">' + k[1] + '</b><span style="flex:1;height:12px;background:#e5e7eb;border-radius:7px;overflow:hidden;direction:ltr;-webkit-print-color-adjust:exact;print-color-adjust:exact"><i style="display:block;height:100%;width:' + (n * 10) + '%;background:' + c + ';-webkit-print-color-adjust:exact;print-color-adjust:exact"></i></span><b style="width:44px;text-align:left;direction:ltr;font-family:Arial,sans-serif;color:' + (v == null ? '#64748b' : c) + '">' + (v == null ? '—' : n + '/10') + '</b></div>'; }).join('') + '</div>'; };
 
   /* ---- آخری اپڈیٹ ---- */
-  var VER = 'MD#273', K = 'md_upd_info', info = null;
+  var VER = 'MD#274', K = 'md_upd_info', info = null;
   try{ info = JSON.parse(localStorage.getItem(K) || 'null'); }catch(e){}
   if(!info || info.v !== VER){ info = { v: VER, t: Date.now(), p: (info && info.v) || '' }; try{ localStorage.setItem(K, JSON.stringify(info)); }catch(e){} }
   window.MD_VER = VER;
@@ -361,7 +361,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
       <img src="logo.png" alt="Madrasah Logo" class="home-logo" onerror="this.style.display='none'">
     </div>
     <div class="home-title" id="homeMadrasaName"></div>
-    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD#273</div>
+    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD#274</div>
     <div id="mdUpdHome"></div>
     <button type="button" class="mdtour-btn" onclick="mdTourOpen()">🎬 ٹیک اے ٹور — ویڈیو دیکھیں</button>
     <div id="tfWidgetHome" style="display:flex;justify-content:center;margin:8px 0 6px;"></div>
@@ -4892,6 +4892,11 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
 #md28pk .a273{display:grid;text-align:center;background:#fffbeb;border:2px solid #f59e0b;border-radius:16px;padding:4px 10px 10px;font-size:17px;line-height:2;color:#0f172a}
 #md28pk .a273 b{font:900 25px/1.5 Arial,sans-serif;letter-spacing:1px}
 #md28pk .a273 button{justify-self:center;border:0;border-radius:10px;background:#0f766e;color:#fff;font:inherit;font-size:16px;line-height:1.9;padding:2px 14px}
+#md28pk .a273 .ab{display:flex;gap:7px;justify-content:center;flex-wrap:wrap}
+#md28pk .a273 a{border-radius:10px;background:#16a34a;color:#fff;text-decoration:none;font-size:16px;line-height:1.9;padding:2px 14px}
+#md28due{display:block;width:94%;box-sizing:border-box;margin:6px 3% 0;border:2px solid #f59e0b;border-radius:14px;background:#fffbeb;color:#7c2d12;font-family:var(--font-nastaliq,'Jameel Noori Nastaleeq'),serif;font-size:17px;line-height:2;padding:3px 8px}
+#md28due.late{background:#b91c1c;border-color:#fecaca;color:#fff}
+#md28ce .ok274{border:0;border-radius:999px;background:linear-gradient(180deg,#059669,#065f46);color:#fff;font:inherit;font-size:20px;width:100%;margin-top:10px;padding:9px;line-height:1.7}
 #md28pk .f273{display:block;margin-top:8px;font-size:15px;line-height:1.9;color:#334155}
 #md28pk .f273 input{display:block;width:100%;box-sizing:border-box;border:1.5px solid #94a3b8;border-radius:12px;padding:8px 10px;font-size:18px;line-height:1.6;font-family:inherit;color:#0f172a;background:#fff}
 #md28pk .l273{display:block;margin:10px auto 0;border:0;background:none;color:#0f766e;text-decoration:underline;font:inherit;font-size:16px}
@@ -5248,22 +5253,69 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
       }).catch(function(){ bad('📶 انٹرنیٹ نہیں — انٹرنیٹ چالو کر کے دوبارہ دبائیں'); });
     };
   }
+  var PAYF = '<label class="f273">جس نام سے رقم بھیجی (اختیاری)<input id="md28pn" maxlength="40" autocomplete="off"></label><label class="f273">ٹرانزیکشن نمبر کے آخری 4 ہندسے (اختیاری)<input id="md28pt" inputmode="numeric" maxlength="4" autocomplete="off" style="direction:ltr;text-align:center"></label>';
+  function t4v(){ return $('md28pt').value.replace(/[۰-۹]/g, function(d){ return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d); }).replace(/[٠-٩]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); }).replace(/\D/g, ''); }
+  /* اکاؤنٹ کا ڈبہ — درخواست اور ادھار دونوں میں یہی ایک۔ «ایزی پیسہ کھولیں» = Play صفحہ (وہاں «Open»)؛ intent: لنک نہیں — ویب ویو APK میں ایرر کھلتا ہے */
+  function accH(p){ return p ? '<div class="a273"><span>' + E(p.co) + '</span><b dir="ltr" id="md28cn">' + E(String(p.no).replace(/^(\d{4})(\d{7})$/, '$1-$2')) + '</b><span>نام: <bdi>' + E(p.nm) + '</bdi></span><div class="ab"><button type="button" id="md28cp">📋 نمبر کاپی کریں</button>' + (/Android/i.test(navigator.userAgent) ? '<a href="https://play.google.com/store/apps/details?id=pk.com.telenor.phoenix" target="_blank" rel="noopener">📱 ایزی پیسہ کھولیں</a>' : '') + '</div></div>' : '<div class="nt">📶 اکاؤنٹ نمبر آ رہا ہے — انٹرنیٹ چالو رکھیں</div>'; }
+  function wireAcc(p){ var b = $('md28cp'); if(!b || !p) return; b.onclick = $('md28cn').onclick = function(){ var ok = function(){ b.textContent = '✅ کاپی ہو گیا'; setTimeout(function(){ b.textContent = '📋 نمبر کاپی کریں'; }, 1800); }, no = function(){ prompt('Copy', p.no); };
+      try{ navigator.clipboard.writeText(p.no).then(ok, no); }catch(e){ no(); } }; }
+  /* ⏳ MD#274 (مالک کا حکم، 24 دسمبر 2026 — مکتبہ MA#193 جیسا): ادھار پیکج — ہوم پر پٹی ہر وقت؛ بڑی یاد دہانی وعدے کے دن سے، دن میں صرف ایک بار؛ «پیسے بھیج دیے» کے بعد مالک کی تصدیق تک بند۔ رقم باقی ہونے سے ایپ کبھی بند نہیں ہوتی */
+  function isoD(d){ return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function byD(t){ var m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(t || ''); return m ? '<bdi style="font:700 .9em Arial">' + (+m[3]) + '/' + (+m[2]) + '/' + m[1] + '</bdi>' : ''; }
+  function late(d){ return !!d.by && d.by <= isoD(new Date()); }
+  function rp(n){ return '<bdi style="font:900 1em Arial">' + fm(n) + '</bdi> روپے'; }
+  function showDue(form, msg){
+    var o = $('md28pk'); if(o) o.remove(); var d = me().due; if(!d) return;
+    o = document.createElement('div'); o.id = 'md28pk'; o.className = 'due274';
+    o.innerHTML = '<div class="bx" style="position:relative"><button type="button" class="x" id="md28x">✕</button><h3>⏳ باقی رقم</h3><div class="in"><div class="w273">' + rp(d.amt) + '</div>'
+      + (d.paid ? '<div class="sel on">✅ آپ کی اطلاع پہنچ گئی۔ رقم دیکھتے ہی آپ کو یہیں شکریہ کا پیغام آ جائے گا۔</div>'
+        : '<div class="nt" style="font-size:17px;color:#0f172a;margin-bottom:8px">آپ کا پیکج چالو ہے۔' + (!d.by ? '' : late(d) ? '<br>آپ نے ' + byD(d.by) + ' کو رقم بھیجنے کا کہا تھا، براہِ کرم آج بھیج دیں۔' : '<br>رقم بھیجنے کی تاریخ: ' + byD(d.by)) + '</div>' + accH(d.pay) + (form ? PAYF : '')
+          + '<button type="button" class="go" id="md28dg">' + (form ? '✅ اطلاع بھیج دیں' : '✅ میں نے پیسے بھیج دیے') + '</button>')
+      + (msg ? '<div class="sel on">' + msg + '</div>' : '') + '<button type="button" class="l273" id="md28dl">' + (d.paid ? 'بند کریں' : 'بعد میں') + '</button></div></div>';
+    document.body.appendChild(o); wireAcc(d.pay); $('md28x').onclick = $('md28dl').onclick = function(){ o.remove(); };
+    if($('md28dg')) $('md28dg').onclick = function(){
+      if(!form) return showDue(true); var m = me(); this.disabled = true;
+      post('/aioid', { op: 'paid', due: 1, id: m.id, dev: m.dev, nm: $('md28pn').value.trim(), t4: t4v() }).then(function(r){
+        if(r && (r.ok || r.reason === 'no_due')){ var n = me(); if(r.due) n.due = r.due; else delete n.due; save(n); showDue(); paint(); if(!r.ok) check(true); return; }
+        showDue(false, '⚠️ نہیں جا سکا — دوبارہ کوشش کریں');
+      }).catch(function(){ showDue(false, '📶 انٹرنیٹ نہیں — انٹرنیٹ چالو کر کے دوبارہ دبائیں'); });
+    };
+  }
+  var THX = null;   /* رقم مل گئی — شکریہ (ایک ہی بار) */
+  function takeDue(r){ var m = me(); if(r.due) m.due = r.due; else delete m.due; if(r.thx && r.thx.at !== m.thxAt){ m.thxAt = r.thx.at; THX = r.thx; } save(m);
+    var o = $('md28pk'); if(o && o.className === 'due274' && (!r.due || THX)) o.remove(); }
+  function busyScr(){ return ['jm52', 'lockScreen', 'md28su', 'jmaLogin', 'md115w', 'md28ce'].some(shown); }
+  function dueTick(){ try{
+    if(document.visibilityState !== 'visible' || busyScr()) return;
+    if(THX){ var t = THX; THX = null; var o = document.createElement('div'); o.id = 'md28ce'; o.className = 'thx274';
+      o.innerHTML = '<div class="bx"><div class="big">🌹</div><b class="h">شکریہ!</b><div style="font-size:18px;line-height:2.1;color:#334155">آپ کی رقم ' + rp(t.amt) + ' ہمارے ایزی پیسہ اکاؤنٹ میں مل گئی ہے۔<br>' + (t.left > 0 ? 'باقی رقم: ' + rp(t.left) : 'آپ کا حساب صاف ہے، مہربانی۔') + '</div><button type="button" class="ok274">جزاک اللہ ✅</button></div>';
+      o.querySelector('button').onclick = function(){ o.remove(); }; document.body.appendChild(o); return; }
+    var m = me(), d = m.due, day = isoD(new Date()); if(!d || d.paid || !late(d) || m.dueDay === day || $('md28pk')) return;
+    m.dueDay = day; save(m); showDue();
+  }catch(e){} }
+  setInterval(dueTick, 4000);
+  /* ہوم پر پیکج کی پٹی کے اوپر (ہوم دوبارہ بنتا رہتا ہے، اس لیے `homeBar` کی طرح خود واپس لگتی ہے) */
+  function dueBar(){ try{
+    var x = document.querySelector('#jmaDash .x62'), b = $('md28due'), d = me().due; if(!d || !x){ if(b) b.remove(); return; }
+    if(!b || !x.contains(b)){ var at = x.querySelector('.sb131') || x.querySelector('.dt62'); if(!at) return; if(b) b.remove(); b = document.createElement('button'); b.id = 'md28due'; b.type = 'button'; b.onclick = function(e){ e.stopPropagation(); showDue(); }; at.parentNode.insertBefore(b, at); }
+    var h = (d.paid ? '✅ رقم کی اطلاع پہنچ گئی: ' : '⏳ باقی رقم: ') + rp(d.amt) + (d.by && !d.paid ? ' — وعدہ ' + byD(d.by) : ''); if(b.__h !== h){ b.__h = h; b.innerHTML = h; } b.className = late(d) && !d.paid ? 'late' : '';
+  }catch(e){} }
+  setInterval(dueBar, 700);
   function payView(box, x, msg){
     var w = me().want, p = w.pay, paid = w.paid;
     box.innerHTML = '<div class="w273">📦 ' + x.du + ' — <bdi>' + fm(x.pr) + '</bdi> روپے</div>'
       + '<div class="s273"><span class="on">✅ درخواست پہنچ گئی</span><span' + (paid ? ' class="on">✅' : '>2.') + ' رقم بھیجنے کی اطلاع</span><span>' + (paid ? '⏳' : '3.') + ' پیکج چالو</span></div>'
       + (paid ? '<div class="sel on">✅ آپ کی اطلاع پہنچ گئی۔ رقم دیکھتے ہی پیکج خود چالو ہو جائے گا اور آپ کو یہیں پیغام آ جائے گا۔ دوبارہ پوچھنے کی ضرورت نہیں۔</div>'
-        : (p ? '<div class="a273"><span>' + E(p.co) + '</span><b dir="ltr">' + E(String(p.no).replace(/^(\d{4})(\d{7})$/, '$1-$2')) + '</b><span>نام: <bdi>' + E(p.nm) + '</bdi></span><button type="button" id="md28cp">📋 نمبر کاپی کریں</button></div>' : '<div class="nt">📶 اکاؤنٹ نمبر آ رہا ہے — انٹرنیٹ چالو رکھیں</div>')
-          + (pkForm ? '<label class="f273">جس نام سے رقم بھیجی (اختیاری)<input id="md28pn" maxlength="40" autocomplete="off"></label><label class="f273">ٹرانزیکشن نمبر کے آخری 4 ہندسے (اختیاری)<input id="md28pt" inputmode="numeric" maxlength="4" autocomplete="off" style="direction:ltr;text-align:center"></label>' : '')
+        : accH(p)
+          + (pkForm ? PAYF : '')
           + '<button type="button" class="go" id="md28pd">' + (pkForm ? '✅ اطلاع بھیج دیں' : '✅ میں نے پیسے بھیج دیے') + '</button>')
       + (msg ? '<div class="sel on">' + msg + '</div>' : '')
       + '<button type="button" class="l273" id="md28ot">دوسرا پیکج چنیں</button>' + invCard();
     $('md28ot').onclick = function(){ pkCh = true; pkForm = false; drawPkg(); };
-    if($('md28cp')) $('md28cp').onclick = function(){ var b = this, ok = function(){ b.textContent = '✅ کاپی ہو گیا'; setTimeout(function(){ b.textContent = '📋 نمبر کاپی کریں'; }, 1800); }, no = function(){ prompt('Copy', p.no); };
-      try{ navigator.clipboard.writeText(p.no).then(ok, no); }catch(e){ no(); } };
+    wireAcc(p);
     if($('md28pd')) $('md28pd').onclick = function(){
       if(!pkForm){ pkForm = true; drawPkg(); return; }
-      var b = this, m = me(), t4 = $('md28pt').value.replace(/[۰-۹]/g, function(d){ return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d); }).replace(/[٠-٩]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); }).replace(/\D/g, '');
+      var b = this, m = me(), t4 = t4v();
       b.disabled = true;
       post('/aioid', { op: 'paid', id: m.id, dev: m.dev, nm: $('md28pn').value.trim(), t4: t4 }).then(function(r){
         if(r && r.ok){ setWant(r); pkForm = false; drawPkg(); return; }
@@ -5333,7 +5385,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
   }
   setInterval(celTry, 2500); setTimeout(celTry, 1500);
   /* پیکج کی درخواست گئی ہو تو جب تک منظور نہ ہو، ہر 20 سیکنڈ بعد خود دیکھے (ایپ کھلی ہو تو) — پہلے 10 منٹ لگ جاتے تھے */
-  setInterval(function(){ try{ var m = me(); if(m.id && m.want && m.want.at && Date.now() - m.want.at < 3 * 864e5 && document.visibilityState === 'visible') check(true); }catch(e){} }, 20000);
+  setInterval(function(){ try{ var m = me(); if(m.id && (m.want && m.want.at && Date.now() - m.want.at < 3 * 864e5 || m.due && m.due.paid) && document.visibilityState === 'visible') check(true); }catch(e){} }, 20000);
   function check(force){
     var m = me(); if(!m.id || !m.dev || busy || navigator.onLine === false) return Promise.resolve();
     if(!force && Date.now() - last < 10 * 60e3) return Promise.resolve();
@@ -5355,6 +5407,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
       } else if(r && r.ok === false && r.reason === 'revoked' && old && old.md){   /* ہیلپ ڈیسک سے معطل */
         old.expiry = Date.now() - 1000; try{ localStorage.setItem(ACT_K, JSON.stringify(old)); }catch(e){} setTrial(m.at || Date.now() - TD * 864e5); after(); refreshHome();
       }
+      if(r && r.ok) takeDue(r);
       return syncWant();
     }).catch(function(){}).then(function(){ busy = false; paint(); });
   }
@@ -5626,7 +5679,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
   }, true);
 })();
 </script>
-<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD#273" async></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
+<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD#274" async></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
 <script>
 /* 🔐 PBT-DEVHUB (مالک کا حکم، 16 نومبر 2026): ہیلپ ڈیسک «🔐 سب ڈویلپر پینل» سے سیدھا یہاں کا ڈویلپر پینل (`?devpanel=1`)
    + ایک مشترکہ پاس ورڈ: ہیلپ ڈیسک اسی ویب سائٹ پر `pbt_devpass_v1` = SHA-256('PBTDEV|' + پاس ورڈ) رکھتا ہے — یہ پینل اسے بھی مانتا ہے (`pbtHubPwOk`)۔ */
@@ -7444,7 +7497,7 @@ radial-gradient(ellipse 50px 16px at 70% 60%,#fff 58%,transparent 66%),radial-gr
       + '<button type="button" class="l251-go l251-hd" data-a="help"><span class="l251-ico"><svg viewBox="0 0 48 48" width="44" height="44"><g fill="#fff"><path d="M8 26a16 16 0 0 1 32 0" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/><rect x="4" y="24" width="8" height="13" rx="3.5"/><rect x="36" y="24" width="8" height="13" rx="3.5"/><circle cx="24" cy="25" r="9.5"/><path d="M8 47c1-8 7-11 16-11s15 3 16 11z"/></g><g fill="#0b7a1c"><circle cx="20.6" cy="23.5" r="1.3"/><circle cx="27.4" cy="23.5" r="1.3"/></g><path d="M20.5 28.2q3.5 3 7 0" fill="none" stroke="#0b7a1c" stroke-width="1.5" stroke-linecap="round"/><path d="M36 36c0 4-4 5-9 5.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><rect x="21" y="39.5" width="7" height="4" rx="2" fill="#fff"/></svg></span><span class="l251-t">ہیلپ ڈیسک</span></button>'
       + (def ? '' : '<button type="button" class="l251-fg" data-a="forgot">پاس ورڈ بھول گئے؟</button>')
       + '</div>'
-      + '<div class="l251-foot">' + L251_SKY + '<div class="l251-ver"><div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD#273') + '</bdi></div>' + (window.mdUpdBox ? mdUpdBox('line') : '') + '</div></div>'
+      + '<div class="l251-foot">' + L251_SKY + '<div class="l251-ver"><div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD#274') + '</bdi></div>' + (window.mdUpdBox ? mdUpdBox('line') : '') + '</div></div>'
       + '</div>';
   }
   function bioArea(){
@@ -8759,7 +8812,7 @@ function msg(){ var c = num(me().id), mn = madN();
 })();
 </script>
 <script id="jma053">
-window.MD_NOTE = { v: 'MD#273', n: '💰 پیکج کی درخواست بھیجتے ہی رقم بھیجنے کا اکاؤنٹ نمبر سامنے؛ درخواست کی حالت بھی وہیں نظر آتی ہے' };
+window.MD_NOTE = { v: 'MD#274', n: '⏳ پیکج کی رقم باقی ہو تو تاریخ اور اکاؤنٹ نمبر ہوم پر؛ رقم ملتے ہی شکریہ کا پیغام' };
 /* MD2411TU081 (مالک کا حکم — «کروم کا ڈیٹا اڑنے سے ایپ کا ڈیٹا کیوں اڑتا ہے»): براؤزر سے پکی جگہ (persist) — فون کی جگہ کم ہونے پر خودکار صفائی سے محفوظ؛ صارف خود «Clear data» کرے تو صرف ڈرائیو بیک اپ */
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(function(ok){ if(!ok) navigator.storage.persist(); }); } catch (e) {}
 (function(){
