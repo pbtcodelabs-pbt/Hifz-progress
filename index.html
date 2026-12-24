@@ -197,7 +197,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
         return '<div style="display:flex;align-items:center;gap:8px;margin:3px 0;direction:rtl"><b style="width:44px;font-size:14px">' + k[1] + '</b><span style="flex:1;height:12px;background:#e5e7eb;border-radius:7px;overflow:hidden;direction:ltr;-webkit-print-color-adjust:exact;print-color-adjust:exact"><i style="display:block;height:100%;width:' + (n * 10) + '%;background:' + c + ';-webkit-print-color-adjust:exact;print-color-adjust:exact"></i></span><b style="width:44px;text-align:left;direction:ltr;font-family:Arial,sans-serif;color:' + (v == null ? '#64748b' : c) + '">' + (v == null ? '—' : n + '/10') + '</b></div>'; }).join('') + '</div>'; };
 
   /* ---- آخری اپڈیٹ ---- */
-  var VER = 'MD#266', K = 'md_upd_info', info = null;
+  var VER = 'MD#267', K = 'md_upd_info', info = null;
   try{ info = JSON.parse(localStorage.getItem(K) || 'null'); }catch(e){}
   if(!info || info.v !== VER){ info = { v: VER, t: Date.now(), p: (info && info.v) || '' }; try{ localStorage.setItem(K, JSON.stringify(info)); }catch(e){} }
   window.MD_VER = VER;
@@ -360,7 +360,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
       <img src="logo.png" alt="Madrasah Logo" class="home-logo" onerror="this.style.display='none'">
     </div>
     <div class="home-title" id="homeMadrasaName"></div>
-    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD#266</div>
+    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD#267</div>
     <div id="mdUpdHome"></div>
     <button type="button" class="mdtour-btn" onclick="mdTourOpen()">🎬 ٹیک اے ٹور — ویڈیو دیکھیں</button>
     <div id="tfWidgetHome" style="display:flex;justify-content:center;margin:8px 0 6px;"></div>
@@ -5501,7 +5501,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
   }, true);
 })();
 </script>
-<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD#266" async></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
+<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD#267" async></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
 <script>
 /* 🔐 PBT-DEVHUB (مالک کا حکم، 16 نومبر 2026): ہیلپ ڈیسک «🔐 سب ڈویلپر پینل» سے سیدھا یہاں کا ڈویلپر پینل (`?devpanel=1`)
    + ایک مشترکہ پاس ورڈ: ہیلپ ڈیسک اسی ویب سائٹ پر `pbt_devpass_v1` = SHA-256('PBTDEV|' + پاس ورڈ) رکھتا ہے — یہ پینل اسے بھی مانتا ہے (`pbtHubPwOk`)۔ */
@@ -6181,7 +6181,11 @@ body.jm7v #jm7Print.ls .pg{width:285mm;min-height:198mm}
 #jm39 input.ltr{direction:ltr;text-align:center;font:800 20px Arial;letter-spacing:1px}
 #jm39 .er{color:#b91c1c;min-height:20px;font-size:14px;text-align:center}
 .jm39t{grid-column:1/-1}
-#jm39dot{position:fixed;left:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:2147480800;background:#0f172a;color:#fff;border-radius:999px;padding:3px 14px;font:400 14.5px/1.9 var(--nastaliq,'Jameel Noori Nastaleeq'),serif;display:none;direction:rtl;box-shadow:0 3px 10px rgba(0,0,0,.25);pointer-events:none}
+/* MD#267: سرور کا نشان — پہلے پرچی کھلے صفحے کے پیچھے چھپتی تھی (z-index #jmaStu سے کم)؛ اب نیچے کی پٹی سے اوپر، تالے سے نیچے */
+.sg67{display:inline-flex!important;align-items:center;gap:5px;flex:none;height:36px;border:2px solid #fff!important;border-radius:999px!important;padding:0 10px!important;margin:0;font:400 15px/1.9 var(--nastaliq,'Jameel Noori Nastaleeq'),serif!important;color:#fff!important;background:#15803d!important;white-space:nowrap;cursor:pointer;touch-action:manipulation}
+.sg67 svg{width:18px;height:16px;flex:none}.sg67 .n{font:800 15px Arial,sans-serif}
+.sg67.w{background:#b91c1c!important}.sg67.b{background:#b45309!important}.sg67.o{background:#475569!important}
+#jm39dot{position:fixed;left:8px;bottom:calc(152px + env(safe-area-inset-bottom,0px));z-index:2147483200;background:#0f172a;color:#fff;border-radius:999px;padding:3px 14px;font:400 14.5px/1.9 var(--nastaliq,'Jameel Noori Nastaleeq'),serif;display:none;direction:rtl;box-shadow:0 3px 10px rgba(0,0,0,.25);pointer-events:none}
 #jm39dot.g{background:#15803d}#jm39dot.w{background:#b45309}
 </style>
 <div id="jm39" class="no-print" style="display:none"></div>
@@ -6207,10 +6211,12 @@ body.jm7v #jm7Print.ls .pg{width:285mm;min-height:198mm}
   function act(){ return J('jamia_act_v4', null); }
   function mdInfo(){ return J('jamia_mdid_v1', {}) || {}; }
 
+  /* MD#267: ڈیٹا آن مگر پیکج ختم ہو تو درخواست ہمیشہ لٹکی نہ رہے (3 منٹ — بڑی تصویریں سست نیٹ پر بھی جا سکیں) */
+  function tfetch(u, o){ if(!window.AbortController) return fetch(u, o); var c = new AbortController(), t = setTimeout(function(){ c.abort(); }, 180e3); o.signal = c.signal; return fetch(u, o).then(function(r){ return r.text().then(function(x){ clearTimeout(t); return { ok: r.ok, status: r.status, text: function(){ return Promise.resolve(x); }, json: function(){ return Promise.resolve().then(function(){ return JSON.parse(x); }); } }; }); }).catch(function(e){ clearTimeout(t); throw e; }); }
   /* ---------------- شناخت (گمنام، فائربیس) ---------------- */
   function token(S){
     if(S.auth && S.auth.tok && S.auth.exp > Date.now() + 60e3) return Promise.resolve(S.auth.tok);
-    if(S.auth && S.auth.rt) return fetch(STK, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'grant_type=refresh_token&refresh_token=' + encodeURIComponent(S.auth.rt) })
+    if(S.auth && S.auth.rt) return tfetch(STK, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'grant_type=refresh_token&refresh_token=' + encodeURIComponent(S.auth.rt) })
       .then(function(r){ return r.json(); }).then(function(d){ if(!d.id_token) throw new Error('auth'); var S2 = st() || S; S2.auth = { uid: d.user_id, tok: d.id_token, rt: d.refresh_token, exp: Date.now() + (+d.expires_in || 3600) * 1000 }; setSt(S2); S.auth = S2.auth; return d.id_token; });
     return newUser().then(function(a){ S.auth = a; return a.tok; });
   }
@@ -6225,7 +6231,7 @@ body.jm7v #jm7Print.ls .pg{width:285mm;min-height:198mm}
     if('arrayValue' in v) return (v.arrayValue.values || []).map(fv); if('mapValue' in v) return ff(v.mapValue.fields || {}); return null; }
   function ff(f){ var o = {}; Object.keys(f || {}).forEach(function(k){ o[k] = fv(f[k]); }); return o; }
   function req(S, method, path, body){
-    return token(S).then(function(t){ return fetch(FS + path, { method: method, cache: 'no-store', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + t }, body: body ? JSON.stringify(body) : undefined }); })
+    return token(S).then(function(t){ return tfetch(FS + path, { method: method, cache: 'no-store', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + t }, body: body ? JSON.stringify(body) : undefined }); })
       .then(function(r){ return r.text().then(function(x){ var d = null; try{ d = x ? JSON.parse(x) : {}; }catch(e){} if(!r.ok){ var er = new Error((d && d.error && (d.error.status || d.error.message)) || ('HTTP ' + r.status)); er.status = r.status; throw er; } return d; }); });
   }
   function docName(path){ return 'projects/' + CFG.projectId + '/databases/(default)/documents/' + path; }
@@ -6423,12 +6429,12 @@ body.jm7v #jm7Print.ls .pg{width:285mm;min-height:198mm}
     var H = S.h = S.h || {}, local, todo, got = 0, rd = mode > 1;
     if(!rd){ local = collect(); todo = todoOf(S, H, local); if(!todo.length){ dirty = false; dirtyAt = 0; if(S.errW){ S.errW = ''; keep(S); } return Promise.resolve(); } }
     else tryAt = Date.now();
-    busy = true; curMode = mode; dirty = false;
+    busy = true; busyAt = Date.now(); curMode = mode; dirty = false; sgPaint();
     cur = (rd ? meta(S).then(function(){ return pull(S, 'records', H); }).then(function(n){ got = n; return boss(S) || S.role === 'fin' ? pull(S, 'fees', H) : 0; }) : peek(S, H, local, todo))
       .then(function(n){ got += n; return push(S, H); })
       .then(function(n){ if(rd){ S.last = Date.now(); S.err = ''; } S.errW = ''; if(!dirty) dirtyAt = 0; keep(S); if(n) dot('✅ سرور پر محفوظ ہو گیا', 'g'); else if(mode === 3 || got) dot('✅ ریکارڈ مل گیا', 'g'); if(rd && S.owner) loadMembers(); paintScr(); return { got: got, sent: n }; })
       .catch(function(e){ var m = String(e && e.message || e); if(rd) S.err = m; else S.errW = m; dirty = true; keep(S); if(S.removed) removedNow(S); else if(mode === 3) dot('⚠️ ' + m, 'w'); else if(!rd) dot(SAFE, 'w'); paintScr(); })
-      .then(function(r){ busy = false; curMode = 0; if(again){ again = false; setTimeout(function(){ run(1); }, 800); } return r; });
+      .then(function(r){ busy = false; curMode = 0; sgCount(); if(again){ again = false; setTimeout(function(){ run(1); }, 800); } return r; });
     return cur;
   }
   function sync(manual){ return run(manual === true ? 3 : 2); }
@@ -6439,7 +6445,7 @@ body.jm7v #jm7Print.ls .pg{width:285mm;min-height:198mm}
   var SAFE = '📶 فون میں محفوظ — نیٹ آتے ہی سرور پر خود جائے گا';
   /* MD#265 (مالک کا حکم — «استاد جو لگائے فوراً سرور پر»): ہر حاضری / سبق / سبقی / منزل 1.5 سیکنڈ میں سرور پر، ساتھ صاف نشان؛ گھنٹے کا وقفہ صرف دوسرے موبائل کا کام لانے کا ہے */
   var tmr = null, SENDK = /^(jamia_mgmt_|md_naga_v1$|md_holiday_v1$)/;
-  function mark(){ dirty = true; dirtyAt = dirtyAt || Date.now(); clearTimeout(tmr); tmr = setTimeout(function(){ if(navigator.onLine === false) dot(SAFE, 'w'); run(1); }, 1500); }
+  function mark(){ dirty = true; dirtyAt = dirtyAt || Date.now(); sgSoon(); clearTimeout(tmr); tmr = setTimeout(function(){ if(navigator.onLine === false) dot(SAFE, 'w'); run(1); }, 1500); }
   try{ var _set = Storage.prototype.setItem; Storage.prototype.setItem = function(k, v){
     var pk = this === localStorage && /^jamia_(act|trial)_v4$/.test(k), x0 = pk ? pkgExp() : 0, r = _set.apply(this, arguments);
     try{ if(this === localStorage && !applying && (pk || SENDK.test(k))){ var S = st(); if(S && S.on){ if(!pk) mark(); else if(S.owner && Math.abs(pkgExp() - x0) > 60e3) setTimeout(function(){ run(2); }, 1000); } } }catch(e){} return r; }; }catch(e){}
@@ -6455,6 +6461,31 @@ body.jm7v #jm7Print.ls .pg{width:285mm;min-height:198mm}
     else if(S.owner && S.jp && Date.now() - memAt > (Date.now() - S.jp.t < 15 * 60e3 ? 25e3 : 5 * 60e3)) loadMembers();   /* نئے موبائل کے جڑنے کا انتظار */
   }
   setInterval(tick, 30e3);
+  /* MD#267 (مالک کا حکم — «یہ سرور پر گئی یا نہیں؟ نشان کہیں نظر نہیں آتا»): روزانہ اندراج / حاضری کے صفحے کی اوپر والی پٹی میں مستقل سگنل بٹن۔
+     سبز = سب کچھ سرور پر؛ سرخ + گنتی = اتنے ریکارڈ ابھی صرف فون میں؛ نارنجی = جا رہا ہے۔ دبائیں = ابھی بھیجیں۔ فون میں محفوظ ہونا کبھی نہیں رکتا */
+  var busyAt = 0, sgN = null, sgB = 0, sgT = 0, SGP = { jmaStu: '.jm2-top', jmaAtt: '.tp, .jm2-top', jmaEnt: '.jm2-top', jm35: '.hd' };
+  function sgCount(){ clearTimeout(sgT); sgT = 0; var S = st(); if(S && S.on && S.md){ try{ var L = collect(), H = S.h || {}, B = S.bad || {}; sgN = todoOf(S, H, L).length; sgB = Object.keys(L).filter(function(k){ var h = B[k] && h32(L[k].j); return h && B[k] === h && H[k] !== h && canSend(S, L[k]); }).length; }catch(e){ sgN = null; } } sgPaint(); }
+  function sgSoon(){ clearTimeout(sgT); sgT = setTimeout(sgCount, 250); }
+  function sgState(){ var S = st(), n = sgN || 0, c = '<span class="n">' + (n + sgB) + '</span>';
+    if(!S || !S.on || !S.md) return canEnable() ? ['o', 'آن لائن چالو نہیں'] : null;
+    if(sgN === null) return ['b', 'دیکھ رہا ہے…'];
+    if(!n) return sgB ? ['w', c + ' سرور پر نہیں گئے'] : ['g', 'سرور پر محفوظ'];
+    if(navigator.onLine !== false && !S.errW && (!busy || Date.now() - busyAt < 10e3) && (busy || Date.now() - dirtyAt < 5e3)) return ['b', 'سرور پر جا رہا ہے…'];
+    return ['w', c + ' ابھی صرف فون میں']; }
+  function sgPaint(){ var s; Object.keys(SGP).forEach(function(id){ var el = $(id); if(!el || el.style.display !== 'block') return; var top = el.querySelector(SGP[id]); if(!top) return; if(s === undefined) s = sgState();
+      var b = top.querySelector('.sg67'); if(!s){ if(b) b.remove(); return; }
+      if(!b){ b = document.createElement('button'); b.type = 'button'; top.appendChild(b); }
+      var cl = 'sg67 ' + s[0], h = '<svg viewBox="0 0 18 16" aria-hidden="true"><path d="M0 11h3v5H0zM5 8h3v8H5zM10 4h3v12h-3zM15 0h3v16h-3z" fill="#fff"' + (s[0] === 'g' ? '' : ' opacity=".55"') + '/>' + (s[0] === 'w' || s[0] === 'o' ? '<path d="M1 1l16 14" stroke="#fff" stroke-width="2.4"/>' : '') + '</svg><span>' + s[1] + '</span>';
+      if(b.className !== cl) b.className = cl; if(b._h !== h){ b._h = h; b.innerHTML = h; } }); }
+  document.addEventListener('click', function(e){ var b = e.target.closest && e.target.closest('.sg67'); if(!b) return; e.stopPropagation(); e.preventDefault(); var S = st();
+    if(!S || !S.on){ open(); return; }
+    if(navigator.onLine === false){ dot(sgN || sgB ? '📶 انٹرنیٹ نہیں — کام فون میں محفوظ ہے، نیٹ آتے ہی خود سرور پر جائے گا' : '✅ سب کچھ سرور پر محفوظ ہے', sgN || sgB ? 'w' : 'g'); return; }
+    if(sgB && !busy){ S.bad = {}; keep(S); }   /* رکے ہوئے ریکارڈ ایک بار پھر */
+    var p = sgN || sgB; if(p && !busy){ S = st(); if(S.errW){ S.errW = ''; keep(S); } dirtyAt = Date.now(); clearTimeout(tmr); }
+    dot(p ? '☁️ سرور پر بھیج رہا ہے…' : '✅ سب کچھ سرور پر محفوظ ہے', p ? '' : 'g'); if(p) run(1); sgPaint(); }, true);
+  Object.keys(SGP).forEach(function(id){ var el = $(id); if(el && window.MutationObserver) new MutationObserver(sgPaint).observe(el, { childList: true, attributes: true, attributeFilter: ['style'] }); });
+  setInterval(sgPaint, 1000); setTimeout(sgCount, 2500);
+  window.addEventListener('offline', sgPaint); window.addEventListener('online', sgPaint);
   document.addEventListener('visibilitychange', function(){ if(document.visibilityState === 'visible'){ dueAt = 0; setTimeout(tick, 1500); } else if(dirty && dirtyAt){ clearTimeout(tmr); run(1); } });   /* ایپ بند کرتے وقت بچی ہوئی تبدیلی اسی وقت */
   window.addEventListener('online', function(){ tryAt = 0; setTimeout(tick, 1500); });
   setTimeout(tick, 4000);
@@ -7285,7 +7316,7 @@ radial-gradient(ellipse 50px 16px at 70% 60%,#fff 58%,transparent 66%),radial-gr
       + '<button type="button" class="l251-go l251-hd" data-a="help"><span class="l251-ico"><svg viewBox="0 0 48 48" width="44" height="44"><g fill="#fff"><path d="M8 26a16 16 0 0 1 32 0" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/><rect x="4" y="24" width="8" height="13" rx="3.5"/><rect x="36" y="24" width="8" height="13" rx="3.5"/><circle cx="24" cy="25" r="9.5"/><path d="M8 47c1-8 7-11 16-11s15 3 16 11z"/></g><g fill="#0b7a1c"><circle cx="20.6" cy="23.5" r="1.3"/><circle cx="27.4" cy="23.5" r="1.3"/></g><path d="M20.5 28.2q3.5 3 7 0" fill="none" stroke="#0b7a1c" stroke-width="1.5" stroke-linecap="round"/><path d="M36 36c0 4-4 5-9 5.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><rect x="21" y="39.5" width="7" height="4" rx="2" fill="#fff"/></svg></span><span class="l251-t">ہیلپ ڈیسک</span></button>'
       + '<button type="button" class="l251-fg" data-a="forgot">پاس ورڈ بھول گئے؟</button>'
       + '</div>'
-      + '<div class="l251-foot">' + L251_SKY + '<div class="l251-ver"><div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD#266') + '</bdi></div>' + (window.mdUpdBox ? mdUpdBox('line') : '') + '</div></div>'
+      + '<div class="l251-foot">' + L251_SKY + '<div class="l251-ver"><div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD#267') + '</bdi></div>' + (window.mdUpdBox ? mdUpdBox('line') : '') + '</div></div>'
       + '</div>';
   }
   function bioArea(){
@@ -8577,7 +8608,7 @@ function msg(){ var c = num(me().id), mn = madN();
 })();
 </script>
 <script id="jma053">
-window.MD_NOTE = { v: 'MD#266', n: '🎁 جن کا پیکج چل رہا ہے وہ سب «دعوتی میسج» بنا سکتے ہیں — دوست کا پہلا پیکج لگتے ہی آپ کے 30 دن خود بڑھ جائیں گے' };
+window.MD_NOTE = { v: 'MD#267', n: '📶 روزانہ اندراج اور حاضری کے صفحے پر اوپر سگنل والا بٹن: سبز = کام سرور پر محفوظ، سرخ = ابھی صرف فون میں۔ دبائیں تو اسی وقت سرور پر بھیجتا ہے' };
 /* MD2411TU081 (مالک کا حکم — «کروم کا ڈیٹا اڑنے سے ایپ کا ڈیٹا کیوں اڑتا ہے»): براؤزر سے پکی جگہ (persist) — فون کی جگہ کم ہونے پر خودکار صفائی سے محفوظ؛ صارف خود «Clear data» کرے تو صرف ڈرائیو بیک اپ */
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(function(ok){ if(!ok) navigator.storage.persist(); }); } catch (e) {}
 (function(){
