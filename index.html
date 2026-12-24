@@ -198,7 +198,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
         return '<div style="display:flex;align-items:center;gap:8px;margin:3px 0;direction:rtl"><b style="width:44px;font-size:14px">' + k[1] + '</b><span style="flex:1;height:12px;background:#e5e7eb;border-radius:7px;overflow:hidden;direction:ltr;-webkit-print-color-adjust:exact;print-color-adjust:exact"><i style="display:block;height:100%;width:' + (n * 10) + '%;background:' + c + ';-webkit-print-color-adjust:exact;print-color-adjust:exact"></i></span><b style="width:44px;text-align:left;direction:ltr;font-family:Arial,sans-serif;color:' + (v == null ? '#64748b' : c) + '">' + (v == null ? '—' : n + '/10') + '</b></div>'; }).join('') + '</div>'; };
 
   /* ---- آخری اپڈیٹ ---- */
-  var VER = 'MD#268', K = 'md_upd_info', info = null;
+  var VER = 'MD#269', K = 'md_upd_info', info = null;
   try{ info = JSON.parse(localStorage.getItem(K) || 'null'); }catch(e){}
   if(!info || info.v !== VER){ info = { v: VER, t: Date.now(), p: (info && info.v) || '' }; try{ localStorage.setItem(K, JSON.stringify(info)); }catch(e){} }
   window.MD_VER = VER;
@@ -361,7 +361,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
       <img src="logo.png" alt="Madrasah Logo" class="home-logo" onerror="this.style.display='none'">
     </div>
     <div class="home-title" id="homeMadrasaName"></div>
-    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD#268</div>
+    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD#269</div>
     <div id="mdUpdHome"></div>
     <button type="button" class="mdtour-btn" onclick="mdTourOpen()">🎬 ٹیک اے ٹور — ویڈیو دیکھیں</button>
     <div id="tfWidgetHome" style="display:flex;justify-content:center;margin:8px 0 6px;"></div>
@@ -4835,6 +4835,15 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
 #md28su .go,#md28pk .go{display:block;width:100%;margin-top:12px;border:0;border-radius:14px;background:linear-gradient(180deg,#059669,#065f46);color:#fff;font:inherit;font-size:18px;padding:10px;line-height:1.6;box-shadow:0 4px 12px rgba(6,95,70,.35)}
 #md28su .er{color:#b91c1c;font-size:14px;min-height:22px;text-align:center;margin-top:6px}
 #md28su .gift{background:#ecfdf5;border:1.5px dashed #10b981;border-radius:12px;padding:6px 10px;text-align:center;font-size:15px;color:#065f46;margin:4px 0 6px}
+.sw269{display:block;width:100%;margin-top:8px;border:2px solid #dc2626;background:#fff;color:#b91c1c;border-radius:12px;padding:5px 8px;font:inherit;font-size:16px;line-height:1.8}
+#md269{position:fixed;inset:0;z-index:2147483560;background:rgba(2,44,34,.88);display:flex;align-items:center;justify-content:center;padding:16px 12px;direction:rtl}
+#md269 .bx{background:#fff;border-radius:20px;max-width:400px;width:100%;padding:16px 14px 14px;font-family:var(--font-nastaliq,'Jameel Noori Nastaleeq'),serif;text-align:center}
+#md269 h3{margin:0 0 4px;font-family:var(--font-kasheeda,'Jameel Noori Nastaleeq Kasheeda'),serif;font-size:24px;font-weight:400;color:#065f46;line-height:1.7}
+#md269 .sub{font-size:16px;color:#475569;line-height:2;margin-bottom:8px}
+#md269 input{width:100%;box-sizing:border-box;border:1.5px solid #94a3b8;border-radius:12px;padding:8px 10px;font:700 20px Arial,sans-serif;direction:ltr;text-align:center}
+#md269 .er{color:#b91c1c;font-size:15px;min-height:24px;line-height:1.8;margin-top:4px}
+#md269 .go,#md269 .ln227{display:block;width:100%;margin-top:8px;border-radius:14px;font:inherit;line-height:1.6}
+#md269 .go{border:0;background:linear-gradient(180deg,#059669,#065f46);color:#fff;font-size:19px;padding:10px}#md269 .ln227{border:1.5px solid #cbd5e1;background:#fff;color:#334155;font-size:15px;padding:7px}
 .md28id{background:linear-gradient(135deg,#ecfdf5,#f0fdf4);border:2px solid #059669;border-radius:14px;padding:8px 10px;margin:8px 0;text-align:center}
 .md28id .t{font-size:14px;color:#065f46}
 .md28id .v{font:900 26px/1.3 Arial,sans-serif;letter-spacing:3px;direction:ltr;color:#047857}
@@ -5039,6 +5048,68 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
     o.onclick = function(e){ var b = e.target.closest && e.target.closest('[data-m]'); if(!b) return; var k = b.getAttribute('data-m'); o.remove();
       try{ if(k === 'cl' && window.jmaCloudOpen) jmaCloudOpen(); else if(k === 'dr' && window.md222Open) md222Open('restore'); else if(k === 'fl' && window.jmaXferOpen) jmaXferOpen(); }catch(er){} };
   }
+  /* ———— MD#269 (مالک کا حکم — «موبائل قاری اسامہ صاحب کا، ID عتیق صاحب کی؛ چار پانچ قدم نہیں») ————
+     ID کارڈ پر ایک بٹن: صرف اپنا نمبر لکھیں → مالک ہیلپ ڈیسک میں منظور کریں → غلط ID خود ہٹے، صحیح ID / نام / ٹرائل / پیکج خود لگے۔
+     درخواست نئی `dev` سے جاتی ہے (`m.swp`) — منظوری تک اس فون کی موجودہ ID اور غلط ID والے کا اکاؤنٹ جوں کا توں؛ فون کا ریکارڈ کبھی نہیں مٹتا */
+  var swT = 0, swBusy = false;
+  function cloudOn(){ var S = jget('mdcloud_v1'); return !!(S && S.on); }
+  function swForm(){
+    var o = $('md269'); if(o) o.remove(); var m = me(); if(!m.id) return;
+    o = document.createElement('div'); o.id = 'md269'; o.className = 'su269';
+    var wait = !!m.swp;
+    o.innerHTML = '<div class="bx"><h3>' + (wait ? '⏳ منظوری کا انتظار ہے' : '🔁 اپنی صحیح ID لگائیں') + '</h3>'
+      + (wait ? '<div class="sub">نمبر <bdi style="font:700 17px Arial">' + E(m.swp.mob) + '</bdi> کی ID منگوائی گئی ہے<br>ایڈمن کے منظور کرتے ہی یہاں خود لگ جائے گی</div>'
+        : '<div class="sub">وہ موبائل نمبر لکھیں جس سے <b>آپ نے</b> سائن اپ کیا تھا</div><input id="md269n" class="ltr" inputmode="numeric" maxlength="13" placeholder="03001234567">')
+      + '<div class="er" id="md269e"></div>' + (wait ? '<button type="button" class="ln227" id="md269c">درخواست ختم کریں</button>' : '<button type="button" class="go" id="md269g">✅ میری ID لگا دیں</button>')
+      + '<button type="button" class="ln227" id="md269x">✕ بند کریں</button></div>';
+    document.body.appendChild(o);
+    $('md269x').onclick = function(){ o.remove(); };
+    if(wait){ $('md269c').onclick = function(){ var m2 = me(); delete m2.swp; save(m2); o.remove(); paint(); }; swPoll(); return; }
+    $('md269g').onclick = function(){
+      var mob = en($('md269n').value || '').replace(/\D/g, ''), er = $('md269e'), b = this; if(mob.indexOf('92') === 0) mob = '0' + mob.slice(2);
+      if(!/^03\d{9}$/.test(mob)){ er.textContent = 'موبائل نمبر درست لکھیں (03001234567)'; return; }
+      if(mob === String(m.mob || '')){ er.textContent = 'یہ نمبر تو اسی ID کا ہے جو ابھی لگی ہوئی ہے — اپنا نمبر لکھیں'; return; }
+      if(cloudOn()){ er.textContent = 'اس موبائل پر دو موبائل والا نظام چالو ہے — ہیلپ ڈیسک پر لکھیں'; return; }
+      if(navigator.onLine === false){ er.textContent = '📶 انٹرنیٹ چالو کریں'; return; }
+      var rid = Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-4), dev = 'M' + (fpv() || '') + rid;
+      b.disabled = true; b.textContent = '⏳';
+      post('/aioid', { op: 'mvreq', app: 'MD', mobile: mob, dev: dev, fp: fpv() + '.' + rid, name: 'صحیح ID' }).then(function(q){
+        if(q && q.ok){ var m2 = me(); m2.swp = { dev: dev, rid: rid, mob: mob, at: Date.now() }; save(m2); paint(); if($('md269')) swForm(); return; }
+        b.disabled = false; b.textContent = '✅ میری ID لگا دیں';
+        er.textContent = q && q.reason === 'no_match' ? 'اس نمبر پر کوئی ID نہیں ملی — نمبر دوبارہ دیکھ لیں' : q && q.reason === 'wait' ? 'بہت بار کوشش ہو گئی — ایک گھنٹے بعد دوبارہ' : '⚠️ سرور سے جواب نہیں ملا — دوبارہ دبائیں';
+      }, function(){ b.disabled = false; b.textContent = '✅ میری ID لگا دیں'; er.textContent = '⚠️ انٹرنیٹ / سرور — دوبارہ دبائیں'; });
+    };
+  }
+  function swPoll(){
+    clearTimeout(swT); var m = me(), w = m.swp; if(!w) return;
+    swT = setTimeout(swPoll, $('md269') ? 8000 : 30000);
+    if(swBusy || navigator.onLine === false || cloudOn()) return; swBusy = true;
+    post('/aioid', { op: 'mvst', app: 'MD', dev: w.dev }).then(function(q){
+      var n = me(); if(!n.swp || n.swp.dev !== w.dev) return;
+      if(q && q.ok && q.id) return swDone(q, w);
+      if(q && q.reason === 'none' && $('md269e')) $('md269e').textContent = '⚠️ درخواست سرور پر نہیں ملی — ختم کر کے دوبارہ بھیجیں';
+    }).catch(function(){}).then(function(){ swBusy = false; });
+  }
+  function swDone(q, w){
+    clearTimeout(swT);
+    var old = me(), nm = String(q.name || ''), mm = /^(.*?) — (.*?)(?: \((.*)\))?$/.exec(nm);
+    var n = { id: q.id, dev: w.dev, rid: w.rid, at: q.at || Date.now(), mob: q.mobile || w.mob, mad: mm ? mm[1] : nm, per: mm ? mm[2] : '', dist: (mm && mm[3]) || '', moved: Date.now(), was: old.id };
+    save(n);
+    try{ var a = jget(ACT_K); if(a && a.md) localStorage.removeItem(ACT_K); localStorage.removeItem(TRIAL_K); localStorage.removeItem('jamia_pkwarn_v1'); localStorage.removeItem('jamia_mdrefme_v1'); }catch(e){}   /* غلط ID کا پیکج / ٹرائل / دعوت کی گنتی */
+    try{ var c = jget('jamia_mgmt_cfg_v1'); if(c){ if(c.name && c.name === old.mad) c.name = n.mad; if(c.moh && c.moh === old.per) c.moh = n.per; if(c.phone && c.phone === old.mob) c.phone = n.mob; if(c.addr && c.addr === old.dist) c.addr = n.dist; localStorage.setItem('jamia_mgmt_cfg_v1', JSON.stringify(c)); } }catch(e){}   /* ہوم / رپورٹ پر غلط نام نہ رہے؛ خود لکھا الگ نام ویسا */
+    setTrial(n.at); last = 0;
+    /* دعوت: غلط ID پر لگا کوڈ صحیح ID کو — صرف اگر اس پر پہلے کسی کی دعوت نہ ہو */
+    var rf = old.refc ? post('/aioid', { op: 'refme', id: n.id, dev: n.dev }).then(function(k){ if(k && k.ok && !k.mine && !k.sub && 'MD' + old.refc !== n.id){ var m3 = me(); m3.refc = old.refc; if(old.refn) m3.refn = old.refn; delete m3.refst; save(m3); } }).catch(function(){}) : Promise.resolve();
+    return rf.then(function(){ return check(true); }).then(function(){
+      ['md269', 'md28pk'].forEach(function(i){ var x = $(i); if(x) x.remove(); });
+      after();
+      if(q.okey && window.jmaCloud && jmaCloud.claim && !(jget('jamia_mgmt_students_v1') || []).length) return jmaCloud.claim(n.id, q.okey, n.per || 'منتظم').catch(function(){});   /* خالی فون ہو تبھی — claim مقامی ریکارڈ ہٹا کر آن لائن والا لاتا ہے */
+    }).then(function(){
+      mvMsg('✅ آپ کی صحیح ID لگ گئی<br><b style="font:900 30px Arial;color:#065f46">' + E(mdNum(n.id)) + '</b><br>🕌 ' + E(n.mad) + (n.per ? '<br>👤 ' + E(n.per) : ''), 'ok');
+      setTimeout(function(){ location.reload(); }, 3500);
+    });
+  }
+  setTimeout(swPoll, 3000);
   try{ if(me().mvreq && !me().id) setTimeout(function(){ mvPoll(true); }, 3000); }catch(e){}
   window.mdSignup = signup;
   function welcome115(id){
@@ -5081,7 +5152,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
     var m = me(); if(!m.id && !m.pend) return '';
     return '<div class="md28id"><div class="t">🆔 آپ کی MD ID</div><div class="v">' + E(mdNum(m.id) || '⏳') + '</div>' + (m.per || m.mob ? '<div class="s">👤 ' + E(m.per || '') + (m.mob ? ' · <bdi style="font-family:Arial">' + E(m.mob) + '</bdi>' : '') + '</div>' : '') + (m.id ? '' : '<div class="s">📶 انٹرنیٹ آتے ہی ID بنے گی</div>') + stHTML()
       + '<div class="s" style="font-size:13px">پیکج اسی ID پر لگتا ہے — یہ فون خود چالو ہو جاتا ہے، کوئی کوڈ نہیں</div>'
-      + '<div class="r">' + ('<button type="button" class="p" data-md28="pk">📦 پیکج دیکھیں</button>') + (m.id ? '<button type="button" data-md28="cp">📋 کاپی</button><button type="button" data-md28="ed">✏️ معلومات بدلیں</button>' : '') + '<button type="button" data-md28="rf">🔄 تازہ کریں</button></div></div>';
+      + '<div class="r">' + ('<button type="button" class="p" data-md28="pk">📦 پیکج دیکھیں</button>') + (m.id ? '<button type="button" data-md28="cp">📋 کاپی</button><button type="button" data-md28="ed">✏️ معلومات بدلیں</button>' : '') + '<button type="button" data-md28="rf">🔄 تازہ کریں</button></div>' + (m.id && !pkgAct() ? '<button type="button" class="sw269" data-md28="sw">' + (m.swp ? '⏳ صحیح ID کی منظوری کا انتظار ہے' : '❌ یہ میرا نام نہیں — میری ID لگائیں') + '</button>' : '') + '</div>';
   }
   function paint(){
     try{
@@ -5114,6 +5185,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
     var k = b.getAttribute('data-md28');
     if(k === 'pk') openPkg();
     else if(k === 'ed') signup();
+    else if(k === 'sw') swForm();
     else if(k === 'cp'){ var id = mdNum(me().id); try{ navigator.clipboard.writeText(id).then(function(){ b.textContent = '✅ کاپی'; }, function(){ prompt('MD ID', id); }); }catch(x){ prompt('MD ID', id); } }
     else if(k === 'rf'){ b.disabled = true; b.textContent = '⏳'; last = 0; (me().id ? check(true) : reg()).then(function(){ b.disabled = false; b.textContent = b.closest('#md28pk') ? '🔄 تازہ' : '🔄 تازہ کریں'; paint(); }); }
   });
@@ -5502,7 +5574,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
   }, true);
 })();
 </script>
-<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD#268" async></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
+<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD#269" async></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
 <script>
 /* 🔐 PBT-DEVHUB (مالک کا حکم، 16 نومبر 2026): ہیلپ ڈیسک «🔐 سب ڈویلپر پینل» سے سیدھا یہاں کا ڈویلپر پینل (`?devpanel=1`)
    + ایک مشترکہ پاس ورڈ: ہیلپ ڈیسک اسی ویب سائٹ پر `pbt_devpass_v1` = SHA-256('PBTDEV|' + پاس ورڈ) رکھتا ہے — یہ پینل اسے بھی مانتا ہے (`pbtHubPwOk`)۔ */
@@ -7317,7 +7389,7 @@ radial-gradient(ellipse 50px 16px at 70% 60%,#fff 58%,transparent 66%),radial-gr
       + '<button type="button" class="l251-go l251-hd" data-a="help"><span class="l251-ico"><svg viewBox="0 0 48 48" width="44" height="44"><g fill="#fff"><path d="M8 26a16 16 0 0 1 32 0" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/><rect x="4" y="24" width="8" height="13" rx="3.5"/><rect x="36" y="24" width="8" height="13" rx="3.5"/><circle cx="24" cy="25" r="9.5"/><path d="M8 47c1-8 7-11 16-11s15 3 16 11z"/></g><g fill="#0b7a1c"><circle cx="20.6" cy="23.5" r="1.3"/><circle cx="27.4" cy="23.5" r="1.3"/></g><path d="M20.5 28.2q3.5 3 7 0" fill="none" stroke="#0b7a1c" stroke-width="1.5" stroke-linecap="round"/><path d="M36 36c0 4-4 5-9 5.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><rect x="21" y="39.5" width="7" height="4" rx="2" fill="#fff"/></svg></span><span class="l251-t">ہیلپ ڈیسک</span></button>'
       + '<button type="button" class="l251-fg" data-a="forgot">پاس ورڈ بھول گئے؟</button>'
       + '</div>'
-      + '<div class="l251-foot">' + L251_SKY + '<div class="l251-ver"><div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD#268') + '</bdi></div>' + (window.mdUpdBox ? mdUpdBox('line') : '') + '</div></div>'
+      + '<div class="l251-foot">' + L251_SKY + '<div class="l251-ver"><div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD#269') + '</bdi></div>' + (window.mdUpdBox ? mdUpdBox('line') : '') + '</div></div>'
       + '</div>';
   }
   function bioArea(){
@@ -8609,7 +8681,7 @@ function msg(){ var c = num(me().id), mn = madN();
 })();
 </script>
 <script id="jma053">
-window.MD_NOTE = { v: 'MD#268', n: '🔤 ایپ اب ہمیشہ اردو نستعلیق میں رہے گی — موبائل خود انگریزی ترجمہ نہیں کرے گا؛ تالے والے صفحے پر ID کے ساتھ نام اور موبائل نمبر بھی' };
+window.MD_NOTE = { v: 'MD#269', n: '🔁 موبائل پر کسی اور کی ID لگی ہو تو ایک بٹن: اپنا نمبر لکھیں، منظوری ہوتے ہی صحیح ID خود لگ جائے گی' };
 /* MD2411TU081 (مالک کا حکم — «کروم کا ڈیٹا اڑنے سے ایپ کا ڈیٹا کیوں اڑتا ہے»): براؤزر سے پکی جگہ (persist) — فون کی جگہ کم ہونے پر خودکار صفائی سے محفوظ؛ صارف خود «Clear data» کرے تو صرف ڈرائیو بیک اپ */
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(function(ok){ if(!ok) navigator.storage.persist(); }); } catch (e) {}
 (function(){
