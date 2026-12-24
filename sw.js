@@ -3,7 +3,7 @@
    • صفحہ: نیٹ کا جواب 2 سیکنڈ میں نہ آئے (ڈیٹا آن مگر پیکج ختم / صرف واٹس ایپ پیکج) تو فون میں محفوظ ایپ فوراً؛ نیا صفحہ پیچھے آ جائے تو اگلی بار
    • نیا ورژن تبھی لگے جب ایپ پوری محفوظ ہو جائے (ورنہ پرانی محفوظ ایپ ویسی رہتی ہے)
    • خط / تصویریں الگ پکے ڈبے STATIC میں — ہر اپڈیٹ پر دوبارہ ڈاؤن لوڈ نہیں۔ ان میں سے کوئی فائل بدلیں تو STATIC کا نمبر بڑھائیں */
-const CACHE_NAME = 'jamia-hifz-cache-MD#274';
+const CACHE_NAME = 'jamia-hifz-cache-MD#275';
 const STATIC = 'jamia-hifz-static-1';
 const APP = './index.html';
 const CORE_ASSETS = [APP, './poster.js', './manifest.json'];   /* ان کے بغیر ایپ نہیں چلتی */
