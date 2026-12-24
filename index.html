@@ -198,7 +198,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
         return '<div style="display:flex;align-items:center;gap:8px;margin:3px 0;direction:rtl"><b style="width:44px;font-size:14px">' + k[1] + '</b><span style="flex:1;height:12px;background:#e5e7eb;border-radius:7px;overflow:hidden;direction:ltr;-webkit-print-color-adjust:exact;print-color-adjust:exact"><i style="display:block;height:100%;width:' + (n * 10) + '%;background:' + c + ';-webkit-print-color-adjust:exact;print-color-adjust:exact"></i></span><b style="width:44px;text-align:left;direction:ltr;font-family:Arial,sans-serif;color:' + (v == null ? '#64748b' : c) + '">' + (v == null ? '—' : n + '/10') + '</b></div>'; }).join('') + '</div>'; };
 
   /* ---- آخری اپڈیٹ ---- */
-  var VER = 'MD#271', K = 'md_upd_info', info = null;
+  var VER = 'MD#272', K = 'md_upd_info', info = null;
   try{ info = JSON.parse(localStorage.getItem(K) || 'null'); }catch(e){}
   if(!info || info.v !== VER){ info = { v: VER, t: Date.now(), p: (info && info.v) || '' }; try{ localStorage.setItem(K, JSON.stringify(info)); }catch(e){} }
   window.MD_VER = VER;
@@ -361,7 +361,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
       <img src="logo.png" alt="Madrasah Logo" class="home-logo" onerror="this.style.display='none'">
     </div>
     <div class="home-title" id="homeMadrasaName"></div>
-    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD#271</div>
+    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD#272</div>
     <div id="mdUpdHome"></div>
     <button type="button" class="mdtour-btn" onclick="mdTourOpen()">🎬 ٹیک اے ٹور — ویڈیو دیکھیں</button>
     <div id="tfWidgetHome" style="display:flex;justify-content:center;margin:8px 0 6px;"></div>
@@ -2027,7 +2027,8 @@ function mdDevTap(){ /* 🔐 مالک کا حکم (16 نومبر): 7 بار دب
   _mdDevTimer = setTimeout(function(){ _mdDevTaps = 0; }, 2500);
   if(_mdDevTaps >= 7){ _mdDevTaps = 0; mdDevOpen(); }
 }
-function mdDevOpen(){
+function mdDevOpen(then){   /* MD#272: then = پاس ورڈ ٹھیک ہو تو پینل کی جگہ یہ کام */
+  window._mdDevThen = typeof then === 'function' ? then : null;
   document.getElementById('mdDevLocked').style.display = 'block';
   document.getElementById('mdDevOpen').style.display = 'none';
   document.getElementById('mdDevErr').style.display = 'none';
@@ -2051,6 +2052,7 @@ async function mdDevSubmit(){
   btn.disabled = false; btn.textContent = '🔓 کھولیں';
   if(!ok){ document.getElementById('mdDevErr').style.display = 'block'; return; }
   document.getElementById('mdDevPass').value = '';
+  if(window._mdDevThen){ var _t = window._mdDevThen; window._mdDevThen = null; mdDevClose(); _t(); return; }
   document.getElementById('mdDevLocked').style.display = 'none';
   document.getElementById('mdDevOpen').style.display = 'block';
   mdDevShow('unlock');
@@ -5180,7 +5182,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
   var idTaps = 0, idTapT = 0;
   document.addEventListener('click', function(e){
     var v = e.target.closest && e.target.closest('.md28id .v');
-    if(v){ var n = Date.now(); idTaps = (n - idTapT < 1500) ? idTaps + 1 : 1; idTapT = n; if(idTaps >= 7){ idTaps = 0; resetId(); } return; }
+    if(v){ var n = Date.now(); idTaps = (n - idTapT < 1500) ? idTaps + 1 : 1; idTapT = n; if(idTaps >= 7){ idTaps = 0; if(me().id){ mdDevOpen(resetId); $('mdDevModal').style.zIndex = '2147483600'; } } return; }   /* MD#272: پہلے پاس ورڈ — ورنہ ٹرائل ختم ہونے پر ہر کوئی نیا ٹرائل لے لیتا تھا */
   });
   document.addEventListener('click', function(e){
     var b = e.target.closest && e.target.closest('[data-md28]'); if(!b) return;
@@ -5576,7 +5578,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
   }, true);
 })();
 </script>
-<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD#271" async></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
+<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD#272" async></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
 <script>
 /* 🔐 PBT-DEVHUB (مالک کا حکم، 16 نومبر 2026): ہیلپ ڈیسک «🔐 سب ڈویلپر پینل» سے سیدھا یہاں کا ڈویلپر پینل (`?devpanel=1`)
    + ایک مشترکہ پاس ورڈ: ہیلپ ڈیسک اسی ویب سائٹ پر `pbt_devpass_v1` = SHA-256('PBTDEV|' + پاس ورڈ) رکھتا ہے — یہ پینل اسے بھی مانتا ہے (`pbtHubPwOk`)۔ */
@@ -7394,7 +7396,7 @@ radial-gradient(ellipse 50px 16px at 70% 60%,#fff 58%,transparent 66%),radial-gr
       + '<button type="button" class="l251-go l251-hd" data-a="help"><span class="l251-ico"><svg viewBox="0 0 48 48" width="44" height="44"><g fill="#fff"><path d="M8 26a16 16 0 0 1 32 0" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/><rect x="4" y="24" width="8" height="13" rx="3.5"/><rect x="36" y="24" width="8" height="13" rx="3.5"/><circle cx="24" cy="25" r="9.5"/><path d="M8 47c1-8 7-11 16-11s15 3 16 11z"/></g><g fill="#0b7a1c"><circle cx="20.6" cy="23.5" r="1.3"/><circle cx="27.4" cy="23.5" r="1.3"/></g><path d="M20.5 28.2q3.5 3 7 0" fill="none" stroke="#0b7a1c" stroke-width="1.5" stroke-linecap="round"/><path d="M36 36c0 4-4 5-9 5.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><rect x="21" y="39.5" width="7" height="4" rx="2" fill="#fff"/></svg></span><span class="l251-t">ہیلپ ڈیسک</span></button>'
       + (def ? '' : '<button type="button" class="l251-fg" data-a="forgot">پاس ورڈ بھول گئے؟</button>')
       + '</div>'
-      + '<div class="l251-foot">' + L251_SKY + '<div class="l251-ver"><div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD#271') + '</bdi></div>' + (window.mdUpdBox ? mdUpdBox('line') : '') + '</div></div>'
+      + '<div class="l251-foot">' + L251_SKY + '<div class="l251-ver"><div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD#272') + '</bdi></div>' + (window.mdUpdBox ? mdUpdBox('line') : '') + '</div></div>'
       + '</div>';
   }
   function bioArea(){
@@ -8709,7 +8711,7 @@ function msg(){ var c = num(me().id), mn = madN();
 })();
 </script>
 <script id="jma053">
-window.MD_NOTE = { v: 'MD#271', n: '🔁 موبائل پر کسی اور کی ID لگی ہو تو «📦 پیکج» کے صفحے سے بھی اپنی صحیح ID لگا سکتے ہیں' };
+window.MD_NOTE = { v: 'MD#272', n: '🔒 ID بدلنے کا راستہ محفوظ کر دیا گیا — آپ کا سارا ریکارڈ ویسا ہی ہے' };
 /* MD2411TU081 (مالک کا حکم — «کروم کا ڈیٹا اڑنے سے ایپ کا ڈیٹا کیوں اڑتا ہے»): براؤزر سے پکی جگہ (persist) — فون کی جگہ کم ہونے پر خودکار صفائی سے محفوظ؛ صارف خود «Clear data» کرے تو صرف ڈرائیو بیک اپ */
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(function(ok){ if(!ok) navigator.storage.persist(); }); } catch (e) {}
 (function(){
