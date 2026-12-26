@@ -198,7 +198,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
         return '<div style="display:flex;align-items:center;gap:8px;margin:3px 0;direction:rtl"><b style="width:44px;font-size:14px">' + k[1] + '</b><span style="flex:1;height:12px;background:#e5e7eb;border-radius:7px;overflow:hidden;direction:ltr;-webkit-print-color-adjust:exact;print-color-adjust:exact"><i style="display:block;height:100%;width:' + (n * 10) + '%;background:' + c + ';-webkit-print-color-adjust:exact;print-color-adjust:exact"></i></span><b style="width:44px;text-align:left;direction:ltr;font-family:Arial,sans-serif;color:' + (v == null ? '#64748b' : c) + '">' + (v == null ? '—' : n + '/10') + '</b></div>'; }).join('') + '</div>'; };
 
   /* ---- آخری اپڈیٹ ---- */
-  var VER = 'MD#281', K = 'md_upd_info', info = null;
+  var VER = 'MD#282', K = 'md_upd_info', info = null;
   try{ info = JSON.parse(localStorage.getItem(K) || 'null'); }catch(e){}
   if(!info || info.v !== VER){ info = { v: VER, t: Date.now(), p: (info && info.v) || '' }; try{ localStorage.setItem(K, JSON.stringify(info)); }catch(e){} }
   window.MD_VER = VER;
@@ -361,7 +361,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
       <img src="logo.png" alt="Madrasah Logo" class="home-logo" onerror="this.style.display='none'">
     </div>
     <div class="home-title" id="homeMadrasaName"></div>
-    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD#281</div>
+    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD#282</div>
     <div id="mdUpdHome"></div>
     <button type="button" class="mdtour-btn" onclick="mdTourOpen()">🎬 ٹیک اے ٹور — ویڈیو دیکھیں</button>
     <div id="tfWidgetHome" style="display:flex;justify-content:center;margin:8px 0 6px;"></div>
@@ -4969,11 +4969,13 @@ body:has(#md28su.s279) .pbthd-edge{top:11px !important}   /* کنارے کی پ�
   function joined(){ var S = jget('mdcloud_v1'); return !!(S && S.on && !S.owner); }   /* MD#276: مین موبائل سے جڑا — اپنا سائن اپ / ID / پیکج نہیں چلتا */
   function pkgAct(){ var a = jget(ACT_K); return a && a.md && a.expiry > Date.now() ? a : null; }
 
+  /* MD#282 (مالک کا حکم): سرور نام کے 60 حرف رکھتا ہے — جگہ کم ہو تو صرف مدرسے کا نام کٹے، ذمہ دار کا نام اور شہر پورا */
+  function regName(m, full){ var t = ' — ' + m.per + (m.dist ? ' (' + m.dist + ')' : ''), mad = String(m.mad || ''); return full ? mad + t : (mad.slice(0, Math.max(3, 60 - t.length)).trim() + t).slice(0, 60); }
   var regBusy = false;
   function reg(){
     var m = me(); if(m.id || regBusy || !m.pend || joined() || navigator.onLine === false) return Promise.resolve();
     regBusy = true;
-    var name = (m.mad + ' — ' + m.per + (m.dist ? ' (' + m.dist + ')' : '')).slice(0, 60);
+    var name = regName(m);
     return post('/aioid', { op: 'reg', app: 'MD', dev: devKey(m.mob), fp: fpv() + '.' + iid(), name: name, mobile: m.mob, gmail: '' }).then(function(r){
       if(r && r.ok && r.id){ var m2 = me(); m2.id = r.id; m2.at = r.at || Date.now(); delete m2.pend; save(m2); if(!pkgAct()) setTrial(m2.at); paint(); check(true); }
       else if(r && r.reason === 'mobile_used'){ var m4 = me(); m4.dup = m4.mob; delete m4.pend; save(m4); if(!$('md28su')) signup(); }   /* MD#275 */
@@ -5019,11 +5021,11 @@ body:has(#md28su.s279) .pbthd-edge{top:11px !important}   /* کنارے کی پ�
       if(v('md28d').length < 2){ er.textContent = 'ضلع / شہر لکھیں'; return; }
       if(EDIT){   /* نام / نمبر بدلیں — ID، ڈیوائس اور پیکج جوں کے توں؛ سرور کو دوبارہ بھیجیں */
         var was = me(), me2 = me(); me2.mad = v('md28m'); me2.per = v('md28p'); me2.mob = mob; me2.dist = v('md28d'); save(me2);
-        var nm2 = (me2.mad + ' — ' + me2.per + (me2.dist ? ' (' + me2.dist + ')' : '')).slice(0, 60), gb = $('md28go'); gb.disabled = true; gb.textContent = '⏳ محفوظ ہو رہا ہے…';
+        var nm2 = regName(me2), gb = $('md28go'); gb.disabled = true; gb.textContent = '⏳ محفوظ ہو رہا ہے…';
         post('/aioid', { op: 'reg', upd: 1, id: me2.id, app: 'MD', dev: me2.dev, fp: fpv() + '.' + iid(), name: nm2, mobile: mob, gmail: '' }).catch(function(){}).then(function(q){
           if(q && q.reason === 'mobile_used'){ save(was); gb.disabled = false; gb.textContent = '💾 محفوظ کریں'; er.textContent = 'اس نمبر پر پہلے سے ایک اور MD ID بنی ہوئی ہے — ایک نمبر پر ایک ہی ID'; return; }   /* MD#275 */
           try{ var dsh2 = $('jmaDash'); if(dsh2 && dsh2.style.display === 'block' && window.jmaDashOpen) jmaDashOpen(); }catch(e){}
-          o.remove(); paint(); try{ alert('✅ معلومات محفوظ ہو گئیں:\n' + nm2 + '\n' + mob); }catch(e){} });
+          o.remove(); paint(); try{ alert('✅ معلومات محفوظ ہو گئیں:\n' + regName(me2, 1) + '\n' + mob); }catch(e){} });
         return; }
       var m2 = me(); m2.mad = v('md28m'); m2.per = v('md28p'); m2.mob = mob; m2.dist = v('md28d'); m2.pend = 1; m2.sAt = m2.sAt || Date.now();
       { var rc = P ? P.ref : rp; if(rc.length === 5){ m2.refc = rc; delete m2.refst; if(P && P.by) m2.refn = P.by; } }   /* 🤝 MD#257: ID بنتے ہی سرور پر (mdRefTick) */
@@ -5755,7 +5757,7 @@ body:has(#md28su.s279) .pbthd-edge{top:11px !important}   /* کنارے کی پ�
   }, true);
 })();
 </script>
-<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD#281" async></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
+<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-ver="MD#282" async></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
 <script>
 /* 🔐 PBT-DEVHUB (مالک کا حکم، 16 نومبر 2026): ہیلپ ڈیسک «🔐 سب ڈویلپر پینل» سے سیدھا یہاں کا ڈویلپر پینل (`?devpanel=1`)
    + ایک مشترکہ پاس ورڈ: ہیلپ ڈیسک اسی ویب سائٹ پر `pbt_devpass_v1` = SHA-256('PBTDEV|' + پاس ورڈ) رکھتا ہے — یہ پینل اسے بھی مانتا ہے (`pbtHubPwOk`)۔ */
@@ -7588,7 +7590,7 @@ radial-gradient(ellipse 50px 16px at 70% 60%,#fff 58%,transparent 66%),radial-gr
       + '<button type="button" class="l251-go l251-hd" data-a="help"><span class="l251-ico"><svg viewBox="0 0 48 48" width="44" height="44"><g fill="#fff"><path d="M8 26a16 16 0 0 1 32 0" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/><rect x="4" y="24" width="8" height="13" rx="3.5"/><rect x="36" y="24" width="8" height="13" rx="3.5"/><circle cx="24" cy="25" r="9.5"/><path d="M8 47c1-8 7-11 16-11s15 3 16 11z"/></g><g fill="#0b7a1c"><circle cx="20.6" cy="23.5" r="1.3"/><circle cx="27.4" cy="23.5" r="1.3"/></g><path d="M20.5 28.2q3.5 3 7 0" fill="none" stroke="#0b7a1c" stroke-width="1.5" stroke-linecap="round"/><path d="M36 36c0 4-4 5-9 5.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><rect x="21" y="39.5" width="7" height="4" rx="2" fill="#fff"/></svg></span><span class="l251-t">ہیلپ ڈیسک</span></button>'
       + (def ? '' : '<button type="button" class="l251-fg" data-a="forgot">پاس ورڈ بھول گئے؟</button>')
       + '</div>'
-      + '<div class="l251-foot">' + L251_SKY + '<div class="l251-ver"><div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD#281') + '</bdi></div>' + (window.mdUpdBox ? mdUpdBox('line') : '') + '</div></div>'
+      + '<div class="l251-foot">' + L251_SKY + '<div class="l251-ver"><div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD#282') + '</bdi></div>' + (window.mdUpdBox ? mdUpdBox('line') : '') + '</div></div>'
       + '</div>';
   }
   function bioArea(){
@@ -8916,7 +8918,7 @@ function msg(){ var c = num(me().id), mn = madN();
 })();
 </script>
 <script id="jma053">
-window.MD_NOTE = { v: 'MD#281', n: '☁️ بیک اپ کی پکی یاد دہانی: رات 9 بجے کے بعد بیک اپ باقی ہو تو گوگل ڈرائیو کا نشان سرخ، بیک اپ ہو جائے تو سبز۔ ایپ خود یاد دلائے گی' };
+window.MD_NOTE = { v: 'MD#282', n: '✍️ مدرسے کا نام لمبا ہو تو بھی ذمہ دار کا نام اور شہر اب پورا محفوظ ہوتا ہے' };
 /* MD2411TU081 (مالک کا حکم — «کروم کا ڈیٹا اڑنے سے ایپ کا ڈیٹا کیوں اڑتا ہے»): براؤزر سے پکی جگہ (persist) — فون کی جگہ کم ہونے پر خودکار صفائی سے محفوظ؛ صارف خود «Clear data» کرے تو صرف ڈرائیو بیک اپ */
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(function(ok){ if(!ok) navigator.storage.persist(); }); } catch (e) {}
 (function(){
