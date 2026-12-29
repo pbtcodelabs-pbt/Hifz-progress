@@ -5549,6 +5549,7 @@ body:has(#md28su.s279) .pbthd-edge{top:11px !important}   /* کنارے کی پ�
       if(st === k) return;
       if(!st && a.at && Date.now() - a.at > 6 * 3600e3){ try{ localStorage.setItem(CEL_K, k); }catch(e){} return; }
       if(a.refAt && Date.now() - a.refAt < 30 * 864e5){ try{ localStorage.setItem(CEL_K, k); }catch(e){} try{ window.mdRefTick && mdRefTick(true); }catch(e){} return; }   /* 🤝 MD#257: دعوت کے دن — «پیکج چالو» والی مبارکباد نہیں، دعوت والا کارڈ */   /* پرانا چلتا پیکج — اپ ڈیٹ پر اچانک مبارکباد نہیں */
+      if(a.claimed){ try{ localStorage.setItem(CEL_K, k); }catch(e){} return; }   /* MD#289 (مالک: «یہ 36 دن کہاں سے آئے؟»): بحال ہوا پرانا پیکج — نئے پیکج کی مبارکباد نہیں */
       if(shown('jm52') || shown('lockScreen') || shown('md28su') || shown('jmaLogin') || shown('md115w')) return;
       celebrate(a); try{ localStorage.setItem(CEL_K, k); }catch(e){}
     }catch(e){}
@@ -13435,7 +13436,8 @@ window.pbtAskAgain = window.pbtAskAgain || function(msg, ok, en){   /* «آج ک
   /* نقل میں فون کی اپنی چیزیں (ID کی چابی، پن، پیکج) نہیں جاتیں */
   function data(){ var o = window.jmaCollectAll(), k; (window.jmaBkOwn || []).forEach(function(x){ delete o[x]; }); var r = {}; for(k of Object.keys(o).sort()) r[k] = o[k]; return r; }
   function push(force){
-    var m = me(); if(!m || busy || typeof CompressionStream !== 'function' || !window.jmaCollectAll || navigator.onLine === false) return Promise.resolve(false);
+    var m = me(); if(!m || busy || !window.jmaCollectAll || navigator.onLine === false) return Promise.resolve(false);
+    if(typeof CompressionStream !== 'function'){ var q0 = st(); q0.id = m.id; q0.err = 'old_webview'; save(q0); return Promise.resolve(false); }
     var S = st(), now = Date.now(); if(S.id !== m.id) S = { id: m.id };
     if(!force && S.at && now - S.at < EVERY && new Date(S.at).toDateString() === new Date(now).toDateString()) return Promise.resolve(false);
     if(!force && S.tryAt && now - S.tryAt < 10 * 60e3) return Promise.resolve(false);
@@ -13445,7 +13447,7 @@ window.pbtAskAgain = window.pbtAskAgain || function(msg, ok, en){   /* «آج ک
     busy = true; S.tryAt = now; save(S);
     return pipe(new TextEncoder().encode(JSON.stringify(o)), new CompressionStream('gzip')).then(function(z){ return post({ op: 'put', n: n, size: tx.length, data: b64(z) }); }).then(function(r){
       if(!r || !r.ok){ if(r && r.reason && r.reason !== 'soon'){ var q = st(); q.id = m.id; q.err = r.reason; save(q); } return false; } save({ id: m.id, at: r.bk.at, n: n, h: h, tryAt: now }); return true;
-    }).catch(function(){ return false; }).then(function(x){ busy = false; return x; });
+    }).catch(function(e){ var q = st(); q.id = m.id; q.net = Date.now(); q.nm = String((e && e.message) || e).slice(0, 60); save(q); return false; }).then(function(x){ busy = false; return x; });
   }
   setTimeout(push, 20000); setInterval(push, 5 * 60e3); window.addEventListener('online', function(){ setTimeout(push, 5000); });
   document.addEventListener('visibilitychange', function(){ if(document.visibilityState === 'hidden') push(); });
@@ -13510,9 +13512,14 @@ window.pbtAskAgain = window.pbtAskAgain || function(msg, ok, en){   /* «آج ک
   setTimeout(start, 6000);
   function line(){ var m = me(); if(!m) return ''; var S = st(), t = S.id === m.id ? S.at || S.sat : 0;
     if(S.id === m.id && S.err) return '<div class="l287 er288">⚠️ <b>PBT محفوظ نقل نہیں بن رہی</b><br>' + (t ? 'آخری نقل: <span class="n">' + when(t) + '</span> · <span class="n">' + (S.n || 0) + '</span> طلبہ<br>' : '') + 'آپ کا ریکارڈ اس فون میں ٹھیک ہے۔ «بیک اپ کریں» دبا کر گوگل ڈرائیو پر رکھ لیں اور ہمیں بتائیں<button type="button" onclick="mdBk287.tell()">💬 ہیلپ ڈیسک کو بتائیں</button></div>';   /* MD#288: پہلے وجہ چھپی رہتی تھی، «پہلی نقل بنے گی» ہی لکھا رہتا تھا */
-    return '<div class="l287">🛟 <b>PBT محفوظ نقل</b> — خود بنتی ہے<br>' + (t ? '✅ آخری: <span class="n">' + when(t) + '</span> · <span class="n">' + (S.n || 0) + '</span> طلبہ' : '⏳ پہلی نقل انٹرنیٹ ملتے ہی خود بنے گی') + '<br><span style="font-size:13px;color:#475569">آپ کا ڈیٹا تالے میں محفوظ ہے، اور صرف آپ کے کہنے پر واپس لایا جاتا ہے</span><button type="button" onclick="mdBk287.request()">🛟 ریکارڈ گم ہو گیا؟ واپس منگوائیں</button></div>'; }
+    return '<div class="l287">🛟 <b>PBT محفوظ نقل</b> — خود بنتی ہے<br>' + (t ? '✅ آخری: <span class="n">' + when(t) + '</span> · <span class="n">' + (S.n || 0) + '</span> طلبہ' : (S.net && S.id === m.id ? '📶 پچھلی کوشش پوری نہیں ہوئی (<span class="n">' + when(S.net) + '</span>) — خود دوبارہ ہو گی' : '⏳ پہلی نقل انٹرنیٹ ملتے ہی خود بنے گی') + '<button type="button" onclick="mdBk287.now(this)">☁️ ابھی نقل بنائیں</button>') + '<br><span style="font-size:13px;color:#475569">آپ کا ڈیٹا تالے میں محفوظ ہے، اور صرف آپ کے کہنے پر واپس لایا جاتا ہے</span><button type="button" onclick="mdBk287.request()">🛟 ریکارڈ گم ہو گیا؟ واپس منگوائیں</button></div>'; }
   function tell(){ var m = me() || {}, x = document.getElementById('md222s'); if(x) x.classList.remove('on'); try{ openHelpDesk({ type: 'chat', text: '⚠️ محفوظ نقل نہیں بن رہی۔ MD ID: ' + (m.id || '') + '، موبائل: ' + (m.mob || '') + '، وجہ: ' + (st().err || '') }); }catch(e){} }
-  window.mdBk287 = { tell: tell, push: push, offer: offer, request: request, line: line, state: st, start: start };
+  /* MD#289: پہلی نقل ابھی نہ بنی ہو تو ہاتھ سے، نتیجہ وہیں */
+  function nowGo(b){ b.disabled = true; b.textContent = '⏳ نقل بن رہی ہے… انٹرنیٹ چالو رکھیں'; if(busy){ setTimeout(function(){ if(b.isConnected) nowGo(b); }, 2000); return; }
+    if(st().at){ redraw(b); return; }
+    push(true).then(function(y){ if(y || st().err){ redraw(b); return; } b.disabled = false; b.textContent = navigator.onLine === false ? '📶 انٹرنیٹ نہیں — چالو کر کے دوبارہ دبائیں' : '⚠️ نہیں ہوا — دوبارہ دبائیں'; }); }
+  function redraw(b){ var o = b.closest && b.closest('.l287'); if(o) o.outerHTML = line(); }
+  window.mdBk287 = { now: nowGo, tell: tell, push: push, offer: offer, request: request, line: line, state: st, start: start };
 })();
 </script>
 </body></html>
