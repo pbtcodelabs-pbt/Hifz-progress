@@ -160,7 +160,6 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
       <button class="lock-btn lock-btn-trial" id="trialBtn" onclick="startTrial()">🆓 ٹرائل</button>
     </div>
     <button type="button" class="mdtour-btn" onclick="mdTourOpen()">🎬 ٹیک اے ٹور — ویڈیو دیکھیں</button>
-    <button class="lock-btn lock-btn-share" onclick="showSharePanel()">📤 یہ سافٹ ویئر شیئر کریں</button>
     <button class="lock-btn lock-btn-admin" onclick="openAdminGate()">⚙️ کنٹرول پینل</button>
     <div id="lockMsg"></div>
 
@@ -222,7 +221,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
         return '<div style="display:flex;align-items:center;gap:8px;margin:3px 0;direction:rtl"><b style="width:44px;font-size:14px">' + k[1] + '</b><span style="flex:1;height:12px;background:#e5e7eb;border-radius:7px;overflow:hidden;direction:ltr;-webkit-print-color-adjust:exact;print-color-adjust:exact"><i style="display:block;height:100%;width:' + (n * 10) + '%;background:' + c + ';-webkit-print-color-adjust:exact;print-color-adjust:exact"></i></span><b style="width:44px;text-align:left;direction:ltr;font-family:Arial,sans-serif;color:' + (v == null ? '#64748b' : c) + '">' + (v == null ? '—' : n + '/10') + '</b></div>'; }).join('') + '</div>'; };
 
   /* ---- آخری اپڈیٹ ---- */
-  var VER = 'MD#298', K = 'md_upd_info', info = null;
+  var VER = 'MD#299', K = 'md_upd_info', info = null;
   try{ info = JSON.parse(localStorage.getItem(K) || 'null'); }catch(e){}
   if(!info || info.v !== VER){ info = { v: VER, t: Date.now(), p: (info && info.v) || '' }; try{ localStorage.setItem(K, JSON.stringify(info)); }catch(e){} }
   window.MD_VER = VER;
@@ -351,7 +350,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
       p: 'اسی ایپ میں امتحانات کے نمبر اور نتیجہ، فیس اور حساب، اور اعلانات بھی ہیں۔ ختم قرآن کا تخمینہ بھی دیکھا جا سکتا ہے کہ بچہ کتنے عرصے میں مکمل کرے گا۔ سب کچھ ایک ہی جگہ ہے۔',
       a: function(){ return [['🎓 امتحانات', B], ['💰 فیس اور حساب', G], ['📢 اعلانات', '#ea580c'], ['🕋 ختم قرآن کا تخمینہ', V]].map(function(x, i){ return '<div class="fld pp" style="animation-delay:' + (.3 + i * .8) + 's;border:2px solid ' + x[1] + ';font-weight:800;color:' + x[1] + '">' + x[0] + '</div>'; }).join(''); } },
     { d: 8, hd: '☁️ حفاظت اور مدد', h: 'بیک اپ، HELP اور اپڈیٹ',
-      p: 'ریکارڈ کا بیک اپ لے کر محفوظ رکھیں، یا کسی دوسرے موبائل پر بھیج دیں۔ کوئی مسئلہ ہو تو HELP کے بٹن سے ہمیں بتائیں۔ لاگ اِن اور ہوم پر «آخری بار ایپ کب اپڈیٹ ہوئی» کا ڈبہ بتاتا ہے کہ نیا ورژن لگ چکا ہے یا نہیں۔',
+      p: 'ریکارڈ کا بیک اپ لے کر محفوظ رکھیں، یا کسی دوسرے موبائل پر بھیج دیں۔ کوئی مسئلہ ہو تو ہوم پر دائیں کنارے والے HELP سے ہمیں بتائیں۔ لاگ اِن اور ہوم پر «آخری بار ایپ کب اپڈیٹ ہوئی» کا ڈبہ بتاتا ہے کہ نیا ورژن لگ چکا ہے یا نہیں۔',
       a: function(){ return '<div class="fld pp" style="animation-delay:.3s;font-weight:800">☁️ بیک اپ — ریکارڈ بھیجیں / وصول کریں</div><div class="fld pp" style="animation-delay:1.3s;font-weight:800">🆘 HELP — ہم سے سوال پوچھیں</div><div class="fld pp" style="animation-delay:2.3s;border:2px solid ' + G + ';text-align:center">🔄 آخری اپڈیٹ<br><b style="font-family:Arial;color:#065f46">' + (window.MD_VER || '') + '</b></div>'; } },
     { d: 4, hd: '🎉 مبارک ہو', h: 'اب آپ تیار ہیں',
       p: 'اب آپ نیا داخلہ، روزانہ حاضری، سبق اور رپورٹ سب کچھ کر سکتے ہیں۔ یہ ٹور کسی بھی وقت لاگ اِن یا ہوم کے بٹن سے دوبارہ دیکھ سکتے ہیں۔',
@@ -385,7 +384,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
       <img src="logo.png" alt="Madrasah Logo" class="home-logo" onerror="this.style.display='none'">
     </div>
     <div class="home-title" id="homeMadrasaName"></div>
-    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD#298</div>
+    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD#299</div>
     <div id="mdUpdHome"></div>
     <button type="button" class="mdtour-btn" onclick="mdTourOpen()">🎬 ٹیک اے ٹور — ویڈیو دیکھیں</button>
     <div id="tfWidgetHome" style="display:flex;justify-content:center;margin:8px 0 6px;"></div>
@@ -1613,20 +1612,6 @@ const DEV_SMS_DEFAULT = '+923206793793';
 const DEV_WA_DEFAULT = '+923206793793';
 const DEV_MAIL_DEFAULT = 'pbtcodelabs@gmail.com';
 
-function showSharePanel() {
-  const info = document.getElementById('shareModeInfo');
-  if (info) {
-    const mode = localStorage.getItem(ADMIN_MODE_KEY) || '';
-    if (mode === 'html' && localStorage.getItem(ADMIN_HTML_KEY)) {
-      info.textContent = '📄 موجودہ سیٹنگ: HTML فائل شیئر ہوگی (کنٹرول پینل سے سیٹ کی گئی)';
-    } else if (mode === 'link' && localStorage.getItem(ADMIN_LINK_KEY)) {
-      info.textContent = '🔗 موجودہ سیٹنگ: لائیو لنک شیئر ہوگا، ہمیشہ تازہ ترین کھلے گا';
-    } else {
-      info.textContent = 'ℹ️ کنٹرول پینل میں جا کر HTML کوڈ یا لائیو لنک سیٹ کریں';
-    }
-  }
-  document.getElementById('shareModal').classList.add('show');
-}
 
 
 // ہمیشہ تازہ ترین ورژن کھلے — پرانا کیشڈ ورژن کبھی نہ کھلے، اسی لیے ہر بار نیا ٹائم اسٹیمپ لگایا جاتا ہے
@@ -5622,8 +5607,8 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
       o.innerHTML = '<div style="background:#fff;border-radius:20px;max-width:380px;width:100%;padding:18px 16px;text-align:center;font-family:var(--font-nastaliq,serif);box-shadow:0 12px 40px rgba(0,0,0,.45)">'
         + '<div style="font-size:46px;line-height:1.2">' + (red ? '⛔' : '⏳') + '</div><div style="font-family:var(--font-kasheeda,serif);font-size:23px;color:' + col + ';margin:4px 0 8px">آپ کا پیکج ختم ہونے والا ہے</div>'
         + '<div style="font-size:17px;line-height:2.1;color:#334155">صرف <b style="font:900 24px Arial;color:' + col + '">' + left + '</b> دن باقی — ' + dmy(a.expiry) + ' تک<br>ایپ بند ہونے سے پہلے پیکج دوبارہ چالو کروا لیں</div>'
-        + '<div style="display:flex;gap:8px;margin-top:12px"><button type="button" data-w="h" style="flex:1;border:1.5px solid #facc15;background:#fff7d6;border-radius:12px;padding:9px;font-size:15px"><span class="pbthd-sos"></span></button><button type="button" data-w="x" style="flex:1;border:1.5px solid #94a3b8;background:#fff;border-radius:12px;padding:9px;font:inherit;font-size:16px">بعد میں</button><button type="button" data-w="p" style="flex:2;border:0;background:#059669;color:#fff;border-radius:12px;padding:9px;font:inherit;font-size:17px">📦 پیکج دوبارہ لیں</button></div></div>';
-      o.onclick = function(e){ var b = e.target.closest('[data-w]'); if(!b) return; o.remove(); if(b.getAttribute('data-w') === 'p') openPkg(); if(b.getAttribute('data-w') === 'h'){ try{ if(typeof openHelpDesk==='function') openHelpDesk(); else if(window.PBTHelp) PBTHelp.open({}); }catch(e){} } };
+        + '<div style="display:flex;gap:8px;margin-top:12px"><button type="button" data-w="x" style="flex:1;border:1.5px solid #94a3b8;background:#fff;border-radius:12px;padding:9px;font:inherit;font-size:16px">بعد میں</button><button type="button" data-w="p" style="flex:2;border:0;background:#059669;color:#fff;border-radius:12px;padding:9px;font:inherit;font-size:17px">📦 پیکج دوبارہ لیں</button></div></div>';
+      o.onclick = function(e){ var b = e.target.closest('[data-w]'); if(!b) return; o.remove(); if(b.getAttribute('data-w') === 'p') openPkg(); };
       document.body.appendChild(o);
     }catch(e){}
   }
@@ -5876,7 +5861,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
   }, true);
 })();
 </script>
-<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-share="https://github.com/pbtcodelabs-pbt/Hifz-progress/releases/download/madrasa-apk/Madrasa.apk" data-ver="MD#298" async></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
+<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-share="https://github.com/pbtcodelabs-pbt/Hifz-progress/releases/download/madrasa-apk/Madrasa.apk" data-ver="MD#299" async></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
 <script>
 /* 🔐 PBT-DEVHUB (مالک کا حکم، 16 نومبر 2026): ہیلپ ڈیسک «🔐 سب ڈویلپر پینل» سے سیدھا یہاں کا ڈویلپر پینل (`?devpanel=1`)
    + ایک مشترکہ پاس ورڈ: ہیلپ ڈیسک اسی ویب سائٹ پر `pbt_devpass_v1` = SHA-256('PBTDEV|' + پاس ورڈ) رکھتا ہے — یہ پینل اسے بھی مانتا ہے (`pbtHubPwOk`)۔ */
@@ -7165,14 +7150,11 @@ body.jm7v #jm7Print.ls .pg{width:285mm;min-height:198mm}
 </script>
 <!-- ============================================================
      MD2311MO040 — تالے والا صفحہ صاف (مالک کا حکم): پرانے نظام کی «یونیک آئی ڈی»، «ایکٹیویشن کوڈ» کا خانہ، «کھولیں»
-     اور «ڈویلپر سے چیٹ» (ذاتی واٹس ایپ / SMS) ہٹائے — اب صرف MD ID کارڈ (📦 پیکج)، شیئر، کنٹرول پینل اور
-     «💬 سوال پوچھیں / رہنمائی» (ہیلپ ڈیسک کی چیٹ HD2311MO171، `openHelpDesk({type:'chat'})`)۔ پرانا کوڈ والا فون (oldAct) ویسا۔
+     اور «ڈویلپر سے چیٹ» (ذاتی واٹس ایپ / SMS) ہٹائے — اب صرف MD ID کارڈ (📦 پیکج) اور کنٹرول پینل؛ شیئر / HELP صرف کنارے کے بٹن (help/widget.js، MD#299)۔ پرانا کوڈ والا فون (oldAct) ویسا۔
      ============================================================ -->
 <style id="jma040css">
 #lockScreen .uid-box,#lockScreen .lock-field,#lockScreen .lock-btn-row,#lockScreen #devChatBtn{display:none!important}
 #lockScreen .lock-card{border-radius:22px;box-shadow:0 14px 40px rgba(0,0,0,.35)}
-#jm40ask{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:12px;border:0;border-radius:14px;padding:11px 8px;font-family:var(--font-nastaliq,serif);font-size:17px;color:#fff;background:linear-gradient(135deg,#0ea5e9,#1e3a8a);box-shadow:0 4px 12px rgba(30,58,138,.35);cursor:pointer}
-#jm40ask small{display:block;font-size:12.5px;opacity:.9}
 .jm40two{display:block;width:100%;margin-top:10px;border:2.5px solid #2563eb;border-radius:14px;padding:9px 8px;background:#eff6ff;color:#1e3a8a;font-family:var(--font-nastaliq,serif);font-size:18px}
 .jm40two small{display:block;font-size:13px;opacity:.85}
 </style>
@@ -7181,12 +7163,6 @@ body.jm7v #jm7Print.ls .pg{width:285mm;min-height:198mm}
   'use strict';
   function fix(){
     var lc = document.querySelector('#lockScreen .lock-card'); if(!lc) return;
-    if(!document.getElementById('jm40ask')){
-      var b = document.createElement('button'); b.type = 'button'; b.id = 'jm40ask';
-      b.innerHTML = '<span class="pbthd-sos"></span><span>💬 ہم سے سوال پوچھیں<small>جواب ایپ کے اندر ہی آئے گا</small></span>';
-      b.onclick = function(){ try{ var m = JSON.parse(localStorage.getItem('jamia_mdid_v1') || '{}'); openHelpDesk({ type: 'chat', phone: m.mob || '', name: m.per || '' }); }catch(e){ try{ openHelpDesk(); }catch(x){} } };
-      lc.appendChild(b);
-    }
     /* MD#235 (مالک کا حکم — قاری صاحب کا دوسرا موبائل «ٹرائل ختم» پر اٹک گیا): تالے پر صاف بٹن «📱 یہ دوسرا موبائل ہے؟» */
     if(!document.getElementById('jm40two') && window.jmaCloudOpen){ var b2 = document.createElement('button'); b2.type = 'button'; b2.id = 'jm40two'; b2.className = 'jm40two';
       b2.innerHTML = '📱 یہ دوسرا موبائل ہے؟<small>مین موبائل پر پیکج لگا ہے — یہاں دبا کر جوڑیں</small>'; b2.onclick = function(){ jmaCloudOpen('second'); }; lc.appendChild(b2); }
@@ -7674,7 +7650,7 @@ radial-gradient(ellipse 50px 16px at 70% 60%,#fff 58%,transparent 66%),radial-gr
     } else if(M.st === 'dob' || M.st === 'forgot'){
       h += '<h3>🎂 ' + (M.st === 'dob' ? 'تاریخ پیدائش' : 'پن بھول گئے؟') + '</h3><div class="sub">' + (M.st === 'dob' ? 'استاد / قاری صاحب کی <b>تاریخ پیدائش</b> چنیں — پن بھولنے پر اسی سے نیا پن بنے گا (یاد رکھیں)' : 'وہی <b>تاریخ پیدائش</b> چنیں جو پن بناتے وقت لکھی تھی') + '</div>'
         + '<label>تاریخ پیدائش</label>' + dobSel() + '<div class="er">' + M.err + '</div><button type="button" class="go" data-a="' + M.st + 'ok">✅ آگے</button>'
-        + (M.st === 'forgot' ? '<button type="button" class="lk" data-a="back">← واپس پن پر</button><button type="button" class="lk hd" data-a="ask">تاریخ بھی یاد نہیں؟ — 💬 ہم سے پوچھیں</button>' : '');
+        + (M.st === 'forgot' ? '<button type="button" class="lk" data-a="back">← واپس پن پر</button><div class="sub">تاریخ بھی یاد نہیں؟ دائیں کنارے والے HELP پر لکھیں</div>' : '');
     } else if(M.st === 'bioask'){
       h += '<h3>👆 فنگر پرنٹ</h3><div class="sub">کیا آئندہ اس فون پر <b>فنگر پرنٹ</b> سے بھی ایپ کھلے؟ (پن ساتھ چلتا رہے گا)</div><div class="er">' + M.err + '</div>'
         + '<button type="button" class="bio" data-a="bioyes">👆 ہاں، فنگر پرنٹ آن کریں</button><button type="button" class="lk" data-a="biono">ابھی نہیں</button>';
@@ -7723,7 +7699,7 @@ radial-gradient(ellipse 50px 16px at 70% 60%,#fff 58%,transparent 66%),radial-gr
       + '<div id="jm52bio"><button type="button" class="l251-go l251-fp" data-a="bioon"><span class="l251-ico"><svg viewBox="0 0 48 48" width="44" height="44"><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M5 14V8a3 3 0 0 1 3-3h6M34 5h6a3 3 0 0 1 3 3v6M43 34v6a3 3 0 0 1-3 3h-6M14 43H8a3 3 0 0 1-3-3v-6" stroke-width="2.2"/><path d="M14 21a10 10 0 0 1 20 0v3"/><path d="M10 27c0-1 0-2 0-4"/><path d="M18 36c-1-3-1-6-1-9a7 7 0 0 1 14 0c0 3 .6 6 2 9"/><path d="M24 20c-2.5 0-4 2-4 4.5 0 4.5.6 8 2.5 11.5"/><path d="M24 26c0 4 1 7 3 10"/><path d="M14 33c-.8-2.5-1-5-1-7.5"/></g></svg></span><span class="l251-t">فنگر پرنٹ سے لاگ ان</span></button></div>'
       + (def ? '' : '<button type="button" class="l251-fg" data-a="forgot">پاس ورڈ بھول گئے؟</button>')
       + '</div>'
-      + '<div class="l251-foot">' + L251_SKY + '<div class="l251-ver"><div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD#298') + '</bdi></div>' + (window.mdUpdBox ? mdUpdBox('line') : '') + '</div></div>'
+      + '<div class="l251-foot">' + L251_SKY + '<div class="l251-ver"><div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD#299') + '</bdi></div>' + (window.mdUpdBox ? mdUpdBox('line') : '') + '</div></div>'
       + '</div>';
   }
   function bioArea(){
@@ -7782,8 +7758,6 @@ radial-gradient(ellipse 50px 16px at 70% 60%,#fff 58%,transparent 66%),radial-gr
     if(a === 'enter'){ var pi = $('jm54pin'), v = pi ? num(pi.value) : ''; if(v.length !== 4){ M.err = '4 ہندسوں کا پن لکھیں'; draw(); return; } M.pin = v; enter(); return; }
     if(a === 'forgot'){ show('forgot'); return; }
     if(a === 'back'){ show('lock'); return; }
-    if(a === 'ask'){ try{ openHelpDesk({ type: 'chat' }); }catch(e){ try{ openHelpDesk(); }catch(x){} } return; }   /* MD2411TU072: سوال = چیٹ (تالے / لاگ اِن پر) */
-    if(a === 'share'){ if(window.jmaShareApp) jmaShareApp(); return; }
     if(a === 'bio'){ bioLogin(); return; }
     if(a === 'eye'){ var pe = $('jm54pin'); if(pe){ var sh = pe.getAttribute('data-sh') === '1'; pe.setAttribute('data-sh', sh ? '0' : '1'); pe.style.webkitTextSecurity = sh ? 'disc' : 'none'; pe.style.textSecurity = sh ? 'disc' : 'none'; try{ pe.focus(); }catch(e){} } return; }
     if(a === 'biouns'){ M.err = '👆 اس فون پر فنگر پرنٹ دستیاب نہیں — پاس ورڈ لکھیں'; draw(); return; }
@@ -9046,7 +9020,7 @@ function msg(){ var c = num(me().id), mn = madN();
 })();
 </script>
 <script id="jma053">
-window.MD_NOTE = { v: 'MD#298', n: '📏 شیئر، Other Apps اور HELP کے بٹن اب ہر ایپ میں ایک ہی جگہ: دائیں کنارے پر عین درمیان۔' };
+window.MD_NOTE = { v: 'MD#299', n: '🧹 ایپ شیئر اور HELP کے بٹن اب صرف ایک ہی جگہ: دائیں کنارے پر عین درمیان۔ سیٹنگ، مینیو اور باقی ہر جگہ سے ہٹا دیے۔' };
 /* MD2411TU081 (مالک کا حکم — «کروم کا ڈیٹا اڑنے سے ایپ کا ڈیٹا کیوں اڑتا ہے»): براؤزر سے پکی جگہ (persist) — فون کی جگہ کم ہونے پر خودکار صفائی سے محفوظ؛ صارف خود «Clear data» کرے تو صرف ڈرائیو بیک اپ */
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(function(ok){ if(!ok) navigator.storage.persist(); }); } catch (e) {}
 (function(){
@@ -9347,7 +9321,6 @@ try { if (navigator.storage && navigator.storage.persist) navigator.storage.pers
     if(!act.staff) it.unshift(['data-k54="acc"', '👤', 'میرا اکاؤنٹ']);   /* MD#259 */
     if(!act.staff) it.push(['data-k54="pkg"', '📦', 'پیکج']);
     if(typeof jmaCan !== 'function' || jmaCan('classes')) it.splice(act.staff ? 1 : 2, 0, ['data-k54="pic"', '🖼️', 'مدرسے کی تصویر']);   /* MD2511WE099 */
-    it.push(['data-k54="share"', '📲', 'ایپ شیئر کریں']);
     it.push(['data-k54="lock"', '🔐', 'لاگ آؤٹ']); it.push(['data-k54="out"', '🚪', 'ایپ بند کریں']);
     o.innerHTML = '<div class="bx"><h3>⚙️ سیٹنگز</h3>' + it.map(function(x){ return '<button type="button" ' + x[0] + '><i>' + x[1] + '</i>' + x[2] + '</button>'; }).join('') + '<button type="button" class="x">✕ بند کریں</button></div>';
     document.body.appendChild(o);
@@ -9411,7 +9384,6 @@ try { if (navigator.storage && navigator.storage.persist) navigator.storage.pers
     else if(k === 'pic'){ if(window.jmaHomePhoto) jmaHomePhoto(); }
     else if(k === 'acc'){ if(window.mdAccOpen) mdAccOpen(); }
     else if(k === 'menu'){ menu(); }
-    else if(k === 'share'){ if(window.jmaShareApp) jmaShareApp(); }
     else if(k === 'top'){ var dd = $('jmaDash'); if(dd) dd.scrollTo({ top: 0, behavior: 'smooth' }); }
   }, true);
   /* ایپ کھلتے ہی یہی ہوم (سائن اپ / پرانا تالا نہ ہو تو) */
@@ -9543,7 +9515,6 @@ try { if (navigator.storage && navigator.storage.persist) navigator.storage.pers
   window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); dp = e; if(/[?&]install=1/.test(location.search)) card(); });
   window.addEventListener('appinstalled', function(){ var c = document.getElementById('jm74i'); if(c) c.remove(); if(window.jmaToast) jmaToast('✅ ایپ انسٹال ہو گئی — فون کی اسکرین پر «مدرسہ» دیکھیں'); });
   function mad(){ try{ return (window.jmaMadName && jmaMadName()) || ''; }catch(e){ return ''; } }
-  window.showSharePanel = function(){ if(window.jmaShareApp) jmaShareApp(); };   /* MD0512SA200: تالے کے صفحے کا شیئر بٹن بھی یہی پیغام + APK لنک */
   window.jmaShareApp = function(){
     var t = 'السلام علیکم و رحمۃ اللہ و برکاتہ\n\nمحترم مہتمم صاحب / قاری صاحب!\n\n📖 *جامعہ امتحان سافٹ ویئر* — مدرسے کے شعبۂ حفظ کے لیے ایک بہترین سافٹ ویئر\n\nیہ سافٹ ویئر حفظ، ناظرہ اور گردان کے بچوں کے لیے بنایا گیا ہے۔ اس سے استاد کا روزانہ کا حساب آسان ہو جاتا ہے اور بچے کی کارکردگی ہر وقت آپ کی نظر میں رہتی ہے۔\n\n✅ *اس کے فائدے:*\n• روزانہ کا سبق، سبقی اور منزل ایک جگہ محفوظ\n• بچوں کی حاضری روزانہ کی بنیاد پر\n• بچے کی کارکردگی خود بخود چیک ہوتی رہتی ہے\n• روزانہ کے ریکارڈ کی بنیاد پر قرآن مجید کے ختم کی متوقع تاریخ ہر وقت معلوم\n• ہر بچے کی خوبصورت کارکردگی رپورٹ (پوسٹر) والدین کو واٹس ایپ پر بھیجنے کی سہولت\n• والدین ایک لنک کھول کر اپنے بچے کی رپورٹ دیکھ سکتے ہیں — کوئی ایپ انسٹال کرنے کی ضرورت نہیں\n• ایک ہی پیکج میں دو موبائل (مہتمم + استاد) اور والدین کا لنک شامل\n\n🆓 *پہلے آزما کر دیکھیں:*\nنیچے دیے گئے لنک سے ایپ انسٹال کریں، سائن اپ کریں اور *7 دن مفت ٹرائل* استعمال کر کے دیکھیں۔ اگر پسند آئے تو ایپ میں موجود *«📦 پیکج»* کے بٹن سے تین ماہ، چھ ماہ یا سالانہ پیکج لے لیں۔\n\n💬 کوئی مسئلہ یا سوال ہو تو ایپ کے اندر موجود *HELP* سے اپنی بات لکھ بھیجیں۔\n\n📲 *ایپ فوراً ڈاؤن لوڈ کریں:*\nhttps://github.com/pbtcodelabs-pbt/Hifz-progress/releases/download/madrasa-apk/Madrasa.apk\n\n✅ انسٹال کا آسان طریقہ:\n1️⃣ لنک دبائیں — فائل ڈاؤن لوڈ ہو گی\n2️⃣ ڈاؤن لوڈ مکمل ہو تو فائل کھولیں\n3️⃣ «نامعلوم ایپس» کی اجازت مانگے تو اجازت دیں\n4️⃣ Install دبائیں — ایپ تیار\n\nجزاک اللہ خیراً';   /* MD#291 (مالک کا حکم): ہر شیئر میں صرف APK، ویب کا لنک دوبارہ نہ لگائیں */
     if(navigator.share){ navigator.share({ title: 'مدرسہ مینجمنٹ ایپ', text: t }).catch(function(){}); return; }
