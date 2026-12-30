@@ -222,7 +222,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
         return '<div style="display:flex;align-items:center;gap:8px;margin:3px 0;direction:rtl"><b style="width:44px;font-size:14px">' + k[1] + '</b><span style="flex:1;height:12px;background:#e5e7eb;border-radius:7px;overflow:hidden;direction:ltr;-webkit-print-color-adjust:exact;print-color-adjust:exact"><i style="display:block;height:100%;width:' + (n * 10) + '%;background:' + c + ';-webkit-print-color-adjust:exact;print-color-adjust:exact"></i></span><b style="width:44px;text-align:left;direction:ltr;font-family:Arial,sans-serif;color:' + (v == null ? '#64748b' : c) + '">' + (v == null ? '—' : n + '/10') + '</b></div>'; }).join('') + '</div>'; };
 
   /* ---- آخری اپڈیٹ ---- */
-  var VER = 'MD#296', K = 'md_upd_info', info = null;
+  var VER = 'MD#297', K = 'md_upd_info', info = null;
   try{ info = JSON.parse(localStorage.getItem(K) || 'null'); }catch(e){}
   if(!info || info.v !== VER){ info = { v: VER, t: Date.now(), p: (info && info.v) || '' }; try{ localStorage.setItem(K, JSON.stringify(info)); }catch(e){} }
   window.MD_VER = VER;
@@ -350,9 +350,9 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
     { d: 8, hd: '🧰 مزید سہولتیں', h: 'امتحان، فیس اور اعلانات',
       p: 'اسی ایپ میں امتحانات کے نمبر اور نتیجہ، فیس اور حساب، اور اعلانات بھی ہیں۔ ختم قرآن کا تخمینہ بھی دیکھا جا سکتا ہے کہ بچہ کتنے عرصے میں مکمل کرے گا۔ سب کچھ ایک ہی جگہ ہے۔',
       a: function(){ return [['🎓 امتحانات', B], ['💰 فیس اور حساب', G], ['📢 اعلانات', '#ea580c'], ['🕋 ختم قرآن کا تخمینہ', V]].map(function(x, i){ return '<div class="fld pp" style="animation-delay:' + (.3 + i * .8) + 's;border:2px solid ' + x[1] + ';font-weight:800;color:' + x[1] + '">' + x[0] + '</div>'; }).join(''); } },
-    { d: 8, hd: '☁️ حفاظت اور مدد', h: 'بیک اپ، ہیلپ ڈیسک اور اپڈیٹ',
-      p: 'ریکارڈ کا بیک اپ لے کر محفوظ رکھیں، یا کسی دوسرے موبائل پر بھیج دیں۔ کوئی مسئلہ ہو تو ہیلپ ڈیسک کے بٹن سے ہمیں بتائیں۔ لاگ اِن اور ہوم پر «آخری بار ایپ کب اپڈیٹ ہوئی» کا ڈبہ بتاتا ہے کہ نیا ورژن لگ چکا ہے یا نہیں۔',
-      a: function(){ return '<div class="fld pp" style="animation-delay:.3s;font-weight:800">☁️ بیک اپ — ریکارڈ بھیجیں / وصول کریں</div><div class="fld pp" style="animation-delay:1.3s;font-weight:800">🆘 ہیلپ ڈیسک — ہم سے سوال پوچھیں</div><div class="fld pp" style="animation-delay:2.3s;border:2px solid ' + G + ';text-align:center">🔄 آخری اپڈیٹ<br><b style="font-family:Arial;color:#065f46">' + (window.MD_VER || '') + '</b></div>'; } },
+    { d: 8, hd: '☁️ حفاظت اور مدد', h: 'بیک اپ، HELP اور اپڈیٹ',
+      p: 'ریکارڈ کا بیک اپ لے کر محفوظ رکھیں، یا کسی دوسرے موبائل پر بھیج دیں۔ کوئی مسئلہ ہو تو HELP کے بٹن سے ہمیں بتائیں۔ لاگ اِن اور ہوم پر «آخری بار ایپ کب اپڈیٹ ہوئی» کا ڈبہ بتاتا ہے کہ نیا ورژن لگ چکا ہے یا نہیں۔',
+      a: function(){ return '<div class="fld pp" style="animation-delay:.3s;font-weight:800">☁️ بیک اپ — ریکارڈ بھیجیں / وصول کریں</div><div class="fld pp" style="animation-delay:1.3s;font-weight:800">🆘 HELP — ہم سے سوال پوچھیں</div><div class="fld pp" style="animation-delay:2.3s;border:2px solid ' + G + ';text-align:center">🔄 آخری اپڈیٹ<br><b style="font-family:Arial;color:#065f46">' + (window.MD_VER || '') + '</b></div>'; } },
     { d: 4, hd: '🎉 مبارک ہو', h: 'اب آپ تیار ہیں',
       p: 'اب آپ نیا داخلہ، روزانہ حاضری، سبق اور رپورٹ سب کچھ کر سکتے ہیں۔ یہ ٹور کسی بھی وقت لاگ اِن یا ہوم کے بٹن سے دوبارہ دیکھ سکتے ہیں۔',
       a: function(){ return '<div class="big1 pp">🎉</div><div class="chip pp" style="background:' + G + ';display:block;text-align:center;margin-top:14px;animation-delay:.8s">✅ شروع کریں</div>'; } }
@@ -385,7 +385,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
       <img src="logo.png" alt="Madrasah Logo" class="home-logo" onerror="this.style.display='none'">
     </div>
     <div class="home-title" id="homeMadrasaName"></div>
-    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD#296</div>
+    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD#297</div>
     <div id="mdUpdHome"></div>
     <button type="button" class="mdtour-btn" onclick="mdTourOpen()">🎬 ٹیک اے ٹور — ویڈیو دیکھیں</button>
     <div id="tfWidgetHome" style="display:flex;justify-content:center;margin:8px 0 6px;"></div>
@@ -5205,7 +5205,7 @@ body:has(#md28su.s279) .pbthd-edge{top:11px !important}   /* کنارے کی پ�
       + (m.mvc ? '<div class="c287">🔢 تصدیقی نمبر<b>' + E(m.mvc) + '</b>آپ کے اسی رجسٹرڈ نمبر پر کال آئے گی، یہ نمبر صرف اسی کال پر بتائیں</div>' : '')
       + 'ایڈمن تصدیق کر کے منظور کریں گے — منظور ہوتے ہی یہ صفحہ خود کھل جائے گا، آپ کا نام، MD ID، پیکج اور ریکارڈ واپس آ جائیں گے۔</div>'
       + '<div class="er" id="md227e"></div><button type="button" class="go" id="md227ck">🔁 ابھی دیکھیں</button>'
-      + '<button type="button" class="ln227" id="md227hd">💬 ہیلپ ڈیسک — جلدی منظوری کے لیے لکھیں</button>'
+      + '<button type="button" class="ln227" id="md227hd">💬 HELP — جلدی منظوری کے لیے لکھیں</button>'
       + '<button type="button" class="ln227" id="md227cx">✕ درخواست چھوڑیں — نیا سائن اپ</button>';
     $('md227ck').onclick = function(){ mvPoll(true); };
     $('md227hd').onclick = function(){ try{ openHelpDesk({ type: 'chat', text: '🔄 نیا موبائل — پرانا مدرسہ اکاؤنٹ واپس چاہیے۔ پرانا نمبر: ' + (me().mob || '') }); }catch(e){ try{ openHelpDesk(); }catch(e2){} } };
@@ -5280,7 +5280,7 @@ body:has(#md28su.s279) .pbthd-edge{top:11px !important}   /* کنارے کی پ�
       var mob = en($('md269n').value || '').replace(/\D/g, ''), er = $('md269e'), b = this; if(mob.indexOf('92') === 0) mob = '0' + mob.slice(2);
       if(!/^03\d{9}$/.test(mob)){ er.textContent = 'موبائل نمبر درست لکھیں (03001234567)'; return; }
       if(mob === String(m.mob || '')){ er.textContent = 'یہ نمبر تو اسی ID کا ہے جو ابھی لگی ہوئی ہے — اپنا نمبر لکھیں'; return; }
-      if(cloudOn()){ er.textContent = 'اس موبائل پر دو موبائل والا نظام چالو ہے — ہیلپ ڈیسک پر لکھیں'; return; }
+      if(cloudOn()){ er.textContent = 'اس موبائل پر دو موبائل والا نظام چالو ہے — HELP پر لکھیں'; return; }
       if(navigator.onLine === false){ er.textContent = '📶 انٹرنیٹ چالو کریں'; return; }
       var rid = Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-4), dev = 'M' + (fpv() || '') + rid;
       b.disabled = true; b.textContent = '⏳';
@@ -5877,7 +5877,7 @@ body:has(#md28su.s279) .pbthd-edge{top:11px !important}   /* کنارے کی پ�
   }, true);
 })();
 </script>
-<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-share="https://github.com/pbtcodelabs-pbt/Hifz-progress/releases/download/madrasa-apk/Madrasa.apk" data-ver="MD#296" async></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
+<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-share="https://github.com/pbtcodelabs-pbt/Hifz-progress/releases/download/madrasa-apk/Madrasa.apk" data-ver="MD#297" async></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
 <script>
 /* 🔐 PBT-DEVHUB (مالک کا حکم، 16 نومبر 2026): ہیلپ ڈیسک «🔐 سب ڈویلپر پینل» سے سیدھا یہاں کا ڈویلپر پینل (`?devpanel=1`)
    + ایک مشترکہ پاس ورڈ: ہیلپ ڈیسک اسی ویب سائٹ پر `pbt_devpass_v1` = SHA-256('PBTDEV|' + پاس ورڈ) رکھتا ہے — یہ پینل اسے بھی مانتا ہے (`pbtHubPwOk`)۔ */
@@ -7096,7 +7096,7 @@ body.jm7v #jm7Print.ls .pg{width:285mm;min-height:198mm}
       if(!(S && S.on) && (!m0.id || !canEnable())){ e0.textContent = '📦 دوسرا موبائل جوڑنے کے لیے پیکج لیں'; paintScr(); return; }
       b.disabled = true; b.textContent = '⏳ …';
       (S && S.on ? Promise.resolve() : enable(true)).then(function(){ S = st(); return jpost({ op: 'look', code: c0, md: S.md, dev: m0.dev }); }).then(function(r){ if(r && r.ok){ LK = r; LKC = r.code || c0; paintScr(); var i = $('jm39w'); if(i) i.value = c0; } else { e0.textContent = r && r.reason === 'owner' ? '⚠️ یہ کام صرف مہتمم (مین موبائل) کر سکتا ہے' : '⚠️ یہ ID نہیں ملی — دوسرے موبائل پر ایپ کھول کر «دوسرا موبائل» ← «یہ دوسرا موبائل ہے» دبائیں، پھر یہاں دوبارہ «آگے»'; b.disabled = false; b.textContent = '➡️ آگے'; } })
-        .catch(function(x){ e0.textContent = x && x.message && !/fetch|network/i.test(x.message) ? '⚠️ ' + x.message : '📶 انٹرنیٹ نہیں'; if(x && /ALREADY_EXISTS|409|PERMISSION/.test(String(x.message || x))) e0.textContent = '⚠️ یہ مدرسہ پہلے کسی اور موبائل سے آن لائن ہو چکا ہے — ہیلپ ڈیسک پر بتائیں'; b.disabled = false; b.textContent = '➡️ آگے'; }); return; }
+        .catch(function(x){ e0.textContent = x && x.message && !/fetch|network/i.test(x.message) ? '⚠️ ' + x.message : '📶 انٹرنیٹ نہیں'; if(x && /ALREADY_EXISTS|409|PERMISSION/.test(String(x.message || x))) e0.textContent = '⚠️ یہ مدرسہ پہلے کسی اور موبائل سے آن لائن ہو چکا ہے — HELP پر بتائیں'; b.disabled = false; b.textContent = '➡️ آگے'; }); return; }
     if(d.c === 'wgo'){ if(!LK || !LKC) return; if(MEM && MEM.length >= (S.devs || 2)){ alert('📱 موبائل پورے ہیں (' + MEM.length + ' / ' + (S.devs || 2) + ') — پہلے کوئی موبائل الگ کریں'); return; }
       b.disabled = true; b.textContent = '⏳ جوڑ رہا ہے…';
       var kp = S.jkey ? Promise.resolve(S.jkey) : (function(){ var k = rnd(8, '0123456789'); return setDoc(S, 'madrasas/' + S.md + '/secret/join', { key: k }).then(function(){ S.jkey = k; setSt(S); return k; }); })();
@@ -7143,7 +7143,7 @@ body.jm7v #jm7Print.ls .pg{width:285mm;min-height:198mm}
     if(!canEnable()){ open(); return; } onBusy = true; var t0 = Date.now(); try{ homeBar(); }catch(e){} if(inScr) paintScr();
     var wait = function(){ return new Promise(function(r){ setTimeout(r, Math.max(0, 2200 - (Date.now() - t0))); }); };
     enable(true).then(wait).then(function(){ onBusy = false; JUST = Date.now(); try{ homeBar(); }catch(e){} if(inScr) paintScr(); })
-      .catch(function(e){ onBusy = false; try{ homeBar(); }catch(x){} if(inScr) paintScr(); var s0 = String(e && e.message || e); alert(/ALREADY_EXISTS|409|PERMISSION/.test(s0) ? '⚠️ یہ مدرسہ پہلے کسی اور موبائل سے آن لائن ہو چکا ہے — ہیلپ ڈیسک پر بتائیں' : '⚠️ آن لائن چالو نہیں ہو سکا — انٹرنیٹ دیکھ کر دوبارہ دبائیں'); }); }
+      .catch(function(e){ onBusy = false; try{ homeBar(); }catch(x){} if(inScr) paintScr(); var s0 = String(e && e.message || e); alert(/ALREADY_EXISTS|409|PERMISSION/.test(s0) ? '⚠️ یہ مدرسہ پہلے کسی اور موبائل سے آن لائن ہو چکا ہے — HELP پر بتائیں' : '⚠️ آن لائن چالو نہیں ہو سکا — انٹرنیٹ دیکھ کر دوبارہ دبائیں'); }); }
   /* MD#238 (مالک کا حکم — «موبائل جوڑنے کا نظام سیٹنگز کے ڈھیر سے الگ، اپنی جگہ»): ہوم پر پیکج کی پٹی کے نیچے الگ پٹی — حالت + دبائیں = جوڑنے کا صفحہ */
   function homeBar(){ var d = $('jmaDash'); if(!d || d.style.display !== 'block') return; var x = d.querySelector('.x62'); if(!x) return;
     var b = $('md238'), S = st(), h, cls;   /* MD#242 (مالک کا حکم — «مبہم عبارت»): صاف حالت + کیا دبانا ہے */
@@ -7724,7 +7724,7 @@ radial-gradient(ellipse 50px 16px at 70% 60%,#fff 58%,transparent 66%),radial-gr
       + '<div id="jm52bio"><button type="button" class="l251-go l251-fp" data-a="bioon"><span class="l251-ico"><svg viewBox="0 0 48 48" width="44" height="44"><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M5 14V8a3 3 0 0 1 3-3h6M34 5h6a3 3 0 0 1 3 3v6M43 34v6a3 3 0 0 1-3 3h-6M14 43H8a3 3 0 0 1-3-3v-6" stroke-width="2.2"/><path d="M14 21a10 10 0 0 1 20 0v3"/><path d="M10 27c0-1 0-2 0-4"/><path d="M18 36c-1-3-1-6-1-9a7 7 0 0 1 14 0c0 3 .6 6 2 9"/><path d="M24 20c-2.5 0-4 2-4 4.5 0 4.5.6 8 2.5 11.5"/><path d="M24 26c0 4 1 7 3 10"/><path d="M14 33c-.8-2.5-1-5-1-7.5"/></g></svg></span><span class="l251-t">فنگر پرنٹ سے لاگ ان</span></button></div>'
       + (def ? '' : '<button type="button" class="l251-fg" data-a="forgot">پاس ورڈ بھول گئے؟</button>')
       + '</div>'
-      + '<div class="l251-foot">' + L251_SKY + '<div class="l251-ver"><div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD#296') + '</bdi></div>' + (window.mdUpdBox ? mdUpdBox('line') : '') + '</div></div>'
+      + '<div class="l251-foot">' + L251_SKY + '<div class="l251-ver"><div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD#297') + '</bdi></div>' + (window.mdUpdBox ? mdUpdBox('line') : '') + '</div></div>'
       + '</div>';
   }
   function bioArea(){
@@ -9047,7 +9047,7 @@ function msg(){ var c = num(me().id), mn = madN();
 })();
 </script>
 <script id="jma053">
-window.MD_NOTE = { v: 'MD#296', n: '☁️ آن لائن نظام اب خود چالو ہے: حاضری، سبق اور ہر تبدیلی چند سیکنڈ میں سرور پر محفوظ۔ کوئی بٹن دبانے کی ضرورت نہیں۔' };
+window.MD_NOTE = { v: 'MD#297', n: '🎧 مدد کے ہر بٹن، پیغام اور شیئر ہونے والے میسج میں اب ایک ہی نام: «HELP»۔' };
 /* MD2411TU081 (مالک کا حکم — «کروم کا ڈیٹا اڑنے سے ایپ کا ڈیٹا کیوں اڑتا ہے»): براؤزر سے پکی جگہ (persist) — فون کی جگہ کم ہونے پر خودکار صفائی سے محفوظ؛ صارف خود «Clear data» کرے تو صرف ڈرائیو بیک اپ */
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(function(ok){ if(!ok) navigator.storage.persist(); }); } catch (e) {}
 (function(){
@@ -9546,7 +9546,7 @@ try { if (navigator.storage && navigator.storage.persist) navigator.storage.pers
   function mad(){ try{ return (window.jmaMadName && jmaMadName()) || ''; }catch(e){ return ''; } }
   window.showSharePanel = function(){ if(window.jmaShareApp) jmaShareApp(); };   /* MD0512SA200: تالے کے صفحے کا شیئر بٹن بھی یہی پیغام + APK لنک */
   window.jmaShareApp = function(){
-    var t = 'السلام علیکم و رحمۃ اللہ و برکاتہ\n\nمحترم مہتمم صاحب / قاری صاحب!\n\n📖 *جامعہ امتحان سافٹ ویئر* — مدرسے کے شعبۂ حفظ کے لیے ایک بہترین سافٹ ویئر\n\nیہ سافٹ ویئر حفظ، ناظرہ اور گردان کے بچوں کے لیے بنایا گیا ہے۔ اس سے استاد کا روزانہ کا حساب آسان ہو جاتا ہے اور بچے کی کارکردگی ہر وقت آپ کی نظر میں رہتی ہے۔\n\n✅ *اس کے فائدے:*\n• روزانہ کا سبق، سبقی اور منزل ایک جگہ محفوظ\n• بچوں کی حاضری روزانہ کی بنیاد پر\n• بچے کی کارکردگی خود بخود چیک ہوتی رہتی ہے\n• روزانہ کے ریکارڈ کی بنیاد پر قرآن مجید کے ختم کی متوقع تاریخ ہر وقت معلوم\n• ہر بچے کی خوبصورت کارکردگی رپورٹ (پوسٹر) والدین کو واٹس ایپ پر بھیجنے کی سہولت\n• والدین ایک لنک کھول کر اپنے بچے کی رپورٹ دیکھ سکتے ہیں — کوئی ایپ انسٹال کرنے کی ضرورت نہیں\n• ایک ہی پیکج میں دو موبائل (مہتمم + استاد) اور والدین کا لنک شامل\n\n🆓 *پہلے آزما کر دیکھیں:*\nنیچے دیے گئے لنک سے ایپ انسٹال کریں، سائن اپ کریں اور *7 دن مفت ٹرائل* استعمال کر کے دیکھیں۔ اگر پسند آئے تو ایپ میں موجود *«📦 پیکج»* کے بٹن سے تین ماہ، چھ ماہ یا سالانہ پیکج لے لیں۔\n\n💬 کوئی مسئلہ یا سوال ہو تو ایپ کے اندر موجود *ہیلپ ڈسک* سے اپنی بات لکھ بھیجیں۔\n\n📲 *ایپ فوراً ڈاؤن لوڈ کریں:*\nhttps://github.com/pbtcodelabs-pbt/Hifz-progress/releases/download/madrasa-apk/Madrasa.apk\n\n✅ انسٹال کا آسان طریقہ:\n1️⃣ لنک دبائیں — فائل ڈاؤن لوڈ ہو گی\n2️⃣ ڈاؤن لوڈ مکمل ہو تو فائل کھولیں\n3️⃣ «نامعلوم ایپس» کی اجازت مانگے تو اجازت دیں\n4️⃣ Install دبائیں — ایپ تیار\n\nجزاک اللہ خیراً';   /* MD#291 (مالک کا حکم): ہر شیئر میں صرف APK، ویب کا لنک دوبارہ نہ لگائیں */
+    var t = 'السلام علیکم و رحمۃ اللہ و برکاتہ\n\nمحترم مہتمم صاحب / قاری صاحب!\n\n📖 *جامعہ امتحان سافٹ ویئر* — مدرسے کے شعبۂ حفظ کے لیے ایک بہترین سافٹ ویئر\n\nیہ سافٹ ویئر حفظ، ناظرہ اور گردان کے بچوں کے لیے بنایا گیا ہے۔ اس سے استاد کا روزانہ کا حساب آسان ہو جاتا ہے اور بچے کی کارکردگی ہر وقت آپ کی نظر میں رہتی ہے۔\n\n✅ *اس کے فائدے:*\n• روزانہ کا سبق، سبقی اور منزل ایک جگہ محفوظ\n• بچوں کی حاضری روزانہ کی بنیاد پر\n• بچے کی کارکردگی خود بخود چیک ہوتی رہتی ہے\n• روزانہ کے ریکارڈ کی بنیاد پر قرآن مجید کے ختم کی متوقع تاریخ ہر وقت معلوم\n• ہر بچے کی خوبصورت کارکردگی رپورٹ (پوسٹر) والدین کو واٹس ایپ پر بھیجنے کی سہولت\n• والدین ایک لنک کھول کر اپنے بچے کی رپورٹ دیکھ سکتے ہیں — کوئی ایپ انسٹال کرنے کی ضرورت نہیں\n• ایک ہی پیکج میں دو موبائل (مہتمم + استاد) اور والدین کا لنک شامل\n\n🆓 *پہلے آزما کر دیکھیں:*\nنیچے دیے گئے لنک سے ایپ انسٹال کریں، سائن اپ کریں اور *7 دن مفت ٹرائل* استعمال کر کے دیکھیں۔ اگر پسند آئے تو ایپ میں موجود *«📦 پیکج»* کے بٹن سے تین ماہ، چھ ماہ یا سالانہ پیکج لے لیں۔\n\n💬 کوئی مسئلہ یا سوال ہو تو ایپ کے اندر موجود *HELP* سے اپنی بات لکھ بھیجیں۔\n\n📲 *ایپ فوراً ڈاؤن لوڈ کریں:*\nhttps://github.com/pbtcodelabs-pbt/Hifz-progress/releases/download/madrasa-apk/Madrasa.apk\n\n✅ انسٹال کا آسان طریقہ:\n1️⃣ لنک دبائیں — فائل ڈاؤن لوڈ ہو گی\n2️⃣ ڈاؤن لوڈ مکمل ہو تو فائل کھولیں\n3️⃣ «نامعلوم ایپس» کی اجازت مانگے تو اجازت دیں\n4️⃣ Install دبائیں — ایپ تیار\n\nجزاک اللہ خیراً';   /* MD#291 (مالک کا حکم): ہر شیئر میں صرف APK، ویب کا لنک دوبارہ نہ لگائیں */
     if(navigator.share){ navigator.share({ title: 'مدرسہ مینجمنٹ ایپ', text: t }).catch(function(){}); return; }
     window.open('https://wa.me/?text=' + encodeURIComponent(t), '_blank');
   };
@@ -11142,7 +11142,7 @@ html body .pbtPw686:active{transform:scale(.92)}
       x: 'والدین کو ایپ ڈاؤن لوڈ کرنے کی کوئی ضرورت نہیں۔ وہ بس:\n① واٹس ایپ پر آیا ہوا لنک کھولیں\n② اسی پیغام میں لکھا چار ہندسوں کا پن ڈالیں\n③ «رپورٹ دیکھیں» دبائیں — اپنے بچے کی حاضری، سبق، سبقی اور منزل نظر آ جائے گی۔',
       n: 'والدین صرف اپنے بچے کی رپورٹ دیکھ سکتے ہیں، کسی اور بچے کی نہیں۔' },
     { t: '🎉 ٹور مکمل!', go: goHome,
-      x: 'اب آپ تیار ہیں: ➊ نیا داخلہ ➋ روزانہ حاضری ➌ روزانہ سبق ➍ والدین کا لنک۔\nٹور دوبارہ دیکھنا ہو تو ہوم پر «❓ ایپ کیسے چلائیں؟» دبائیں۔ کوئی مسئلہ ہو تو ہیلپ ڈیسک میں سوال پوچھ لیں۔' }
+      x: 'اب آپ تیار ہیں: ➊ نیا داخلہ ➋ روزانہ حاضری ➌ روزانہ سبق ➍ والدین کا لنک۔\nٹور دوبارہ دیکھنا ہو تو ہوم پر «❓ ایپ کیسے چلائیں؟» دبائیں۔ کوئی مسئلہ ہو تو HELP میں سوال پوچھ لیں۔' }
   ];
 
   /* ---- نقشہ: روشنی + کارڈ ---- */
@@ -13555,7 +13555,7 @@ window.pbtAskAgain = window.pbtAskAgain || function(msg, ok, en){   /* «آج ک
     }).catch(function(){ box('<h3>🛟 ریکارڈ واپس</h3><div>📶 انٹرنیٹ چالو کر کے دوبارہ دبائیں</div><button type="button" class="x">✕ بند کریں</button>').querySelector('.x').onclick = shut; });
   }
   function waitBox(){
-    var m = me() || {}, o = box('<h3>🛟 درخواست بھیج دی گئی</h3><div class="c287">🔢 تصدیقی نمبر<b>' + E(ask) + '</b>آپ کے رجسٹرڈ نمبر <bdi class="n">' + E(m.mob || '') + '</bdi> پر کال آئے گی، یہ نمبر صرف اسی کال پر بتائیں</div><div>منظوری ہوتے ہی ریکارڈ یہیں خود آ جائے گا</div><button type="button" class="g" data-h="1">💬 ہیلپ ڈیسک کو بتائیں</button><button type="button" class="x">✕ درخواست ختم کریں</button>');
+    var m = me() || {}, o = box('<h3>🛟 درخواست بھیج دی گئی</h3><div class="c287">🔢 تصدیقی نمبر<b>' + E(ask) + '</b>آپ کے رجسٹرڈ نمبر <bdi class="n">' + E(m.mob || '') + '</bdi> پر کال آئے گی، یہ نمبر صرف اسی کال پر بتائیں</div><div>منظوری ہوتے ہی ریکارڈ یہیں خود آ جائے گا</div><button type="button" class="g" data-h="1">💬 HELP کو بتائیں</button><button type="button" class="x">✕ درخواست ختم کریں</button>');
     o.querySelector('[data-h]').onclick = function(){ try{ openHelpDesk({ type: 'chat', text: '🛟 میرا ریکارڈ واپس چاہیے۔ MD ID: ' + (m.id || '') + '، موبائل: ' + (m.mob || '') }); }catch(e){} };
     o.querySelector('.x').onclick = function(){ ask = null; shut(); post({ op: 'unask' }).catch(function(){}); };
     clearTimeout(tm); (function poll(){ tm = setTimeout(function(){ if(!ask || !document.getElementById('md287')) return; post({ op: 'st' }).then(function(s){ if(s && s.open){ ask = null; offer(shut); } else poll(); }, poll); }, 8000); })();
@@ -13566,7 +13566,7 @@ window.pbtAskAgain = window.pbtAskAgain || function(msg, ok, en){   /* «آج ک
     if(s.bk && st().id !== m.id) save({ id: m.id, at: 0, sat: s.bk.at, n: s.bk.n }); }).catch(function(){}); }
   setTimeout(start, 6000);
   function line(){ var m = me(); if(!m) return ''; var S = st(), t = S.id === m.id ? S.at || S.sat : 0;
-    if(S.id === m.id && S.err) return '<div class="l287 er288">⚠️ <b>PBT محفوظ نقل نہیں بن رہی</b><br>' + (t ? 'آخری نقل: <span class="n">' + when(t) + '</span> · <span class="n">' + (S.n || 0) + '</span> طلبہ<br>' : '') + 'آپ کا ریکارڈ اس فون میں ٹھیک ہے۔ «بیک اپ کریں» دبا کر گوگل ڈرائیو پر رکھ لیں اور ہمیں بتائیں<button type="button" onclick="mdBk287.tell()">💬 ہیلپ ڈیسک کو بتائیں</button></div>';   /* MD#288: پہلے وجہ چھپی رہتی تھی، «پہلی نقل بنے گی» ہی لکھا رہتا تھا */
+    if(S.id === m.id && S.err) return '<div class="l287 er288">⚠️ <b>PBT محفوظ نقل نہیں بن رہی</b><br>' + (t ? 'آخری نقل: <span class="n">' + when(t) + '</span> · <span class="n">' + (S.n || 0) + '</span> طلبہ<br>' : '') + 'آپ کا ریکارڈ اس فون میں ٹھیک ہے۔ «بیک اپ کریں» دبا کر گوگل ڈرائیو پر رکھ لیں اور ہمیں بتائیں<button type="button" onclick="mdBk287.tell()">💬 HELP کو بتائیں</button></div>';   /* MD#288: پہلے وجہ چھپی رہتی تھی، «پہلی نقل بنے گی» ہی لکھا رہتا تھا */
     return '<div class="l287">🛟 <b>PBT محفوظ نقل</b> — خود بنتی ہے<br>' + (t ? '✅ آخری: <span class="n">' + when(t) + '</span> · <span class="n">' + (S.n || 0) + '</span> طلبہ' + (S.net > t ? '<br>📶 اس کے بعد کی تازہ نقل ابھی نہیں پہنچی<button type="button" onclick="mdBk287.now(this)">☁️ ابھی نقل بنائیں</button>' : '') : (S.net && S.id === m.id ? '📶 پچھلی کوشش پوری نہیں ہوئی (<span class="n">' + when(S.net) + '</span>) — خود دوبارہ ہو گی' : '⏳ پہلی نقل انٹرنیٹ ملتے ہی خود بنے گی') + '<button type="button" onclick="mdBk287.now(this)">☁️ ابھی نقل بنائیں</button>') + '<br><span style="font-size:13px;color:#475569">آپ کا ڈیٹا تالے میں محفوظ ہے، اور صرف آپ کے کہنے پر واپس لایا جاتا ہے</span><button type="button" onclick="mdBk287.request()">🛟 ریکارڈ گم ہو گیا؟ واپس منگوائیں</button></div>'; }
   function tell(){ var m = me() || {}, x = document.getElementById('md222s'); if(x) x.classList.remove('on'); try{ openHelpDesk({ type: 'chat', text: '⚠️ محفوظ نقل نہیں بن رہی۔ MD ID: ' + (m.id || '') + '، موبائل: ' + (m.mob || '') + '، وجہ: ' + (st().err || '') }); }catch(e){} }
   /* MD#289: پہلی نقل ابھی نہ بنی ہو تو ہاتھ سے، نتیجہ وہیں */
