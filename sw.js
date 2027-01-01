@@ -3,7 +3,7 @@
    • صفحہ: نیٹ کا جواب 2 سیکنڈ میں نہ آئے (ڈیٹا آن مگر پیکج ختم / صرف واٹس ایپ پیکج) تو فون میں محفوظ ایپ فوراً؛ نیا صفحہ پیچھے آ جائے تو اگلی بار
    • نیا ورژن تبھی لگے جب ایپ پوری محفوظ ہو جائے (ورنہ پرانی محفوظ ایپ ویسی رہتی ہے)
    • خط / تصویریں الگ پکے ڈبے STATIC میں — ہر اپڈیٹ پر دوبارہ ڈاؤن لوڈ نہیں۔ ان میں سے کوئی فائل بدلیں تو STATIC کا نمبر بڑھائیں */
-const CACHE_NAME = 'jamia-hifz-cache-MD#300';
+const CACHE_NAME = 'jamia-hifz-cache-MD#301';
 const STATIC = 'jamia-hifz-static-1';
 const APP = './index.html';
 const CORE_ASSETS = [APP, './poster.js', './manifest.json'];   /* ان کے بغیر ایپ نہیں چلتی */
@@ -15,14 +15,11 @@ const STATIC_ASSETS = [
   './fonts/DecoType_Thuluth_Regular.ttf',
   './fonts/Jameel_Noori_Nastaleeq.woff',
   './fonts/Jameel_Noori_Nastaleeq_Kasheeda.ttf',   /* رپورٹوں کے عنوان — آف لائن پرنٹ میں بھی */
-  'https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap',
-  /* رپورٹ کی PDF / تصویر آف لائن بھی بنے */
-  'https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js',
-  'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'
+  'https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap'
 ];
 const good = (r) => r && (r.ok || r.type === 'opaque');
 const later = (ms) => new Promise((_, no) => setTimeout(() => no(new Error('slow')), ms));
-const isStatic = (u) => /\/(ui|fonts)\/|\/(logo|icon-\d+)\.png$/.test(u.pathname) || u.hostname === 'cdnjs.cloudflare.com';
+const isStatic = (u) => /\/(ui|fonts)\/|\/(logo|icon-\d+)\.png$/.test(u.pathname);
 
 self.addEventListener('install', (event) => {
   /* کوئی ایک بھی ناکام ہو تو نیا ورژن نہ لگے — پرانا چلتا رہے، اگلی بار پھر کوشش */
