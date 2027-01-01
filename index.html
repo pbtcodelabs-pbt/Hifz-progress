@@ -206,7 +206,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
         return '<div style="display:flex;align-items:center;gap:8px;margin:3px 0;direction:rtl"><b style="width:44px;font-size:14px">' + k[1] + '</b><span style="flex:1;height:12px;background:#e5e7eb;border-radius:7px;overflow:hidden;direction:ltr;-webkit-print-color-adjust:exact;print-color-adjust:exact"><i style="display:block;height:100%;width:' + (n * 10) + '%;background:' + c + ';-webkit-print-color-adjust:exact;print-color-adjust:exact"></i></span><b style="width:44px;text-align:left;direction:ltr;font-family:Arial,sans-serif;color:' + (v == null ? '#64748b' : c) + '">' + (v == null ? '—' : n + '/10') + '</b></div>'; }).join('') + '</div>'; };
 
   /* ---- آخری اپڈیٹ ---- */
-  var VER = 'MD#303', K = 'md_upd_info', info = null;
+  var VER = 'MD#304', K = 'md_upd_info', info = null;
   try{ info = JSON.parse(localStorage.getItem(K) || 'null'); }catch(e){}
   if(!info || info.v !== VER){ info = { v: VER, t: Date.now(), p: (info && info.v) || '' }; try{ localStorage.setItem(K, JSON.stringify(info)); }catch(e){} }
   window.MD_VER = VER;
@@ -368,7 +368,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
       <img src="logo.png" alt="Madrasah Logo" class="home-logo" onerror="this.style.display='none'">
     </div>
     <div class="home-title" id="homeMadrasaName"></div>
-    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD#303</div>
+    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD#304</div>
     <div id="mdUpdHome"></div>
     <div class="home-foot">Madrasa software by pbtcodelabs</div>
   </div>
@@ -3463,14 +3463,15 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
     if(DR.sh.q) tx('قاری صاحب: ' + DR.sh.q, WW - 8, 13, 58, 6, 'right');
     font(6); g.textAlign = 'left'; var ds = fmtD(DR.date); font(4.8, 1); g.direction = 'ltr'; g.fillText(ds, 8, 22.6); var dw = g.measureText(ds).width; g.direction = 'rtl'; tx('تاریخ:', 8 + dw + 2, 23, 30, 6, 'left');
     /* خانے */
-    var sub = DR.subjects, sw = Math.min(20, 64 / Math.max(1, sub.length)), T = 4, W = WW - 8, top = 27, hh = 13, rh = 10;
-    var col = [['نمبر شمار', 17], ['طالب علم کا نام', 42], ['ولدیت', 42], ['سپارے', 56]].concat(sub.map(function(s){ return [s.name, sw]; })).concat([['کل نمبر', 21]]);   /* 100 / 200 جیسے نمبر شیٹ پر کبھی نہیں (عبدالحفیظ صاحب کا حکم، MD#301) */
-    col.push(['کیفیت', W - col.reduce(function(a, q){ return a + q[1]; }, 0)]);
+    var sub = DR.subjects, sw = Math.min(45, 92 / Math.max(1, sub.length)), T = 4, W = WW - 8, top = 27, hh = 13, rh = 10;
+    /* ہر مضمون کے فوراً بعد اسی کا «حاصل کردہ نمبر» (عبدالحفیظ صاحب کا حکم، MD#304)؛ «کل نمبر» کا خانہ نہیں؛ q[2] = یہاں سے نیا حصہ، موٹی لکیر */
+    var col = [['نمبر شمار', 15], ['طالب علم کا نام', 41], ['ولدیت', 41], ['سپارے', 56]]; sub.forEach(function(s){ col.push([s.name, sw * .44, 1], ['حاصل کردہ نمبر', sw * .56]); });   /* 100 / 200 جیسے نمبر شیٹ پر کبھی نہیں (عبدالحفیظ صاحب کا حکم، MD#301) */
+    col.push(['کیفیت', W - col.reduce(function(a, q){ return a + q[1]; }, 0), 1]);
     var H = hh + rh * PER, x = T + W, y;
     rr(T, top, W, H, 4, .5); g.save(); g.clip(); g.fillStyle = '#ececec'; g.fillRect(T, top, W, hh); g.restore(); g.fillStyle = '#000';
     for(var r = 0; r < PER; r++){ y = top + hh + r * rh; g.lineWidth = r ? .22 : .5; g.beginPath(); g.moveTo(T, y); g.lineTo(T + W, y); g.stroke(); }
     col.forEach(function(q, ci){ var w = q[1], cx = x - w / 2;
-      if(ci){ g.lineWidth = .3; g.beginPath(); g.moveTo(x, top); g.lineTo(x, top + H); g.stroke(); }
+      if(ci){ g.lineWidth = q[2] ? .6 : .25; g.beginPath(); g.moveTo(x, top); g.lineTo(x, top + H); g.stroke(); }
       tx(q[0], cx, top + 8.8, w - 2, 5.8);
       rows.forEach(function(s, k){ var b = top + hh + k * rh;
         if(ci === 0) tx(from + k + 1, cx, b + 6.6, w - 2, 4.6, 'center', 1);
@@ -5279,7 +5280,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
   }, true);
 })();
 </script>
-<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-share="https://github.com/pbtcodelabs-pbt/Hifz-progress/releases/download/madrasa-apk/Madrasa.apk" data-ver="MD#303" async></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
+<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-share="https://github.com/pbtcodelabs-pbt/Hifz-progress/releases/download/madrasa-apk/Madrasa.apk" data-ver="MD#304" async></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
 <script>
 /* 🔐 PBT-DEVHUB (مالک کا حکم، 16 نومبر 2026): ہیلپ ڈیسک «🔐 سب ڈویلپر پینل» سے سیدھا یہاں کا ڈویلپر پینل (`?devpanel=1`)
    + ایک مشترکہ پاس ورڈ: ہیلپ ڈیسک اسی ویب سائٹ پر `pbt_devpass_v1` = SHA-256('PBTDEV|' + پاس ورڈ) رکھتا ہے — یہ پینل اسے بھی مانتا ہے (`pbtHubPwOk`)۔ */
@@ -7136,7 +7137,7 @@ radial-gradient(ellipse 50px 16px at 70% 60%,#fff 58%,transparent 66%),radial-gr
       + '<div id="jm52bio"><button type="button" class="l251-go l251-fp" data-a="bioon"><span class="l251-ico"><svg viewBox="0 0 48 48" width="44" height="44"><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M5 14V8a3 3 0 0 1 3-3h6M34 5h6a3 3 0 0 1 3 3v6M43 34v6a3 3 0 0 1-3 3h-6M14 43H8a3 3 0 0 1-3-3v-6" stroke-width="2.2"/><path d="M14 21a10 10 0 0 1 20 0v3"/><path d="M10 27c0-1 0-2 0-4"/><path d="M18 36c-1-3-1-6-1-9a7 7 0 0 1 14 0c0 3 .6 6 2 9"/><path d="M24 20c-2.5 0-4 2-4 4.5 0 4.5.6 8 2.5 11.5"/><path d="M24 26c0 4 1 7 3 10"/><path d="M14 33c-.8-2.5-1-5-1-7.5"/></g></svg></span><span class="l251-t">فنگر پرنٹ سے لاگ ان</span></button></div>'
       + (def ? '' : '<button type="button" class="l251-fg" data-a="forgot">پاس ورڈ بھول گئے؟</button>')
       + '</div>'
-      + '<div class="l251-foot">' + L251_SKY + '<div class="l251-ver"><div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD#303') + '</bdi></div>' + (window.mdUpdBox ? mdUpdBox('line') : '') + '</div></div>'
+      + '<div class="l251-foot">' + L251_SKY + '<div class="l251-ver"><div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD#304') + '</bdi></div>' + (window.mdUpdBox ? mdUpdBox('line') : '') + '</div></div>'
       + '</div>';
   }
   function bioArea(){
@@ -8445,7 +8446,7 @@ function msg(){ var c = num(me().id), mn = madN();
 })();
 </script>
 <script id="jma053">
-window.MD_NOTE = { v: 'MD#303', n: '🔢 ایک بچہ، ایک پکا رول نمبر: G / H / N ختم، شعبہ بدلنے پر بھی نمبر وہی۔ «رول نمبر» کی فہرست میں خالی نمبر بھی نظر آئیں گے۔' };
+window.MD_NOTE = { v: 'MD#304', n: '🎓 سالانہ امتحان کی شیٹ: حفظ کے آگے اس کے حاصل کردہ نمبر، نماز حنفی کے آگے اس کے حاصل کردہ نمبر، پھر کیفیت۔' };
 /* MD2411TU081 (مالک کا حکم — «کروم کا ڈیٹا اڑنے سے ایپ کا ڈیٹا کیوں اڑتا ہے»): براؤزر سے پکی جگہ (persist) — فون کی جگہ کم ہونے پر خودکار صفائی سے محفوظ؛ صارف خود «Clear data» کرے تو صرف ڈرائیو بیک اپ */
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(function(ok){ if(!ok) navigator.storage.persist(); }); } catch (e) {}
 (function(){
