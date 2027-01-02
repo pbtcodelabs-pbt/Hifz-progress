@@ -206,7 +206,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
         return '<div style="display:flex;align-items:center;gap:8px;margin:3px 0;direction:rtl"><b style="width:44px;font-size:14px">' + k[1] + '</b><span style="flex:1;height:12px;background:#e5e7eb;border-radius:7px;overflow:hidden;direction:ltr;-webkit-print-color-adjust:exact;print-color-adjust:exact"><i style="display:block;height:100%;width:' + (n * 10) + '%;background:' + c + ';-webkit-print-color-adjust:exact;print-color-adjust:exact"></i></span><b style="width:44px;text-align:left;direction:ltr;font-family:Arial,sans-serif;color:' + (v == null ? '#64748b' : c) + '">' + (v == null ? '—' : n + '/10') + '</b></div>'; }).join('') + '</div>'; };
 
   /* ---- آخری اپڈیٹ ---- */
-  var VER = 'MD#310', K = 'md_upd_info', info = null;
+  var VER = 'MD#311', K = 'md_upd_info', info = null;
   try{ info = JSON.parse(localStorage.getItem(K) || 'null'); }catch(e){}
   if(!info || info.v !== VER){ info = { v: VER, t: Date.now(), p: (info && info.v) || '' }; try{ localStorage.setItem(K, JSON.stringify(info)); }catch(e){} }
   window.MD_VER = VER;
@@ -368,7 +368,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
       <img src="logo.png" alt="Madrasah Logo" class="home-logo" onerror="this.style.display='none'">
     </div>
     <div class="home-title" id="homeMadrasaName"></div>
-    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD#310</div>
+    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD#311</div>
     <div id="mdUpdHome"></div>
     <div class="home-foot">Madrasa software by pbtcodelabs</div>
   </div>
@@ -3468,12 +3468,12 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
   }
 
   /* ---------------- شیٹ کی تصویر (ملی میٹر میں؛ A4 لیٹا 297×210، ہر طرف 7 کا حاشیہ) ---------------- */
-  var KF = '"Jameel Noori Nastaleeq Kasheeda","Jameel Noori Nastaleeq",serif', RF = '"Jameel Noori Nastaleeq",serif', WW = 283, HH = 196, K = 10;
+  var KF = '"Jameel Noori Nastaleeq Kasheeda","Jameel Noori Nastaleeq",serif', RF = '"DecoType Thuluth","Jameel Noori Nastaleeq",serif', WW = 283, HH = 196, K = 10;
   function shPage(rows, from, pg, pgs){
     var c = document.createElement('canvas'), g = c.getContext('2d'); c.width = WW * K; c.height = HH * K; g.scale(K, K);
     g.fillStyle = '#fff'; g.fillRect(0, 0, WW, HH); g.fillStyle = g.strokeStyle = '#000'; g.direction = 'rtl'; g.textBaseline = 'alphabetic';
     function rr(x, y, w, h, r, lw){ g.lineWidth = lw; g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
-    function font(z, n){ g.font = (n === 1 ? '700 ' : '') + z + 'px ' + (n === 1 ? 'Arial,sans-serif' : n ? RF : KF); }   /* n: 1 = نمبر، 2 = سادہ نستعلیق، خالی = کشیدہ */
+    function font(z, n){ g.font = (n === 1 ? '700 ' : '') + z + 'px ' + (n === 1 ? 'Arial,sans-serif' : n ? RF : KF); }   /* n: 1 = نمبر، 2 = ثلث (سپاروں کے نام)، خالی = کشیدہ */
     /* متن خانے کی چوڑائی میں نہ آئے تو چھوٹا ہو جائے، کبھی نہ کٹے */
     function tx(t, x, y, w, z, al, n){ t = String(t == null ? '' : t); font(z, n); var m = g.measureText(t).width; if(m > w){ z *= w / m; font(z, n); } g.textAlign = al || 'center'; g.fillText(t, x, y); }
     rr(.5, .5, WW - 1, HH - 1, 7, .9); g.stroke(); rr(1.9, 1.9, WW - 3.8, HH - 3.8, 5.8, .3); g.stroke();
@@ -3501,13 +3501,15 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
       x -= w; });
     rr(T, top, W, H, 4, .5); g.stroke();
     if(pgs > 1) tx('صفحہ ' + pg + ' از ' + pgs, WW / 2, HH - 2.6, 40, 3.2);
-    /* سپاروں کے نام (عبدالحفیظ صاحب کا حکم، MD#310): سادہ نوری نستعلیق، زیادہ سے زیادہ دو لائنیں، ناموں کے بیچ کھلا فاصلہ؛ پورے 30 ہوں تو صرف «مکمل قرآن پاک» */
+    /* سپاروں کے نام (عبدالحفیظ صاحب کا حکم، MD#311): عربی ثلث، ہر دو ناموں کے بیچ ڈیش، زیادہ سے زیادہ دو لائنیں؛ پورے 30 ہوں تو صرف «مکمل قرآن پاک» */
     function paras(p, x0, b, w){
-      var a = split(p), N = a.f.map(jmaParaName).concat(a.h.map(function(n){ return 'آدھا ' + jmaParaName(n); })), z = 5.2, L;
-      if(a.f.length === 30){ tx('مکمل قرآن پاک', x0, b + 6.7, w, 6, 'right', 2); return; } if(!N.length) return;
-      function lay(){ var o = [[]], at = 0, gap = z * .68; font(z, 2); N.forEach(function(t){ var m = g.measureText(t).width; if(at && at + m > w){ o.push([]); at = 0; } o[o.length - 1].push([t, at]); at += m + gap; }); return o; }
-      for(L = lay(); (L.length > 2 || (L.length > 1 && z > 3.7)) && z > 1.6; L = lay()) z -= .1;
-      g.textAlign = 'right'; L.forEach(function(l, li){ l.forEach(function(q){ g.fillText(q[0], x0 - q[1], L.length > 1 ? b + 3.9 + li * 4.75 : b + 6.7); }); });
+      function ar(t){ return t.replace(/ک/g, 'ك').replace(/ی/g, 'ي').replace(/ہ/g, 'ه').replace(/ۃ/g, 'ة').replace(/يح/g, 'ي\u200dح').replace(/بما/g, 'ب\u200dما'); }   /* ثلث فونٹ میں اردو والے حروف نہیں، وہی حرف عربی شکل میں؛ \u200d = نقطے اپنی جگہ نیچے رہیں («یحب» «تحب» نہ پڑھا جائے) */
+      var a = split(p), N = a.f.map(function(n){ return ar(jmaParaName(n)); }).concat(a.h.map(function(n){ return 'نصف ' + ar(jmaParaName(n)); })), z = 6, L;
+      if(a.f.length === 30){ tx(ar('مکمل قرآن پاک'), x0, b + 7, w, 6, 'right', 2); return; } if(!N.length) return;
+      function lay(){ var o = [[]], at = 0, gap = z * .8; font(z, 2); N.forEach(function(t, i){ var m = g.measureText(t).width; if(at && at + m + (i < N.length - 1 ? gap * .7 : 0) > w){ o.push([]); at = 0; } o[o.length - 1].push([t, at, at + m]); at += m + gap; }); return o; }
+      for(L = lay(); (L.length > 2 || (L.length > 1 && z > 3.8)) && z > 1.6; L = lay()) z -= .1;
+      g.textAlign = 'right';
+      L.forEach(function(l, li){ var y = L.length > 1 ? b + 3.8 + li * 4.6 : b + 6.4; l.forEach(function(q, k){ g.lineWidth = .07; g.fillText(q[0], x0 - q[1], y); g.strokeText(q[0], x0 - q[1], y); if(li === L.length - 1 && k === l.length - 1) return; var d = x0 - q[2] - z * .8 / 2; g.lineWidth = .3; g.beginPath(); g.moveTo(d + z * .17, y - z * .2); g.lineTo(d - z * .17, y - z * .2); g.stroke(); }); });
     }
     return c;
   }
@@ -3527,7 +3529,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
   }
   async function shPrint(){
     var R = DR.students.map(stu).filter(Boolean); if(!R.length){ alert('پہلے طلبہ شامل کریں'); return; } shSave();
-    try{ await Promise.all(['"Jameel Noori Nastaleeq Kasheeda"', '"Jameel Noori Nastaleeq"'].map(function(f){ return document.fonts.load('40px ' + f, 'محمد'); })); }catch(e){}
+    try{ await Promise.all(['"Jameel Noori Nastaleeq Kasheeda"', '"Jameel Noori Nastaleeq"', '"DecoType Thuluth"'].map(function(f){ return document.fonts.load('40px ' + f, 'محمد'); })); }catch(e){}
     var n = Math.ceil(R.length / PER), im = []; for(var i = 0; i < n; i++){ var c = shPage(R.slice(i * PER, (i + 1) * PER), i * PER, i + 1, n); im.push(c.toDataURL('image/jpeg', .9)); c.width = c.height = 0; }
     var fn = (DR.name + ' ' + (cls(V.cls).name || '') + ' ' + DR.date).replace(/[\\\/:*?"<>|\s]+/g, '-') + '.pdf', file = null, pdf = shPdf(im); try{ file = new File([pdf], fn, { type: 'application/pdf' }); }catch(e){}
     jmaPrintNow(im.map(function(u){ return '<div class="pg s3pg"><img src="' + u + '"></div>'; }).join(''), 'landscape', DR.name, function(){
@@ -5316,7 +5318,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
   }, true);
 })();
 </script>
-<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-share="https://github.com/pbtcodelabs-pbt/Hifz-progress/releases/download/madrasa-apk/Madrasa.apk" data-ver="MD#310" async></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
+<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-share="https://github.com/pbtcodelabs-pbt/Hifz-progress/releases/download/madrasa-apk/Madrasa.apk" data-ver="MD#311" async></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
 <script>
 /* 🔐 PBT-DEVHUB (مالک کا حکم، 16 نومبر 2026): ہیلپ ڈیسک «🔐 سب ڈویلپر پینل» سے سیدھا یہاں کا ڈویلپر پینل (`?devpanel=1`)
    + ایک مشترکہ پاس ورڈ: ہیلپ ڈیسک اسی ویب سائٹ پر `pbt_devpass_v1` = SHA-256('PBTDEV|' + پاس ورڈ) رکھتا ہے — یہ پینل اسے بھی مانتا ہے (`pbtHubPwOk`)۔ */
@@ -7189,7 +7191,7 @@ radial-gradient(ellipse 50px 16px at 70% 60%,#fff 58%,transparent 66%),radial-gr
       + '<div id="jm52bio"><button type="button" class="l251-go l251-fp" data-a="bioon"><span class="l251-ico"><svg viewBox="0 0 48 48" width="44" height="44"><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M5 14V8a3 3 0 0 1 3-3h6M34 5h6a3 3 0 0 1 3 3v6M43 34v6a3 3 0 0 1-3 3h-6M14 43H8a3 3 0 0 1-3-3v-6" stroke-width="2.2"/><path d="M14 21a10 10 0 0 1 20 0v3"/><path d="M10 27c0-1 0-2 0-4"/><path d="M18 36c-1-3-1-6-1-9a7 7 0 0 1 14 0c0 3 .6 6 2 9"/><path d="M24 20c-2.5 0-4 2-4 4.5 0 4.5.6 8 2.5 11.5"/><path d="M24 26c0 4 1 7 3 10"/><path d="M14 33c-.8-2.5-1-5-1-7.5"/></g></svg></span><span class="l251-t">فنگر پرنٹ سے لاگ ان</span></button></div>'
       + (def ? '' : '<button type="button" class="l251-fg" data-a="forgot">پاس ورڈ بھول گئے؟</button>')
       + '</div>'
-      + '<div class="l251-foot">' + L251_SKY + '<div class="l251-ver"><div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD#310') + '</bdi></div>' + (window.mdUpdBox ? mdUpdBox('line') : '') + '</div></div>'
+      + '<div class="l251-foot">' + L251_SKY + '<div class="l251-ver"><div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD#311') + '</bdi></div>' + (window.mdUpdBox ? mdUpdBox('line') : '') + '</div></div>'
       + '</div>';
   }
   function bioArea(){
@@ -8498,7 +8500,7 @@ function msg(){ var c = num(me().id), mn = madN();
 })();
 </script>
 <script id="jma053">
-window.MD_NOTE = { v: 'MD#310', n: '🎓 سالانہ امتحان کی شیٹ پر اب سپاروں کے نمبر کی جگہ ان کے نام چھپیں گے، اور جس کے پورے 30 ہوں وہاں «مکمل قرآن پاک»۔' };
+window.MD_NOTE = { v: 'MD#311', n: '🎓 سالانہ امتحان کی شیٹ پر سپاروں کے نام اب عربی ثلث لکھائی میں، ہر نام کے بعد ڈیش کے ساتھ۔' };
 /* MD2411TU081 (مالک کا حکم — «کروم کا ڈیٹا اڑنے سے ایپ کا ڈیٹا کیوں اڑتا ہے»): براؤزر سے پکی جگہ (persist) — فون کی جگہ کم ہونے پر خودکار صفائی سے محفوظ؛ صارف خود «Clear data» کرے تو صرف ڈرائیو بیک اپ */
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(function(ok){ if(!ok) navigator.storage.persist(); }); } catch (e) {}
 (function(){
