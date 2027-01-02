@@ -206,7 +206,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
         return '<div style="display:flex;align-items:center;gap:8px;margin:3px 0;direction:rtl"><b style="width:44px;font-size:14px">' + k[1] + '</b><span style="flex:1;height:12px;background:#e5e7eb;border-radius:7px;overflow:hidden;direction:ltr;-webkit-print-color-adjust:exact;print-color-adjust:exact"><i style="display:block;height:100%;width:' + (n * 10) + '%;background:' + c + ';-webkit-print-color-adjust:exact;print-color-adjust:exact"></i></span><b style="width:44px;text-align:left;direction:ltr;font-family:Arial,sans-serif;color:' + (v == null ? '#64748b' : c) + '">' + (v == null ? '—' : n + '/10') + '</b></div>'; }).join('') + '</div>'; };
 
   /* ---- آخری اپڈیٹ ---- */
-  var VER = 'MD#308', K = 'md_upd_info', info = null;
+  var VER = 'MD#309', K = 'md_upd_info', info = null;
   try{ info = JSON.parse(localStorage.getItem(K) || 'null'); }catch(e){}
   if(!info || info.v !== VER){ info = { v: VER, t: Date.now(), p: (info && info.v) || '' }; try{ localStorage.setItem(K, JSON.stringify(info)); }catch(e){} }
   window.MD_VER = VER;
@@ -368,7 +368,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
       <img src="logo.png" alt="Madrasah Logo" class="home-logo" onerror="this.style.display='none'">
     </div>
     <div class="home-title" id="homeMadrasaName"></div>
-    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD#308</div>
+    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD#309</div>
     <div id="mdUpdHome"></div>
     <div class="home-foot">Madrasa software by pbtcodelabs</div>
   </div>
@@ -5317,7 +5317,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
   }, true);
 })();
 </script>
-<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-share="https://github.com/pbtcodelabs-pbt/Hifz-progress/releases/download/madrasa-apk/Madrasa.apk" data-ver="MD#308" async></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
+<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-share="https://github.com/pbtcodelabs-pbt/Hifz-progress/releases/download/madrasa-apk/Madrasa.apk" data-ver="MD#309" async></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
 <script>
 /* 🔐 PBT-DEVHUB (مالک کا حکم، 16 نومبر 2026): ہیلپ ڈیسک «🔐 سب ڈویلپر پینل» سے سیدھا یہاں کا ڈویلپر پینل (`?devpanel=1`)
    + ایک مشترکہ پاس ورڈ: ہیلپ ڈیسک اسی ویب سائٹ پر `pbt_devpass_v1` = SHA-256('PBTDEV|' + پاس ورڈ) رکھتا ہے — یہ پینل اسے بھی مانتا ہے (`pbtHubPwOk`)۔ */
@@ -5983,7 +5983,7 @@ body.jm7v #jm7Print.ls .pg{width:285mm;min-height:198mm}
        مالک جماعتیں / اختیار دیتا ہے)؛ استاد کے موبائل پر پیکج کا کوئی ذکر نہیں — مدت مدرسے کے دستاویز (exp) سے۔
      • «👑 مالک کا خفیہ کوڈ» (12 حروف، کاغذ پر لکھ کر رکھیں) — مالک کا موبائل بدلے / گم ہو تو نیا موبائل اسی سے مالک بنتا ہے۔
      • ہم آہنگی REST سے (SDK نہیں): ہر ریکارڈ madrasas/<MD>/records/<قسم>__<شناخت> {c,k,u,g,j,by,dev} (فیس fees/)؛ u = سرور کا وقت؛
-       MD#264: بھیجنا فوراً، لینا ہر گھنٹے (تفصیل نیچے `run`)؛ مقامی تبدیلی = j کا ہیش پچھلی ہم آہنگی سے مختلف؛ دونوں طرف بدلا ہو تو نیا (upd / t) جیتے؛
+       MD#264: بھیجنا فوراً، لینا ہر 10 منٹ (تفصیل نیچے `run`)؛ مقامی تبدیلی = j کا ہیش پچھلی ہم آہنگی سے مختلف؛ دونوں طرف بدلا ہو تو نیا (upd / t) جیتے؛
        آنے والا ڈیٹا ماڈیولوں کی یادداشت میں اسی جگہ (in place) — کوئی ماڈیول پرانی فہرست سے اوپر نہیں لکھتا۔
      • کلید mdcloud_v1 (صرف اس موبائل کی؛ jamia_ سے شروع نہیں تاکہ بیک اپ میں نہ جائے)۔ کچھ مٹتا نہیں — حذف صرف del نشان۔
      ============================================================ -->
@@ -6173,21 +6173,12 @@ body.jm7v #jm7Print.ls .pg{width:285mm;min-height:198mm}
 
   /* ---------------- ہم آہنگی (MD#264 — مالک کا حکم، 24 دسمبر 2026: ریڈنگ کم، لکھائی فوراً) ----------------
      • بھیجنا الگ: ریکارڈ بدلتے ہی (1.5 سیکنڈ) صرف وہی ریکارڈ — بھیجنے سے پہلے سرور پر صرف انہی کی تازہ نقل دیکھی جاتی ہے (دوسرے موبائل کا نیا کام نہ دبے)؛ نیٹ نہ ہو تو آتے ہی
-     • لینا (پوری ریڈنگ): صرف پچھلی کو 1 گھنٹہ ہو چکا ہو — ایپ کھلنے پر، اور کھلی رہے تو ہر گھنٹے؛ ہر 30 سیکنڈ والی ریڈنگ دوبارہ نہ لگائیں (مفت حد 50,000 روزانہ)
-     • جمعرات مغرب سے جمعہ مغرب تک خودکار ریڈنگ بند؛ «🔄 ابھی ملائیں»، نیا موبائل جوڑنا اور پیکج لگنا ہر وقت فوراً */
-  var HOUR = 3600e3, busy = false, again = false, cur = null, curMode = 0, waiting = null, dirty = true, dirtyAt = 0, dueAt = 0, tryAt = 0, lightAt = 0, memAt = 0;
+     • لینا (MD#309، عبدالحفیظ صاحب کا حکم، 2 جنوری 2027): ایپ کھلتے / سامنے آتے ہی، پھر کھلی رہے تو ہر 10 منٹ، جمعہ کو بھی: صرف نئے ریکارڈ (mode 4؛ نیا کچھ نہ ہو تو 2 ریڈنگ)
+     • پوری ملاقات (مدت، اختیار، فیس، گنتی) گھنٹے میں ایک بار؛ ہر 30 سیکنڈ والی ریڈنگ دوبارہ نہ لگائیں (مفت حد 50,000 روزانہ)؛ جمعرات / جمعہ کی بندش ختم، دوبارہ نہ لگائیں */
+  var HOUR = 3600e3, busy = false, again = false, cur = null, curMode = 0, waiting = null, dirty = true, dirtyAt = 0, dueAt = 0, tryAt = 0, lightAt = 0, memAt = 0, newAt = 0;
   function dot(t, c){ var d = $('jm39dot'); if(!d) return; d.textContent = t; d.className = 'no-print ' + (c || ''); d.style.display = 'block'; clearTimeout(dot._t); dot._t = setTimeout(function(){ d.style.display = 'none'; }, 3000); }
-  /* مغرب (پاکستانی وقت، دن کے منٹ) — سورج کے حساب سے، ملک کے بیچ (ملتان) کا؛ انٹرنیٹ / لوکیشن نہیں چاہیے */
-  function maghrib(p){
-    var R = Math.PI / 180, n = Math.floor((Date.UTC(p.getUTCFullYear(), p.getUTCMonth(), p.getUTCDate()) - Date.UTC(p.getUTCFullYear(), 0, 0)) / 864e5), g = 2 * Math.PI / 365 * (n - 1 + 0.5);
-    var eq = 229.18 * (0.000075 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g) - 0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g));
-    var dc = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g);
-    var ha = Math.acos(Math.cos(90.833 * R) / (Math.cos(30.2 * R) * Math.cos(dc)) - Math.tan(30.2 * R) * Math.tan(dc)) / R;
-    return 720 - 4 * (71.5 - ha) - eq + 300;
-  }
-  function paused(){ var p = new Date(Date.now() + 5 * HOUR), w = p.getUTCDay(), m = p.getUTCHours() * 60 + p.getUTCMinutes(); return w === 4 ? m >= maghrib(p) : w === 5 ? m < maghrib(p) : false; }
-  function due(S){ return !S.last || S.last > Date.now() + 60e3 || (!paused() && Date.now() - S.last >= HOUR); }
-  /* سرخ وارننگ: بھیجنا ناکام / 10 منٹ سے رکا، یا ریڈنگ کا وقت ہو گیا مگر نہیں ہوئی (ایک گھنٹے کا عام وقفہ یا جمعہ خرابی نہیں) */
+  function due(S){ return !S.last || S.last > Date.now() + 60e3 || Date.now() - S.last >= HOUR; }
+  /* سرخ وارننگ: بھیجنا ناکام / 10 منٹ سے رکا، یا ریڈنگ کا وقت ہو گیا مگر نہیں ہوئی (عام وقفہ خرابی نہیں) */
   function badNow(S){
     if(due(S)) dueAt = dueAt || Date.now(); else dueAt = 0;
     return !!(S.errW || !S.last || (dirty && dirtyAt && Date.now() - dirtyAt > 10 * 60e3) || (dueAt && (S.err || Date.now() - dueAt > 10 * 60e3)));
@@ -6282,21 +6273,22 @@ body.jm7v #jm7Print.ls .pg{width:285mm;min-height:198mm}
   }
   /* صرف ہم آہنگی والے خانے لکھیں — اس دوران بدلی باقی چیزیں (جڑے موبائل، کوڈ، الگ ہونا) ویسی رہیں */
   function keep(S){ var N = st(); if(!N || N.md !== S.md) return; ['h', 'lp', 'cn', 'cm', 'last', 'err', 'errW', 'bad', 'role', 'cls', 'name', 'owner', 'mname', 'exp', 'devs'].forEach(function(k){ if(S[k] !== undefined) N[k] = S[k]; }); if(!N.auth) N.auth = S.auth; setSt(N); }
-  function run(mode){   /* 1 = صرف بھیجنا، 2 = خودکار ریڈنگ، 3 = «ابھی ملائیں» */
+  function run(mode){   /* 1 = صرف بھیجنا، 2 = خودکار ریڈنگ، 3 = «ابھی ملائیں»، 4 = صرف نئے ریکارڈ (ہلکی، ہر 10 منٹ) */
     var S = st(); if(!S || !S.md || !S.on) return Promise.resolve();
     if(navigator.onLine === false){ if(mode === 3) alert('📶 انٹرنیٹ نہیں'); return Promise.resolve(); }
     if(mode === 3) dot('☁️ ہم آہنگی…');
-    if(busy){ if(mode === 1){ again = true; return Promise.resolve(); } if(mode === 3 && curMode > 1) return cur;
+    if(busy){ if(mode === 1){ again = true; return Promise.resolve(); } if(mode === 3 && (curMode === 2 || curMode === 3)) return cur;
       return waiting || (waiting = cur.then(function(){ waiting = null; return run(mode); })); }
     if(mode === 1 && !S.last) mode = 2;
-    var H = S.h = S.h || {}, local, todo, got = 0, rd = mode > 1;
-    if(!rd){ local = collect(); todo = todoOf(S, H, local); if(!todo.length){ dirty = false; dirtyAt = 0; if(S.errW){ S.errW = ''; keep(S); } return Promise.resolve(); } }
-    else tryAt = Date.now();
+    var H = S.h = S.h || {}, local, todo, got = 0, rd = mode === 2 || mode === 3;
+    if(mode > 1) newAt = Date.now();
+    if(mode === 1){ local = collect(); todo = todoOf(S, H, local); if(!todo.length){ dirty = false; dirtyAt = 0; if(S.errW){ S.errW = ''; keep(S); } return Promise.resolve(); } }
+    else if(rd) tryAt = Date.now();
     busy = true; busyAt = Date.now(); curMode = mode; dirty = false; sgPaint();
-    cur = (rd ? meta(S).then(function(){ return pull(S, 'records', H); }).then(function(n){ got = n; return heal(S, H); }).then(function(n){ got += n; return boss(S) || S.role === 'fin' ? pull(S, 'fees', H) : 0; }) : peek(S, H, local, todo))
+    cur = (rd ? meta(S).then(function(){ return pull(S, 'records', H); }).then(function(n){ got = n; return heal(S, H); }).then(function(n){ got += n; return boss(S) || S.role === 'fin' ? pull(S, 'fees', H) : 0; }) : mode === 4 ? pull(S, 'records', H).catch(function(e){ if(e.status !== 403) throw e; return meta(S).then(function(){ throw e; }); }) : peek(S, H, local, todo))
       .then(function(n){ got += n; return push(S, H); })
       .then(function(n){ if(rd){ S.last = Date.now(); S.err = ''; } S.errW = ''; if(!dirty) dirtyAt = 0; keep(S); if(n) dot('✅ سرور پر محفوظ ہو گیا', 'g'); else if(mode === 3 || got) dot('✅ ریکارڈ مل گیا', 'g'); if(rd && S.owner) loadMembers(); paintScr(); return { got: got, sent: n }; })
-      .catch(function(e){ var m = String(e && e.message || e); if(rd) S.err = m; else S.errW = m; dirty = true; keep(S); if(S.removed) removedNow(S); else if(mode === 3) dot('⚠️ ' + m, 'w'); else if(!rd) dot(SAFE, 'w'); paintScr(); })
+      .catch(function(e){ var m = String(e && e.message || e); if(rd) S.err = m; else if(mode === 1 || sgN) S.errW = m; dirty = true; keep(S); if(S.removed) removedNow(S); else if(mode === 3) dot('⚠️ ' + m, 'w'); else if(mode === 1) dot(SAFE, 'w'); paintScr(); })
       .then(function(r){ busy = false; curMode = 0; sgCount(); if(again){ again = false; setTimeout(function(){ run(1); }, 800); } return r; });
     return cur;
   }
@@ -6312,7 +6304,7 @@ body.jm7v #jm7Print.ls .pg{width:285mm;min-height:198mm}
 
   /* بدلتے ہی بھیجیں؛ پیکج / ٹرائل کی مدت بدلے تو مین موبائل فوراً پوری ریڈنگ (جڑے موبائل کو نئی مدت ملے) */
   var SAFE = '📶 فون میں محفوظ — نیٹ آتے ہی سرور پر خود جائے گا';
-  /* MD#265 (مالک کا حکم — «استاد جو لگائے فوراً سرور پر»): ہر حاضری / سبق / سبقی / منزل 1.5 سیکنڈ میں سرور پر، ساتھ صاف نشان؛ گھنٹے کا وقفہ صرف دوسرے موبائل کا کام لانے کا ہے */
+  /* MD#265 (مالک کا حکم — «استاد جو لگائے فوراً سرور پر»): ہر حاضری / سبق / سبقی / منزل 1.5 سیکنڈ میں سرور پر، ساتھ صاف نشان؛ 10 منٹ کا وقفہ صرف دوسرے موبائل کا کام لانے کا ہے */
   var tmr = null, SENDK = /^(jamia_mgmt_|md_naga_v1$|md_holiday_v1$)/;
   function mark(){ dirty = true; dirtyAt = dirtyAt || Date.now(); sgSoon(); clearTimeout(tmr); tmr = setTimeout(function(){ if(navigator.onLine === false) dot(SAFE, 'w'); run(1); }, 1500); }
   try{ var _set = Storage.prototype.setItem; Storage.prototype.setItem = function(k, v){
@@ -6322,9 +6314,13 @@ body.jm7v #jm7Print.ls .pg{width:285mm;min-height:198mm}
   function lacks(S){ return !S.owner && ((S.role === 'teacher' && !(S.cls || []).length) || !(S.exp > Date.now())); }
   function light(S){ lightAt = Date.now(); meta(S).then(function(){ keep(S); if(!lacks(S)) run(2); else paintScr(); }).catch(function(){ if(S.removed) removedNow(S); }); }
   /* 30 سیکنڈ پر صرف فون کے اندر دیکھنا — سرور کی کوئی ریڈنگ نہیں جب تک وقت نہ ہو / کچھ بدلا نہ ہو */
+  /* کوئی لکھ / دبا رہا ہو تو 15 سیکنڈ خاموشی کا انتظار، مگر 15 منٹ سے زیادہ کبھی نہیں */
+  var actAt = 0; ['input', 'pointerdown'].forEach(function(k){ document.addEventListener(k, function(){ actAt = Date.now(); }, true); });
+  function newDue(){ var g = Date.now() - newAt; return g >= 15 * 60e3 || (g >= 10 * 60e3 && Date.now() - actAt > 15e3); }
   function tick(){
     var S = st(); if(!S || !S.on || busy || document.visibilityState !== 'visible' || navigator.onLine === false) return;
     if(due(S) && Date.now() - tryAt > 5 * 60e3) run(2);
+    else if(S.last && !lacks(S) && newDue()) run(4);
     else if(dirty) run(1);
     else if(lacks(S) && Date.now() - lightAt > (Date.now() - (S.jt || 0) < 15 * 60e3 ? 25e3 : 5 * 60e3)) light(S);
     else if(S.owner && S.jp && Date.now() - memAt > (Date.now() - S.jp.t < 15 * 60e3 ? 25e3 : 5 * 60e3)) loadMembers();   /* نئے موبائل کے جڑنے کا انتظار */
@@ -6355,8 +6351,8 @@ body.jm7v #jm7Print.ls .pg{width:285mm;min-height:198mm}
   Object.keys(SGP).forEach(function(id){ var el = $(id); if(el && window.MutationObserver) new MutationObserver(sgPaint).observe(el, { childList: true, attributes: true, attributeFilter: ['style'] }); });
   setInterval(sgPaint, 1000); setTimeout(sgCount, 2500);
   window.addEventListener('offline', sgPaint); window.addEventListener('online', sgPaint);
-  document.addEventListener('visibilitychange', function(){ if(document.visibilityState === 'visible'){ dueAt = 0; setTimeout(tick, 1500); } else if(dirty && dirtyAt){ clearTimeout(tmr); run(1); } });   /* ایپ بند کرتے وقت بچی ہوئی تبدیلی اسی وقت */
-  window.addEventListener('online', function(){ tryAt = 0; setTimeout(tick, 1500); });
+  document.addEventListener('visibilitychange', function(){ if(document.visibilityState === 'visible'){ dueAt = 0; if(Date.now() - newAt > 2 * 60e3) newAt = 0; setTimeout(tick, 1500); } else if(dirty && dirtyAt){ clearTimeout(tmr); run(1); } });   /* ایپ بند کرتے وقت بچی ہوئی تبدیلی اسی وقت */
+  window.addEventListener('online', function(){ tryAt = newAt = 0; setTimeout(tick, 1500); });
   setTimeout(tick, 4000);
 
   /* استاد / خزانچی کے موبائل پر اختیار مدرسے والا (یہاں کے صارفین کے اوپر) */
@@ -6604,7 +6600,7 @@ body.jm7v #jm7Print.ls .pg{width:285mm;min-height:198mm}
     if(d.rm){ if(!confirm('یہ موبائل الگ کریں؟ اسی وقت اس کی رسائی بند ہو جائے گی۔')) return; del(S, 'madrasas/' + S.md + '/members/' + d.rm).then(loadMembers).catch(function(x){ alert('⚠️ ' + x.message); }); return; }
   }, true);
   window.jmaCloudOpen = open;
-  window.jmaCloud = { paused: paused, st: st, collect: collect, sync: sync, join: join, claim: claim, enable: enable };
+  window.jmaCloud = { st: st, collect: collect, sync: sync, join: join, claim: claim, enable: enable };
   /* MD#227: مین موبائل کا «مالک کا خفیہ کوڈ» سرور پر (اسی MD ID + اسی فون کی پہچان سے) — نیا موبائل ایڈمن کی منظوری کے بعد اسی سے سارا ریکارڈ واپس لاتا ہے */
   function okeyUp(){ try{ var S = st(), m = mdInfo(); if(!S || !S.on || !S.owner || !S.okey || !m.id || !m.dev || m.id !== S.md) return; var sig = S.md + '|' + S.okey + '|' + m.dev; if(localStorage.getItem('mdokey_up') === sig) return;
     fetch('https://aio-pos-verify.pbtcodelabs.workers.dev/aioid', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ op: 'okey', id: m.id, dev: m.dev, k: S.okey }) })
@@ -7194,7 +7190,7 @@ radial-gradient(ellipse 50px 16px at 70% 60%,#fff 58%,transparent 66%),radial-gr
       + '<div id="jm52bio"><button type="button" class="l251-go l251-fp" data-a="bioon"><span class="l251-ico"><svg viewBox="0 0 48 48" width="44" height="44"><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M5 14V8a3 3 0 0 1 3-3h6M34 5h6a3 3 0 0 1 3 3v6M43 34v6a3 3 0 0 1-3 3h-6M14 43H8a3 3 0 0 1-3-3v-6" stroke-width="2.2"/><path d="M14 21a10 10 0 0 1 20 0v3"/><path d="M10 27c0-1 0-2 0-4"/><path d="M18 36c-1-3-1-6-1-9a7 7 0 0 1 14 0c0 3 .6 6 2 9"/><path d="M24 20c-2.5 0-4 2-4 4.5 0 4.5.6 8 2.5 11.5"/><path d="M24 26c0 4 1 7 3 10"/><path d="M14 33c-.8-2.5-1-5-1-7.5"/></g></svg></span><span class="l251-t">فنگر پرنٹ سے لاگ ان</span></button></div>'
       + (def ? '' : '<button type="button" class="l251-fg" data-a="forgot">پاس ورڈ بھول گئے؟</button>')
       + '</div>'
-      + '<div class="l251-foot">' + L251_SKY + '<div class="l251-ver"><div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD#308') + '</bdi></div>' + (window.mdUpdBox ? mdUpdBox('line') : '') + '</div></div>'
+      + '<div class="l251-foot">' + L251_SKY + '<div class="l251-ver"><div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD#309') + '</bdi></div>' + (window.mdUpdBox ? mdUpdBox('line') : '') + '</div></div>'
       + '</div>';
   }
   function bioArea(){
@@ -8503,7 +8499,7 @@ function msg(){ var c = num(me().id), mn = madN();
 })();
 </script>
 <script id="jma053">
-window.MD_NOTE = { v: 'MD#308', n: '📅 پیکج کے باقی دنوں کی پٹی اب صرف مالک کے موبائل پر نظر آتی ہے، جڑے ہوئے موبائل پر نہیں۔' };
+window.MD_NOTE = { v: 'MD#309', n: '☁️ استاد کا نیا سبق اور حاضری دوسرے موبائل پر ایپ کھلتے ہی، اور کھلی رہے تو ہر 10 منٹ بعد خود آئے گی، جمعہ کو بھی۔' };
 /* MD2411TU081 (مالک کا حکم — «کروم کا ڈیٹا اڑنے سے ایپ کا ڈیٹا کیوں اڑتا ہے»): براؤزر سے پکی جگہ (persist) — فون کی جگہ کم ہونے پر خودکار صفائی سے محفوظ؛ صارف خود «Clear data» کرے تو صرف ڈرائیو بیک اپ */
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(function(ok){ if(!ok) navigator.storage.persist(); }); } catch (e) {}
 (function(){
