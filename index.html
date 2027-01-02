@@ -206,7 +206,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
         return '<div style="display:flex;align-items:center;gap:8px;margin:3px 0;direction:rtl"><b style="width:44px;font-size:14px">' + k[1] + '</b><span style="flex:1;height:12px;background:#e5e7eb;border-radius:7px;overflow:hidden;direction:ltr;-webkit-print-color-adjust:exact;print-color-adjust:exact"><i style="display:block;height:100%;width:' + (n * 10) + '%;background:' + c + ';-webkit-print-color-adjust:exact;print-color-adjust:exact"></i></span><b style="width:44px;text-align:left;direction:ltr;font-family:Arial,sans-serif;color:' + (v == null ? '#64748b' : c) + '">' + (v == null ? '—' : n + '/10') + '</b></div>'; }).join('') + '</div>'; };
 
   /* ---- آخری اپڈیٹ ---- */
-  var VER = 'MD#304', K = 'md_upd_info', info = null;
+  var VER = 'MD#305', K = 'md_upd_info', info = null;
   try{ info = JSON.parse(localStorage.getItem(K) || 'null'); }catch(e){}
   if(!info || info.v !== VER){ info = { v: VER, t: Date.now(), p: (info && info.v) || '' }; try{ localStorage.setItem(K, JSON.stringify(info)); }catch(e){} }
   window.MD_VER = VER;
@@ -368,7 +368,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
       <img src="logo.png" alt="Madrasah Logo" class="home-logo" onerror="this.style.display='none'">
     </div>
     <div class="home-title" id="homeMadrasaName"></div>
-    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD#304</div>
+    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD#305</div>
     <div id="mdUpdHome"></div>
     <div class="home-foot">Madrasa software by pbtcodelabs</div>
   </div>
@@ -4826,22 +4826,22 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
 
   /* ———— پیکج کا کارڈ ———— */
   /* 💰 MD#273 (مالک کا حکم، 24 دسمبر 2026 — مکتبہ MA#192 والا ہی نظام): پیکج اور رقم ← درخواست ← اکاؤنٹ نمبر (سرور `McsStats.PAY` سے، کوڈ میں نہیں) ← اختیاری «پیسے بھیج دیے»۔ سلپ لازمی نہیں — دوبارہ نہ مانگیں */
-  var pkCh = false, pkForm = false;   /* pkCh: درخواست کے بعد دوسرا پیکج چننا؛ pkForm: «پیسے بھیج دیے» کا خانہ کھلا */
+  var pkCh = false, pkForm = false, pkRem = false;   /* pkCh: درخواست کے بعد دوسرا پیکج چننا؛ pkForm: «پیسے بھیج دیے» کا خانہ کھلا */
   function wantPk(){ var w = me().want; return w && w.pkg ? PK.filter(function(x){ return x.id === w.pkg; })[0] || null : null; }
   function setWant(r){ var m = me(); if(r.want) m.want = { pkg: r.want.pkg, at: r.want.at, paid: r.want.paid || null, pay: r.pay || null }; else delete m.want; save(m); }
   function syncWant(){ var m = me(); if(!m.want || !m.id || !m.dev) return Promise.resolve();
     return post('/aioid', { op: 'wantst', id: m.id, dev: m.dev }).then(function(r){ if(!r || !r.ok) return; var was = JSON.stringify(m.want); setWant(r); if(!pkCh && !pkForm && JSON.stringify(me().want) !== was) drawPkg(); }); }
-  function openPkg(){
-    var o = $('md28pk'); if(o) o.remove(); pkCh = pkForm = false;
+  function openPkg(rem){   /* rem === true: یاد دہانی کا پوسٹر (MD#305) */
+    var o = $('md28pk'); if(o) o.remove(); pkCh = pkForm = false; pkRem = rem === true;
     o = document.createElement('div'); o.id = 'md28pk';
-    o.innerHTML = '<div class="bx" style="position:relative"><button type="button" class="x" id="md28x">✕</button><h3>📦 پیکج</h3><div class="in"><div id="md28pkid"></div><div id="md28body"></div></div></div>';
-    document.body.appendChild(o); paint(); drawPkg();
+    o.innerHTML = '<div class="bx" style="position:relative"><button type="button" class="x" id="md28x">✕</button><h3>' + (pkRem ? '🔔 نئے پیکج کی یاد دہانی' : '📦 پیکج') + '</h3><div class="in">' + (pkRem ? remHead() : '<div id="md28pkid"></div>') + '<div id="md28body"></div>' + (pkRem ? '<button type="button" class="l273" id="md28lt">بعد میں</button>' : '') + '</div></div>';
+    document.body.appendChild(o); paint(); drawPkg(); if(pkRem) $('md28lt').onclick = function(){ o.remove(); };
     $('md28x').onclick = function(){ o.remove(); };
     o.addEventListener('click', function(e){ if(e.target === o) o.remove(); });
     syncWant().catch(function(){});
   }
   function drawPkg(msg){ var box = $('md28body'); if(!box) return; var w = wantPk(); if(w && !pkCh) payView(box, w, msg); else chooseView(box); }
-  function invCard(){ return (jget(ACT_K) || {}).staff || !window.mdInvCard ? '' : mdInvCard(); }
+  function invCard(){ return pkRem || (jget(ACT_K) || {}).staff || !window.mdInvCard ? '' : mdInvCard(); }
   function chooseView(box){
     var tile = function(p){ return '<div class="pk" data-pk="' + p.id + '">' + (p.tag ? '<span class="tg">' + p.tag + '</span>' : '') + '<div class="nm">' + p.du + '</div><div class="pr">' + fm(p.pr) + '</div><div class="du">روپے</div></div>'; };
     box.innerHTML = '<div class="nt" style="font-size:15px;color:#065f46">ہر پیکج میں دو موبائل اور والدین کا لنک شامل ہے</div>'
@@ -4948,8 +4948,8 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
     + '@keyframes md125f{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(115vh) rotate(540deg);opacity:.9}}'
     + '@keyframes md125p{0%{transform:scale(.2);opacity:0}60%{transform:scale(1.15);opacity:1}100%{transform:scale(1)}}@keyframes md125b{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}'
     + '#md28ce .bx{position:relative;animation:md125p .7s ease-out both;border:3px solid #d4af37}#md28ce .big{animation:md125b 1.2s ease-in-out infinite;display:inline-block}'
-    + '.x62 .pk125{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin:8px 3% 0;padding:5px 10px;border-radius:14px;border:2px solid #16a34a;background:linear-gradient(180deg,#f0fdf4,#dcfce7);color:#14532d;font:400 clamp(14px,4vw,17px)/1.9 var(--nastaliq),serif;direction:rtl;text-align:center;box-sizing:border-box}'
-    + '.x62 .pk125 b{font:700 .95em Arial,sans-serif;direction:ltr;display:inline-block}.x62 .pk125.w{border-color:#f59e0b;background:linear-gradient(180deg,#fffbeb,#fef3c7);color:#78350f}.x62 .pk125.r{border-color:#dc2626;background:linear-gradient(180deg,#fef2f2,#fee2e2);color:#7f1d1d}.x62 .pk125.t{border-color:#0284c7;background:linear-gradient(180deg,#f0f9ff,#e0f2fe);color:#075985}';
+    + '.rm305{text-align:center;color:#0f172a;line-height:2;margin-bottom:8px}.rm305 .nm{font-size:21px}.rm305 .md{font-size:16px}.rm305 bdi{font:700 .9em Arial}.rm305 .dd{display:inline-block;margin:4px 0;padding:0 16px 3px;border-radius:99px;font-size:18px;background:#fef3c7;color:#92400e}.rm305 .dd.r{background:#fee2e2;color:#b91c1c}.rm305 .kp{margin-top:6px;padding:1px 10px 4px;border:1.5px solid #10b981;border-radius:12px;background:#ecfdf5;color:#065f46;font-size:16px}'
+    + '#md305ld{margin:8px 3% 0;padding:6px 12px 11px;border-radius:16px;background:linear-gradient(145deg,#dc2626,#7f1d1d);border:2px solid #fecaca;color:#fff;text-align:center;direction:rtl;line-height:2;font-family:var(--nastaliq),serif;box-sizing:border-box}#md305ld b{display:block;font-size:20px;font-weight:400}#md305ld p{margin:0;font-size:16px}#md305ld p+p{font-size:15px}#md305ld button{display:block;width:100%;margin-top:6px;border:0;border-radius:12px;background:#fff;color:#b91c1c;font:inherit;font-size:18px;line-height:1.7;padding:6px 8px 9px;cursor:pointer}';
     document.head.appendChild(st); }catch(e){} })();
   function pkInfo(){
     var m = me(), a = pkgAct();
@@ -4960,7 +4960,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
   }
   window.mdPkgStripHTML = function(){
     try{ var i = pkInfo(); if(!i) return '';
-      if(i.k === 'pkg'){ var c = i.life ? '' : i.left <= 3 ? ' r' : i.left <= 15 ? ' w' : '';
+      if(i.k === 'pkg'){ var c = i.life ? '' : i.left <= 3 ? ' r' : i.left <= 7 ? ' w' : '';
         /* MD2811SA130 (ہیلپ ڈیسک #454): باریک ایک لائن کی پٹی — از تاریخ، تا تاریخ، باقی دن (بڑا ڈبہ نہیں) */
         return '<div class="sb131' + c + '" data-k54="pkg" title="' + E(i.nm) + '">' + (i.life ? '<span>📦 ' + E(i.nm) + ' · ♾️ لائف ٹائم</span>' : '<span class="ln132">📦' + (i.from ? ' از <b>' + i.from + '</b>' : '') + ' تا <b>' + i.end + '</b> · <b>' + i.left + '</b> دن باقی</span>') + '</div>'; }
       if(i.k === 'trial') return '<div class="sb131 t" data-k54="pkg"><span>🎁 مفت ٹرائل — <b>' + i.left + '</b> دن باقی</span><span>پیکج لیں ›</span></div>';
@@ -5021,29 +5021,44 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
         old.expiry = Date.now() - 1000; try{ localStorage.setItem(ACT_K, JSON.stringify(old)); }catch(e){} setTrial(m.at || Date.now() - TD * 864e5); after(); refreshHome();
       }
       if(r && r.ok) takeDue(r);
+      if(r && r.rem && r.rem.at !== me().remAt){ var mr = me(); if(r.paidAt > r.rem.at) mr.remAt = r.rem.at; else mr.rem = r.rem.at; save(mr); }   /* بعد میں پیکج لگ چکا ہو تو نہیں */
       return syncWant();
     }).catch(function(){}).then(function(){ busy = false; paint(); });
   }
   window.mdIdCheck = check; window.mdIdMe = me;
-  /* MD2311MO032 (مالک کا حکم — سب ایپس کا اصول): پیکج ختم ہونے کی وارننگ — 15 دن سے کم: ایک بار؛ 7 دن سے کم: روز ایک بار (3 دن سے کم پر بھی دن میں ایک بار)؛ کلید jamia_pkwarn_v1 */
-  function warn(){
-    try{
-      var a = pkgAct(); if(!a || a.life || a.staff) return; var left = Math.ceil((a.expiry - Date.now()) / 864e5); if(left > 15 || left < 0) return;
-      var W0 = jget('jamia_pkwarn_v1') || {}, d = new Date(), day = d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(), key = String(a.expiry);
-      if(left > 7){ if(W0.k15 === key) return; W0.k15 = key; } else { if(W0.day === day && W0.k7 === key) return; W0.day = day; W0.k7 = key; }
-      try{ localStorage.setItem('jamia_pkwarn_v1', JSON.stringify(W0)); }catch(e){}
-      var o = document.createElement('div'); o.id = 'md32w';
-      o.style.cssText = 'position:fixed;inset:0;z-index:2147483000;background:rgba(2,44,34,.82);display:flex;align-items:center;justify-content:center;padding:16px;direction:rtl';
-      var red = left <= 3, col = red ? '#b91c1c' : left <= 7 ? '#c2410c' : '#a16207';
-      o.innerHTML = '<div style="background:#fff;border-radius:20px;max-width:380px;width:100%;padding:18px 16px;text-align:center;font-family:var(--font-nastaliq,serif);box-shadow:0 12px 40px rgba(0,0,0,.45)">'
-        + '<div style="font-size:46px;line-height:1.2">' + (red ? '⛔' : '⏳') + '</div><div style="font-family:var(--font-kasheeda,serif);font-size:23px;color:' + col + ';margin:4px 0 8px">آپ کا پیکج ختم ہونے والا ہے</div>'
-        + '<div style="font-size:17px;line-height:2.1;color:#334155">صرف <b style="font:900 24px Arial;color:' + col + '">' + left + '</b> دن باقی — ' + dmy(a.expiry) + ' تک<br>ایپ بند ہونے سے پہلے پیکج دوبارہ چالو کروا لیں</div>'
-        + '<div style="display:flex;gap:8px;margin-top:12px"><button type="button" data-w="x" style="flex:1;border:1.5px solid #94a3b8;background:#fff;border-radius:12px;padding:9px;font:inherit;font-size:16px">بعد میں</button><button type="button" data-w="p" style="flex:2;border:0;background:#059669;color:#fff;border-radius:12px;padding:9px;font:inherit;font-size:17px">📦 پیکج دوبارہ لیں</button></div></div>';
-      o.onclick = function(e){ var b = e.target.closest('[data-w]'); if(!b) return; o.remove(); if(b.getAttribute('data-w') === 'p') openPkg(); };
-      document.body.appendChild(o);
-    }catch(e){}
+  /* 🔔 MD#305 (عبدالحفیظ صاحب کا حکم، 2 جنوری 2027 — نمونہ سبزی منڈی SM#428، سب ایپس میں ایک جیسی): نئے پیکج کی یاد دہانی۔ 7 دن پر اس پیکج میں ایک بار، 3 دن یا کم پر روز ایک بار (jamia_pkwarn_v1)؛
+     ہیلپ ڈیسک سے بھیجیں (سرور `rem`) تو کسی بھی دن۔ پوسٹر = وہی پیکج کا صفحہ (openPkg) یاد دہانی کے سرے کے ساتھ۔ آخری دن: ہوم پر پکا لال ڈبہ (lastBar) */
+  function dayGap(t){ return Math.round((new Date(isoD(new Date(t)) + 'T00:00:00') - new Date(isoD(new Date()) + 'T00:00:00')) / 864e5); }
+  function remHead(){
+    var m = me(), a = pkgAct(), tl = a ? null : trialLeft(), g = a && !a.life ? dayGap(a.expiry) : 0, n = a && !a.life ? Math.ceil((a.expiry - Date.now()) / 864e5) : tl, nm = String(m.per || '').trim(), what = a ? 'پیکج' : 'مفت ٹرائل';
+    var t = !a && !(tl > 0) ? 'آپ کا پیکج ختم ہو چکا ہے' : 'آپ کا ' + what + (a && g < 1 ? ' آج ختم ہو رہا ہے' : a && g === 1 ? ' کل ختم ہو رہا ہے' : ' ختم ہونے میں <bdi>' + n + '</bdi> دن باقی');
+    return '<div class="rm305">' + (nm ? '<div class="nm">محترم ' + E(nm) + (/صاحب|جناب/.test(nm) ? '' : ' صاحب') + '</div>' : '') + (m.mad ? '<div class="md">🕌 ' + E(m.mad) + '</div>' : '')
+      + '<div class="dd' + (n > 3 ? '' : ' r') + '">' + t + '</div>' + (a && !a.life ? '<div class="md">آخری تاریخ: <bdi>' + dmy(a.expiry) + '</bdi></div>' : '')
+      + '<div class="md">آپ کا کام نہ رکے، اس لیے نیچے سے اپنا پیکج چنیں اور درخواست بھیج دیں۔</div>' + (a && !a.life ? '<div class="kp">🎁 بے فکر رہیں: آپ کے باقی دن ضائع نہیں ہوں گے، نئے پیکج میں جمع ہو جائیں گے۔</div>' : '') + '</div>';
   }
-  setTimeout(warn, 6000); document.addEventListener('visibilitychange', function(){ if(document.visibilityState === 'visible') setTimeout(warn, 1500); });
+  function remTick(){ try{
+    if(document.visibilityState !== 'visible' || joined() || (jget(ACT_K) || {}).staff || $('md28pk') || shown('jmtCard')) return;
+    var m = me(), a = pkgAct(), day = isoD(new Date()); if(!m.id) return;
+    if(m.rem){   /* ہیلپ ڈیسک سے آئی — پیکج ختم ہو کر تالا لگا ہو تب بھی */
+      if(['jm52', 'md287', 'md28su', 'jmaLogin', 'md115w', 'md28ce'].some(shown)) return;
+      var at = m.rem; m.remAt = at; delete m.rem; save(m); if(!m.want || !m.want.paid) openPkg(true);
+      post('/aioid', { op: 'remseen', id: m.id, dev: m.dev, at: at }).catch(function(){}); return;
+    }
+    if(!a || a.life || busyScr() || (m.want && m.want.paid)) return;
+    var n = Math.ceil((a.expiry - Date.now()) / 864e5), W0 = jget('jamia_pkwarn_v1') || {}, key = String(a.expiry); if(n > 7) return;
+    if(n > 3){ if(W0.k7 === key) return; W0.k7 = key; } else { if(W0.day === day) return; W0.day = day; }
+    try{ localStorage.setItem('jamia_pkwarn_v1', JSON.stringify(W0)); }catch(e){} openPkg(true);
+  }catch(e){} }
+  setTimeout(function(){ setInterval(remTick, 4000); }, 2000);
+  /* 🔴 آخری دن: ہوم پر پکا لال ڈبہ — بند نہیں ہوتا، نیا پیکج لگتے ہی خود غائب */
+  function lastBar(){ try{
+    var x = document.querySelector('#jmaDash .x62'), b = $('md305ld'), a = pkgAct(), m = me(); if(!x || !a || a.life || a.staff || joined() || a.expiry - Date.now() > 864e5){ if(b) b.remove(); return; }
+    if(!b || !x.contains(b)){ var at = $('md28due') && x.contains($('md28due')) ? $('md28due') : x.querySelector('.sb131') || x.querySelector('.dt62'); if(!at) return; if(b) b.remove(); b = document.createElement('div'); b.id = 'md305ld'; b.onclick = function(e){ e.stopPropagation(); if(e.target.closest('button')) openPkg(); }; at.parentNode.insertBefore(b, at); }
+    var pd = !!(m.want && m.want.paid), h = '<b>⚠️ آج آپ کی سبسکرپشن کا آخری دن ہے</b><p>' + (pd ? 'آپ کی درخواست اور رقم کی اطلاع پہنچ چکی ہے، منظوری ہوتے ہی نیا پیکج خود لگ جائے گا۔' : dayGap(a.expiry) < 1 ? 'ابھی سبسکرپشن لے لیں، ورنہ آج ہی آپ کی ایپ کام کرنا بند کر دے گی۔' : 'آج ہی سبسکرپشن لے لیں، ورنہ کل آپ کی ایپ کام کرنا بند کر دے گی۔')
+      + '</p><p>🔒 آپ کا سارا ڈیٹا محفوظ رہے گا، مگر سبسکرپشن لینے تک ایپ بند رہے گی۔</p><button type="button">' + (pd ? '📦 درخواست دیکھیں' : '📦 ابھی پیکج لیں') + '</button>';
+    if(b.__h !== h){ b.__h = h; b.innerHTML = h; }
+  }catch(e){} }
+  setInterval(lastBar, 700);
 
   /* ———— شروع ———— */
   function boot(){
@@ -5280,7 +5295,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
   }, true);
 })();
 </script>
-<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-share="https://github.com/pbtcodelabs-pbt/Hifz-progress/releases/download/madrasa-apk/Madrasa.apk" data-ver="MD#304" async></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
+<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-share="https://github.com/pbtcodelabs-pbt/Hifz-progress/releases/download/madrasa-apk/Madrasa.apk" data-ver="MD#305" async></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
 <script>
 /* 🔐 PBT-DEVHUB (مالک کا حکم، 16 نومبر 2026): ہیلپ ڈیسک «🔐 سب ڈویلپر پینل» سے سیدھا یہاں کا ڈویلپر پینل (`?devpanel=1`)
    + ایک مشترکہ پاس ورڈ: ہیلپ ڈیسک اسی ویب سائٹ پر `pbt_devpass_v1` = SHA-256('PBTDEV|' + پاس ورڈ) رکھتا ہے — یہ پینل اسے بھی مانتا ہے (`pbtHubPwOk`)۔ */
@@ -7137,7 +7152,7 @@ radial-gradient(ellipse 50px 16px at 70% 60%,#fff 58%,transparent 66%),radial-gr
       + '<div id="jm52bio"><button type="button" class="l251-go l251-fp" data-a="bioon"><span class="l251-ico"><svg viewBox="0 0 48 48" width="44" height="44"><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M5 14V8a3 3 0 0 1 3-3h6M34 5h6a3 3 0 0 1 3 3v6M43 34v6a3 3 0 0 1-3 3h-6M14 43H8a3 3 0 0 1-3-3v-6" stroke-width="2.2"/><path d="M14 21a10 10 0 0 1 20 0v3"/><path d="M10 27c0-1 0-2 0-4"/><path d="M18 36c-1-3-1-6-1-9a7 7 0 0 1 14 0c0 3 .6 6 2 9"/><path d="M24 20c-2.5 0-4 2-4 4.5 0 4.5.6 8 2.5 11.5"/><path d="M24 26c0 4 1 7 3 10"/><path d="M14 33c-.8-2.5-1-5-1-7.5"/></g></svg></span><span class="l251-t">فنگر پرنٹ سے لاگ ان</span></button></div>'
       + (def ? '' : '<button type="button" class="l251-fg" data-a="forgot">پاس ورڈ بھول گئے؟</button>')
       + '</div>'
-      + '<div class="l251-foot">' + L251_SKY + '<div class="l251-ver"><div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD#304') + '</bdi></div>' + (window.mdUpdBox ? mdUpdBox('line') : '') + '</div></div>'
+      + '<div class="l251-foot">' + L251_SKY + '<div class="l251-ver"><div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD#305') + '</bdi></div>' + (window.mdUpdBox ? mdUpdBox('line') : '') + '</div></div>'
       + '</div>';
   }
   function bioArea(){
@@ -8446,7 +8461,7 @@ function msg(){ var c = num(me().id), mn = madN();
 })();
 </script>
 <script id="jma053">
-window.MD_NOTE = { v: 'MD#304', n: '🎓 سالانہ امتحان کی شیٹ: حفظ کے آگے اس کے حاصل کردہ نمبر، نماز حنفی کے آگے اس کے حاصل کردہ نمبر، پھر کیفیت۔' };
+window.MD_NOTE = { v: 'MD#305', n: '⏳ پیکج ختم ہونے سے پہلے وقت پر یاد دہانی: باقی دن، آخری تاریخ اور سب پیکج ایک ہی جگہ، وہیں سے درخواست بھیجیں۔ باقی دن ضائع نہیں ہوتے، نئے پیکج میں جڑ جاتے ہیں۔' };
 /* MD2411TU081 (مالک کا حکم — «کروم کا ڈیٹا اڑنے سے ایپ کا ڈیٹا کیوں اڑتا ہے»): براؤزر سے پکی جگہ (persist) — فون کی جگہ کم ہونے پر خودکار صفائی سے محفوظ؛ صارف خود «Clear data» کرے تو صرف ڈرائیو بیک اپ */
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(function(ok){ if(!ok) navigator.storage.persist(); }); } catch (e) {}
 (function(){
