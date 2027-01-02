@@ -206,7 +206,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
         return '<div style="display:flex;align-items:center;gap:8px;margin:3px 0;direction:rtl"><b style="width:44px;font-size:14px">' + k[1] + '</b><span style="flex:1;height:12px;background:#e5e7eb;border-radius:7px;overflow:hidden;direction:ltr;-webkit-print-color-adjust:exact;print-color-adjust:exact"><i style="display:block;height:100%;width:' + (n * 10) + '%;background:' + c + ';-webkit-print-color-adjust:exact;print-color-adjust:exact"></i></span><b style="width:44px;text-align:left;direction:ltr;font-family:Arial,sans-serif;color:' + (v == null ? '#64748b' : c) + '">' + (v == null ? '—' : n + '/10') + '</b></div>'; }).join('') + '</div>'; };
 
   /* ---- آخری اپڈیٹ ---- */
-  var VER = 'MD#306', K = 'md_upd_info', info = null;
+  var VER = 'MD#307', K = 'md_upd_info', info = null;
   try{ info = JSON.parse(localStorage.getItem(K) || 'null'); }catch(e){}
   if(!info || info.v !== VER){ info = { v: VER, t: Date.now(), p: (info && info.v) || '' }; try{ localStorage.setItem(K, JSON.stringify(info)); }catch(e){} }
   window.MD_VER = VER;
@@ -368,7 +368,7 @@ html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!impor
       <img src="logo.png" alt="Madrasah Logo" class="home-logo" onerror="this.style.display='none'">
     </div>
     <div class="home-title" id="homeMadrasaName"></div>
-    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD#306</div>
+    <div class="home-version-badge" id="homeVersionBadge" onclick="mdDevTap()" style="cursor:default;user-select:none;-webkit-tap-highlight-color:transparent;">MD#307</div>
     <div id="mdUpdHome"></div>
     <div class="home-foot">Madrasa software by pbtcodelabs</div>
   </div>
@@ -5316,7 +5316,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
   }, true);
 })();
 </script>
-<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-share="https://github.com/pbtcodelabs-pbt/Hifz-progress/releases/download/madrasa-apk/Madrasa.apk" data-ver="MD#306" async></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
+<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="Hifz-progress" data-share="https://github.com/pbtcodelabs-pbt/Hifz-progress/releases/download/madrasa-apk/Madrasa.apk" data-ver="MD#307" async></script> <!-- 🆘 MD0211MO010: PBT Help Desk -->
 <script>
 /* 🔐 PBT-DEVHUB (مالک کا حکم، 16 نومبر 2026): ہیلپ ڈیسک «🔐 سب ڈویلپر پینل» سے سیدھا یہاں کا ڈویلپر پینل (`?devpanel=1`)
    + ایک مشترکہ پاس ورڈ: ہیلپ ڈیسک اسی ویب سائٹ پر `pbt_devpass_v1` = SHA-256('PBTDEV|' + پاس ورڈ) رکھتا ہے — یہ پینل اسے بھی مانتا ہے (`pbtHubPwOk`)۔ */
@@ -6218,14 +6218,28 @@ body.jm7v #jm7Print.ls .pg{width:285mm;min-height:198mm}
     return got.length;
   }
   function unpack(d){ var o = ff(d.fields); o._id = d.name.split('/').pop(); return o; }
-  function pull(S, coll, H){
-    var from = (S.lp || {})[coll] || '1970-01-01T00:00:00Z';
-    var q = { structuredQuery: { from: [{ collectionId: coll }], where: { fieldFilter: { field: { fieldPath: 'u' }, op: 'GREATER_THAN', value: { timestampValue: from } } }, orderBy: [{ field: { fieldPath: 'u' }, direction: 'ASCENDING' }], limit: 300 } };
-    return req(S, 'POST', '/madrasas/' + S.md + ':runQuery', q).then(function(rows){
-      var docs = (rows || []).filter(function(x){ return x.document; }).map(function(x){ return unpack(x.document); }), n = recon(H, docs);
-      if(docs.length && docs[docs.length - 1].u){ S.lp = S.lp || {}; S.lp[coll] = docs[docs.length - 1].u; }   /* ترتیب u سے — آخری ہی سب سے نیا */
-      return docs.length === 300 ? pull(S, coll, H).then(function(m){ return n + m; }) : n;
+  /* MD#307: ایک ساتھ بھیجے 80 ریکارڈوں کا وقت (u) ایک ہی ہوتا ہے؛ 300 کی قسط ان کے بیچ میں کٹے تو پہلے باقی ہمیشہ کے لیے رہ جاتے تھے۔
+     اس لیے اگلی قسط وقت + نام دونوں سے چلتی ہے، اور بیچ میں نیٹ ٹوٹے تو نشان آدھے گروہ سے پہلے کا رہتا ہے */
+  function pull(S, coll, H, at, from0){
+    var from = from0 || (S.lp || {})[coll] || '1970-01-01T00:00:00Z', N = 300;
+    var q = { from: [{ collectionId: coll }], where: { fieldFilter: { field: { fieldPath: 'u' }, op: 'GREATER_THAN', value: { timestampValue: from } } }, orderBy: [{ field: { fieldPath: 'u' }, direction: 'ASCENDING' }], limit: N };
+    if(at){ q.orderBy.push({ field: { fieldPath: '__name__' }, direction: 'ASCENDING' }); q.startAt = { values: [{ timestampValue: at.u }, { referenceValue: at.n }], before: false }; }
+    return req(S, 'POST', '/madrasas/' + S.md + ':runQuery', { structuredQuery: q }).then(function(rows){
+      var docs = (rows || []).filter(function(x){ return x.document; }).map(function(x){ return unpack(x.document); }), n = recon(H, docs), z = docs[docs.length - 1], more = docs.length === N;
+      var safe = more ? docs.filter(function(d){ return d.u !== z.u; }).pop() : z;
+      if(safe && safe.u){ S.lp = S.lp || {}; S.lp[coll] = safe.u; }
+      return more ? pull(S, coll, H, { u: z.u, n: docName('madrasas/' + S.md + '/' + coll + '/' + z._id) }, from).then(function(m){ return n + m; }) : n;
     });
+  }
+  /* MD#307: دن میں ایک بار گنتی ملائیں (1000 ریکارڈ پر صرف 1 ریڈنگ)؛ سرور پر اس فون سے زیادہ ہوں تو شروع سے پوری ریڈنگ، رہ گئے ریکارڈ خود آ جائیں۔
+     `cm` = وہ فرق جو پوری ریڈنگ کے بعد بھی رہا، اس پر دوبارہ نہ پڑھے */
+  function heal(S, H){
+    var day = new Date().toISOString().slice(0, 10); if(S.cn === day) return 0;
+    function miss(t){ return t - Object.keys(H).filter(function(k){ return !/^f(ee|exp)__/.test(k); }).length; }
+    return req(S, 'POST', '/madrasas/' + S.md + ':runAggregationQuery', { structuredAggregationQuery: { structuredQuery: { from: [{ collectionId: 'records' }] }, aggregations: [{ alias: 'n', count: {} }] } }).then(function(r){
+      var t = +r[0].result.aggregateFields.n.integerValue; S.cn = day; if(!(miss(t) > (S.cm || 0))) return 0;
+      if(S.lp) delete S.lp.records; return pull(S, 'records', H).then(function(n){ S.cm = Math.max(0, miss(t)); return n; });
+    }).catch(function(){ return 0; });
   }
   function todoOf(S, H, local){ return Object.keys(local).filter(function(rid){ var L = local[rid], h = h32(L.j); return H[rid] !== h && (S.bad || {})[rid] !== h && canSend(S, L); }); }
   function parts(a){ var c = []; for(var i = 0; i < a.length; i += 80) c.push(a.slice(i, i + 80)); return c; }
@@ -6266,7 +6280,7 @@ body.jm7v #jm7Print.ls .pg{width:285mm;min-height:198mm}
       try{ var on = $('lockScreen') && $('lockScreen').style.display === 'flex'; if(n.expiry > Date.now() && on) unlockApp(); else if(n.expiry <= Date.now() && !on) initLock(); }catch(e){} }
   }
   /* صرف ہم آہنگی والے خانے لکھیں — اس دوران بدلی باقی چیزیں (جڑے موبائل، کوڈ، الگ ہونا) ویسی رہیں */
-  function keep(S){ var N = st(); if(!N || N.md !== S.md) return; ['h', 'lp', 'last', 'err', 'errW', 'bad', 'role', 'cls', 'name', 'owner', 'mname', 'exp', 'devs'].forEach(function(k){ if(S[k] !== undefined) N[k] = S[k]; }); if(!N.auth) N.auth = S.auth; setSt(N); }
+  function keep(S){ var N = st(); if(!N || N.md !== S.md) return; ['h', 'lp', 'cn', 'cm', 'last', 'err', 'errW', 'bad', 'role', 'cls', 'name', 'owner', 'mname', 'exp', 'devs'].forEach(function(k){ if(S[k] !== undefined) N[k] = S[k]; }); if(!N.auth) N.auth = S.auth; setSt(N); }
   function run(mode){   /* 1 = صرف بھیجنا، 2 = خودکار ریڈنگ، 3 = «ابھی ملائیں» */
     var S = st(); if(!S || !S.md || !S.on) return Promise.resolve();
     if(navigator.onLine === false){ if(mode === 3) alert('📶 انٹرنیٹ نہیں'); return Promise.resolve(); }
@@ -6278,7 +6292,7 @@ body.jm7v #jm7Print.ls .pg{width:285mm;min-height:198mm}
     if(!rd){ local = collect(); todo = todoOf(S, H, local); if(!todo.length){ dirty = false; dirtyAt = 0; if(S.errW){ S.errW = ''; keep(S); } return Promise.resolve(); } }
     else tryAt = Date.now();
     busy = true; busyAt = Date.now(); curMode = mode; dirty = false; sgPaint();
-    cur = (rd ? meta(S).then(function(){ return pull(S, 'records', H); }).then(function(n){ got = n; return boss(S) || S.role === 'fin' ? pull(S, 'fees', H) : 0; }) : peek(S, H, local, todo))
+    cur = (rd ? meta(S).then(function(){ return pull(S, 'records', H); }).then(function(n){ got = n; return heal(S, H); }).then(function(n){ got += n; return boss(S) || S.role === 'fin' ? pull(S, 'fees', H) : 0; }) : peek(S, H, local, todo))
       .then(function(n){ got += n; return push(S, H); })
       .then(function(n){ if(rd){ S.last = Date.now(); S.err = ''; } S.errW = ''; if(!dirty) dirtyAt = 0; keep(S); if(n) dot('✅ سرور پر محفوظ ہو گیا', 'g'); else if(mode === 3 || got) dot('✅ ریکارڈ مل گیا', 'g'); if(rd && S.owner) loadMembers(); paintScr(); return { got: got, sent: n }; })
       .catch(function(e){ var m = String(e && e.message || e); if(rd) S.err = m; else S.errW = m; dirty = true; keep(S); if(S.removed) removedNow(S); else if(mode === 3) dot('⚠️ ' + m, 'w'); else if(!rd) dot(SAFE, 'w'); paintScr(); })
@@ -7179,7 +7193,7 @@ radial-gradient(ellipse 50px 16px at 70% 60%,#fff 58%,transparent 66%),radial-gr
       + '<div id="jm52bio"><button type="button" class="l251-go l251-fp" data-a="bioon"><span class="l251-ico"><svg viewBox="0 0 48 48" width="44" height="44"><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M5 14V8a3 3 0 0 1 3-3h6M34 5h6a3 3 0 0 1 3 3v6M43 34v6a3 3 0 0 1-3 3h-6M14 43H8a3 3 0 0 1-3-3v-6" stroke-width="2.2"/><path d="M14 21a10 10 0 0 1 20 0v3"/><path d="M10 27c0-1 0-2 0-4"/><path d="M18 36c-1-3-1-6-1-9a7 7 0 0 1 14 0c0 3 .6 6 2 9"/><path d="M24 20c-2.5 0-4 2-4 4.5 0 4.5.6 8 2.5 11.5"/><path d="M24 26c0 4 1 7 3 10"/><path d="M14 33c-.8-2.5-1-5-1-7.5"/></g></svg></span><span class="l251-t">فنگر پرنٹ سے لاگ ان</span></button></div>'
       + (def ? '' : '<button type="button" class="l251-fg" data-a="forgot">پاس ورڈ بھول گئے؟</button>')
       + '</div>'
-      + '<div class="l251-foot">' + L251_SKY + '<div class="l251-ver"><div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD#306') + '</bdi></div>' + (window.mdUpdBox ? mdUpdBox('line') : '') + '</div></div>'
+      + '<div class="l251-foot">' + L251_SKY + '<div class="l251-ver"><div class="vlk97">ورژن: <bdi>' + esc((window.MD_NOTE && MD_NOTE.v) || 'MD#307') + '</bdi></div>' + (window.mdUpdBox ? mdUpdBox('line') : '') + '</div></div>'
       + '</div>';
   }
   function bioArea(){
@@ -8488,7 +8502,7 @@ function msg(){ var c = num(me().id), mn = madN();
 })();
 </script>
 <script id="jma053">
-window.MD_NOTE = { v: 'MD#306', n: '🔍 سالانہ امتحان کی فہرست میں تلاش: رول نمبر، نام یا ولدیت کا کچھ حصہ لکھیں، ملتے نام میں سے چنیں، وہی بچہ سامنے آ جائے گا۔' };
+window.MD_NOTE = { v: 'MD#307', n: '☁️ دوسرے موبائل پر جو ریکارڈ رہ گئے تھے وہ اب خود آ جائیں گے؛ ایپ روزانہ ایک بار گنتی خود ملائے گی۔' };
 /* MD2411TU081 (مالک کا حکم — «کروم کا ڈیٹا اڑنے سے ایپ کا ڈیٹا کیوں اڑتا ہے»): براؤزر سے پکی جگہ (persist) — فون کی جگہ کم ہونے پر خودکار صفائی سے محفوظ؛ صارف خود «Clear data» کرے تو صرف ڈرائیو بیک اپ */
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(function(ok){ if(!ok) navigator.storage.persist(); }); } catch (e) {}
 (function(){
