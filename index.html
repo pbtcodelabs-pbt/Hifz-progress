@@ -3382,6 +3382,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
   /* فہرست میں چنے ہوئے سپاروں / سورتوں کے نام، تاکہ غلطی وہیں نظر آ جائے (عبدالحفیظ صاحب کا حکم، MD#314) */
   /* کلاس نمبر: خود لکھا ہوا، ورنہ کلاس کے نام والا ہندسہ، ورنہ کلاسوں کی فہرست میں اس کی جگہ؛ خالی کر دیں تو نہیں چھپتا */
   function clsNo(){ if(DR.sh.c != null) return DR.sh.c; var m = jmaDg(cls(DR.classId).name || '').match(/\d+/); return m ? m[0] : String(C().filter(function(c){ return c && !c.del; }).findIndex(function(c){ return c.id === DR.classId; }) + 1 || ''); }
+  function named(s){ return s.name && s.name !== 'نیا خانہ'; }   /* ➕ سے بنا مگر نام نہیں لکھا */
   function shNames(p, su){
     var a = split(p), n = surN(su), o = []; function L(t, A){ o.push('<span class="ln"><b>' + t + ':</b> ' + A.map(function(x){ return '<i>' + E(x) + '</i>'; }).join(' - ') + '</span>'); }
     var c = a.f.length + a.h.length; if(a.f.length === 30) o.push('<span class="ln"><b>مکمل قرآن پاک</b></span>'); else if(c) L(c + (c > 1 ? ' سپارے' : ' سپارہ'), a.f.map(jmaParaName).concat(a.h.map(function(k){ return 'آدھا ' + jmaParaName(k); })));
@@ -3392,7 +3393,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
     var L = annL(cid), x = exId === 'new' ? null : exId ? EX.find(function(q){ return q.id === exId; }) : L[0], t = Date.now(), last = L[0];
     if(x) DR = JSON.parse(JSON.stringify(x));
     else DR = { id: 'EX' + t.toString(36).toUpperCase(), classId: cid, name: NAMES[3], date: pk(), pass: window.jmaPassDefault ? jmaPassDefault() : 40, created: t, marks: {},
-      subjects: (last && last.sh ? last.subjects.map(function(s){ return [s.name, s.max]; }) : SUBJ).map(function(a, i){ return { id: 'S' + (i + 1) + t.toString(36).slice(-3), name: a[0], max: a[1] }; }),
+      subjects: (last && last.sh ? last.subjects.filter(named).map(function(s){ return [s.name, s.max]; }) : SUBJ).map(function(a, i){ return { id: 'S' + (i + 1) + t.toString(36).slice(-3), name: a[0], max: a[1] }; }),
       students: classRoster(cid).map(function(s){ return s.sid; }) };
     if(!DR.sh){ if(x) DR.students = exRoster(DR).map(function(s){ return s.sid; }); DR.sh = { q: '', m: '', p: {} }; DR.students.forEach(function(id){ var s = stu(id); if(s) DR.sh.p[id] = preP(s); }); }
     V.cls = cid; V.id = DR.id; V.view = 'sheet'; V.flt = ''; $('jmaExm').style.display = 'block'; draw(); $('jmaExm').scrollTop = 0;
@@ -3409,11 +3410,11 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
     return '<div class="jm2-top"><b>🎓 ' + E(DR.name) + '</b><button type="button" class="s3p" data-sh="print">🖨️ دیکھیں / پرنٹ</button><button data-xx="1">✕</button></div><div class="jm2-wrap s3">'
       + '<div class="jm2-card">' + (L.length ? '<select class="s3i" id="s3pick">' + (saved ? '' : '<option selected>نئی شیٹ</option>') + L.map(function(x){ return '<option value="' + E(x.id) + '"' + (x.id === DR.id ? ' selected' : '') + '>' + E(x.name) + ' ' + fmtD(x.date) + '</option>'; }).join('') + (saved ? '<option value="new">➕ نئی شیٹ</option>' : '') + '</select>' : '')
       + '<div class="s3r"><label>امتحان</label><input class="s3i g" data-sf="name" value="' + E(DR.name) + '"></div>'
-      + '<div class="s3r"><label>ممتحن</label><input class="s3i g" data-sf="m" value="' + E(DR.sh.m || '') + '" placeholder="خالی رہے تو شیٹ پر لکھنے کی جگہ"></div>'
+      + '<div class="s3r"><label>محترم ممتحن صاحب</label><input class="s3i g" data-sf="m" value="' + E(DR.sh.m || '') + '" placeholder="خالی رہے تو شیٹ پر لکھنے کی جگہ"></div>'
       + '<div class="s3r"><label>قاری صاحب</label><input class="s3i g" data-sf="q" value="' + E(DR.sh.q || '') + '" placeholder="خالی رہے تو شیٹ پر لکھنے کی جگہ"></div>'
       + '<div class="s3r"><label>کلاس نمبر</label><input class="s3i" data-sf="c" value="' + E(clsNo()) + '" style="width:4em"></div>'
       + '<div class="s3r"><label>تاریخ</label><div class="g"><input type="date" data-sf="date" value="' + E(DR.date) + '"></div></div>'
-      + '<div class="s3r"><label>خانے</label><div class="g s3s">' + DR.subjects.map(function(s, i){ return '<span><input class="s3i" data-su="' + i + '" value="' + E(s.name) + '" style="width:' + Math.max(4, String(s.name).length * .62 + 1.4) + 'em"><button type="button" data-sh="subx" data-i="' + i + '">✕</button></span>'; }).join('') + '<button type="button" class="s3b" data-sh="suba">➕</button></div></div></div>'
+      + '<div class="s3r"><label>خانے</label><div class="g s3s">' + DR.subjects.map(function(s, i){ return '<span><input class="s3i" data-su="' + i + '" value="' + E(named(s) ? s.name : '') + '" placeholder="خانے کا نام" style="width:' + Math.max(named(s) ? 4 : 7, String(s.name).length * .62 + 1.4) + 'em"><button type="button" data-sh="subx" data-i="' + i + '">✕</button></span>'; }).join('') + '<button type="button" class="s3b" data-sh="suba">➕</button></div></div></div>'
       + '<div class="s3q"><input class="s3i" id="s3q" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="🔍 رول نمبر، نام یا ولدیت"><div id="s3ql"></div></div>'
       + R.map(function(s, i){ var p = DR.sh.p[s.sid] || {}, su = (DR.sh.s || {})[s.sid], has = Object.keys(p).length || surN(su).length; return '<div class="s3t" data-row="' + E(s.sid) + '"><select class="no" data-so="' + i + '">' + R.map(function(_, k){ return '<option' + (k === i ? ' selected' : '') + '>' + (k + 1) + '</option>'; }).join('') + '</select>'
         + '<div class="g"><button type="button" class="nm" data-sh="stu" data-s="' + E(s.sid) + '">' + E(s.n) + (s.w ? ' <small>ولد ' + E(s.w) + '</small>' : '') + '</button></div>'
@@ -3482,7 +3483,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
     if(a === 'up') shMove(i, i - 1); else if(a === 'dn') shMove(i, i + 1);
     else if(a === 'rm'){ DR.students.splice(i, 1); shSave(); shDraw(); }
     else if(a === 'para') paraPick(d.s); else if(a === 'stu') stuEdit(d.s);
-    else if(a === 'suba'){ DR.subjects.push({ id: 'S' + Date.now().toString(36), name: 'نیا خانہ', max: 100 }); shSave(); shDraw(); }
+    else if(a === 'suba'){ DR.subjects.push({ id: 'S' + Date.now().toString(36), name: 'نیا خانہ', max: 100 }); shSave(); shDraw(); var nw = $('jmaExm').querySelector('[data-su="' + (DR.subjects.length - 1) + '"]'); if(nw) nw.focus(); }
     else if(a === 'subx'){ var x = EX.find(function(q){ return q.id === DR.id; }), id = DR.subjects[i].id, has = x && Object.keys(x.marks || {}).some(function(k){ return x.marks[k][id] != null; }); if(has && !confirm('اس خانے میں نمبر درج ہیں۔ پھر بھی ہٹا دیں؟')) return; DR.subjects.splice(i, 1); shSave(); shDraw(); }
     else if(a === 'print') shPrint();
   }
@@ -3497,24 +3498,26 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
     function font(z, n){ g.font = (n === 1 ? '700 ' : '') + z + 'px ' + (n === 1 ? 'Arial,sans-serif' : n ? RF : KF); }   /* n: 1 = نمبر، 2 = ثلث (سپاروں کے نام)، خالی = کشیدہ */
     /* متن خانے کی چوڑائی میں نہ آئے تو چھوٹا ہو جائے، کبھی نہ کٹے */
     function tx(t, x, y, w, z, al, n){ t = String(t == null ? '' : t); font(z, n); var m = g.measureText(t).width; if(m > w){ z *= w / m; font(z, n); } g.textAlign = al || 'center'; g.fillText(t, x, y); }
+    /* عنوان ذرا موٹا، تاکہ چھپائی میں باریک نہ لگے */
+    function head(t, x, y, w, z, n){ tx(t, x, y, w, z, 'center', n); g.lineWidth = .09; g.strokeText(t, x, y); }
     rr(.5, .5, WW - 1, HH - 1, 7, .9); g.stroke(); rr(1.9, 1.9, WW - 3.8, HH - 3.8, 5.8, .3); g.stroke();
     /* اوپر: مدرسہ، امتحان، قاری صاحب، تاریخ */
     tx(madName(), WW / 2, 12.6, 150, 9); tx(DR.name, WW / 2, 20.4, 120, 6.2);
     var ds = fmtD(DR.date); font(4.8, 1); g.textAlign = 'left'; g.direction = 'ltr'; g.fillText(ds, 8, 12.6); var dw = g.measureText(ds).width; g.direction = 'rtl'; tx('تاریخ:', 8 + dw + 2, 13, 30, 6, 'left');
-    /* ایک لائن (عبدالحفیظ صاحب کا حکم، MD#315): ممتحن ____  کلاس نمبر 1  قاری صاحب ____؛ نام نہ لکھا ہو تو پنسل سے لکھنے کی لکیر */
+    /* ایک لائن (عبدالحفیظ صاحب کا حکم، MD#315؛ «ممتحن» اکیلا کبھی نہیں، ادب سے): محترم ممتحن صاحب ____  کلاس نمبر 1  قاری صاحب ____؛ نام نہ لکھا ہو تو پنسل سے لکھنے کی لکیر */
     function line(t, v, x, end){ tx(t + (v ? ' ' + v : ''), x, 26.6, x - end, 6, 'right'); if(v) return; var m = g.measureText(t).width; g.lineWidth = .3; g.beginPath(); g.moveTo(x - m - 2, 27.4); g.lineTo(end, 27.4); g.stroke(); }
-    line('ممتحن:', DR.sh.m, WW - 8, WW / 2 + 24); line('قاری صاحب:', DR.sh.q, WW / 2 - 24, 8); if(clsNo()) tx('کلاس نمبر ' + clsNo(), WW / 2, 27.4, 44, 5.6);
+    line('محترم ممتحن صاحب:', DR.sh.m, WW - 8, WW / 2 + 24); line('قاری صاحب:', DR.sh.q, WW / 2 - 24, 8); if(clsNo()) tx('کلاس نمبر ' + clsNo(), WW / 2, 27.4, 44, 5.6);
     /* خانے */
-    var sub = DR.subjects, sw = Math.min(29, 60 / Math.max(1, sub.length)), KW = 18, T = 4, W = WW - 8, top = 30, hh = 10, rh = 10;
-    /* ہر مضمون کے فوراً بعد اسی کا «حاصل کردہ نمبر» (عبدالحفیظ صاحب کا حکم، MD#304)؛ «کل نمبر» کا خانہ نہیں؛ q[2] = یہاں سے نیا حصہ، موٹی لکیر */
-    var col = [['نمبر شمار', 11], ['طالب علم کا نام', 33], ['ولدیت', 31], [rows.some(function(s){ return surN((DR.sh.s || {})[s.sid]).length; }) ? 'سپارے / سورتیں' : 'سپارے', W - 75 - KW - sw * sub.length]]; sub.forEach(function(s){ col.push([s.name, sw * .44, 1], ['حاصل کردہ نمبر', sw * .56]); });   /* 100 / 200 جیسے نمبر شیٹ پر کبھی نہیں (عبدالحفیظ صاحب کا حکم، MD#301) */
-    col.push(['کیفیت', KW, 1]);
+    /* ہر مضمون کا ایک ہی خانہ (عبدالحفیظ صاحب کا حکم، MD#315): اوپر «حفظ»، نیچے «حاصل کردہ نمبر»؛ الگ الگ تنگ خانے دوبارہ نہیں؛ کیفیت کا خانہ چوڑا، استاد کے لکھنے کے لیے؛ بے نام خانہ نہیں چھپتا */
+    var sub = DR.subjects.filter(named), sw = Math.min(23, 69 / Math.max(1, sub.length)), KW = sub.length > 2 ? 34 : 44, T = 4, W = WW - 8, top = 30, hh = 14.5, rh = 9.7;
+    var col = [[['نمبر', 'شمار'], 11], [['طالب علم کا نام'], 33], [['ولدیت'], 31], [[rows.some(function(s){ return surN((DR.sh.s || {})[s.sid]).length; }) ? 'سپارے / سورتیں' : 'سپارے'], W - 75 - KW - sw * sub.length]]; sub.forEach(function(s){ col.push([[s.name, 'حاصل کردہ نمبر'], sw, 1]); });   /* 100 / 200 جیسے نمبر شیٹ پر کبھی نہیں (عبدالحفیظ صاحب کا حکم، MD#301) */
+    col.push([['کیفیت'], KW, 1]);
     var H = hh + rh * PER, x = T + W, y;
     rr(T, top, W, H, 4, .5); g.save(); g.clip(); g.fillStyle = '#ececec'; g.fillRect(T, top, W, hh); g.restore(); g.fillStyle = '#000';
     for(var r = 0; r < PER; r++){ y = top + hh + r * rh; g.lineWidth = r ? .22 : .5; g.beginPath(); g.moveTo(T, y); g.lineTo(T + W, y); g.stroke(); }
     col.forEach(function(q, ci){ var w = q[1], cx = x - w / 2;
       if(ci){ g.lineWidth = q[2] ? .6 : .25; g.beginPath(); g.moveTo(x, top); g.lineTo(x, top + H); g.stroke(); }
-      tx(q[0], cx, top + 6.9, w - 2, 5.4);
+      var hl = q[0]; if(hl.length > 1){ head(hl[0], cx, top + 5.9, w - 3, ci ? 5.4 : 4.6); head(hl[1], cx, top + 12.2, w - 3, ci ? 5.4 : 4.6); } else head(hl[0], cx, top + 9.4, w - 2, 6.4);
       rows.forEach(function(s, k){ var b = top + hh + k * rh;
         if(ci === 0) tx(from + k + 1, cx, b + 6.6, w - 2, 4.6, 'center', 1);
         else if(ci === 1) inRow(s.n, x - 2, b, b + 6.9, w - 4, 6.6); else if(ci === 2) inRow(s.w || '', x - 2, b, b + 6.9, w - 4, 6.2);
@@ -8543,7 +8546,7 @@ function msg(){ var c = num(me().id), mn = madN();
 })();
 </script>
 <script id="jma053">
-window.MD_NOTE = { v: 'MD#315', n: '🎓 سالانہ امتحان کی شیٹ: ممتحن، کلاس نمبر اور قاری صاحب ایک ہی لائن میں، لکھنے کی خالی جگہ کے ساتھ۔' };
+window.MD_NOTE = { v: 'MD#315', n: '🎓 سالانہ امتحان کی شیٹ: ہر مضمون کا ایک ہی خانہ، کیفیت کا خانہ چوڑا، لکھائی بڑی؛ محترم ممتحن صاحب، کلاس نمبر اور قاری صاحب ایک لائن میں۔' };
 /* MD2411TU081 (مالک کا حکم — «کروم کا ڈیٹا اڑنے سے ایپ کا ڈیٹا کیوں اڑتا ہے»): براؤزر سے پکی جگہ (persist) — فون کی جگہ کم ہونے پر خودکار صفائی سے محفوظ؛ صارف خود «Clear data» کرے تو صرف ڈرائیو بیک اپ */
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(function(ok){ if(!ok) navigator.storage.persist(); }); } catch (e) {}
 (function(){
