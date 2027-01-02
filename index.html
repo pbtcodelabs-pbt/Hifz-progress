@@ -3378,7 +3378,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
   function rng3(a){ var o = []; for(var i = 0; i < a.length;){ var j = i; while(a[j + 1] === a[j] + 1) j++; if(j - i > 1) o.push([a[i], a[j]]); else for(var k = i; k <= j; k++) o.push([a[k]]); i = j + 1; } return o; }
   function surNm(n){ return jmaNzLists.SUR[n - 78] || ''; }   /* عم پارے کی 37 سورتیں: النبأ (78) تا الناس (114) */
   function surN(o){ return Object.keys(o || {}).map(Number).sort(function(a, b){ return a - b; }); }
-  function shText(p, su){ var a = split(p), n = surN(su), t = n.length ? [n.length + (n.length > 1 ? ' سورتیں: ' : ' سورت: ') + n.map(surNm).join('، ')] : []; return rng3(a.f).map(function(m){ return m.join(' تا '); }).concat(a.h.map(function(n){ return 'آدھا ' + n + ' ' + jmaParaName(n); })).concat(t).filter(Boolean).join('، ') || '—'; }
+  function shText(p, su){ var a = split(p), n = surN(su), t = n.length ? [n.length + (n.length > 1 ? ' سورتیں: ' : ' سورت: ') + n.map(surNm).join('، ')] : []; return (a.f.length === 30 ? ['مکمل قرآن پاک'] : rng3(a.f).map(function(m){ return m.join(' تا '); })).concat(a.h.map(function(n){ return 'آدھا ' + n + ' ' + jmaParaName(n); })).concat(t).filter(Boolean).join('، ') || '—'; }
   function annL(cid){ return EX.filter(function(x){ return !x.del && x.classId === cid && String(x.name || '').indexOf(ANN) > -1; }).sort(function(a, b){ return b.date < a.date ? -1 : b.date > a.date ? 1 : (b.created || 0) - (a.created || 0); }); }
   window.jmaSheetOpen = function(cid, exId){   /* exId: خالی = تازہ ترین، 'new' = نئی */
     var L = annL(cid), x = exId === 'new' ? null : exId ? EX.find(function(q){ return q.id === exId; }) : L[0], t = Date.now(), last = L[0];
@@ -3449,7 +3449,7 @@ window.jmaParaName = function(p){ return window.JMA_PARA[(+p) - 1] || ''; };
       o.innerHTML = '<div class="bx s3pp"><h3>' + E(st.n) + '</h3><div class="tb">' + tab('p', 'سپارے', Object.keys(p).length) + tab('s', 'سورتیں', surN(u).length) + '</div>'
       + (T === 'p' ? '<div class="tp">ایک ٹچ = پورا، دوبارہ = آدھا، تیسری بار = ہٹائیں</div><div class="gr">' + JMA_PARA.map(function(n, i){ return '<button type="button" data-p="' + (i + 1) + '" class="' + (p[i + 1] || '') + '"><b>' + (i + 1) + '</b>' + E(n) + (p[i + 1] === 'h' ? ' (آدھا)' : '') + '</button>'; }).join('') + '</div>'
         : '<div class="tp">ایک ٹچ = چنیں، دوبارہ = ہٹائیں</div><div class="gr">' + jmaNzLists.SUR.map(function(_, i){ return sb(i + 78); }).join('') + '</div>')
-      + '<div class="ft">' + (T === 'p' ? '<button type="button" data-p="all">سب 30</button>' : '') + '<button type="button" data-p="0">صاف</button><button type="button" class="ok" data-p="ok">✓ ٹھیک ہے</button></div></div>'; o.querySelector('.s3pp').scrollTop = y; }
+      + '<div class="ft">' + (T === 'p' ? '<button type="button" data-p="all">مکمل قرآن پاک</button>' : '') + '<button type="button" data-p="0">صاف</button><button type="button" class="ok" data-p="ok">✓ ٹھیک ہے</button></div></div>'; o.querySelector('.s3pp').scrollTop = y; }
     function done(){ o.remove(); shDraw(); }
     o.onclick = function(e){ if(e.target === o){ done(); return; } var b = e.target.closest('[data-p],[data-t],[data-u]'); if(!b) return; var k = b.dataset.p;
       if(k === 'ok'){ done(); return; }
@@ -8533,7 +8533,7 @@ function msg(){ var c = num(me().id), mn = madN();
 })();
 </script>
 <script id="jma053">
-window.MD_NOTE = { v: 'MD#313', n: '🎓 سالانہ امتحان: بچے کے سپارے چننے والی کھڑکی میں اب «سورتیں» کا ٹیب بھی ہے (تیسواں پارہ)، چنی ہوئی سورتیں شیٹ پر بھی چھپیں گی۔' };
+window.MD_NOTE = { v: 'MD#313', n: '🎓 سالانہ امتحان: بچے کے سپارے چننے والی کھڑکی میں اب «سورتیں» کا ٹیب بھی ہے (تیسواں پارہ)، چنی ہوئی سورتیں شیٹ پر بھی چھپیں گی۔ «سب 30» کی جگہ «مکمل قرآن پاک» کا بٹن۔' };
 /* MD2411TU081 (مالک کا حکم — «کروم کا ڈیٹا اڑنے سے ایپ کا ڈیٹا کیوں اڑتا ہے»): براؤزر سے پکی جگہ (persist) — فون کی جگہ کم ہونے پر خودکار صفائی سے محفوظ؛ صارف خود «Clear data» کرے تو صرف ڈرائیو بیک اپ */
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(function(ok){ if(!ok) navigator.storage.persist(); }); } catch (e) {}
 (function(){
